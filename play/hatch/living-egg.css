@@ -1,0 +1,13 @@
+/* The original portrait stays available as a fallback, not as a texture on the 3D shell. */
+.art-v3 .scene.egg-3d{background:radial-gradient(ellipse at 50% 74%,#63361955,transparent 60%),linear-gradient(180deg,#100d11c9,#080709 80%),url(https://d2ol7oe51mr4n9.cloudfront.net/user_3J9ecYi78M19Y6Bw3mjfUZH30g1/4bfaa1be-cd22-4781-ab89-4313bf976b3b.webp) center/cover;isolation:isolate}
+.art-v3 .egg-3d:before{content:"";position:absolute;left:9%;right:9%;bottom:4%;height:14%;border-radius:50%;background:radial-gradient(ellipse,#030304 5%,#191211 50%,#755134 75%,#2c211b 90%);box-shadow:0 10px 16px #000c,0 -2px 15px #b26b3150;border:1px solid #9a754c55;pointer-events:none}
+.art-v3 .egg-3d .cinematic-subject{visibility:hidden;animation:none}
+.art-v3 .egg-3d .cinematic-shine{opacity:0}
+.art-v3 .egg-3d canvas.living-egg{position:absolute;inset:0;display:block;width:100%;height:100%;z-index:2;touch-action:none;pointer-events:auto;cursor:grab}
+.art-v3 .egg-3d canvas.living-egg:active{cursor:grabbing}
+.art-v3 .egg-3d .cinematic-embers{z-index:3}
+.art-v3 .egg-3d .cinematic-embers i{opacity:.65}
+.art-v3 .egg-scene.egg-3d:after{content:"DRAG TO ROTATE · TAP TO WARM";position:absolute;bottom:3px;left:0;right:0;z-index:4;font:600 8px system-ui;letter-spacing:1.8px;text-align:center;color:#d5b27e;pointer-events:none}
+.art-v3 .egg.ready .egg-3d{box-shadow:inset 0 0 24px #ecaa6540}
+
+.egg-tools{gap:5px}.egg-tools .pill{font-size:11px;padding:6px 9px}.egg-view-toggle[aria-pressed="true"]{color:#ffdaa4;border-color:#c38c48;background:#40291a}
