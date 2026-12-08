@@ -1,0 +1,6 @@
+Glass shatter samples by C_Rogers (Freesound), licensed CC0 1.0.
+https://freesound.org/people/C_Rogers/sounds/203373/
+https://freesound.org/people/C_Rogers/sounds/203372/
+https://freesound.org/people/C_Rogers/sounds/203377/
+https://creativecommons.org/publicdomain/zero/1.0/
+Converted to mono PCM, with mild EQ and dynamics processing for gameplay.

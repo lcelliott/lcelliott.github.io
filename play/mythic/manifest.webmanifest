@@ -1,0 +1,23 @@
+{
+  "name": "MYTHIC. \u2014 Collect the Impossible",
+  "short_name": "MYTHIC.",
+  "id": "/play/mythic/",
+  "start_url": "/play/mythic/",
+  "scope": "/play/mythic/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0b14",
+  "theme_color": "#0e0b14",
+  "icons": [
+    {
+      "src": "playtest-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "playtest-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+MYTHIC v1.9 original reward arrangements rendered using the installed TimGM6mb General MIDI soundfont.
+TimGM6mb: copyright 2004 Tim Brechbill, 2010 David Bolton; GPL-2. Source information: https://github.com/musescore/musescore-old/commit/90c33ef9d87b3f5ff92efd3b07d89eb455fb1fef
+The soundfont itself is not bundled. Material foley uses previously generated game assets.

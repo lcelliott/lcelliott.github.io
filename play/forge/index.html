@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100e0d"><title>FORGE — The Eternal Smith</title><link rel="icon" href="/play/forge/forge-icon.svg"><meta property="og:image" content="https://forge-eternal-smith.higgsfield.app/forge-workshop.svg"><meta property="og:title" content="FORGE — The Eternal Smith"><meta property="og:description" content="Forge weapons, build your workshop and ascend."><link rel="stylesheet" href="/play/forge/forge.css?v=8.2">
+<!-- Embedded Forge Inscription is a renamed, subsetted derivative of EB Garamond.
+Copyright 2010-2012, Georg A. Duffner (<http://www.georgduffner.at/ebgaramond|g.duffner@gmail.com>),
+with Reserved Font Name EB Garamond.
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+http://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or sinftituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION & CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+--> <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="apple-mobile-web-app-title" content="FORGE."><link rel="apple-touch-icon" href="./playtest-icon-180.png"><link rel="manifest" href="./manifest.webmanifest"></head><body><div id="device"><main class="app" id="app"><header class="top"><div><div class="eyebrow">The eternal smith</div><div class="brand">F<i>O</i>RGE</div></div><button class="iconbtn" id="settings" aria-label="Settings"><svg viewBox="0 0 24 24"><path d="M10 3h4l.5 2.7 2 .9 2.4-1.5 2 3.5-2 1.8v2.3l2 1.8-2 3.5-2.4-1.5-2 .9L14 21h-4l-.5-2.6-2-.9-2.4 1.5-2-3.5 2-1.8v-2.3l-2-1.8 2-3.5 2.4 1.5 2-.9z"/><circle cx="12" cy="12" r="3.2"/></svg></button></header><div class="currencies"><div class="glass currency"><div class="coin">◆</div><div><div class="small">GOLD</div><div class="value" id="gold">0</div></div></div><div class="glass currency"><div class="coin lvl">✦</div><div><div class="small">WEAPON TIER</div><div class="value" id="level">1 / 100</div></div></div></div>
+<section class="screen active" id="forge"><div class="glass quest"><div class="questhead"><strong id="goal">Forge 10 weapons to unlock the next tier</strong><span class="pill" id="goalcount">0 / 10</span></div><div class="questdots" id="dots"></div><div class="goal-footer"><div class="small" id="next">Next: Bronze Cleaver</div><button class="rebirth-quick" id="rebirthQuick" data-page="legacy">Rebirth after tier 10</button></div></div><div class="stage" id="stage"><div class="stage-top"><div><div class="eyebrow" id="zone">The Ironworks</div><div class="weaponname" id="weaponname">Iron Longsword</div></div><div class="tag" id="rarity">Common</div></div><svg class="anvil" viewBox="0 0 400 165" preserveAspectRatio="none"><defs><linearGradient id="anvil" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#85817c"/><stop offset=".25" stop-color="#464343"/><stop offset="1" stop-color="#171617"/></linearGradient><linearGradient id="front" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#393736"/><stop offset="1" stop-color="#1c1b1a"/></linearGradient></defs><ellipse cx="200" cy="149" rx="160" ry="13" fill="#080706" opacity=".8"/><path d="M50 61 107 39 287 39 359 66 291 82 119 82Z" fill="url(#anvil)" stroke="#81736a" stroke-width=".7"/><path d="M50 61 119 82 291 82 359 66 330 86 254 99 239 123 280 141 280 150 120 150 120 141 160 123 146 99 91 87Z" fill="url(#front)" stroke="#514742"/><path d="M122 85h165M143 145h115" stroke="#8c8076" opacity=".34"/><path d="M119 82 291 82 359 66" fill="none" stroke="#efae78" opacity=".26"/></svg><button class="hitarea" id="hit" aria-label="Strike weapon"><div class="weapon" id="weapon"></div></button><svg class="hammer" id="hammer" viewBox="0 0 100 100"><defs><linearGradient id="hm" x2="0" y2="1"><stop stop-color="#bab9b4"/><stop offset=".5" stop-color="#514e4c"/><stop offset="1" stop-color="#232120"/></linearGradient></defs><path d="M47 34L80 92 73 96 36 40Z" fill="#875a35" stroke="#c79565"/><path d="M10 19L48 4 66 33 26 51Z" fill="url(#hm)" stroke="#b0a49a"/><path d="M10 19L26 51 19 55 3 23Z" fill="#696864"/></svg><div class="complete" id="complete"><span id="completeText">✦ WEAPON COMPLETE</span></div><div class="hint" id="hint">TAP THE WEAPON TO FORGE</div></div><div class="glass progressbox"><div class="progressline"><b>Weapon progress</b><span id="progress">0%</span></div><div class="track"><div class="fill" id="fill"></div></div><div class="rowstats"><span>Power <b id="power">2</b></span><span>Critical <b id="crit">8%</b></span><span>Sell for <b id="reward">30 G</b></span></div></div><div class="action"><button class="primary" id="action">STRIKE TO FORGE</button></div><div class="glass quick"><div class="tile">⚒</div><div class="itemtext"><strong>Upgrade hammer</strong><div class="small" id="quickdesc"></div></div><button class="secondary" id="quickbuy"></button></div><div class="forge-tip" id="passive">Each finished weapon sells automatically.</div></section>
+<section class="screen" id="upgrades"><h2>Workshop</h2><p>Spend gold to forge faster. Upgrades apply immediately.</p><div class="glass quest"><div class="questhead"><strong>Workshop mastery</strong><span class="pill" id="rankcount"></span></div><div class="track" style="margin-top:9px"><div class="fill" id="rankfill"></div></div></div><div id="upgradeList" style="margin-top:12px"></div><h2>World blessings</h2><p>Bonuses grow as you reach new worlds in each run.</p><div id="arts"></div></section>
+<section class="screen" id="collection"><h2>Your journey</h2><p>Complete the goal for each weapon to unlock the next automatically. No blueprint selection needed.</p><div id="collectionList"></div></section>
+<section class="screen" id="legacy"><h2>Rebirth</h2><p>Reset your run to become permanently stronger.</p><div class="glass progressbox" id="prestige"></div><h2>Records</h2><p>Your forging journey at a glance.</p><div class="glass progressbox" id="stats"></div><h2>Daily challenge</h2><div class="glass progressbox" id="daily"></div><h2>Achievements</h2><div id="achievements"></div></section><section class="screen" id="tree"><h2>Skill tree</h2><p>Choose your path. Every skill is permanent.</p><div class="glass quest"><div class="questhead"><strong>◆ Eternal Embers</strong><span class="pill" id="treeBalance"></span></div><p id="treeStatus" style="margin:8px 0 0"></p></div><div class="tree-root">◆ <b>ETERNAL FLAME</b><span>Choose one of five branches</span></div><div class="branch-tabs" id="branchTabs"></div><p id="branchDesc" style="margin:12px 0 0"></p><div id="treeNodes"></div><h2>Rebirth milestones</h2><div id="treeMilestones"></div></section><section class="screen" id="shop"><div class="section-kicker">THE GILDED MARKET</div><h2>Merchant's vault</h2><p>Optional extras. Every weapon and permanent skill can be earned without paying.</p><div class="shophero glass"><div class="shopglyph">✦</div><div class="eyebrow">FREE REWARD</div><h2>Merchant's gift</h2><p>Watch a short optional reward preview to claim gold. The value grows with your tier and upgrades.</p><div id="shopReward" class="rewardbig"></div><button class="primary" id="shopAd">CLAIM FREE GIFT</button><div id="shopCooldown" class="footer-note"></div></div><div class="section-kicker">PREMIUM COLLECTION · PREVIEW</div><div id="products"></div><button class="secondary wide" id="restore">Restore purchases</button><p class="footer-note">Prototype storefront · illustrative GBP prices. No payment will be taken.</p></section></main><nav class="nav" aria-label="Game navigation"><button data-page="forge" class="active"><svg viewBox="0 0 24 24"><path d="m4 4 6-2 5 5-3 3 8 8-2 2-8-8-3 3-5-5z"/></svg>Forge</button><button data-page="upgrades" class=""><svg viewBox="0 0 24 24"><path d="M4 20h16M7 16l5-5 5 5M7 11l5-5 5 5"/></svg>Workshop</button><button data-page="collection" class=""><svg viewBox="0 0 24 24"><path d="M4 5h16v15H4zM4 10h16M10 5v15M14 5v15"/></svg>Journey</button><button data-page="tree"><svg viewBox="0 0 24 24"><circle cx="12" cy="4" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="12" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 6v11M5 17v-6h14v6"/></svg>Skills</button><button data-page="legacy" class=""><svg viewBox="0 0 24 24"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4M12 14v5m-4 2h8"/></svg>Rebirth</button><button data-page="shop"><svg viewBox="0 0 24 24"><path d="M4 8h16l-1 13H5L4 8zM8 8V6a4 4 0 0 1 8 0v2"/><path d="M9 13h6"/></svg>Shop</button></nav><div class="modal" id="modal"><div class="dialog"><h2>Settings</h2><p>Fine-tune your forge.</p><div id="settingsList"></div><button class="primary" id="closeSettings" style="margin-top:15px">DONE</button><button class="secondary wide" id="returnHome">Return to title screen</button><button class="secondary" id="reset" style="width:100%;margin-top:10px">Reset progress</button></div></div><div class="modal" id="result"><div class="dialog result" id="resultBody"></div></div><div class="toast" id="toast" role="status"></div><div class="intro forge-royal" id="intro"><div class="forge-hero-bg" aria-hidden="true"></div><div class="forge-hero-glow" aria-hidden="true"></div><div class="forge-hero-grade" aria-hidden="true"></div><div class="forge-embers" aria-hidden="true"><i style="--x:13%;--y:12%;--d:4s;--delay:0s;--s:1px"></i><i style="--x:50%;--y:31%;--d:5s;--delay:-0.71s;--s:2px"></i><i style="--x:87%;--y:50%;--d:6s;--delay:-1.42s;--s:3px"></i><i style="--x:24%;--y:69%;--d:7s;--delay:-2.13s;--s:1px"></i><i style="--x:61%;--y:1%;--d:8s;--delay:-2.84s;--s:2px"></i><i style="--x:98%;--y:20%;--d:9s;--delay:-3.55s;--s:3px"></i><i style="--x:35%;--y:39%;--d:10s;--delay:-4.26s;--s:1px"></i><i style="--x:72%;--y:58%;--d:4s;--delay:-4.97s;--s:2px"></i><i style="--x:9%;--y:77%;--d:5s;--delay:-5.68s;--s:3px"></i><i style="--x:46%;--y:9%;--d:6s;--delay:-6.39s;--s:1px"></i><i style="--x:83%;--y:28%;--d:7s;--delay:-7.1s;--s:2px"></i><i style="--x:20%;--y:47%;--d:8s;--delay:-7.81s;--s:3px"></i><i style="--x:57%;--y:66%;--d:9s;--delay:-8.52s;--s:1px"></i><i style="--x:94%;--y:85%;--d:10s;--delay:-9.23s;--s:2px"></i><i style="--x:31%;--y:17%;--d:4s;--delay:-9.94s;--s:3px"></i><i style="--x:68%;--y:36%;--d:5s;--delay:-10.649999999999999s;--s:1px"></i><i style="--x:5%;--y:55%;--d:6s;--delay:-11.36s;--s:2px"></i><i style="--x:42%;--y:74%;--d:7s;--delay:-12.07s;--s:3px"></i><i style="--x:79%;--y:6%;--d:8s;--delay:-12.78s;--s:1px"></i><i style="--x:16%;--y:25%;--d:9s;--delay:-13.489999999999998s;--s:2px"></i><i style="--x:53%;--y:44%;--d:10s;--delay:-14.2s;--s:3px"></i><i style="--x:90%;--y:63%;--d:4s;--delay:-14.91s;--s:1px"></i><i style="--x:27%;--y:82%;--d:5s;--delay:-15.62s;--s:2px"></i><i style="--x:64%;--y:14%;--d:6s;--delay:-16.33s;--s:3px"></i><i style="--x:1%;--y:33%;--d:7s;--delay:-17.04s;--s:1px"></i><i style="--x:38%;--y:52%;--d:8s;--delay:-17.75s;--s:2px"></i></div><div class="introinner"><div class="intro-top"><span class="eyebrow"><i></i> FORGE EDITION</span><span>V8.1</span></div><div class="intro-art"><div class="forge-anvil" aria-hidden="true"><svg viewBox="0 0 360 145"><defs><linearGradient id="homeMetal" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d6ad81"/><stop offset=".14" stop-color="#494448"/><stop offset=".44" stop-color="#201d20"/><stop offset=".86" stop-color="#3f2920"/><stop offset="1" stop-color="#a75925"/></linearGradient></defs><path d="M8 15 352 15 310 41 249 51 230 82 247 110 282 132 78 132 112 110 130 82 110 51 48 41Z" fill="url(#homeMetal)" stroke="#ad794c" stroke-width="1.8"/><path d="M8 15 352 15 310 41 48 41Z" fill="#64605c" stroke="#f2b573" stroke-width="1.5"/><path d="M44 16h270M80 132h200" stroke="#ffb255" stroke-width="2" opacity=".8"/><path d="m181 44-11 26 12 11-7 34m-65-61 14 11-4 17m123-28-11 20 13 13" fill="none" stroke="#f59231" stroke-width="1.8" opacity=".7"/></svg></div><div class="mini" id="introSword"></div></div><div class="intro-title"><div class="subtitle">THE ETERNAL SMITH</div><div class="brand">FORGE<span>.</span></div><div class="subtitle">FROM EMBER TO ETERNITY</div></div><button class="primary" id="enter">ENTER THE FORGE <span>→</span></button><nav class="forge-quick" aria-label="Home shortcuts"><button data-intro-page="forge"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 4 5-2 4 4-2 2 9 10-3 3-9-10-2 2-4-4zM14 7l4-4 4 4-4 4m-7 4-6 6-3-3 6-6"/></svg><span>Forge</span></button><button data-intro-page="legacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3h8v7a4 4 0 0 1-8 0zM8 5H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-5 2h10"/></svg><span>Records</span></button><button data-intro-page="shop"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h16l1 13H3zM8 8V5a4 4 0 0 1 8 0v3"/></svg><span>Store</span></button><button id="introSettings" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="m10 2 4 0 .8 3 2 .9 2.7-1.5 2 3.4-2 2.2v3l2 2.2-2 3.4-2.7-1.5-2 .9-.8 3h-4l-.8-3-2-.9-2.7 1.5-2-3.4 2-2.2v-3l-2-2.2 2-3.4L7.2 6l2-.9z"/></svg><span>Settings</span></button></nav><div class="intro-foot"><span>100 WEAPONS</span><b>·</b><span>20 WORLDS</span><b>·</b><span>∞ REBIRTHS</span></div></div></div><div class="modal" id="offer"><div class="dialog offercard"><button id="dismissOffer" class="closex" aria-label="Close offer">×</button><div class="eyebrow">A MERCHANT HAS ARRIVED</div><div class="offercrest">✦</div><h2>Fortune favours the forge</h2><p>Claim an optional bonus, scaled to your current progress.</p><div id="offerGold" class="rewardbig"></div><div id="offerDetail" class="small"></div><button class="primary" id="watchAd">▷ WATCH REWARD PREVIEW</button><button class="secondary wide" id="skipAd">No thanks, keep forging</button><p class="footer-note">Simulated rewarded ad · no network connection</p></div></div><div class="modal" id="adPreview"><div class="dialog offercard"><div class="eyebrow">REWARDED AD · TEST MODE</div><div class="offercrest">◆</div><h2>Merchant's delivery</h2><p id="adText">Preparing your reward…</p><div class="track"><div class="fill" id="adFill"></div></div><button class="primary wide" id="claimAd" disabled>CLAIM REWARD</button><button class="secondary wide" id="cancelAd">Close without reward</button></div></div><div class="modal" id="purchase"><div class="dialog offercard"><button class="closex" id="closePurchase" aria-label="Close purchase">×</button><div class="eyebrow">STORE PREVIEW</div><div class="offercrest">✧</div><h2 id="purchaseName"></h2><p id="purchaseDetail"></p><div class="rewardbig" id="purchasePrice"></div><p>Real purchases are not connected in this browser build. You can inspect the offer, but no money will be charged.</p><button class="primary" id="purchaseDone">BACK TO SHOP</button></div></div></div><script src="/play/forge/forge.js?v=8.2"></script></body></html>

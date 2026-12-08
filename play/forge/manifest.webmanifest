@@ -1,0 +1,23 @@
+{
+  "name": "FORGE. \u2014 The Eternal Smith",
+  "short_name": "FORGE.",
+  "id": "/play/forge/",
+  "start_url": "/play/forge/",
+  "scope": "/play/forge/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#100e0d",
+  "theme_color": "#100e0d",
+  "icons": [
+    {
+      "src": "playtest-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "playtest-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

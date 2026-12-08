@@ -1,0 +1,20 @@
+// MYTHIC 1.9 — decoded stereo foley, polyphonic playback, bounded master.
+const names=['tap0','tap1','tap2','tap3','tap4','tap5','crit','foil0','foil1','foil2','rip','slide','shuffle','flip','fan','best0','best1','best2','best3','best4','best5','best6','best7','ui','next','pack','sell','upgrade','finish','ascend','enter',...Array.from({length:8},(_,i)=>'rarity'+i)];
+let ctx,master,limiter,volume=.8,muted=false,loading=false,lastTap=-1,lastFoil=-1;const buffers=new Map(),requests=new Map(),voices=new Set(),tapVoices=new Set(),rewardVoices=new Map();
+const preload=(n)=>{if(requests.has(n))return requests.get(n);const p=fetch((/^(tap[0-5]|crit|enter)$/.test(n)?'/play/mythic/sfx16/':'/play/mythic/sfx19/')+n+'.wav?v=1.9').then(r=>{if(!r.ok)throw Error('Audio unavailable');return r.arrayBuffer()}).catch(()=>null);requests.set(n,p);return p;};
+if(typeof window!=='undefined')for(const n of names)preload(n);
+function init(){if(!ctx){ctx=new (window.AudioContext||window.webkitAudioContext)();master=ctx.createGain();master.gain.value=muted?0:volume;limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-7;limiter.knee.value=6;limiter.ratio.value=5;limiter.attack.value=.002;limiter.release.value=.12;master.connect(limiter);limiter.connect(ctx.destination);}return ctx;}
+export function setAudioOptions(v,on=true){volume=Math.max(0,Math.min(1,Number(v)||0));muted=!on;if(master){master.gain.setTargetAtTime(muted?0:volume,ctx.currentTime,.012);}}
+export function primeAudio(){try{const c=init();if(c.state==='suspended'||c.state==='interrupted')c.resume().catch(()=>{});if(!loading){loading=true;for(const n of names)preload(n).then(b=>{if(b)return c.decodeAudioData(b.slice(0));}).then(b=>{if(b)buffers.set(n,b)}).catch(()=>{});}return c;}catch{return null}}
+function variant(prefix,max,last){let n=Math.floor(Math.random()*max);if(n===last)n=(n+1)%max;return n;}
+export function playEffect(type,r=0){try{if(muted)return true;const c=primeAudio();if(!c)return false;let name=type;
+if(type==='reveal'||type==='best')name=(type==='best'?'best':'rarity')+Math.max(0,Math.min(7,r));else if(type==='tap'){lastTap=variant('tap',6,lastTap);name='tap'+lastTap;}else if(type==='foil'){lastFoil=variant('foil',3,lastFoil);name='foil'+lastFoil;}else if(type==='rare')name='crit';else if(type==='softUi')name='ui';
+const buffer=buffers.get(name);if(!buffer){if(type==='reveal'||type==='best'){const start=performance.now();preload(name).then(b=>b?c.decodeAudioData(b.slice(0)):null).then(b=>{if(b){buffers.set(name,b);if(!muted&&performance.now()-start<500)playEffect(type,r)}}).catch(()=>{});return true;}return false;}
+if(type==='reveal'||type==='best'){for(const [old,gain] of rewardVoices){try{gain.gain.cancelScheduledValues(c.currentTime);gain.gain.setTargetAtTime(0,c.currentTime,.085);old.stop(c.currentTime+.36)}catch{}rewardVoices.delete(old);}}
+const src=c.createBufferSource(),g=c.createGain();src.buffer=buffer;src.playbackRate.value=(type==='tap'||type==='foil')?.96+Math.random()*.08:1;g.gain.value=type==='tap'?.38:type==='crit'||type==='rare'?.40:type==='ascend'?.75:type==='softUi'?.35:1;src.connect(g);g.connect(master);
+if(voices.size>=12){const oldest=voices.values().next().value;try{oldest.stop()}catch{}voices.delete(oldest);}
+if(type==='tap'){if(tapVoices.size>=3){const oldest=tapVoices.values().next().value;try{oldest.stop()}catch{}tapVoices.delete(oldest);}tapVoices.add(src);}
+if(type==='reveal'||type==='best')rewardVoices.set(src,g);voices.add(src);src.onended=()=>{voices.delete(src);tapVoices.delete(src);rewardVoices.delete(src);src.disconnect();g.disconnect()};src.start();return true;}catch{return false;}}
+
+let worldAudio=null,worldEnabled=false;
+export function setWorldMusic(on){worldEnabled=!!on;if(!worldEnabled){if(worldAudio)worldAudio.pause();return;}try{if(!worldAudio){worldAudio=new Audio('/play/mythic/entrance/ambience.mp3?v=1.6');worldAudio.loop=true;worldAudio.preload='none';}worldAudio.volume=.32;worldAudio.play().then(()=>{if(!worldEnabled)worldAudio.pause()}).catch(()=>{});}catch{}}
