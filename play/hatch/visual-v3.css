@@ -1,5 +1,5 @@
 /* HATCH cinematic art direction, enabled only when artwork is present. */
-body.art-v3 #app{background:linear-gradient(180deg,#09090c80,#09090cf2 65%,#08080b),url(art-v3/chamber.webp) center top/cover no-repeat}
+body.art-v3 #app{background:linear-gradient(180deg,#09090c80,#09090cf2 65%,#08080b),url(https://d2ol7oe51mr4n9.cloudfront.net/user_3J9ecYi78M19Y6Bw3mjfUZH30g1/4bfaa1be-cd22-4781-ab89-4313bf976b3b.webp) center top/cover no-repeat}
 .art-v3 #app:before{background:radial-gradient(ellipse at 50% 25%,#de8b2820,transparent 60%)}
 .art-v3 .stage:has(.home){min-height:100%}
 .art-v3 .home{gap:10px;padding:0;justify-content:center}
@@ -48,3 +48,6 @@ body.art-v3 #app{background:linear-gradient(180deg,#09090c80,#09090cf2 65%,#0808
 @media(max-height:720px){.art-v3 .home-scene{max-height:49vh}.art-v3 .home>.btn{min-height:46px;font-size:15px}.art-v3 .altar,.art-v3 .egg{height:215px;min-height:215px}.art-v3 .reveal-scene{height:175px}.art-v3 .home{gap:7px}}
 @media(prefers-reduced-motion:reduce){.art-v3 *{animation:none!important;transition:none!important}}
 .art-v3 .home-scene .cinematic-subject{max-height:none;filter:none;animation:home-drift 14s ease-in-out infinite alternate}.art-v3 .home .wordmark{padding:0}.art-v3 .scene .cinematic-subject{max-width:none}.art-v3 .egg-scene .cinematic-subject{max-height:none}.art-v3 .dragon-portrait{max-height:none}.art-v3 .reveal-scene .cinematic-subject{max-height:none;box-shadow:none;border-radius:0}.art-v3 .home-scene{flex-shrink:0}.art-v3.reduce *{animation:none!important;transition:none!important}
+.art-v3 .home-scene{aspect-ratio:850/805;height:auto;max-height:none}.art-v3 .home-scene .cinematic-subject{object-fit:contain;object-position:center}.art-v3 .home-scene:after{background:linear-gradient(0deg,#0a090c,transparent 10%,transparent 98%,#0a090c22)}.art-v3 .cinematic-subject{pointer-events:none}.art-v3 .reveal-scene .cinematic-subject{object-fit:contain}.art-v3 .dragon-portrait{background:#151216}
+@media(max-height:720px){.art-v3 .home-scene{max-height:51vh}}
+
