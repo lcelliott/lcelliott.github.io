@@ -88,11 +88,32 @@ input,textarea,select{background:#08080b;color:white}.stage{background:linear-gr
 @media(max-width:620px){.launchpad{gap:10px}.door{padding:14px;border-radius:16px;gap:7px}.door strong{font-size:17px}.door svg{width:23px;height:23px}.door .spread{font-size:16px;margin:0}.blurb{font-size:13px;line-height:1.33}.door small{font-size:11px}.welcome{padding:10px 0 18px}.welcome h1{font-size:29px}.welcome .silk{left:40%;top:0;width:72%;opacity:.48}.welcome p{font-size:14px}.studioHead p{font-size:14px}.subnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.subnav button{padding:8px 1px;font-size:13px}.starters>button{padding:12px;gap:11px;font-size:15px}.starters small{font-size:12px}.workbench .card{padding:15px}.pick label{font-size:13px}.homeNote{font-size:12px}}
 @media(max-width:370px){.door{padding:11px}.door strong{font-size:16px}.subnav button{font-size:12px}.starters>button{gap:8px}.starters small{font-size:12px}.workbench .card{padding:13px}}.lab [hidden],.compose [hidden]{display:none!important}.compose input[type=file]{padding:8px;font-size:14px}.lab form input,.compose input{max-width:100%}.door .tileArrow{stroke-width:1.8}.subnav button:focus-visible{outline:2px solid cyan}
 @media(max-width:620px){.workbench .row button{flex:1 1 43%}.savedRule button{padding-inline:6px}.ruleTitle h2{font-size:18px}}
-</style></head><body><dialog id="boot" aria-label="Opening GOATIX"><div class="beam"></div><img id="emblem" alt="GOATIX" src="goatix.png?v=f0dfc7b2"><div id="phase" role="status">Opening studio</div><button id="skip">Skip</button></dialog>
-<dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav"></nav><div class="asidebottom">CREATOR STUDIO<br>Alpha • browser preview<br>Local storage only</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Public preview · Local only</span></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
+.top{position:sticky;top:0;z-index:4;background:#050506f7;padding:8px 0;gap:12px}.top .tag{margin-left:auto}.helpButton{display:flex;align-items:center;justify-content:center;gap:9px;padding:9px 15px;background:linear-gradient(110deg,#102529,#1a101b);border:1px solid #355158;color:#fff}.helpButton svg{color:#5cf5f9}.helpButton svg path{stroke:currentColor}
+html{scroll-padding-top:94px}#companion{position:fixed;margin:0 0 0 auto;inset:0;width:min(470px,100%);max-width:100%;max-height:none;height:100%;height:100dvh;background:#0c0c10;color:white;border-left:1px solid #37373f;overflow:hidden;padding:22px 20px;animation:rise .22s ease-out}
+#companion[open]{display:flex;flex-direction:column}#companion h2{margin:5px 0 0}.headHelp{padding-bottom:16px;border-bottom:1px solid #2f3035}.headHelp>div{flex:1;min-width:0}.helperScroll{overflow:auto;overscroll-behavior:contain;padding:16px 2px;min-height:0}#ideas,#memoryPanel .row{margin:13px 0}#ideas button{font-weight:500;font-size:14px;text-align:left;border-radius:16px}#threadLog{max-height:36vh;overflow:auto;scroll-padding-top:4px}#threadLog article{padding:13px 14px;border-radius:17px;margin-bottom:10px;background:#17181e}#threadLog small{color:#62e8e8}#threadLog p{color:#caccd8;font-size:14px;margin-top:7px}#threadLog button{font-size:13px;color:#ff87a7;background:none;border:none;padding:5px 0}.askRow{display:flex;flex-wrap:nowrap;padding-top:10px}.askRow input{flex:1}.askRow button{flex:0 0 auto}
+#memoryPanel{border-top:1px solid #303036;padding-top:8px}#memoryPanel summary{color:#73edef}.consent{display:flex;align-items:center;gap:11px;cursor:pointer;min-height:48px}.consent input{width:20px;height:20px;min-height:0;accent-color:cyan;flex:none}#helperStatus,#brandStatus{color:#8beff0;font-size:14px;display:block}#brandStatus{margin-top:12px}.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.palette input,.brandBar input{padding:4px;height:49px;cursor:pointer}.palette small{font-size:12px}.palette label{font-size:13px}.palette input{margin:5px 0}#screenArt svg,#identityArt svg{width:100%;height:auto;border-radius:12px;border:1px solid #363643;margin-bottom:12px}#app[data-page="11"] form .row,#app[data-page="3"] .card .row{margin:14px 0}#app[data-page="11"] .card>small{margin:10px 0}#variant:not(:empty){padding:0 0 15px;border-bottom:1px solid #35353d}.brandBar,.signature{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:12px 0}.brandBar label{margin:0}.brandBar label:not([hidden]){display:flex;align-items:center;gap:8px}.brandBar input{width:58px}.signed{border-width:4px;box-shadow:inset 0 0 0 600px #0008}.signature{justify-content:center;font-size:17px}.signature small{color:#eee}.signature img{width:56px;height:56px;object-fit:contain}.signed>div{max-width:100%}
+@media(max-width:820px){.top{padding:env(safe-area-inset-top) 16px 0;margin:-0px -16px 0;height:calc(74px + env(safe-area-inset-top));background:#000;flex-wrap:nowrap;gap:6px}main{padding-top:0}.top b{min-width:0;line-height:1.15}.top .tag{display:none}.helpButton{padding:9px 11px;gap:6px;font-size:13px;flex:none}.top:before{flex:none}.top b{font-size:14px}html{scroll-padding-top:calc(86px + env(safe-area-inset-top))}#companion{inset:auto 0 0;margin:0;width:100%;height:auto;max-height:90vh;max-height:90dvh;border:1px solid #34343d;border-radius:24px 24px 0 0;padding:18px max(16px,env(safe-area-inset-right)) calc(14px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left))}#companion .headHelp{padding-bottom:12px}#companion .headHelp button{flex:none}#threadLog{max-height:30vh}}
+@media(max-width:380px){.helpButton{padding:9px 8px;font-size:12px}.top b{font-size:13px}.top:before{width:64px;background-size:76px}.palette{gap:5px}.palette label{font-size:12px}}
+@media(min-width:1191px){.launchpad{grid-template-columns:repeat(3,minmax(0,1fr))}.door{padding:18px 22px;gap:5px}.door .spread{margin:0}.blurb{margin-bottom:6px}}
+</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+ <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle">AI Assistant</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
+ <div class="helperScroll">
+ <small>Rule-based preview · No AI model or account sync. Use sample details only. Chat never becomes a preference automatically.</small>
+ <div id="ideas" class="row"></div>
+ <div id="threadLog" role="log" aria-label="Shared conversation" aria-live="polite"></div>
+ <form class="row askRow" onsubmit="event.preventDefault();askHelper(v('questionBox'))"><input id="questionBox" aria-label="Ask about this page" placeholder="Ask about this page" maxlength="240" autocomplete="off"><button class="primary">Ask</button></form>
+ <details id="memoryPanel"><summary>Memory &amp; privacy</summary>
+ <p id="identityNote"></p><small>Edit or delete your identity in Brand Identity. The latest two approved preferences guide local tips.</small>
+ <label class="consent"><input type="checkbox" id="retain" onchange="keepHistory(this.checked)">Keep the last 20 exchanges after reload</label>
+ <div id="known"></div>
+ <form onsubmit="event.preventDefault();approveMemory()"><label for="memoryValue">Tone, format or style to remember</label><input id="memoryValue" maxlength="160" placeholder="Short captions, dry humour"><div class="row"><button id="approvalButton" class="primary">Approve preference</button><button type="button" onclick="clearEdit()">Cancel</button></div></form>
+ <div class="row"><button onclick="exportCreator()">Export profile &amp; chat</button><button onclick="clearHistory()">Clear chat</button><button onclick="forgetAssistant()">Forget preferences &amp; chat</button></div>
+ </details></div><small role="status" id="helperStatus"></small>
+ </dialog><dialog id="boot" aria-label="Opening GOATIX"><div class="beam"></div><img id="emblem" alt="GOATIX" src="goatix.png?v=f0dfc7b2"><div id="phase" role="status">Opening studio</div><button id="skip">Skip</button></dialog>
+<dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav"></nav><div class="asidebottom">CREATOR STUDIO<br>Alpha • browser preview<br>Local storage only</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Public preview · Local only</span><button aria-label="AI Assistant" aria-haspopup="dialog" class="helpButton" onclick="showHelper()"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6"/></svg>AI Assistant</button></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
 <script>
 'use strict';
-const pages=['Overview','Live Studio','AI Editor','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
+const pages=['Overview','Live Studio','AI Editor','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
 let page='Overview',source=null,sourceUrl='',toastTimer;const app=document.getElementById('app');const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){toast('Storage unavailable; changes only last this session.')}}function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)}
@@ -146,7 +167,7 @@ window.addEventListener('popstate',e=>go(pages.includes(e.state?.gx)?e.state.gx:
 function go(p,back=false){
  if(!back&&page!==p)history.pushState({gx:p},'')
  if(p!==page)liveSection=0
- if($('sheet').open)$('sheet').close()
+ if($('companion').open)$('companion').close();if($('sheet').open)$('sheet').close()
  attempt++;page=p;render();window.scrollTo(0,0)
  app.focus({preventScroll:true})
 }
@@ -508,7 +529,7 @@ function updateStats(){
 }
 setInterval(()=>{if(until&&page==='Live Studio')updateStats()},500)
 function galleryPage(){
- return `<div class="note">Local previews only. External browser-source links are unavailable. Timers and goals share the same test values as Rules.</div><div class="grid">
+ return `<div class="note">Local previews only. Identity overrides reset when you leave. External browser-source links are unavailable. Timers and goals share the same test values as Rules.</div><div class="grid">
  ${card('Alerts · Gift',`<div class="stage sampleStage"><div id="giftDemo">Gift alert</div></div><button onclick="demoGift()">Preview alert</button>`)}
  ${card('Goals · Community',`<div class="stage sampleStage"><div id="community">${sandboxGoal} / 10</div></div><div class="row"><button onclick="adjustGoal(1)">Add one</button><button onclick="adjustGoal(0)">Reset goal</button></div>`)}
  ${card('Timers · Countdown',`<div class="stage sampleStage"><div id="timeCard">00:00</div></div><div class="row"><button onclick="until=Date.now()+30000;updateStats()">Start 30s</button><button onclick="until=0;updateStats()">Reset timer</button></div>`)}
@@ -599,6 +620,7 @@ const destinations=[
  [3,'AI Design','Export stream screens. AI overlays and thumbnails planned.','SVG templates'],
  [5,'Growth & Business','Plan content and track income and expenses.','Local tools'],
  [10,'Community','Create a poll and rehearse audience voting.','Simulator'],
+ [11,'Brand Identity','Set your name, logo and palette for overlays.','Local profile'],
  [8,'Migration Centre','Review settings from CSV, JSON or OBS scene names.','Local import']
 ]
 function home(){
@@ -627,7 +649,293 @@ function makePoll(){
 function legacyControls(){return btn('View imported drafts',"go('Migration Centre')")+'<div class="note">Simulation only: OBS and TikTok LIVE are not connected. These controls do not affect an actual stream.</div><div id="cueHost">'+cuePanel()+'</div><div class="grid">'+card('Scene preview','<div class="stage"><div>'+esc(state.scene.toUpperCase())+'<br><small>GOATIX</small></div></div><div class="actions" style="margin-top:12px">'+['Starting soon','Gameplay','Just chatting','BRB','Ending','Camera only'].map(s=>btn(s,"scene('"+s+"')")).join('')+'</div>')+card('Live tools','<div class="actions">'+btn('Test alert',"eventTest('Alert test')",true)+btn('Simulate follow',"eventTest('Follow received')")+btn('Simulate gift',"eventTest('Gift received')")+btn('Play sound',"tone()")+btn('TTS: '+(state.tts?'ON':'OFF'),'toggleTTS()')+btn('Mute speech',"if(window.speechSynthesis)speechSynthesis.cancel();toast('Speech stopped')")+'</div>'+field('speech','Custom TTS message')+btn('Speak',"speak(v('speech'))"))+card('Follower goal','<div id="goalStat" class="metric">'+state.count+' / '+state.goal+'</div><div class="bar"><i id="goalBar" style="width:'+Math.min(100,state.count/state.goal*100)+'%"></i></div>'+field('goal','Simulated goal target','number',state.goal)+btn('Save goal',"state.goal=Math.max(1,Number(v('goal'))||25);save();render()"))+card('Event feed (simulated)','<div id="simFeed" class="log">'+list(state.events,e=>row(esc(e.t),'<small>'+esc(e.time)+'</small>'))+'</div>')+'</div>'}
 function editor(){return hero('MANUAL EDITOR','Make more from every stream','Import a local video, preview it and mark highlight ranges.')+'<div class="grid">'+card('Footage preview','<label>Choose a video file (not uploaded)</label><input type="file" accept="video/*" onchange="pickVideo(this.files[0])"><video id="video" controls playsinline '+(sourceUrl?'src="'+esc(sourceUrl)+'"':'')+'></video>'+field('cliptitle','Clip title','text','Highlight')+field('start','Start (seconds)','number','0')+field('end','End (seconds)','number','30')+'<div class="row" style="margin-top:10px">'+btn('Preview range','previewRange()')+btn('Save highlight','addClip()',true)+'</div><div class="note">Local clip metadata only. Automatic AI detection, captions, rendering and MP4 exports require the later backend. Re-select the video after reloading.</div>')+card('Clip review',list(state.clips.slice().reverse(),c=>row('<b>'+esc(c.title)+'</b><br><small>'+esc(c.file)+' • '+c.start+'–'+c.end+'s • '+esc(c.status)+'</small>','<div class="row">'+btn('Approve',"review('"+c.id+"','Approved')")+btn('Reject',"review('"+c.id+"','Rejected')")+'</div>'))+field('editfeedback','Editing feedback')+btn('Save feedback',"if(v('editfeedback')){state.feedback.push(v('editfeedback'));save();toast('Feedback saved');render()}"))+'</div>'}
 function pickVideo(f){if(!f)return;if(sourceUrl)URL.revokeObjectURL(sourceUrl);source=f;sourceUrl=URL.createObjectURL(f);$('video').src=sourceUrl}function range(){const a=Number(v('start')),b=Number(v('end')),video=$('video');if(!source||!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<=a||(Number.isFinite(video.duration)&&b>video.duration)){toast('Select a video and enter a valid range');return null}return [a,b]}function previewRange(){const r=range();if(!r)return;const video=$('video');video.currentTime=r[0];video.ontimeupdate=()=>{if(video.currentTime>=r[1]){video.pause();video.ontimeupdate=null}};video.play().catch(()=>toast('Press play to preview'))}function addClip(){const r=range();if(!r)return;const overlap=state.clips.filter(c=>c.file===source.name&&c.start<r[1]&&r[0]<c.end);if(overlap.some(c=>c.start===r[0]&&c.end===r[1]))return toast('That time range is already saved for this filename.');if(overlap.length&&!confirm('This range overlaps another clip with the same filename. Save it anyway?'))return;state.clips.push({id:uid(),title:v('cliptitle')||'Highlight',file:source.name,start:r[0],end:r[1],status:'Review'});save();render();toast('Highlight saved')}function review(id,status){const c=state.clips.find(x=>x.id===id);if(c)c.status=status;save();render()}
-function design(){return hero('GOATIX DESIGN','Build your stream identity','Create and export a custom stream screen.')+'<div class="grid">'+card('Brand settings',field('dt','Main text','text',state.design.title)+field('ds','Subtitle','text',state.design.subtitle)+field('dc','Accent colour','color',state.design.colour)+'<div class="row" style="margin-top:12px">'+btn('Apply changes','designApply()',true)+btn('Export SVG','designExport()')+'</div><div class="note">Editable template graphics, not generative AI.</div>')+card('1920 × 1080 preview','<div class="stage" style="background:radial-gradient(ellipse,'+esc(state.design.colour)+',#070709 75%)"><div>'+esc(state.design.title)+'<br><small>'+esc(state.design.subtitle)+'</small></div></div>')+'</div>'}
+const creator={
+ key:'goatix-creator-v1',data:{identity:null,history:[],retain:false},
+ get prefs(){return state.prefs},
+ get identity(){return this.data.identity},
+ snapshot(){return {identity:this.identity,approvedPreferences:this.prefs,conversation:this.data.history}},
+ commit(change){
+ const next={...this.data,...change}
+ if(!next.retain&&Object.keys(change).join()==='history'){this.data=next;return true}
+ try{localStorage.setItem(this.key,JSON.stringify({...next,history:next.retain?next.history:[]}))}
+ catch{showProblem('Browser storage is full or unavailable. Export your data or try a smaller logo. Nothing was saved.');return false}
+ this.data=next;return true
+ },
+ preferences(next){
+ try{localStorage.setItem(key,JSON.stringify({...state,prefs:next}));state.prefs=next;return true}
+ catch{showProblem('Could not save preferences. Check browser storage.');return false}
+ }
+}
+try{
+ const saved=JSON.parse(localStorage.getItem(creator.key))
+ if(saved)creator.data={identity:saved.identity,retain:saved.retain===true,history:saved.retain&&Array.isArray(saved.history)?saved.history.slice(-20):[]}
+}catch{}
+function showProblem(msg){
+ const target=$('companion').open?$('helperStatus'):$('brandStatus')
+ if(target)target.textContent=msg
+ else toast(msg)
+}
+const topics=[
+ ['Which tool should I open?','Start with Live Studio for stream interactions. Choose AI Editing to mark footage or Performance Coach to compare manual reports.','How do I set up my brand?','Open Brand Identity, add your name, logo and colours, then save. In Design Studio choose Apply my identity.'],
+ ['How do I test a gift?','Open Rules and choose Thank a gifter. Check the sentence, save and press Test. The test bench lists each action.','Why was a rule skipped?','Check the queue for a cooldown or viewer mismatch. Try a custom event with a fresh ID and a matching viewer role.'],
+ ['How do I mark a highlight?','Select local footage, set start and end in seconds and preview the range. Save a highlight for review.','What makes a good short?','Keep one setup, a surprising moment and a clear payoff. Check for repeated footage before approving. This editor saves ranges only.'],
+ ['How do I use my logo?','Save a PNG or JPEG in Brand Identity. Choose Apply my identity here, review the preview and export your SVG.','Can I change one overlay?','Edit colours or text after applying your identity. These edits affect this screen only. Reset restores the unbranded draft.'],
+ ['What can I compare?','Compare average viewers, watch time and follows across two similar streams. A difference alone does not establish a cause.','Suggest an experiment','Try a short opening question for two comparable streams. Keep game and start time steady and compare watch time.'],
+ ['What should I post?','Try a short clip that opens with the result. Add a task with a target date, then review the hook before publishing.','How do I plan a week?','Create three tasks for a teaser, one highlight and a community question. Dates are local reminders only.'],
+ ['How do I track costs?','Add an Expense with a label and amount. Use synthetic amounts in this public preview.','How do I export?','Use Export CSV to save the local ledger. Keep financial records off this public preview.'],
+ ['What do you remember?','Only approved preferences and your saved identity guide these suggestions. Chat history is separate and optional.','How do I forget a preference?','Open Memory to edit or delete an approved preference. Clear chat separately to remove earlier replies.'],
+ ['Which files work?','Try the CSV or JSON template first. Only scene names are supported from a sanitised OBS extract. Native TikFinity backups remain unsupported.','How do I undo an import?','Check the inactive library and choose Undo last import. Imported rows never run automatically.'],
+ ['Where is my data?','Data is local to this browser and shared site origin. This preview has no account sync. Use sample information only.','What should I export?','Export the workspace here, identity and chat in Assistant, and drafts in Migration Centre. New simulator rules stay in this browser.'],
+ ['How do I try a poll?','Enter a short question and two different options. Create the poll and use the Vote buttons to simulate a result.','Suggest a poll','Ask which challenge to try next. Offer a solo attempt or a team round, then compare the local test votes.'],
+ ['Which colours should I pick?','Choose a primary background, a secondary edge and a contrasting accent for highlights. Check the preview before saving.','Which logos work?','Use a PNG or JPEG up to 2 MB and 4096 pixels per side. Transparent PNGs are useful for overlays. SVG and remote links are blocked.']
+]
+const liveHelp=[
+ topics[1],
+ ['How do I test speech?','Select a local voice and save it. Enter a test message and select an eligible viewer.','Why is it silent?','Check TTS is on, a device voice is available, volume is above zero and your message passes prefix, blocklist and length limits.'],
+ ['How do I brand an overlay?','Save your Brand Identity first. Apply it below an individual overlay and adjust its accent.','Can I use this in OBS?','This gallery is local. Export a static SVG in Design Studio. Browser-source links are unavailable.'],
+ ['How do I save a single alert?','Choose a trigger, enter its text, save and simulate it. Local sounds need reattaching after reload.','How do I use multiple actions?','Open Rules, create a rule and check more than one response in Then.']
+]
+const contextTitle=()=>page===pages[0]?'Home':page===pages[1]?'Live Studio · '+['Rules','Voice','Overlays','Controls'][liveSection]:page
+const prompts=()=>page===pages[1]?liveHelp[liveSection]:topics[pages.indexOf(page)]
+function privateText(t){return /(?:https?:\/\/|www\.|@|(?:password|secret|token|api[ _-]?key|stream[ _-]?key)\s*[:=]|[a-z0-9_-]{36,})/i.test(t)}
+function replyTo(q){
+ const p=prompts(),profile=creator.identity,style=creator.prefs.slice(-2).join(' · ')
+ const needle=q.toLowerCase()
+ const rank=s=>s.toLowerCase().split(/\W+/).filter(w=>w.length>3&&needle.includes(w)).length
+ let answer=q===p[2]||q!==p[0]&&rank(p[2]+' '+p[3])>rank(p[0]+' '+p[1])?p[3]:p[1]
+ if(/remember|preference|my style/i.test(q))answer=creator.prefs.length?'Approved preferences — '+creator.prefs.join(' · '):'No preferences approved. Open Memory to add a style or tone.'
+ else if(/brand|identity|logo|colou?r/i.test(q)&&![3,11].includes(pages.indexOf(page)))answer=topics[0][3]
+ else if(/idea|post|suggest|poll|short/i.test(q)&&[0,2,5,7,10].includes(pages.indexOf(page)))answer='Try “'+(profile?.community||'Chat')+', pick the next challenge.” Cut from the vote to the winning attempt, then ask what to try next.'
+ if(style&&!/remember|preference|my style/i.test(q))answer+=' Your brief — '+style
+ if(profile&&/logo|brand|identity|colou?r/i.test(q))answer+=' Saved palette for '+profile.name+' — '+[profile.primary,profile.secondary,profile.accent].join(' / ')
+ return answer
+}
+function showHelper(){
+ const dlg=$('companion')
+ if(!dlg.open)dlg.showModal()
+ document.body.classList.add('locked')
+ $('where').textContent=contextTitle()
+ $('ideas').innerHTML=[0,2].map(i=>`<button onclick="askHelper(prompts()[${i}])">${esc(prompts()[i])}</button>`).join('')
+ $('retain').checked=creator.data.retain
+ $('helperStatus').textContent=''
+ $('memoryPanel').open=false
+ $('companion').querySelector('.helperScroll').scrollTop=0
+ clearEdit();paintMemory();paintThread()
+}
+function paintThread(){
+ $('threadLog').innerHTML=creator.data.history.map(({place,q,a},i)=>`<article><small>${esc(place)}</small><b>${esc(q)}</b><p>${esc(a)}</p><button aria-label="Delete exchange ${i+1}" onclick="deleteExchange(${i})">Delete</button></article>`).join('')
+ $('threadLog').scrollTop=$('threadLog').scrollHeight
+}
+function askHelper(q){
+ q=q.trim()
+ if(!q||q.length>240||privateText(q))return showProblem('Use a short question without private details, keys or links.')
+ const item={q,place:contextTitle(),a:replyTo(q)}
+ if(!creator.commit({history:[...creator.data.history,item].slice(-20)}))return
+ $('questionBox').value='';$('helperStatus').textContent='';paintThread()
+}
+function deleteExchange(i){
+ if(creator.commit({history:creator.data.history.filter((_,j)=>i!==j)}))paintThread()
+}
+function keepHistory(yes){
+ if(!creator.commit({retain:yes}))$('retain').checked=!yes
+ else $('helperStatus').textContent=yes?'Last 20 exchanges saved locally.':'Stored history removed. Current chat lasts until reload.'
+}
+function clearHistory(){
+ if(confirm('Clear all assistant exchanges in this browser?')&&creator.commit({history:[]})){paintThread();$('helperStatus').textContent='Chat cleared.'}
+}
+let prefIndex=-1
+function clearEdit(){prefIndex=-1;$('memoryValue').value='';$('approvalButton').textContent='Approve preference'}
+function paintMemory(){
+ $('known').innerHTML=creator.prefs.map((p,i)=>`<div class="listitem"><span>${esc(p)}</span><div class="row"><button onclick="editMemory(${i})">Edit</button><button onclick="forgetOne(${i})">Delete</button></div></div>`).join('')||'<small>No preferences approved.</small>'
+ $('identityNote').textContent=creator.identity?'Saved identity · '+creator.identity.name:'No saved brand identity.'
+}
+function editMemory(i){prefIndex=i;$('memoryValue').value=creator.prefs[i];$('approvalButton').textContent='Save preference';$('memoryValue').focus()}
+function approveMemory(){
+ const value=v('memoryValue')
+ if(!value||privateText(value))return showProblem('Use a short, non-sensitive preference.')
+ const prefs=creator.prefs.slice()
+ prefs[prefIndex<0?prefs.length:prefIndex]=value
+ if(creator.preferences(prefs)){clearEdit();paintMemory();$('helperStatus').textContent='Preference approved.'}
+}
+function forgetOne(i){
+ if(creator.preferences(creator.prefs.filter((_,j)=>j!==i))){clearEdit();paintMemory();$('helperStatus').textContent='Preference removed. Earlier chat may still mention it.'}
+}
+function forgetAssistant(){
+ if(!confirm('Forget all approved preferences and chat history? Saved Brand Identity and editing feedback stay separate.'))return
+ if(creator.commit({history:[],retain:false})&&creator.preferences([])){showHelper();$('helperStatus').textContent='Preferences and history cleared.'}
+}
+function approveFeedback(i){
+ showHelper();$('memoryPanel').open=true
+ $('memoryValue').value=String(state.feedback[i]).slice(0,160)
+ $('memoryValue').focus()
+ $('helperStatus').textContent='Review the feedback and choose Approve preference to remember it.'
+}
+function exportCreator(){download('goatix-creator.json',JSON.stringify(creator.snapshot(),null,2),'application/json')}
+$('companion').onclose=()=>{
+ document.body.classList.remove('locked')
+ $('questionBox').value=''
+ if(page==='Creator AI'&&$('pref')){const a=v('ask'),p=v('pref');render();$('ask').value=a;$('pref').value=p}
+}
+
+let logoDraft='',readSerial=0,screenBrand=null
+const colours=['primary','secondary','accent']
+function safeColour(c){return /^#[0-9a-f]{6}$/i.test(c)?c:'#181820'}
+function safeLogo(s){return typeof s==='string'&&s.length<740000&&/^data:image\/png;base64,[A-Za-z0-9+/]+=*$/.test(s)?s:''}
+function palette(b,prefix){
+ return `<div class="palette">${colours.map(k=>`<label>${k[0].toUpperCase()+k.slice(1)}<input type="color" id="${prefix+k}" value="${safeColour(b[k])}"><small id="${prefix+k}Hex">${safeColour(b[k])}</small></label>`).join('')}</div>`
+}
+function readPalette(b,prefix){
+ for(const k of colours){
+ b[k]=safeColour(v(prefix+k))
+ $(prefix+k+'Hex').textContent=b[k].toUpperCase()
+ }
+ return b
+}
+function identityPage(){
+ const b=creator.identity||{name:state.name,community:'',slogan:'',primary:'#142632',secondary:'#27e3ed',accent:'#ff4080'}
+ logoDraft=safeLogo(b.logo);readSerial++
+ return hero('CREATOR PROFILE','Brand Identity','Give overlays your own look. GOATIX navigation keeps its original colours.')+`<div class="grid">
+ <form class="card" oninput="refreshIdentity()" onsubmit="event.preventDefault();saveIdentity()"><h2>Your identity</h2>
+ ${inputBox('brandName','Creator name',b.name,'text','required maxlength="48"')}
+ ${inputBox('communityName','Community name',b.community,'text','maxlength="50"')}
+ ${inputBox('slogan','Slogan',b.slogan,'text','maxlength="90"')}
+ ${palette(b,'brand')}
+ <label for="raster">Your logo · PNG or JPEG</label><input type="file" id="raster" accept="image/png,image/jpeg" onchange="validateLogo(this)">
+ <small>Up to 2 MB and 4096 pixels per side. Stored locally as a PNG up to 480 px. Use artwork you own.</small>
+ <div class="row"><button type="button" onclick="clearLogo()">Remove logo</button><button id="saveBrand" class="primary">Save identity</button></div>
+ <div id="brandStatus" role="status"></div></form>
+ ${card('Identity preview',`<div id="identityArt"></div><p class="muted">Saving approves the name and palette for local suggestions. Use Apply my identity in Design Studio or Live Studio → Overlays to opt in per screen.</p><div class="row"><button onclick="go('Design Studio')">Open Design Studio</button><button onclick="exportCreator()">Export profile &amp; chat</button><button onclick="deleteIdentity()">Delete identity</button></div><small>Public preview. Other pages on this site share browser storage. Avoid private information.</small>`)}
+ </div>`
+}
+function currentIdentity(){
+ return readPalette({name:v('brandName'),community:v('communityName'),slogan:v('slogan'),logo:logoDraft},'brand')
+}
+function refreshIdentity(){
+ const b=currentIdentity()
+ $('identityArt').innerHTML=screenSVG(b,'STREAM STARTING',b.slogan)
+}
+function clearLogo(){
+ readSerial++;logoDraft='';$('raster').value='';$('saveBrand').disabled=false;refreshIdentity();showProblem('Logo removed from draft. Save to confirm.')
+}
+function rasterSize(buffer){
+ const b=new Uint8Array(buffer),d=new DataView(buffer)
+ if(d.getUint32(0)===0x89504e47&&d.getUint32(4)===0x0d0a1a0a&&d.getUint32(12)===0x49484452)return [d.getUint32(16),d.getUint32(20),'image/png']
+ if(d.getUint16(0)===0xffd8){
+ let i=2
+ while(i+8<b.length&&b[i]===255){
+ const marker=b[i+1],len=d.getUint16(i+2)
+ if([192,193,194].includes(marker))return [d.getUint16(i+7),d.getUint16(i+5),'image/jpeg']
+ if(len<2||marker===218)break
+ i+=len+2
+ }
+ }
+ throw Error()
+}
+async function validateLogo(el){
+ const file=el.files[0]
+ if(!file)return
+ const ticket=++readSerial
+ $('saveBrand').disabled=true;showProblem('Checking image…')
+ let url
+ try{
+ if(file.size>2*1024*1024||file.size<24)throw Error()
+ const [w,h,type]=rasterSize(await file.arrayBuffer())
+ if(!w||!h||w>4096||h>4096||file.type!==type)throw Error()
+ const image=new Image()
+ url=URL.createObjectURL(file);image.src=url;await image.decode()
+ if(ticket!==readSerial||!el.isConnected)return
+ if(image.naturalWidth>4096||image.naturalHeight>4096)throw Error()
+ const canvas=document.createElement('canvas')
+ let side=480,result=''
+ do{
+ const scale=Math.min(1,side/Math.max(image.naturalWidth,image.naturalHeight))
+ canvas.width=Math.max(1,Math.round(image.naturalWidth*scale));canvas.height=Math.max(1,Math.round(image.naturalHeight*scale))
+ canvas.getContext('2d').drawImage(image,0,0,canvas.width,canvas.height)
+ result=canvas.toDataURL('image/png');side-=80
+ }while(result.length>700000&&side>=160)
+ if(!safeLogo(result))throw Error()
+ logoDraft=result;refreshIdentity();showProblem('Logo ready. Save identity to keep it.')
+ }catch{if(ticket===readSerial&&el.isConnected)showProblem('Choose a valid PNG or JPEG up to 2 MB and 4096 px per side. Previous logo retained.')}
+ finally{if(url)URL.revokeObjectURL(url);if(ticket===readSerial&&el.isConnected){el.value='';$('saveBrand').disabled=false}}
+}
+function saveIdentity(){
+ const b=currentIdentity()
+ if(!b.name||[b.name,b.community,b.slogan].some(privateText))return showProblem('Add a creator name and remove links or sensitive details.')
+ if(creator.commit({identity:b}))showProblem('Identity saved on this browser. Existing overlays are unchanged.')
+}
+function deleteIdentity(){
+ if(confirm('Delete this identity and its saved logo? Chat mentions, workspace settings and exported files stay separate.')&&creator.commit({identity:null})){screenBrand=null;render();showProblem('Identity deleted.')}
+}
+function screenSVG(b,title,subtitle){
+ const logo=safeLogo(b.logo)
+ function line(text,y,size,colour,weight=500){
+ const value=String(text||'').replace(/[\x00-\x1f]/g,' ')
+ return `<text x="960" y="${y}" text-anchor="middle" font-family="Arial,sans-serif" font-weight="${weight}" font-size="${Math.min(size,Math.floor(1670/Math.max(1,value.length)*1.25))}" fill="${colour}">${esc(value)}</text>`
+ }
+ return `<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Branded overlay"><rect width="1920" height="1080" fill="${safeColour(b.primary)}"/><rect width="1920" height="1080" fill="black" opacity=".58"/><path d="M0 0H560L0 360ZM1920 1080H1360L1920 720Z" fill="${safeColour(b.secondary)}" opacity=".7"/><path d="M0 398L640 0M1920 682L1280 1080" stroke="${safeColour(b.accent)}" stroke-width="10"/>
+ ${logo?`<image href="${logo}" x="800" y="75" width="320" height="260" preserveAspectRatio="xMidYMid meet"/>`:''}
+ ${line(b.name,410,65,'white',700)}${line(title,590,122,'white',800)}
+ <rect x="840" y="653" width="240" height="12" fill="${safeColour(b.accent)}"/>
+ ${line(subtitle,765,54,'white')}${line(b.community,925,46,'white',700)}</svg>`
+}
+function brandedDesign(){
+ screenBrand=null
+ return hero('DESIGN STUDIO','Stream screen','Edit a local template and export a 1920 × 1080 SVG.')+`<div class="grid">
+ <section class="card" oninput="paintDesign()"><h2>Brand settings</h2>
+ <div class="row"><button onclick="applyBrand()" id="applyBrand">Apply my identity</button><button onclick="go('Brand Identity')">Brand Identity</button></div>
+ <div id="variant"></div>${field('dt','Main text','text',state.design.title)}${field('ds','Subtitle','text',state.design.subtitle)}
+ <div id="plainAccent">${field('dc','Accent colour','color',state.design.colour)}</div>
+ <div class="row"><button id="saveDefault" onclick="designApply()">Apply changes</button><button class="primary" onclick="exportScreen()">Export SVG</button></div>
+ <small>Apply changes saves your unbranded template. Branding and overrides last until you leave this screen. Export to keep the result.</small>
+ </section>${card('Preview','<div id="screenArt"></div><small>Static template · No AI generation</small>')}</div>`
+}
+function applyBrand(){
+ if(!creator.identity)return toast('Save your Brand Identity first.')
+ screenBrand={...creator.identity,before:v('ds')}
+ $('variant').innerHTML=`${inputBox('localName','Creator on this screen',screenBrand.name,'text','maxlength="48"')}${inputBox('localCommunity','Community on this screen',screenBrand.community,'text','maxlength="50"')}${palette(screenBrand,'override')}<label class="consent"><input id="withLogo" type="checkbox" checked>Include saved logo if available</label><button onclick="resetBrand()">Reset identity</button>`
+ $('ds').value=screenBrand.slogan||screenBrand.before
+ $('plainAccent').hidden=$('saveDefault').hidden=$('applyBrand').hidden=true
+ paintDesign()
+}
+function resetBrand(){
+ $('ds').value=screenBrand.before;screenBrand=null
+ $('variant').innerHTML='';$('plainAccent').hidden=$('saveDefault').hidden=$('applyBrand').hidden=false
+ paintDesign()
+}
+function brandedSVG(){
+ const b=readPalette({name:v('localName'),community:v('localCommunity'),logo:$('withLogo').checked?screenBrand.logo:''},'override')
+ return screenSVG(b,v('dt'),v('ds'))
+}
+function paintDesign(){
+ $('screenArt').innerHTML=screenBrand?brandedSVG():`<div class="stage" style="background:radial-gradient(ellipse,${safeColour(v('dc'))},#070709 75%)"><div>${esc(v('dt'))}<br><small>${esc(v('ds'))}</small></div></div>`
+}
+function exportScreen(){
+ if(screenBrand)download('goatix-identity.svg',brandedSVG(),'image/svg+xml')
+ else designExport()
+}
+function galleryIdentity(){
+ document.querySelectorAll('#studioBody .sampleStage').forEach((stage,i)=>{
+ const bar=document.createElement('div')
+ bar.className='brandBar'
+ bar.innerHTML=`<button>Apply my identity</button><label hidden>Accent<input type="color" aria-label="Override overlay ${i+1} accent"></label>`
+ stage.after(bar)
+ const button=bar.querySelector('button'),picker=bar.querySelector('input')
+ button.onclick=()=>{
+ if(stage.classList.contains('signed')){
+ stage.classList.remove('signed');stage.querySelector('.signature').remove();stage.removeAttribute('style')
+ picker.parentElement.hidden=true;button.textContent='Apply my identity';return
+ }
+ const b=creator.identity
+ if(!b)return toast('Save your Brand Identity first.')
+ stage.classList.add('signed')
+ stage.style.background='linear-gradient(130deg,'+safeColour(b.primary)+','+safeColour(b.secondary)+')'
+ stage.insertAdjacentHTML('afterbegin',`<div class="signature">${safeLogo(b.logo)?`<img src="${safeLogo(b.logo)}" alt="">`:''}<span>${esc(b.name)}<small>${esc([b.community,b.slogan].filter(Boolean).join(' · '))}</small></span></div>`)
+ picker.parentElement.hidden=false;picker.value=safeColour(b.accent);picker.oninput=()=>stage.style.borderColor=picker.value;picker.oninput()
+ button.textContent='Reset identity'
+ }
+ })
+}
+
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function designExport(){const d={title:v('dt'),subtitle:v('ds'),colour:v('dc')};download('goatix-screen.svg','<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs><radialGradient id="g"><stop stop-color="'+esc(d.colour)+'"/><stop offset="1" stop-color="#070709"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><g text-anchor="middle" font-family="sans-serif" fill="white"><text x="960" y="520" font-size="105" font-weight="bold">'+esc(d.title)+'</text><text x="960" y="610" font-size="35">'+esc(d.subtitle)+'</text></g></svg>','image/svg+xml')}
 function coach(){return hero('GOATIX COACH','Understand your performance','Record stream metrics and compare measured results.')+metrics()+'<div class="grid">'+card('Log a stream',field('sd','Date','date',new Date().toISOString().slice(0,10))+field('sv','Average concurrent viewers','number')+field('sw','Average watch time (minutes)','number')+field('sf','New followers','number')+btn('Save stream report','addSession()',true))+card('Viewer trend',chart()+insight())+card('Stream history',list(state.sessions.slice().reverse(),s=>row('<b>'+esc(s.date)+'</b><br><small>'+s.watch+' min watch time • '+s.follows+' follows</small>','<b>'+s.viewers+' viewers</b>')))+card('Data quality','<p class="muted">All figures are manually entered. Retention, earnings, segment performance and platform analytics remain unavailable until authorised integrations are built.</p>')+'</div>'}
 function addSession(){const vals=['sv','sw','sf'].map(v);if(!v('sd')||vals.some(x=>x===''||!Number.isFinite(Number(x))||Number(x)<0)){toast('Enter a date and non-negative metrics');return}state.sessions.push({date:v('sd'),viewers:Number(vals[0]),watch:Number(vals[1]),follows:Number(vals[2])});state.sessions.sort((a,b)=>a.date.localeCompare(b.date));save();render()}
@@ -635,9 +943,9 @@ function planner(){return hero('CONTENT PLANNER','Plan your next move','Keep con
 function addTask(){if(!v('tt'))return toast('Enter a title');state.tasks.push({id:uid(),title:v('tt'),date:v('td'),type:v('ty'),done:false});save();render()}function taskToggle(id){const t=state.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();render()}function taskRemove(id){state.tasks=state.tasks.filter(x=>x.id!==id);save();render()}
 function business(){const income=state.money.filter(x=>x.type==='Income').reduce((a,x)=>a+x.amount,0),expense=state.money.filter(x=>x.type==='Expense').reduce((a,x)=>a+x.amount,0);return hero('GOATIX BUSINESS','Creator operations','Track example income, expenses and sponsorship tasks.')+'<div class="grid">'+metric('Income','£'+income.toFixed(2),'Manual entries')+metric('Expenses','£'+expense.toFixed(2),'Manual entries')+card('Add transaction',field('mt','Description')+field('ma','Amount in GBP','number')+'<label>Type</label><select id="my"><option>Income</option><option>Expense</option></select><div style="margin-top:12px">'+btn('Record','addMoney()',true)+'</div>')+card('Local ledger',list(state.money.slice().reverse(),m=>row(esc(m.title)+'<br><small>'+esc(m.type)+'</small>','£'+m.amount.toFixed(2)))+btn('Export CSV','moneyExport()'))+'</div>'}
 function addMoney(){const n=Number(v('ma'));if(!v('mt')||!v('ma')||!Number.isFinite(n)||n<0)return toast('Enter a description and positive amount');state.money.push({title:v('mt'),type:v('my'),amount:n});save();render()}function moneyExport(){const quote=s=>'"'+String(s).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';download('goatix-ledger.csv','Description,Type,GBP\n'+state.money.map(m=>[quote(m.title),quote(m.type),m.amount].join(',')).join('\n'),'text/csv')}
-function ai(){return hero('RULE-BASED PREVIEW','Your personal creator assistant','Record approved preferences for future personalised editing and coaching.')+'<div class="grid">'+card('Approved preferences',field('pref','Preference (tone, humour, style, audience)')+btn('Approve and save','addPref()',true)+list(state.prefs,(p,i)=>row(esc(p),btn('Remove',"removePref("+i+")"))))+card('Assistant preview','<label>Ask for a content idea or coaching suggestion</label><textarea id="ask"></textarea>'+btn('Generate local suggestion','suggest()',true)+'<div id="reply" class="note">No AI model is connected. This preview uses simple local rules and your approved preferences.</div>')+card('Editing feedback',list(state.feedback,f=>row(esc(f),'')))+'</div>'}
-function addPref(){if(!v('pref'))return;state.prefs.push(v('pref'));save();render()}function removePref(i){state.prefs.splice(i,1);save();render()}function suggest(){if(!v('ask'))return toast('Enter a request');$('reply').textContent='Local template suggestion (not AI): plan a short with a clear hook, a single meaningful moment and a payoff. '+(state.prefs.length?'Approved preferences to consider: '+state.prefs.join('; ')+'. ':'')+'Review before publishing. '+(state.sessions.length?'Compare against your recorded stream results.':'Record stream data to measure the outcome.')}
-function settings(){return hero('WORKSPACE SETTINGS','Your preview workspace','Use a display name and manage local preview data.')+'<div class="grid">'+card('Profile',field('name','Display name','text',state.name)+btn('Save profile',"state.name=v('name')||'Creator';save();render()",true))+card('Data and connections',btn('Manage imported drafts separately',"go('Migration Centre')")+'<div class="note">This is a publicly accessible demonstration, not a private account. Data is stored only in this browser. No GitHub tokens, stream credentials or sensitive information should be entered.</div>'+btn('Export local data',"download('goatix-data.json',JSON.stringify(state,null,2),'application/json')")+ '<label>Restore GOATIX workspace JSON only · Use Migration Centre for other tools</label><input type="file" accept=".json" onchange="importData(this.files[0])">')+'</div>'}
+function ai(){return hero('RULE-BASED PREVIEW','Your personal creator assistant','Manage the same local preferences used by AI Assistant across the studio.')+'<div class="grid">'+card('Approved preferences',field('pref','Preference (tone, humour, style, audience)')+btn('Approve and save','addPref()',true)+list(state.prefs,(p,i)=>row(esc(p),btn('Remove',"removePref("+i+")"))))+card('Assistant preview','<label>Ask for a content idea or coaching suggestion</label><textarea aria-label="Ask for a suggestion" id="ask" maxlength="240"></textarea>'+btn('Generate local suggestion','suggest()',true)+'<div id="reply" class="note">No AI model is connected. This preview uses simple local rules and your approved preferences.</div>')+card('Editing feedback',list(state.feedback,(f,i)=>row(esc(f),btn('Review for memory','approveFeedback('+i+')'))))+'</div>'}
+function addPref(){if(!v('pref')||privateText(v('pref')))return toast('Use a non-sensitive preference.');if(creator.preferences([...creator.prefs,v('pref')]))render()}function removePref(i){if(creator.preferences(creator.prefs.filter((_,j)=>i!==j)))render()}function suggest(){if(!v('ask')||privateText(v('ask')))return toast('Enter a non-sensitive request');askHelper(v('ask'));$('reply').textContent=replyTo(v('ask'));}
+function settings(){return hero('WORKSPACE SETTINGS','Your preview workspace','Use a display name and manage local preview data. Export your creator profile separately in AI Assistant → Memory & privacy.')+'<div class="grid">'+card('Profile',field('name','Display name','text',state.name)+btn('Save profile',"state.name=v('name')||'Creator';save();render()",true))+card('Data and connections',btn('Manage imported drafts separately',"go('Migration Centre')")+'<div class="note">This is a publicly accessible demonstration, not a private account. Data is stored only in this browser. No GitHub tokens, stream credentials or sensitive information should be entered.</div>'+btn('Export workspace data',"download('goatix-data.json',JSON.stringify(state,null,2),'application/json')")+ '<label>Restore GOATIX workspace JSON only · Use Migration Centre for other tools</label><input type="file" accept=".json" onchange="importData(this.files[0])">')+'</div>'}
 async function importData(file){if(!file)return;try{const d=JSON.parse(await file.text());if(!d||typeof d!=='object'||!Array.isArray(d.tasks)||!Array.isArray(d.sessions)||!Array.isArray(d.clips)||!Array.isArray(d.prefs)||!Array.isArray(d.money)||!Array.isArray(d.events)||!Array.isArray(d.feedback)||typeof d.design!=='object'||!/^#[0-9a-f]{6}$/i.test(d.design.colour))throw Error('Invalid');if(![...d.tasks,...d.clips].every(x=>typeof x.id==='string'&&/^[a-z0-9_-]+$/i.test(x.id))||!d.sessions.every(x=>[x.watch,x.follows,x.viewers].every(Number.isFinite)&&typeof x.date==='string')||!d.clips.every(x=>[x.start,x.end].every(Number.isFinite))||!d.money.every(x=>Number.isFinite(x.amount))||![d.goal,d.count].every(Number.isFinite)||typeof d.scene!=='string'||!d.events.every(x=>x&&typeof x==='object'))throw Error('Invalid')
  if(d.poll&&(!Array.isArray(d.poll.votes)||d.poll.votes.length!==2||!d.poll.votes.every(Number.isSafeInteger)))throw Error('Invalid poll');if(!confirm('Replace workspace data with this GOATIX backup? Imported drafts stay separate.'))return
  state={...state,alertRules:{},poll:null,...d};for(const url of cueFiles.values())URL.revokeObjectURL(url);cueFiles.clear();save();render();toast('Data imported')}catch(e){toast('Invalid GOATIX data file')}}
@@ -771,8 +1079,8 @@ function libraryView(){return '<div id="saved" style="margin-top:16px">'+card('I
 
 
 function symbol(i){
- const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1']
+ const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,design,coach,planner,business,ai,migration,settings,community][pages.indexOf(page)];try{app.innerHTML=f();fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}render();enter();
+function render(){cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio')paintDesign();if(page==='Live Studio'&&liveSection===2)galleryIdentity();fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}render();enter();
 </script></body></html>
