@@ -80,11 +80,19 @@ input,textarea,select{background:#08080b;color:white}.stage{background:linear-gr
 #cueHost p{margin-top:18px;font-size:14px}.report details{border-top:1px solid #303034;padding-top:7px;font-size:14px}.report details p+p{margin-top:12px}
 @media(max-width:820px){.top:before{background-color:transparent}.top{background:#000;margin-inline:-16px;padding-inline:16px}body{background:#000}.top b{color:white}}
 @media(max-width:660px){.sky:before{display:none}.tag{background:none}.tag:after{color:#c5c5cd}.triggerRow button{font-size:13px}}
+.welcome{position:relative;isolation:isolate;overflow:hidden;padding:24px 0 34px}.welcome .silk{left:28%;width:82%;opacity:.66;top:0;height:100%}.welcome h1,.studioHead h1{font-size:clamp(32px,3.6vw,60px);letter-spacing:-.055em;margin:8px 0}.welcome h1 span{color:#ff3471}.welcome p,.studioHead p,.workbench p,.blurb,#studioBody p,.homeNote{color:#b6b6c0}.launchpad{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:15px}.door{display:flex;align-items:flex-start;flex-direction:column;text-align:left;gap:9px;border-radius:20px;padding:clamp(16px,1.5vw,26px);background:linear-gradient(144deg,#191a1d,#0f0f12);border-color:#2c2d32;min-width:0;--accent:#53edf0}.door:nth-child(4n+2),.door:nth-child(4n+3){--accent:#ff5789}.door .spread{width:100%;margin-bottom:13px;color:#898995;font-size:20px}.door svg{width:29px;height:29px;color:var(--accent);stroke-width:1.45}.door:hover,.door:focus-visible{border-color:var(--accent);transform:translateY(-2px)}.door .tileArrow{width:18px;height:18px;color:#a7a7b2}.ruleTitle{margin:0 0 14px}.ruleTitle h2{margin:0}.ruleTitle button{font-size:13px;padding:8px}.door strong{font-size:clamp(18px,1.45vw,25px);line-height:1.14;letter-spacing:-.038em}.blurb{font-weight:400;line-height:1.45;font-size:14px;margin-bottom:10px}.door small{font-size:12px;letter-spacing:.01em;color:var(--accent);margin-top:auto}.homeNote{font-size:13px;margin:20px 0}.overviewFold{border-top:1px solid #27272d}.overviewFold summary{padding:18px 0}.studioHead{padding:15px 0}.studioHead h1{font-size:clamp(30px,3vw,46px)}.subnav{display:flex;gap:6px;margin:6px 0 22px;flex-wrap:wrap}.subnav button{background:none;border:0;color:#adadb9}.subnav [aria-pressed=true],.savedRule [aria-pressed=true]{background:#103035;color:#72f8fb}
+.workbench{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:20px;align-items:start}.workbench>div{min-width:0}.starters>button{display:flex;width:100%;align-items:center;text-align:left;gap:15px;padding:13px 16px;margin:10px 0!important;font-size:16px;background:#17171b}.starters>button.primary{justify-content:center;background:white;color:black;margin-bottom:0!important}.starters button span{flex:auto}.starters svg{color:#52e7eb}.starters button:nth-of-type(2) svg{color:#ff5381}
+#ruleShelf{margin:24px 0 14px}.savedRule{margin:12px 0}.savedRule p{padding:12px 0}.savedRule button,.lab button{padding:9px 12px}.compose .eyebrow{margin-top:22px}.compose h2,.lab h2,.lab h3{margin:0}.compose [hidden],#customEvent [hidden]{display:none}.pick{display:flex;flex-wrap:wrap;gap:7px;margin:14px 0}.pick label{background:#19191e;border:1px solid #313138;margin:0;padding:9px 11px;min-height:46px;display:flex;align-items:center;border-radius:11px;gap:7px;cursor:pointer;color:#ededf0}.pick input{width:18px;height:18px;min-height:0;margin:0;accent-color:#36eced}.pick label:has(:checked){border-color:#31cdd2;background:#0e2728}.compose summary,#customEvent summary{color:#72ecee}#studioBody form button.primary{margin-top:12px}.lab .spread,.lab .row,.lab .log{margin:12px 0}.sampleStage{min-height:150px;font-size:20px;letter-spacing:-.02em;aspect-ratio:auto;padding:16px}.sampleStage>div{min-width:0}.sampleStage .on{background:white;color:#08080b;border-radius:10px;padding:13px 20px;border-top:3px solid cyan;border-bottom:3px solid #ff3675;animation:rise .22s ease-out}.stats small{color:#6fe7eb}#explain{font-size:14px;line-height:1.5}#traces small{border-top:1px solid #313138;padding:9px 0}.lab .log{max-height:190px}#studioBody .stage+button{margin-top:14px}
+@media(max-width:1190px){.launchpad{grid-template-columns:repeat(2,minmax(0,1fr))}.door .spread{margin-bottom:4px}.door{gap:6px}.blurb{margin-bottom:4px}}
+@media(max-width:970px){.workbench{grid-template-columns:1fr}.workbench .card{padding:17px}}
+@media(max-width:620px){.launchpad{gap:10px}.door{padding:14px;border-radius:16px;gap:7px}.door strong{font-size:17px}.door svg{width:23px;height:23px}.door .spread{font-size:16px;margin:0}.blurb{font-size:13px;line-height:1.33}.door small{font-size:11px}.welcome{padding:10px 0 18px}.welcome h1{font-size:29px}.welcome .silk{left:40%;top:0;width:72%;opacity:.48}.welcome p{font-size:14px}.studioHead p{font-size:14px}.subnav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px}.subnav button{padding:8px 1px;font-size:13px}.starters>button{padding:12px;gap:11px;font-size:15px}.starters small{font-size:12px}.workbench .card{padding:15px}.pick label{font-size:13px}.homeNote{font-size:12px}}
+@media(max-width:370px){.door{padding:11px}.door strong{font-size:16px}.subnav button{font-size:12px}.starters>button{gap:8px}.starters small{font-size:12px}.workbench .card{padding:13px}}.lab [hidden],.compose [hidden]{display:none!important}.compose input[type=file]{padding:8px;font-size:14px}.lab form input,.compose input{max-width:100%}.door .tileArrow{stroke-width:1.8}.subnav button:focus-visible{outline:2px solid cyan}
+@media(max-width:620px){.workbench .row button{flex:1 1 43%}.savedRule button{padding-inline:6px}.ruleTitle h2{font-size:18px}}
 </style></head><body><dialog id="boot" aria-label="Opening GOATIX"><div class="beam"></div><img id="emblem" alt="GOATIX" src="goatix.png?v=f0dfc7b2"><div id="phase" role="status">Opening studio</div><button id="skip">Skip</button></dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav"></nav><div class="asidebottom">CREATOR STUDIO<br>Alpha • browser preview<br>Local storage only</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Public preview · Local only</span></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
 <script>
 'use strict';
-const pages=['Overview','Live Studio','AI Editor','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
+const pages=['Overview','Live Studio','AI Editor','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
 let page='Overview',source=null,sourceUrl='',toastTimer;const app=document.getElementById('app');const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){toast('Storage unavailable; changes only last this session.')}}function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)}
@@ -101,7 +109,7 @@ function wave(){
  }
  return '<svg aria-hidden="true" class="silk" viewBox="0 0 1200 300" preserveAspectRatio="none"><defs><linearGradient id="ice"><stop stop-color="#00eced" stop-opacity="0"/><stop offset=".47" stop-color="#00eced"/><stop offset=".63" stop-color="#8ffaff"/><stop offset=".74" stop-color="#ff719c"/><stop offset="1" stop-color="#ff0055"/></linearGradient></defs>'+strands+'</svg>'
 }
-function home(){
+function overview(){
  const s=state.sessions.at(-1)
  const tools=[[1,'Live Studio','Event alerts, TTS, scenes & goals · simulator'],[2,'AI Editor','Manual clips & overlap checks'],[4,'Stream Coach','Compare manual reports'],[7,'Creator AI','Preferences & rule-based suggestions'],[3,'Design Studio','Screen templates & SVG export'],[5,'Growth planner',state.tasks.filter(t=>!t.done).length+' open tasks'],[6,'Business','Income, expenses & CSV']]
  return `<section class="console">
@@ -109,7 +117,7 @@ function home(){
  <h1>${esc(state.name)} studio<span>.</span></h1>
  <div class="row"><button class="primary" onclick="go('Live Studio')">${symbol(1)} Live Studio</button><button onclick="go('Migration Centre')">${symbol(8)} Import settings</button></div></div></div>
  <div class="strip"><div><strong>Simulator</strong><small> No live connection</small></div>
- <div class="switches"><button onclick="eventTest('Alert test')">Test alert</button><button onclick="tone()">Soundboard</button><button aria-pressed="${!!state.tts}" onclick="toggleTTS()">TTS <i></i> ${state.tts?'On':'Off'}</button><button onclick="go('Live Studio')">OBS scenes</button></div></div></section>
+ <div class="switches"><button onclick="eventTest('Alert test')">Test alert</button><button onclick="tone()">Soundboard</button><button aria-pressed="${!!state.tts}" onclick="toggleTTS()">TTS <i></i> ${state.tts?'On':'Off'}</button><button onclick="go('Live Studio');openStudio(3)">OBS scenes</button></div></div></section>
  <div class="hub"><section><h2>Creator tools</h2><div class="launch">${tools.map(([i,title,sub])=>`<button onclick="go(pages[${i}])"><span>${symbol(i)}</span><div>${title}<small>${sub}</small></div><b>›</b></button>`).join('')}</div></section>
  <section><h2>Stream performance</h2><div class="report"><div class="spread"><span class="eyebrow">${s?'MANUAL REPORT':'NO REPORTS'}</span><small>${s?esc(s.date):'Stream Coach'}</small></div>
  <div class="numbers">${[['Avg. viewers',s?.viewers],['Watch time',s?s.watch+'m':null],['Follows',s?.follows]].map(([k,n])=>'<div><strong>'+esc(n??'—')+'</strong><small>'+k+'</small></div>').join('')}</div>
@@ -126,14 +134,18 @@ function menu(){
  document.body.classList.add('locked')
 }
 function navigation(){
- const n=pages.map((p,i)=>'<button '+(page===p?'aria-current="page" class="active"':'')+' onclick="go(pages['+i+'])">'+symbol(i)+' '+p+'</button>')
+ const n=pages.map((p,i)=>'<button '+(page===p?'aria-current="page" class="active"':'')+' onclick="go(pages['+i+'])">'+symbol(i)+' '+(i===0?'Home':p)+'</button>')
  $('nav').innerHTML=n.map((x,i)=>({0:'<small>WORKSPACE</small>',4:'<small>GROWTH</small>',8:'<small>SETUP</small>'}[i]||'')+x).join('')
  $('choices').innerHTML=n.join('')
  $('dock').innerHTML=['Home','Live','Edit','Design','More'].map((p,i)=>'<button '+(Math.min(4,pages.indexOf(page))===i?'aria-current="page"':'')+' onclick="'+(i===4?'menu()':'go(pages['+i+'])')+'">'+(i===4?'<svg viewBox="0 0 24 24"><path d="M4 12h1m6 0h1m6 0h1" stroke-width="3"/></svg>':symbol(i))+p+'</button>').join('')
- $('crumb').textContent=page
- document.title=page+' · GOATIX'
+ $('crumb').textContent=page===pages[0]?'Home':page
+ document.title=(page===pages[0]?'Home':page)+' · GOATIX'
 }
-function go(p){
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+window.addEventListener('popstate',e=>go(pages.includes(e.state?.gx)?e.state.gx:pages[0],true))
+function go(p,back=false){
+ if(!back&&page!==p)history.pushState({gx:p},'')
+ if(p!==page)liveSection=0
  if($('sheet').open)$('sheet').close()
  attempt++;page=p;render();window.scrollTo(0,0)
  app.focus({preventScroll:true})
@@ -240,14 +252,386 @@ function fireCue(event){
  $('simFeed').innerHTML=list(state.events,e=>row(esc(e.t),'<small>'+esc(e.time)+'</small>'))
  flashTimer=setTimeout(stopCue,r.seconds*1000)
 }
-function live(){return hero('LIVE SIMULATOR','Your stream control room','Test alerts, TTS and scene layouts without connecting a live account.')+btn('View imported drafts',"go('Migration Centre')")+'<div class="note">Simulation only: OBS and TikTok LIVE are not connected. These controls do not affect an actual stream.</div><div id="cueHost">'+cuePanel()+'</div><div class="grid">'+card('Scene preview','<div class="stage"><div>'+esc(state.scene.toUpperCase())+'<br><small>GOATIX</small></div></div><div class="actions" style="margin-top:12px">'+['Starting soon','Gameplay','Just chatting','BRB','Ending','Camera only'].map(s=>btn(s,"scene('"+s+"')")).join('')+'</div>')+card('Live tools','<div class="actions">'+btn('Test alert',"eventTest('Alert test')",true)+btn('Simulate follow',"eventTest('Follow received')")+btn('Simulate gift',"eventTest('Gift received')")+btn('Play sound',"tone()")+btn('TTS: '+(state.tts?'ON':'OFF'),'toggleTTS()')+btn('Mute speech',"if(window.speechSynthesis)speechSynthesis.cancel();toast('Speech stopped')")+'</div>'+field('speech','Custom TTS message')+btn('Speak',"speak(v('speech'))"))+card('Follower goal','<div id="goalStat" class="metric">'+state.count+' / '+state.goal+'</div><div class="bar"><i id="goalBar" style="width:'+Math.min(100,state.count/state.goal*100)+'%"></i></div>'+field('goal','Simulated goal target','number',state.goal)+btn('Save goal',"state.goal=Math.max(1,Number(v('goal'))||25);save();render()"))+card('Event feed (simulated)','<div id="simFeed" class="log">'+list(state.events,e=>row(esc(e.t),'<small>'+esc(e.time)+'</small>'))+'</div>')+'</div>'}
+const kinds=['Gift','Follow','Like','Share','Chat'], roles=['Everyone','Followers','Subscribers','Moderators']
+const effects=['Show alert','Play sound','Speak text','Add to goal','Start timer']
+const examples=[
+ {title:'Thank a gifter',event:'Gift',message:'Thanks for the gift!',acts:[0]},
+ {title:'Welcome followers',event:'Follow',message:'Welcome to the crew!',acts:[0,3]},
+ {title:'Start a countdown',event:'Chat',word:'!start',message:'Get ready!',acts:[0,4]}
+]
+const baseRule={event:'Gift',word:'',role:'Everyone',cool:5,amount:1,message:'Thanks for the support!',acts:[0],on:true,seconds:30}
+const configKey='goatix-local-actions-v1', defaultSpeech={voice:'',volume:70,speed:1,role:'Everyone',limit:90,wait:5,deny:'',prefix:''}
+let rules=[],voiceSettings={...defaultSpeech},liveSection=0,historyLines=[],editing=-1,lastSynthetic=null
+const attachments=new Map(),seenEvents=new Set(),lastRun=new Map()
+let sandboxGoal=0,until=0,pendingFx=[],playingFx=null,fxTimer,fxEpoch=0,spokenAt=0
+try{
+ const data=JSON.parse(localStorage.getItem(configKey))
+ if(data){
+ rules=data.rules.filter(r=>kinds.includes(r.event)&&roles.includes(r.role)&&Array.isArray(r.acts)&&r.acts.every(a=>Number.isInteger(a)&&effects[a])&&typeof r.word==='string'&&typeof r.message==='string'&&typeof r.id==='string'&&[r.cool,r.amount,r.seconds].every(Number.isFinite)).slice(0,30)
+ voiceSettings={...defaultSpeech,...data.speech}
+ }
+}catch{}
+function storeActions(){
+ try{localStorage.setItem(configKey,JSON.stringify({rules,speech:voiceSettings}));return true}
+ catch{toast('Storage full or unavailable. Changes last only in this tab.');return false}
+}
+function selectBox(id,title,values,value){
+ return `<label for="${id}">${title}</label><select id="${id}">${values.map(x=>`<option ${x===value?'selected':''}>${esc(x)}</option>`).join('')}</select>`
+}
+function inputBox(id,title,value,type='text',attr=''){
+ return `<label for="${id}">${title}</label><input id="${id}" type="${type}" value="${esc(value)}" ${attr}>`
+}
+function numberBox(id,title,value,min,max,step=1){
+ return inputBox(id,title,value,'number',`min="${min}" max="${max}" step="${step}" required`)
+}
+function describeRule(r){
+ const subject={Gift:'sends a gift',Follow:'follows',Like:'likes the stream',Share:'shares the stream',Chat:'writes a message containing “'+r.word+'”'}
+ const actor={Everyone:'someone',Followers:'a follower',Subscribers:'a subscriber',Moderators:'a moderator'}
+ const phrases=['show “'+r.message+'”','play your sound','read '+(r.event==='Chat'?'the chat message':'“'+r.message+'”')+' aloud','add 1 to the test goal','start a '+r.seconds+'s timer']
+ return 'When '+actor[r.role]+' '+subject[r.event]+(r.event==='Gift'&&r.amount>1?' in a combo of '+r.amount+' or more':'')+', '+(r.acts.map(a=>phrases[a]).join(', then ')||'choose an action')+'.'+(r.cool?' Wait '+r.cool+'s before repeating.':'')
+}
+function live(){
+ return `<div class="studioHead"><div class="eyebrow">LIVE STUDIO · SIMULATOR</div><h1>${['Actions & Events','Text to speech','Overlay gallery','Stream controls'][liveSection]}</h1><p>Test in this browser. TikTok LIVE and OBS are disconnected.</p></div>
+ <div class="subnav">${['Rules','Voice','Overlays','Controls'].map((x,i)=>`<button aria-pressed="${i===liveSection}" onclick="openStudio(${i})">${x}</button>`).join('')}</div>
+ <div id="studioBody">${[rulesPage,speechPage,galleryPage,legacyControls][liveSection]()}</div>`
+}
+function openStudio(i){
+ liveSection=i;render();window.scrollTo(0,0)
+}
+function rulesPage(){editing=-1;
+ return `<div class="workbench"><div>
+ <div id="composer">${starterPanel()}</div>
+ <div id="ruleShelf">${shelf()}</div>
+ <small>Rules stay in this browser, separate from backups and imported drafts. The original single alerts are under Controls.</small>
+ </div><div id="lab">${lab()}</div></div>`
+}
+function starterPanel(){
+ return `<div class="card starters"><h2>Start with an example</h2><p>Pick an example, change the response and save. You can try it without a stream.</p>
+ ${examples.map((x,i)=>`<button onclick="composeRule(-1,${i})">${symbol([1,4,5][i])}<span>${x.title}<small>${x.event}${x.word?' • '+x.word:''} → ${x.acts.map(a=>effects[a]).join(' + ')}</small></span>›</button>`).join('')}
+ <button class="primary" onclick="composeRule()">＋ Create a rule</button></div>`
+}
+function shelf(){
+ return `<div class="spread ruleTitle"><h2>My rules · ${rules.length}</h2><button onclick="document.getElementById('customEvent').open=true;document.getElementById('lab').scrollIntoView()">Test bench ↓</button></div>`+(rules.length?rules.map((r,i)=>`<article class="card savedRule"><div class="spread"><b>${esc(r.event)} → ${r.acts.length} action${r.acts.length===1?'':'s'}</b><button aria-label="${r.on?'On':'Off'}" aria-pressed="${!!r.on}" onclick="manage(${i},0)">${r.on?'On':'Off'}</button></div>
+ <p>${esc(describeRule(r))}</p>${r.acts.includes(1)&&!attachments.has(r.id)?'<small class="warn">Edit to reattach your sound.</small>':''}
+ <div class="row"><button onclick="tryOne(${i})">Test</button><button onclick="composeRule(${i})">Edit</button><button onclick="manage(${i},1)">Duplicate</button><button onclick="manage(${i},2)">Delete</button></div></article>`).join(''):'<p class="muted">Your first saved rule will appear here.</p>')
+}
+function refreshShelf(){ $('ruleShelf').innerHTML=shelf() }
+function manage(i,op){
+ const r=rules[i]
+ if(op===2&&!confirm('Delete this rule?'))return
+ if(op===1&&rules.length>=30)return toast('Limit of 30 rules reached.')
+ cancelEffects()
+ if(op===0)r.on=!r.on
+ if(op===1)rules.splice(i+1,0,{...r,id:uid(),on:false})
+ if(op===2){releaseFile(r.id);rules.splice(i,1);lastRun.delete(r.id)}
+ if(editing>=0&&op!==0)closeComposer()
+ refreshShelf();storeActions()
+}
+function releaseFile(id){
+ if(attachments.has(id))URL.revokeObjectURL(attachments.get(id))
+ attachments.delete(id)
+}
+function closeComposer(){editing=-1;$('composer').innerHTML=starterPanel()}
+function composeRule(i=-1,template=-1){
+ editing=i
+ const r={...baseRule,...(rules[i]||examples[template])}
+ $('composer').innerHTML=`<form class="card compose" oninput="summarize()" onchange="summarize()" onsubmit="event.preventDefault();saveRule()">
+ <div class="spread"><h2>${i<0?'New rule':'Edit rule'}</h2><button type="button" onclick="closeComposer()">Cancel</button></div>
+ <div class="eyebrow">01 · WHEN</div>${selectBox('when','What happens?',kinds,r.event)}
+ <div id="wordArea">${inputBox('keyword','Chat contains this text',r.word,'text','maxlength="32" placeholder="!start"')}</div>
+ <div class="eyebrow">02 · THEN</div><small>Choose one or more actions. They run from top to bottom.</small>
+ <div class="pick">${effects.map((x,a)=>`<label><input type="checkbox" id="effect${a}" ${r.acts.includes(a)?'checked':''}>${x}</label>`).join('')}</div>
+ <div id="textArea">${inputBox('response','Alert text',r.message,'text','maxlength="100"')}</div>
+ <div id="fileArea">${inputBox('asset','Your MP3 or WAV · up to 10 MB','','file','accept=".mp3,.wav"')}<small>${attachments.has(r.id)?'Attached. Choose a file to replace it.':'Local files must be reattached after reload.'}</small></div>
+ <small id="voiceHint">Uses Voice settings. Chat rules read the filtered test message. Other events read the alert text.</small>
+ <div id="timerArea">${numberBox('seconds','Timer length in seconds',r.seconds,1,600)}</div>
+ <details><summary>Optional limits &amp; permissions</summary>
+ ${selectBox('audience','Eligible viewers',roles,r.role)}
+ <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}</div>
+ ${numberBox('cool','Seconds between matches',r.cool,0,3600)}
+ <small>All rules also have a one-second safety limit.</small></details>
+ <div id="sentence" class="note"></div><p id="ruleError" class="warn" role="alert"></p><button class="primary">Save rule</button></form>`
+ summarize();$('composer').scrollIntoView({block:'start'})
+}
+function draftRule(){
+ return {event:v('when'),word:v('keyword'),message:v('response'),acts:effects.map((_,i)=>i).filter(i=>$('effect'+i).checked),role:v('audience'),amount:+v('amount'),cool:+v('cool'),seconds:+v('seconds')}
+}
+function summarize(){
+ const r=draftRule(), has=a=>r.acts.includes(a)
+ const flags={wordArea:r.event==='Chat',comboArea:r.event==='Gift',textArea:has(0)||(has(2)&&r.event!=='Chat'),timerArea:has(4),fileArea:has(1),voiceHint:has(2)}
+ for(const [id,visible] of Object.entries(flags)){
+ $(id).hidden=!visible
+ $(id).querySelectorAll('input').forEach(x=>x.disabled=!visible)
+ }
+ $('sentence').textContent=describeRule(r)
+}
+function saveRule(){
+ const r=draftRule(),old=rules[editing],f=$('asset').files[0]
+ function issue(t){$('ruleError').textContent=t}
+ if(!old&&rules.length>=30)return issue('Remove a rule first. This preview supports 30.')
+ if(r.event==='Chat'&&!r.word)return issue('Enter a chat word or command.')
+ if(!r.acts.length)return issue('Choose at least one action.')
+ if(!$('textArea').hidden&&!r.message)return issue('Add some alert text.')
+ if(r.acts.includes(1)&&!f&&!attachments.has(old?.id))return issue('Choose a local sound or uncheck Play sound.')
+ if(r.acts.includes(1)&&f&&(!/\.(mp3|wav)$/i.test(f.name)||f.size>10485760))return issue('Use an MP3 or WAV up to 10 MB.')
+ if(r.event!=='Gift')r.amount=1
+ if(!r.acts.includes(4))r.seconds=30
+ r.id=old?.id||uid();r.on=old?.on??true
+ cancelEffects()
+ if(!r.acts.includes(1)||f)releaseFile(r.id)
+ if(r.acts.includes(1)&&f)attachments.set(r.id,URL.createObjectURL(f))
+ if(old)rules[editing]=r
+ else rules.unshift(r)
+ if(storeActions())toast('Rule saved. Choose Test to try it.')
+ closeComposer();refreshShelf();$('ruleShelf').scrollIntoView({block:'start'})
+}
+
+const viewers=['Guest',...roles.slice(1)]
+function lab(){
+ return `<section class="card lab"><div class="spread"><h2>Test bench</h2><small>Simulated events</small></div>
+ <div class="stage sampleStage"><div id="display" role="status">Your overlay preview</div></div>
+ <div class="spread stats"><small id="goalLabel">Goal · ${sandboxGoal}/10</small><small id="clockLabel">Timer · Off</small></div>
+ <div id="explain" role="status">${historyLines.length?esc(historyLines[0]):'Test checks one saved rule. A custom event checks every rule.'}</div>
+ <details id="customEvent"><summary>Send a custom event</summary>
+ <form onsubmit="event.preventDefault();sendSynthetic()">${selectBox('eventType','Event',kinds,'Gift')}${selectBox('viewer','Viewer type',viewers,'Guest')}
+ <div id="countField">${numberBox('giftCount','Gifts in this combo',1,1,999)}</div>
+ <div id="chatField" hidden>${inputBox('chatText','Synthetic message','','text','maxlength="250" placeholder="!start"')}</div>
+ <button class="primary">Send event</button></form></details>
+ <div class="row"><button onclick="repeatSynthetic()">Replay same ID</button><button onclick="cancelEffects(true)">Stop queue</button></div>
+ <div class="spread"><h3>Action queue</h3><small id="remaining">Idle</small></div>
+ <div id="traces" class="log">${historyLines.map(x=>`<small>${esc(x)}</small>`).join('')}</div>
+ <small>Test goal and timer reset on reload. Replaying an ID checks duplicate protection.</small></section>`
+}
+function chooseEvent(){
+ const e=v('eventType')
+ $('chatField').hidden=e!=='Chat';$('countField').hidden=e!=='Gift'
+ $('giftCount').disabled=e!=='Gift'
+}
+function tryOne(i){
+ const r=rules[i]
+ simulate({id:uid(),event:r.event,viewer:r.role==='Everyone'?'Guest':r.role,amount:r.amount,text:r.event==='Chat'?r.word+' Hello studio':''},r.id)
+}
+function sendSynthetic(){
+ if(v('eventType')==='Chat'&&!v('chatText'))return reportFx('Enter a test chat message.')
+ simulate({id:uid(),event:v('eventType'),viewer:v('viewer'),amount:+v('giftCount'),text:v('chatText')})
+}
+function repeatSynthetic(){
+ if(lastSynthetic)simulate(lastSynthetic)
+ else reportFx('Send a test event first.')
+}
+function reportFx(line){
+ historyLines.unshift(line);historyLines.length=Math.min(40,historyLines.length)
+ if($('explain')){
+ $('explain').textContent=line
+ $('traces').innerHTML=historyLines.map(x=>`<small>${esc(x)}</small>`).join('')
+ countQueue()
+ }
+}
+function countQueue(){
+ const n=pendingFx.length+Number(playingFx!==null)
+ if($('remaining'))$('remaining').textContent=n?n+' running or waiting':'Idle'
+}
+function matchReason(r,e){
+ if(!r.on)return 'rule off'
+ if(r.event!==e.event)return 'different event'
+ if(r.role!=='Everyone'&&r.role!==e.viewer)return 'viewer not eligible'
+ if(e.event==='Gift'&&e.amount<r.amount)return 'combo too small'
+ if(e.event==='Chat'&&!e.text.toLowerCase().split(/\s+/).join(' ').includes(r.word.toLowerCase().split(/\s+/).join(' ')))return 'keyword missing'
+ const wait=Math.ceil(((lastRun.get(r.id)||0)+Math.max(1,r.cool)*1000-Date.now())/1000)
+ return wait>0?'cooldown · '+wait+'s left':''
+}
+function simulate(e,id){
+ $('lab').scrollIntoView({block:'start'})
+ if(seenEvents.has(e.id))return reportFx('Duplicate ignored · '+e.event+' · '+e.id.slice(-5))
+ seenEvents.add(e.id);lastSynthetic=e
+ if(seenEvents.size>300)seenEvents.delete(seenEvents.values().next().value)
+ if(!rules.length)return reportFx('Save a rule before testing.')
+ const skipped=[],accepted=[]
+ rules.forEach((r,i)=>{
+ if(id&&r.id!==id)return
+ const reason=matchReason(r,e)
+ if(reason){skipped.push('#'+(i+1)+' '+reason);return}
+ if(pendingFx.length+r.acts.length+Number(playingFx!==null)>12){skipped.push('#'+(i+1)+' queue full');return}
+ lastRun.set(r.id,Date.now());accepted.push('#'+(i+1))
+ r.acts.forEach(a=>pendingFx.push({r,a,e,n:i+1}))
+ })
+ reportFx(e.event+' · '+(accepted.length?'Matched '+accepted.join(', '):'No match')+(skipped.length?' · Skipped '+skipped.join(', '):''))
+ runQueue()
+}
+function cancelEffects(notify=false){
+ fxEpoch++;clearTimeout(fxTimer)
+ if(playingFx?.audio)playingFx.audio.pause()
+ const wasSpeaking=playingFx?.a===2
+ if(wasSpeaking){playingFx=null;window.speechSynthesis?.cancel()}
+ pendingFx=[];playingFx=null
+ if($('display')){$('display').classList.remove('on');$('display').textContent='Your overlay preview'}
+ countQueue()
+ if(notify)reportFx('Queue stopped. Goal and timer are independent.')
+}
+function runQueue(){
+ if(playingFx||!pendingFx.length)return countQueue()
+ const item=playingFx=pendingFx.shift(),{r,a,e,n}=item
+ const token=++fxEpoch
+ countQueue()
+ function finish(msg){
+ if(token!==fxEpoch||playingFx!==item)return
+ clearTimeout(fxTimer);playingFx=null
+ reportFx('#'+n+' · '+effects[a]+' · '+msg)
+ runQueue()
+ }
+ const display=$('display')
+ if(!display)return cancelEffects()
+ if(a===0){
+ display.textContent=r.message;display.classList.add('on')
+ reportFx('#'+n+' · Showing alert')
+ fxTimer=setTimeout(()=>{display.classList.remove('on');display.textContent='Your overlay preview';finish('shown')},2200)
+ }else if(a===1){
+ if(!attachments.has(r.id))return finish('skipped · reattach sound in Edit')
+ const player=item.audio=new Audio(attachments.get(r.id))
+ player.onended=()=>finish('played')
+ fxTimer=setTimeout(()=>{player.pause();finish('stopped at 10s limit')},10000)
+ player.play().catch(()=>finish('blocked or unreadable sound'))
+ }else if(a===2){
+ voiceTest(e.event==='Chat'?e.text:r.message,e.viewer,e.event==='Chat',finish)
+ }else{
+ if(a===3)sandboxGoal=Math.min(10,sandboxGoal+1)
+ if(a===4)until=Date.now()+1000*r.seconds
+ updateStats()
+ finish(a===3?sandboxGoal+'/10':r.seconds+'s started')
+ }
+}
+function updateStats(){
+ const seconds=Math.max(0,Math.ceil((until-Date.now())/1000))
+ if($('goalLabel'))$('goalLabel').textContent='Goal · '+sandboxGoal+'/10'
+ if($('clockLabel'))$('clockLabel').textContent='Timer · '+(seconds?seconds+'s':until?'Done':'Off')
+ if($('timeCard'))$('timeCard').textContent=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0')
+}
+setInterval(()=>{if(until&&page==='Live Studio')updateStats()},500)
+function galleryPage(){
+ return `<div class="note">Local previews only. External browser-source links are unavailable. Timers and goals share the same test values as Rules.</div><div class="grid">
+ ${card('Alerts · Gift',`<div class="stage sampleStage"><div id="giftDemo">Gift alert</div></div><button onclick="demoGift()">Preview alert</button>`)}
+ ${card('Goals · Community',`<div class="stage sampleStage"><div id="community">${sandboxGoal} / 10</div></div><div class="row"><button onclick="adjustGoal(1)">Add one</button><button onclick="adjustGoal(0)">Reset goal</button></div>`)}
+ ${card('Timers · Countdown',`<div class="stage sampleStage"><div id="timeCard">00:00</div></div><div class="row"><button onclick="until=Date.now()+30000;updateStats()">Start 30s</button><button onclick="until=0;updateStats()">Reset timer</button></div>`)}
+ ${card('Chat · Spotlight',`<div class="stage sampleStage"><div id="spotlight">Welcome to chat!</div></div>${inputBox('demoMessage','Sample message','','text','maxlength="80"')}<button onclick="document.getElementById('spotlight').textContent=v('demoMessage')||'Welcome to chat!'">Preview message</button>`)}
+ </div>`
+}
+function adjustGoal(n){sandboxGoal=n?Math.min(10,sandboxGoal+1):0;$('community').textContent=sandboxGoal+' / 10'}
+function demoGift(){
+ const el=$('giftDemo')
+ el.textContent='Thanks for the gift!';el.classList.add('on')
+ setTimeout(()=>{el.classList.remove('on');el.textContent='Gift alert'},2200)
+}
+
+function localVoices(){
+ return window.speechSynthesis?.getVoices().filter(x=>x.localService)||[]
+}
+function fillVoices(){
+ const sel=$('systemVoice')
+ if(!sel)return
+ const before=sel.value||voiceSettings.voice
+ sel.replaceChildren()
+ for(const voice of localVoices())sel.add(new Option(voice.name+' · '+voice.lang,voice.voiceURI))
+ if(!sel.options.length)sel.add(new Option('No local voice detected',''))
+ if([...sel.options].some(x=>x.value===before))sel.value=before
+}
+window.speechSynthesis?.addEventListener?.('voiceschanged',fillVoices)
+let voiceTimeout,voiceBusy=false
+function voiceTest(text,viewer,chat,complete){
+ const s=voiceSettings
+ const stop=why=>complete('skipped · '+why)
+ if(!state.tts)return stop('TTS is off')
+ if(s.role!=='Everyone'&&s.role!==viewer)return stop('viewer not eligible for speech')
+ if(chat&&s.prefix){
+ if(!text.toLowerCase().startsWith(s.prefix.toLowerCase()))return stop('missing speech prefix')
+ text=text.slice(s.prefix.length).trim()
+ }
+ if(!text)return stop('no text')
+ if(text.length>s.limit)return stop('message too long')
+ if(/https?:|www\.|[<>]|(.)\1{7,}/i.test(text)||s.deny.split(',').map(t=>t.trim().toLowerCase()).some(w=>w&&text.toLowerCase().includes(w)))return stop('message filtered')
+ if(voiceBusy||Date.now()-spokenAt<Math.max(1,s.wait)*1000)return stop('speech busy or cooling down')
+ const voices=localVoices()
+ const voice=s.voice?voices.find(x=>x.voiceURI===s.voice):voices[0]
+ if(!voice)return stop('no matching local voice. Check Voice settings.')
+ const u=new SpeechSynthesisUtterance(text)
+ u.voice=voice;u.volume=s.volume/100;u.rate=s.speed
+ voiceBusy=true;spokenAt=Date.now()
+ let done=false
+ function end(result){
+ if(done)return
+ done=true;clearTimeout(voiceTimeout);voiceBusy=false;complete(result)
+ }
+ u.onend=()=>end('speech finished')
+ u.onerror=()=>end('speech unavailable or stopped')
+ voiceTimeout=setTimeout(()=>{speechSynthesis.cancel();end('speech timed out')},15000)
+ try{speechSynthesis.speak(u)}catch{end('device speech unavailable')}
+}
+function speechPage(){
+ const s=voiceSettings
+ return `<div class="grid"><form class="card" onsubmit="event.preventDefault();saveSpeech()"><h2>Voice settings</h2>
+ <p>Used by new rules and voice tests. Only voices installed on this device appear here.</p>
+ <label for="systemVoice">Device voice</label><select id="systemVoice"></select>
+ ${numberBox('volume','Volume (%)',s.volume,0,100)}${numberBox('speed','Speed (1 is normal)',s.speed,0.5,2,0.1)}
+ <details><summary>Who can speak &amp; message filters</summary>
+ ${selectBox('permitted','Eligible viewers',roles,s.role)}
+ ${inputBox('prefix','Required chat prefix (optional)',s.prefix,'text','maxlength="20" placeholder="!say"')}
+ ${inputBox('banned','Blocked words, separated by commas',s.deny,'text','maxlength="250"')}
+ ${numberBox('limit','Maximum characters',s.limit,1,200)}
+ ${numberBox('wait','Minimum gap in seconds',s.wait,1,300)}
+ <small>Links starting with http or www, markup and repeated characters are filtered. Viewer roles are matched exactly.</small></details>
+ <button class="primary">Save voice settings</button></form>
+ ${card('Try a message',`<p>Test saved settings with synthetic chat. No live chat is connected.</p>${selectBox('speaker','Test viewer',viewers,'Guest')}${inputBox('voiceLine','Test message','Hello studio','text','maxlength="250"')}<div class="row"><button onclick="testVoiceLine()">Test voice</button><button onclick="window.speechSynthesis?.cancel()">Stop speech</button><button onclick="toggleTTS()">TTS ${state.tts?'on':'off'}</button></div><div class="note" id="voiceResult" role="status">A local voice is required for playback.</div>`)}
+ </div>`
+}
+function saveSpeech(){
+ voiceSettings={voice:v('systemVoice'),volume:+v('volume'),speed:+v('speed'),role:v('permitted'),limit:+v('limit'),wait:+v('wait'),deny:v('banned'),prefix:v('prefix')}
+ if(storeActions())toast('Voice settings saved')
+}
+function testVoiceLine(){
+ const output=$('voiceResult')
+ output.textContent='Requesting device speech…'
+ voiceTest(v('voiceLine'),v('speaker'),true,t=>output.textContent=t)
+}
+const destinations=[
+ [1,'Live Studio','Actions & Events, TTS, overlays and alerts','Simulator'],
+ [2,'AI Editing','Mark clips in long or short footage. Auto edits planned.','Manual editor'],
+ [4,'AI Performance Coach','Compare streams and plan your next experiment.','Manual reports'],
+ [7,'AI Assistant','Save preferences and explore content ideas.','Rule-based'],
+ [3,'AI Design','Export stream screens. AI overlays and thumbnails planned.','SVG templates'],
+ [5,'Growth & Business','Plan content and track income and expenses.','Local tools'],
+ [10,'Community','Create a poll and rehearse audience voting.','Simulator'],
+ [8,'Migration Centre','Review settings from CSV, JSON or OBS scene names.','Local import']
+]
+function home(){
+ return `<div class="welcome">${wave()}<div class="eyebrow">CREATOR STUDIO</div><h1>Welcome, ${esc(state.name)}<span>.</span></h1><p>Choose a tool to get started.</p></div>
+ <div class="launchpad">${destinations.map(([i,title,copy,badge])=>`<button class="door" onclick="go(pages[${i}])"><span class="spread">${symbol(i)}<svg class="tileArrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6h12v12"/></svg></span><strong>${title}</strong><span class="blurb">${copy}</span><small>${badge}</small></button>`).join('')}</div>
+ <p class="muted homeNote">Public preview · Sample data only · AI services and live accounts are disconnected.</p>
+ <details class="overviewFold"><summary>Quick controls, saved clips &amp; reports</summary>${overview()}</details>`
+}
+function community(){
+ const p=state.poll
+ return hero('LOCAL SIMULATOR','Community poll','Rehearse a two-choice poll. Votes only count on this device.')+`<div class="grid">
+ <form class="card" onsubmit="event.preventDefault();makePoll()"><h2>Set up a poll</h2>
+ ${inputBox('question','Question',p?.q||'What should we play next?','text','required maxlength="100"')}
+ ${inputBox('first','Option A',p?.a||'Solo','text','required maxlength="45"')}
+ ${inputBox('second','Option B',p?.b||'Squads','text','required maxlength="45"')}
+ <button class="primary">${p?'Replace poll':'Create poll'}</button></form>
+ ${card(p?esc(p.q):'Poll preview',p?[p.a,p.b].map((name,i)=>`<button onclick="state.poll.votes[${i}]++;save();render()">Vote · ${esc(name)}</button><p>${+p.votes[i]} votes</p><div class="bar"><i style="width:${100*p.votes[i]/Math.max(1,+p.votes[0]+ +p.votes[1])}%"></i></div>`).join(''):'Create a poll to test each option.')}
+ </div>`
+}
+function makePoll(){
+ if(!v('question')||!v('first')||!v('second')||v('first').toLowerCase()===v('second').toLowerCase())return toast('Add a question and two different answers.')
+ if(state.poll&&!confirm('Replace the poll and reset its votes?'))return
+ state.poll={q:v('question'),a:v('first'),b:v('second'),votes:[0,0]};save();render()
+}
+
+function legacyControls(){return btn('View imported drafts',"go('Migration Centre')")+'<div class="note">Simulation only: OBS and TikTok LIVE are not connected. These controls do not affect an actual stream.</div><div id="cueHost">'+cuePanel()+'</div><div class="grid">'+card('Scene preview','<div class="stage"><div>'+esc(state.scene.toUpperCase())+'<br><small>GOATIX</small></div></div><div class="actions" style="margin-top:12px">'+['Starting soon','Gameplay','Just chatting','BRB','Ending','Camera only'].map(s=>btn(s,"scene('"+s+"')")).join('')+'</div>')+card('Live tools','<div class="actions">'+btn('Test alert',"eventTest('Alert test')",true)+btn('Simulate follow',"eventTest('Follow received')")+btn('Simulate gift',"eventTest('Gift received')")+btn('Play sound',"tone()")+btn('TTS: '+(state.tts?'ON':'OFF'),'toggleTTS()')+btn('Mute speech',"if(window.speechSynthesis)speechSynthesis.cancel();toast('Speech stopped')")+'</div>'+field('speech','Custom TTS message')+btn('Speak',"speak(v('speech'))"))+card('Follower goal','<div id="goalStat" class="metric">'+state.count+' / '+state.goal+'</div><div class="bar"><i id="goalBar" style="width:'+Math.min(100,state.count/state.goal*100)+'%"></i></div>'+field('goal','Simulated goal target','number',state.goal)+btn('Save goal',"state.goal=Math.max(1,Number(v('goal'))||25);save();render()"))+card('Event feed (simulated)','<div id="simFeed" class="log">'+list(state.events,e=>row(esc(e.t),'<small>'+esc(e.time)+'</small>'))+'</div>')+'</div>'}
 function editor(){return hero('MANUAL EDITOR','Make more from every stream','Import a local video, preview it and mark highlight ranges.')+'<div class="grid">'+card('Footage preview','<label>Choose a video file (not uploaded)</label><input type="file" accept="video/*" onchange="pickVideo(this.files[0])"><video id="video" controls playsinline '+(sourceUrl?'src="'+esc(sourceUrl)+'"':'')+'></video>'+field('cliptitle','Clip title','text','Highlight')+field('start','Start (seconds)','number','0')+field('end','End (seconds)','number','30')+'<div class="row" style="margin-top:10px">'+btn('Preview range','previewRange()')+btn('Save highlight','addClip()',true)+'</div><div class="note">Local clip metadata only. Automatic AI detection, captions, rendering and MP4 exports require the later backend. Re-select the video after reloading.</div>')+card('Clip review',list(state.clips.slice().reverse(),c=>row('<b>'+esc(c.title)+'</b><br><small>'+esc(c.file)+' • '+c.start+'–'+c.end+'s • '+esc(c.status)+'</small>','<div class="row">'+btn('Approve',"review('"+c.id+"','Approved')")+btn('Reject',"review('"+c.id+"','Rejected')")+'</div>'))+field('editfeedback','Editing feedback')+btn('Save feedback',"if(v('editfeedback')){state.feedback.push(v('editfeedback'));save();toast('Feedback saved');render()}"))+'</div>'}
 function pickVideo(f){if(!f)return;if(sourceUrl)URL.revokeObjectURL(sourceUrl);source=f;sourceUrl=URL.createObjectURL(f);$('video').src=sourceUrl}function range(){const a=Number(v('start')),b=Number(v('end')),video=$('video');if(!source||!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<=a||(Number.isFinite(video.duration)&&b>video.duration)){toast('Select a video and enter a valid range');return null}return [a,b]}function previewRange(){const r=range();if(!r)return;const video=$('video');video.currentTime=r[0];video.ontimeupdate=()=>{if(video.currentTime>=r[1]){video.pause();video.ontimeupdate=null}};video.play().catch(()=>toast('Press play to preview'))}function addClip(){const r=range();if(!r)return;const overlap=state.clips.filter(c=>c.file===source.name&&c.start<r[1]&&r[0]<c.end);if(overlap.some(c=>c.start===r[0]&&c.end===r[1]))return toast('That time range is already saved for this filename.');if(overlap.length&&!confirm('This range overlaps another clip with the same filename. Save it anyway?'))return;state.clips.push({id:uid(),title:v('cliptitle')||'Highlight',file:source.name,start:r[0],end:r[1],status:'Review'});save();render();toast('Highlight saved')}function review(id,status){const c=state.clips.find(x=>x.id===id);if(c)c.status=status;save();render()}
 function design(){return hero('GOATIX DESIGN','Build your stream identity','Create and export a custom stream screen.')+'<div class="grid">'+card('Brand settings',field('dt','Main text','text',state.design.title)+field('ds','Subtitle','text',state.design.subtitle)+field('dc','Accent colour','color',state.design.colour)+'<div class="row" style="margin-top:12px">'+btn('Apply changes','designApply()',true)+btn('Export SVG','designExport()')+'</div><div class="note">Editable template graphics, not generative AI.</div>')+card('1920 × 1080 preview','<div class="stage" style="background:radial-gradient(ellipse,'+esc(state.design.colour)+',#070709 75%)"><div>'+esc(state.design.title)+'<br><small>'+esc(state.design.subtitle)+'</small></div></div>')+'</div>'}
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function designExport(){const d={title:v('dt'),subtitle:v('ds'),colour:v('dc')};download('goatix-screen.svg','<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs><radialGradient id="g"><stop stop-color="'+esc(d.colour)+'"/><stop offset="1" stop-color="#070709"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><g text-anchor="middle" font-family="sans-serif" fill="white"><text x="960" y="520" font-size="105" font-weight="bold">'+esc(d.title)+'</text><text x="960" y="610" font-size="35">'+esc(d.subtitle)+'</text></g></svg>','image/svg+xml')}
 function coach(){return hero('GOATIX COACH','Understand your performance','Record stream metrics and compare measured results.')+metrics()+'<div class="grid">'+card('Log a stream',field('sd','Date','date',new Date().toISOString().slice(0,10))+field('sv','Average concurrent viewers','number')+field('sw','Average watch time (minutes)','number')+field('sf','New followers','number')+btn('Save stream report','addSession()',true))+card('Viewer trend',chart()+insight())+card('Stream history',list(state.sessions.slice().reverse(),s=>row('<b>'+esc(s.date)+'</b><br><small>'+s.watch+' min watch time • '+s.follows+' follows</small>','<b>'+s.viewers+' viewers</b>')))+card('Data quality','<p class="muted">All figures are manually entered. Retention, earnings, segment performance and platform analytics remain unavailable until authorised integrations are built.</p>')+'</div>'}
 function addSession(){const vals=['sv','sw','sf'].map(v);if(!v('sd')||vals.some(x=>x===''||!Number.isFinite(Number(x))||Number(x)<0)){toast('Enter a date and non-negative metrics');return}state.sessions.push({date:v('sd'),viewers:Number(vals[0]),watch:Number(vals[1]),follows:Number(vals[2])});state.sessions.sort((a,b)=>a.date.localeCompare(b.date));save();render()}
-function planner(){return hero('CONTENT PLANNER','Plan your next move','Keep content ideas, draft schedules and publishing tasks together.')+'<div class="grid">'+card('Add a task',field('tt','Content or task title')+field('td','Target date','date')+'<label>Type</label><select id="ty"><option>Short-form video</option><option>Long-form video</option><option>Livestream</option><option>Idea</option><option>Sponsorship</option></select><div style="margin-top:12px">'+btn('Add task','addTask()',true)+'</div>')+card('Your plan',list(state.tasks,t=>row('<b>'+esc(t.title)+'</b><br><small>'+esc(t.type)+' • '+esc(t.date||'No date')+'</small>','<div class="row">'+btn(t.done?'Reopen':'Complete',"taskToggle('"+t.id+"')")+btn('Remove',"taskRemove('"+t.id+"')")+'</div>'))+ '<small>No automatic publishing.</small>')+'</div>'}
+function planner(){return hero('CONTENT PLANNER','Plan your next move','Keep content ideas, draft schedules and publishing tasks together.')+btn('Open business finances',"go('Business')")+'<div class="grid">'+card('Add a task',field('tt','Content or task title')+field('td','Target date','date')+'<label>Type</label><select id="ty"><option>Short-form video</option><option>Long-form video</option><option>Livestream</option><option>Idea</option><option>Sponsorship</option></select><div style="margin-top:12px">'+btn('Add task','addTask()',true)+'</div>')+card('Your plan',list(state.tasks,t=>row('<b>'+esc(t.title)+'</b><br><small>'+esc(t.type)+' • '+esc(t.date||'No date')+'</small>','<div class="row">'+btn(t.done?'Reopen':'Complete',"taskToggle('"+t.id+"')")+btn('Remove',"taskRemove('"+t.id+"')")+'</div>'))+ '<small>No automatic publishing.</small>')+'</div>'}
 function addTask(){if(!v('tt'))return toast('Enter a title');state.tasks.push({id:uid(),title:v('tt'),date:v('td'),type:v('ty'),done:false});save();render()}function taskToggle(id){const t=state.tasks.find(x=>x.id===id);if(t)t.done=!t.done;save();render()}function taskRemove(id){state.tasks=state.tasks.filter(x=>x.id!==id);save();render()}
 function business(){const income=state.money.filter(x=>x.type==='Income').reduce((a,x)=>a+x.amount,0),expense=state.money.filter(x=>x.type==='Expense').reduce((a,x)=>a+x.amount,0);return hero('GOATIX BUSINESS','Creator operations','Track example income, expenses and sponsorship tasks.')+'<div class="grid">'+metric('Income','£'+income.toFixed(2),'Manual entries')+metric('Expenses','£'+expense.toFixed(2),'Manual entries')+card('Add transaction',field('mt','Description')+field('ma','Amount in GBP','number')+'<label>Type</label><select id="my"><option>Income</option><option>Expense</option></select><div style="margin-top:12px">'+btn('Record','addMoney()',true)+'</div>')+card('Local ledger',list(state.money.slice().reverse(),m=>row(esc(m.title)+'<br><small>'+esc(m.type)+'</small>','£'+m.amount.toFixed(2)))+btn('Export CSV','moneyExport()'))+'</div>'}
 function addMoney(){const n=Number(v('ma'));if(!v('mt')||!v('ma')||!Number.isFinite(n)||n<0)return toast('Enter a description and positive amount');state.money.push({title:v('mt'),type:v('my'),amount:n});save();render()}function moneyExport(){const quote=s=>'"'+String(s).replace(/^[=+@-]/,"'$&").replace(/"/g,'""')+'"';download('goatix-ledger.csv','Description,Type,GBP\n'+state.money.map(m=>[quote(m.title),quote(m.type),m.amount].join(',')).join('\n'),'text/csv')}
@@ -255,8 +639,8 @@ function ai(){return hero('RULE-BASED PREVIEW','Your personal creator assistant'
 function addPref(){if(!v('pref'))return;state.prefs.push(v('pref'));save();render()}function removePref(i){state.prefs.splice(i,1);save();render()}function suggest(){if(!v('ask'))return toast('Enter a request');$('reply').textContent='Local template suggestion (not AI): plan a short with a clear hook, a single meaningful moment and a payoff. '+(state.prefs.length?'Approved preferences to consider: '+state.prefs.join('; ')+'. ':'')+'Review before publishing. '+(state.sessions.length?'Compare against your recorded stream results.':'Record stream data to measure the outcome.')}
 function settings(){return hero('WORKSPACE SETTINGS','Your preview workspace','Use a display name and manage local preview data.')+'<div class="grid">'+card('Profile',field('name','Display name','text',state.name)+btn('Save profile',"state.name=v('name')||'Creator';save();render()",true))+card('Data and connections',btn('Manage imported drafts separately',"go('Migration Centre')")+'<div class="note">This is a publicly accessible demonstration, not a private account. Data is stored only in this browser. No GitHub tokens, stream credentials or sensitive information should be entered.</div>'+btn('Export local data',"download('goatix-data.json',JSON.stringify(state,null,2),'application/json')")+ '<label>Restore GOATIX workspace JSON only · Use Migration Centre for other tools</label><input type="file" accept=".json" onchange="importData(this.files[0])">')+'</div>'}
 async function importData(file){if(!file)return;try{const d=JSON.parse(await file.text());if(!d||typeof d!=='object'||!Array.isArray(d.tasks)||!Array.isArray(d.sessions)||!Array.isArray(d.clips)||!Array.isArray(d.prefs)||!Array.isArray(d.money)||!Array.isArray(d.events)||!Array.isArray(d.feedback)||typeof d.design!=='object'||!/^#[0-9a-f]{6}$/i.test(d.design.colour))throw Error('Invalid');if(![...d.tasks,...d.clips].every(x=>typeof x.id==='string'&&/^[a-z0-9_-]+$/i.test(x.id))||!d.sessions.every(x=>[x.watch,x.follows,x.viewers].every(Number.isFinite)&&typeof x.date==='string')||!d.clips.every(x=>[x.start,x.end].every(Number.isFinite))||!d.money.every(x=>Number.isFinite(x.amount))||![d.goal,d.count].every(Number.isFinite)||typeof d.scene!=='string'||!d.events.every(x=>x&&typeof x==='object'))throw Error('Invalid')
- if(!confirm('Replace workspace data with this GOATIX backup? Imported drafts stay separate.'))return
- state={...state,alertRules:{},...d};for(const url of cueFiles.values())URL.revokeObjectURL(url);cueFiles.clear();save();render();toast('Data imported')}catch(e){toast('Invalid GOATIX data file')}}
+ if(d.poll&&(!Array.isArray(d.poll.votes)||d.poll.votes.length!==2||!d.poll.votes.every(Number.isSafeInteger)))throw Error('Invalid poll');if(!confirm('Replace workspace data with this GOATIX backup? Imported drafts stay separate.'))return
+ state={...state,alertRules:{},poll:null,...d};for(const url of cueFiles.values())URL.revokeObjectURL(url);cueFiles.clear();save();render();toast('Data imported')}catch(e){toast('Invalid GOATIX data file')}}
 
 const categories=['overlay','alert','action','event','tts','soundboard','scene']
 const columns=['category','name','trigger','message','voice','volume','asset','action','x','y','width','height','cooldown']
@@ -387,8 +771,8 @@ function libraryView(){return '<div id="saved" style="margin-top:16px">'+card('I
 
 
 function symbol(i){
- const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z']
+ const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,design,coach,planner,business,ai,migration,settings][pages.indexOf(page)];try{app.innerHTML=f()}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}render();enter();
+function render(){cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,design,coach,planner,business,ai,migration,settings,community][pages.indexOf(page)];try{app.innerHTML=f();fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}render();enter();
 </script></body></html>
