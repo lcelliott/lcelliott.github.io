@@ -1,1 +1,1 @@
-{"name":"GOATIX Creator Studio","short_name":"GOATIX","display":"standalone","start_url":"./","scope":"./","background_color":"#010111","theme_color":"#05070e","icons":[{"src":"goatix.png","sizes":"1254x1254","type":"image/png"}]}
+{"name":"GOATIX Creator Studio","short_name":"GOATIX","display":"standalone","start_url":"./","scope":"./","background_color":"#000000","theme_color":"#050506","icons":[{"src":"goatix.png?v=f0dfc7b2","sizes":"1254x1254","type":"image/png"}]}
