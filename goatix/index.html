@@ -102,7 +102,8 @@ html{scroll-padding-top:94px}#companion{position:fixed;margin:0 0 0 auto;inset:0
 @keyframes gxLift{from{transform:translateY(11px);opacity:.5}to{transform:translateY(-18px);opacity:1}}
 @keyframes gxIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes gxScale{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
-@media(prefers-reduced-motion:reduce){.gxRise,.gxPop,.particle{animation:none!important}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+@media(prefers-reduced-motion:reduce){.gxRise,.gxPop,.particle{animation:none!important}}#brandSetup{width:min(940px,96vw);max-width:96vw;max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;padding:22px;border:1px solid #343742;background:#090a0d;border-radius:22px;color:white}#brandSetup h2{margin:0}#brandSetup>p{color:#bcc2cb;margin:12px 0}#brandSetup form .row{margin:14px 0}#brandSetup .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.appliedNote{border:1px solid #22585a;background:#0d2023;color:white;padding:12px 15px;border-radius:14px;margin:10px 0}.appliedNote small{color:#b2e5e6}.brandBadge{display:flex;align-items:center;gap:10px;margin-bottom:5px;font-weight:700}.brandBadge img{height:36px;width:36px;object-fit:contain}.brandDots{display:flex;margin-left:auto;gap:3px}.brandDots i{width:16px;height:16px;border-radius:50%;border:1px solid #ffffff50}#variantHint{margin-top:10px}#brandWidget,#applyBrand{border-color:#2a777d;color:#80f8f9}#brandWidget[hidden],#applyBrand[hidden],#saveDefault[hidden]{display:none}
+@media(max-width:820px){#brandSetup{padding:14px}#brandSetup .grid{grid-template-columns:1fr}#brandSetup h2{font-size:17px}.brandBadge{font-size:14px}.appliedNote{padding:10px}#brandSetup .card{padding:13px}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle">AI Assistant</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Rule-based preview · No AI model or account sync. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -174,7 +175,7 @@ window.addEventListener('popstate',e=>go(pages.includes(e.state?.gx)?e.state.gx:
 function go(p,back=false){
  if(!back&&page!==p)history.pushState({gx:p},'')
  if(p!==page)liveSection=0
- if($('companion').open)$('companion').close();if($('sheet').open)$('sheet').close()
+ if($('brandSetup'))$('brandSetup').close();if($('companion').open)$('companion').close();if($('sheet').open)$('sheet').close()
  attempt++;page=p;render();window.scrollTo(0,0)
  app.focus({preventScroll:true})
 }
@@ -581,7 +582,7 @@ function widgetModel(c){
 }
 function widgetArt(c,d,serial,mini=false){
  const t=typeFor(c),brand=c.branded?creator.identity:null
- const accent=safeColour(c.color),second=brand?safeColour(brand.secondary):'#ffffff'
+ const accent=safeColour(brand&&c.brandAuto?brand.accent:c.color),second=brand?safeColour(brand.secondary):'#ffffff'
  const bg=brand?safeColour(brand.primary):'#10131f'
  const font=c.font==='Mono'?'monospace':c.font==='Serif'?'Georgia, serif':'Arial, sans-serif'
  const neon=c.skin==='Neon',flat=c.skin==='Broadcast'
@@ -630,7 +631,7 @@ function widgetArt(c,d,serial,mini=false){
  const message=t.id==='spot'?d.message:t.kind==='level'?who+' · LV '+num:t.id==='last'?who+' · '+d.what:who
  content=`<circle cx="107" cy="100" r="68" fill="${accent}" fill-opacity=".14" stroke="${accent}" stroke-width="3"/>`+mark(107,123,glyph,accent,63)+txt(204,77,t.id==='spot'?label+' · '+who:label,23,accent,'start',404)+txt(204,144,message,51,'white','start',405)
  }}
- const footer=brand?`${rect(16,h-4,608,2,second,0,.6)}${!mini&&safeLogo(brand.logo)?`<image x="32" y="${h+9}" width="56" height="56" href="${safeLogo(brand.logo)}"/>`:''}${txt(106,h+31,name,23,'white','start',478)}${txt(106,h+56,[brand.community,brand.slogan].filter(Boolean).join(' · '),18,second,'start',474)}`:''
+ const footer=brand?`${rect(16,h-4,608,2,second,0,.6)}${safeLogo(brand.logo)?`<image x="32" y="${h+9}" width="56" height="56" href="${safeLogo(brand.logo)}"/>`:''}${txt(106,h+31,name,23,'white','start',478)}${txt(106,h+56,[brand.community,brand.slogan].filter(Boolean).join(' · '),18,second,'start',474)}`:''
  if(brand)h+=75
  const r=flat?3:neon?18:32,outline=neon?accent:flat?'#292b38':'#ffffff50'
  const frames=rect(5,5,630,h-10,bg,r,flat?1:.91)+rect(5,5,630,h-10,'#02030b',r,brand ? .55 : .24)+`<rect x="6" y="6" width="628" height="${h-12}" rx="${r}" fill="none" stroke="${outline}" stroke-width="${neon?4:2}"/>`+(flat?rect(5,5,12,h-10,accent,0):neon?`<path d="M35 8h115m341 ${h-16}h114" stroke="white" stroke-width="3"/>`:`<path d="M35 7H590Q634 7 634 47L250 ${h*.6}L7 ${h*.85}V36Q7 7 35 7Z" fill="white" opacity=".035"/>`)
@@ -672,9 +673,10 @@ function showMatches(){
 function openWidget(idx,preset=-1){
  const t=widgetTypes[idx]
  widgetConfig=preset<0?initialWidget(t):{...widgetPresets[preset]}
+ if(widgetConfig.branded&&creator.identity&&widgetConfig.brandAuto)widgetConfig.color=safeColour(creator.identity.accent)
  widgetReturn=scrollY;widgetDirty=false;widgetData=widgetModel(widgetConfig);widgetSource=null
  $('quickGallery').hidden=true
- drawEditor();$('widgetHub').scrollIntoView({block:'start'})
+ drawEditor();if(widgetConfig.branded)brandResult($('widgetCanvas'),creator.identity?'Saved identity linked.':'The saved identity is missing. Set it up below or reset.',!!creator.identity,false);$('widgetHub').scrollIntoView({block:'start'})
 }
 function drawEditor(){
  const c=widgetConfig,t=typeFor(c),duo=t.kind==='duel',pair=['banner','social','feed'].includes(t.kind)&&t.id!=='ticker'||duo
@@ -703,8 +705,8 @@ function drawEditor(){
  ${pair?`<div class="pair">${inputBoxLine('wA',duo?'Team / option A':'First line',c.a)}${inputBoxLine('wB',duo?'Team / option B':'Second line',c.b)}</div>`:''}
  ${valued?`<div class="pair"><div>${numberBox('wValue',duo?'Score A':t.kind==='timer'?'Seconds':t.kind==='stats'?'Initial likes':'Start value',c.value,t.kind==='timer'?1:0,t.kind==='timer'?5999:999999)}</div>${target?`<div>${numberBox('wTarget',duo?'Score B':'Goal',c.target,duo?0:1,999999)}</div>`:''}</div>`:''}
  <div class="pair"><div>${selectBox('wFont','Font',['Sans','Mono','Serif'],c.font)}</div><div>${inputBox('wColor','Accent',c.color,'color')}</div></div>
- <button id="brandWidget" onclick="brandWidget()">${c.branded?'Reset identity':'Apply my identity'}</button>
- <small>${c.branded?'Uses your current saved profile at preview and export. Local accent overrides are kept.':'Branding applies to this widget only.'}</small>
+ <button id="brandWidget" onclick="brandWidget()">${c.branded?'Reset identity':'Apply my identity'}</button>${c.branded&&!creator.identity?'<button onclick="setupMissing(relinkWidget)">Set up Brand Identity</button>':''}
+ <small>${c.branded?'Uses your current saved profile at preview and export. Local accent overrides are kept.':'Applies to this widget and saves it in My presets.'}</small>
  <details><summary>Size, placement &amp; motion</summary>
  ${inputBox('wSize','Width (%)',c.size,'range','min="25" max="90"')}
  ${selectBox('wPosition','Position',['Centre','Top left','Top right','Bottom left','Bottom right'],c.position)}
@@ -728,6 +730,7 @@ function readWidget(event){
  const c=widgetConfig
  widgetDirty=true
  if(!event.target.checkValidity())return
+ if(event.target.id==='wColor'&&c.branded){c.brandAuto=false;c.customBrandColor=v('wColor')}
  c.label=v('wLabel');c.name=v('wName');c.color=safeColour(v('wColor'));c.font=v('wFont')
  c.position=v('wPosition');c.size=+v('wSize');c.motion=v('wMotion')
  if($('wValue'))c.value=+v('wValue')
@@ -738,13 +741,140 @@ function readWidget(event){
  if(['wA','wB','wValue','wTarget'].includes(event.target.id))resetWidget()
  else if(event.target.id!=='wName')paintWidget()
 }
+const linkKey='goatix-overlay-links-v1'
+let links={}
+try{links=JSON.parse(localStorage.getItem(linkKey))||{}}catch{}
+function linkSetting(place,value){
+ const next={...links,[place]:value}
+ try{localStorage.setItem(linkKey,JSON.stringify(next));links=next;return true}
+ catch{return false}
+}
+function setupMissing(done){
+ if(creator.identity)return false
+ const modal=document.createElement('dialog')
+ modal.id='brandSetup';modal.setAttribute('aria-labelledby','setupHeading')
+ modal.innerHTML=`<div class="spread"><h2 id="setupHeading">Set up Brand Identity</h2><button type="button" id="exitSetup">Cancel</button></div>
+ <p>No identity is saved in this browser. Add a creator name and colours here. Your overlay will stay open.</p>
+ ${identityPage()}`
+ document.body.append(modal)
+ modal.querySelector('.hero').remove()
+ modal.querySelectorAll('.grid>.card:last-child .row').forEach(el=>el.remove())
+ $('saveBrand').textContent='Save and apply'
+ $('exitSetup').onclick=()=>modal.close()
+ modal.onclose=()=>{
+ const applied=modal.returnValue==='apply'
+ modal.remove();document.body.classList.remove('locked')
+ if(applied)done()
+ }
+ modal.showModal();document.body.classList.add('locked');refreshIdentity()
+ return true
+}
+function brandResult(stage,message,active,scroll=true){
+ const old=stage.previousElementSibling
+ const note=old?.classList.contains('appliedNote')?old:document.createElement('div')
+ if(!note.isConnected)stage.before(note)
+ note.className='appliedNote'
+ note.setAttribute('role','status')
+ const b=active&&creator.identity
+ note.innerHTML=(b?`<div class="brandBadge">${safeLogo(b.logo)?`<img src="${safeLogo(b.logo)}" alt="">`:''}<span>${esc(b.name)}${b.community?' · '+esc(b.community):''}</span><span class="brandDots">${colours.map(k=>`<i style="background:${safeColour(b[k])}"></i>`).join('')}</span></div>`:'')+`<small>${esc(message)}</small>`
+ if(scroll){
+ note.tabIndex=-1;note.focus({preventScroll:true})
+ const reveal=()=>{
+ if(!stage.isConnected)return
+ const top=note.getBoundingClientRect().top,low=stage.getBoundingClientRect().bottom
+ const min=document.querySelector('.top').getBoundingClientRect().bottom+12
+ const max=innerHeight-($('dock').offsetHeight||0)-12
+ if(top<min||low>max)window.scrollBy(0,top-min)
+ }
+ reveal();requestAnimationFrame(reveal)
+ }
+}
 function brandWidget(){
  const c=widgetConfig
- if(!c.branded&&!creator.identity)return toast('Save your Brand Identity first.')
- if(!c.branded){c.before=c.color;c.color=safeColour(creator.identity.accent)}
- else c.color=c.before||initialWidget(typeFor(c)).color
- c.branded=!c.branded;widgetDirty=true;drawEditor()
+ if(!c.branded&&setupMissing(brandWidget))return
+ if(!c.branded&&!validateWidget())return
+ const previous=widgetPresets.find(p=>p.id===c.id)
+ const dirty=widgetDirty
+ if(!c.branded){
+ c.before=c.color
+ c.color=c.customBrandColor||safeColour(creator.identity.accent)
+ c.brandAuto=!c.customBrandColor
+ }else{
+ if(!c.brandAuto)c.customBrandColor=c.color
+ c.color=c.before||initialWidget(typeFor(c)).color
+ c.brandAuto=false
+ }
+ c.branded=!c.branded
+ const update=previous?{...previous,branded:c.branded,brandAuto:c.brandAuto,customBrandColor:c.customBrandColor,before:c.branded?previous.color:previous.before,color:c.branded?c.color:(previous.before||initialWidget(typeFor(c)).color)}:{...c,id:uid(),name:c.name||typeFor(c).name}
+ const saved=persistWidgets([update,...widgetPresets.filter(p=>p.id!==update.id)])
+ if(saved){c.id=update.id;c.name=update.name}
+ widgetDirty=!saved||!!(previous&&dirty)
+ drawEditor()
+ const message=(c.branded?'Identity applied. ':'Identity removed. ')+(saved?'Saved in My presets · '+c.name+'.'+(widgetDirty?' Update preset to keep your other edits.':''):'Preview only. Could not save. Check space or the 40-preset limit.')
+ brandResult($('widgetCanvas'),message,c.branded)
 }
+function screenSetting(){
+ if(!screenBrand)return null
+ const b=readPalette({name:v('localName'),community:v('localCommunity'),slogan:v('ds')},'override')
+ const overrides={}
+ for(const k of ['name','community','slogan',...colours])if(b[k]!==screenBrand[k])overrides[k]=b[k]
+ return {overrides,logo:$('withLogo').checked,title:v('dt')}
+}
+function persistScreen(){
+ paintDesign()
+ if(!screenBrand)return
+ const ok=linkSetting('screen',screenSetting())
+ $('variantHint').textContent=ok?'Saved for this screen only.':'Preview only. Browser storage unavailable.'
+}
+function applyBrand(restore=false){
+ if(setupMissing(()=>applyBrand()))return
+ const setting=restore?links.screen:null
+ screenBrand={...creator.identity,before:v('ds')}
+ const b={...screenBrand,...setting?.overrides}
+ $('variant').innerHTML=`${inputBox('localName','Creator on this screen',b.name,'text','maxlength="48"')}${inputBox('localCommunity','Community on this screen',b.community,'text','maxlength="50"')}${palette(b,'override')}<label class="consent"><input id="withLogo" type="checkbox" ${setting?.logo===false?'':'checked'}>Include saved logo if available</label><button onclick="resetBrand()">Reset identity</button><small id="variantHint">Changes save for this screen only.</small>`
+ if(setting)$('dt').value=setting.title
+ $('ds').value=setting?.overrides?.slogan??(screenBrand.slogan||screenBrand.before)
+ $('plainAccent').hidden=$('saveDefault').hidden=$('applyBrand').hidden=true
+ paintDesign()
+ const stored=restore||linkSetting('screen',screenSetting())
+ brandResult($('screenArt'),stored?'Identity applied and saved for this screen.':'Identity applied to preview only. Storage unavailable.',true,!restore)
+}
+function resetBrand(){
+ $('ds').value=screenBrand.before;screenBrand=null
+ $('variant').innerHTML='';$('plainAccent').hidden=$('saveDefault').hidden=$('applyBrand').hidden=false
+ paintDesign()
+ brandResult($('screenArt'),linkSetting('screen',null)?'Identity removed. Original template preserved.':'Preview reset only. Could not save.',false)
+}
+function galleryIdentity(){
+ document.querySelectorAll('#studioBody .sampleStage').forEach((stage,i)=>{
+ const bar=document.createElement('div'),key='quick'+i
+ bar.className='brandBar'
+ bar.innerHTML=`<button>Apply my identity</button><label hidden>Accent<input type="color" aria-label="Override overlay ${i+1} accent"></label>`
+ stage.after(bar)
+ const button=bar.querySelector('button'),picker=bar.querySelector('input')
+ function toggle(restore=false){
+ if(stage.classList.contains('signed')){
+ stage.classList.remove('signed');stage.querySelector('.signature').remove();stage.removeAttribute('style')
+ picker.parentElement.hidden=true;button.textContent='Apply my identity'
+ brandResult(stage,linkSetting(key,null)?'Identity removed from this preview.':'Reset only for this visit.',false);return
+ }
+ if(setupMissing(()=>toggle()))return
+ const b=creator.identity
+ stage.classList.add('signed')
+ stage.style.background='linear-gradient(130deg,'+safeColour(b.primary)+','+safeColour(b.secondary)+')'
+ stage.insertAdjacentHTML('afterbegin',`<div class="signature">${safeLogo(b.logo)?`<img src="${safeLogo(b.logo)}" alt="">`:''}<span>${esc(b.name)}<small>${esc([b.community,b.slogan].filter(Boolean).join(' · '))}</small></span></div>`)
+ picker.parentElement.hidden=false;picker.value=safeColour(links[key]?.accent||b.accent)
+ stage.style.borderColor=picker.value
+ picker.oninput=()=>{stage.style.borderColor=picker.value;if(!linkSetting(key,{accent:picker.value}))toast('Could not save accent.')}
+ button.textContent='Reset identity'
+ brandResult(stage,restore||linkSetting(key,{})?'Identity applied and saved on this preview.':'Preview only. Could not save.',true,!restore)
+ }
+ button.onclick=()=>toggle()
+ if(links[key]&&creator.identity)toggle(true)
+ })
+}
+
+function relinkWidget(){widgetConfig.branded=false;widgetConfig.color=widgetConfig.before||widgetConfig.color;brandWidget()}
 function resetWidget(){
  clearInterval(widgetClock);widgetData=widgetModel(widgetConfig);widgetSource=null;paintWidget()
  $('widgetNotice').textContent='Preview reset to your starting values.'
@@ -826,7 +956,7 @@ function exportWidget(){
 }
 
 function galleryPage(){
- return `<div class="note">Local previews only. Identity overrides reset when you leave. External browser-source links are unavailable. Timers and goals share the same test values as Rules.</div><div class="grid">
+ return `<div class="note">Local previews only. Identity settings save separately for each preview. External browser-source links are unavailable. Timers and goals share the same test values as Rules.</div><div class="grid">
  ${card('Alerts · Gift',`<div class="stage sampleStage"><div id="giftDemo">Gift alert</div></div><button onclick="demoGift()">Preview alert</button>`)}
  ${card('Goals · Community',`<div class="stage sampleStage"><div id="community">${sandboxGoal} / 10</div></div><div class="row"><button onclick="adjustGoal(1)">Add one</button><button onclick="adjustGoal(0)">Reset goal</button></div>`)}
  ${card('Timers · Countdown',`<div class="stage sampleStage"><div id="timeCard">00:00</div></div><div class="row"><button onclick="until=Date.now()+30000;updateStats()">Start 30s</button><button onclick="until=0;updateStats()">Reset timer</button></div>`)}
@@ -1158,7 +1288,10 @@ async function validateLogo(el){
 function saveIdentity(){
  const b=currentIdentity()
  if(!b.name||[b.name,b.community,b.slogan].some(privateText))return showProblem('Add a creator name and remove links or sensitive details.')
- if(creator.commit({identity:b}))showProblem('Identity saved on this browser. Existing overlays are unchanged.')
+ if(creator.commit({identity:b})){
+ if($('brandSetup'))$('brandSetup').close('apply')
+ else showProblem('Identity saved. Linked overlays use this profile. Other overlays are unchanged.')
+ }
 }
 function deleteIdentity(){
  if(confirm('Delete this identity and its saved logo? Chat mentions, workspace settings and exported files stay separate.')&&creator.commit({identity:null})){screenBrand=null;render();showProblem('Identity deleted.')}
@@ -1178,27 +1311,15 @@ function screenSVG(b,title,subtitle){
 function brandedDesign(){
  screenBrand=null
  return hero('DESIGN STUDIO','Stream screen','Edit a local template and export a 1920 × 1080 SVG.')+`<div class="grid">
- <section class="card" oninput="paintDesign()"><h2>Brand settings</h2>
+ <section class="card" oninput="persistScreen()"><h2>Brand settings</h2>
  <div class="row"><button onclick="applyBrand()" id="applyBrand">Apply my identity</button><button onclick="go('Brand Identity')">Brand Identity</button></div>
  <div id="variant"></div>${field('dt','Main text','text',state.design.title)}${field('ds','Subtitle','text',state.design.subtitle)}
  <div id="plainAccent">${field('dc','Accent colour','color',state.design.colour)}</div>
  <div class="row"><button id="saveDefault" onclick="designApply()">Apply changes</button><button class="primary" onclick="exportScreen()">Export SVG</button></div>
- <small>Apply changes saves your unbranded template. Branding and overrides last until you leave this screen. Export to keep the result.</small>
+ <small>Apply changes saves your unbranded template. Identity settings and overrides save separately on this browser. Reset to unlink.</small>
  </section>${card('Preview','<div id="screenArt"></div><small>Static template · No AI generation</small>')}</div>`
 }
-function applyBrand(){
- if(!creator.identity)return toast('Save your Brand Identity first.')
- screenBrand={...creator.identity,before:v('ds')}
- $('variant').innerHTML=`${inputBox('localName','Creator on this screen',screenBrand.name,'text','maxlength="48"')}${inputBox('localCommunity','Community on this screen',screenBrand.community,'text','maxlength="50"')}${palette(screenBrand,'override')}<label class="consent"><input id="withLogo" type="checkbox" checked>Include saved logo if available</label><button onclick="resetBrand()">Reset identity</button>`
- $('ds').value=screenBrand.slogan||screenBrand.before
- $('plainAccent').hidden=$('saveDefault').hidden=$('applyBrand').hidden=true
- paintDesign()
-}
-function resetBrand(){
- $('ds').value=screenBrand.before;screenBrand=null
- $('variant').innerHTML='';$('plainAccent').hidden=$('saveDefault').hidden=$('applyBrand').hidden=false
- paintDesign()
-}
+
 function brandedSVG(){
  const b=readPalette({name:v('localName'),community:v('localCommunity'),logo:$('withLogo').checked?screenBrand.logo:''},'override')
  return screenSVG(b,v('dt'),v('ds'))
@@ -1209,28 +1330,6 @@ function paintDesign(){
 function exportScreen(){
  if(screenBrand)download('goatix-identity.svg',brandedSVG(),'image/svg+xml')
  else designExport()
-}
-function galleryIdentity(){
- document.querySelectorAll('#studioBody .sampleStage').forEach((stage,i)=>{
- const bar=document.createElement('div')
- bar.className='brandBar'
- bar.innerHTML=`<button>Apply my identity</button><label hidden>Accent<input type="color" aria-label="Override overlay ${i+1} accent"></label>`
- stage.after(bar)
- const button=bar.querySelector('button'),picker=bar.querySelector('input')
- button.onclick=()=>{
- if(stage.classList.contains('signed')){
- stage.classList.remove('signed');stage.querySelector('.signature').remove();stage.removeAttribute('style')
- picker.parentElement.hidden=true;button.textContent='Apply my identity';return
- }
- const b=creator.identity
- if(!b)return toast('Save your Brand Identity first.')
- stage.classList.add('signed')
- stage.style.background='linear-gradient(130deg,'+safeColour(b.primary)+','+safeColour(b.secondary)+')'
- stage.insertAdjacentHTML('afterbegin',`<div class="signature">${safeLogo(b.logo)?`<img src="${safeLogo(b.logo)}" alt="">`:''}<span>${esc(b.name)}<small>${esc([b.community,b.slogan].filter(Boolean).join(' · '))}</small></span></div>`)
- picker.parentElement.hidden=false;picker.value=safeColour(b.accent);picker.oninput=()=>stage.style.borderColor=picker.value;picker.oninput()
- button.textContent='Reset identity'
- }
- })
 }
 
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){const u=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}function designExport(){const d={title:v('dt'),subtitle:v('ds'),colour:v('dc')};download('goatix-screen.svg','<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080"><defs><radialGradient id="g"><stop stop-color="'+esc(d.colour)+'"/><stop offset="1" stop-color="#070709"/></radialGradient></defs><rect width="1920" height="1080" fill="url(#g)"/><g text-anchor="middle" font-family="sans-serif" fill="white"><text x="960" y="520" font-size="105" font-weight="bold">'+esc(d.title)+'</text><text x="960" y="610" font-size="35">'+esc(d.subtitle)+'</text></g></svg>','image/svg+xml')}
@@ -1379,5 +1478,5 @@ function symbol(i){
  const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio')paintDesign();if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}render();enter();
+function render(){clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}render();enter();
 </script></body></html>
