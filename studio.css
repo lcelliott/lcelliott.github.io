@@ -12,8 +12,8 @@ p,h1,h2,h3,figure{margin:0}
 h1,h2,h3{font-weight:700;text-wrap:balance}
 .wrap{width:min(1360px,calc(100% - var(--gutter)*2));margin-inline:auto}
 :focus-visible{outline:3px solid #ae4900;outline-offset:5px}
-.skip{position:fixed;top:6px;left:8px;background:var(--ink);color:var(--paper);padding:9px 16px;z-index:10;transform:translateY(-150%)}
-.skip:focus{transform:none}
+.skip{position:fixed;top:6px;left:8px;background:var(--ink);color:var(--paper);padding:9px 16px;z-index:10;transform:translateY(-150%);clip-path:inset(50%)}
+.skip:focus{transform:none;clip-path:none}
 .mast-inner{min-height:85px;border-bottom:1px solid var(--rule);display:flex;align-items:center;justify-content:space-between}
 .brand{display:inline-flex;gap:9px;align-items:center;text-decoration:none;font-size:18px;font-weight:700;line-height:.89;letter-spacing:-.075em}
 .brand img{width:48px;height:auto}
@@ -126,3 +126,25 @@ footer{background:#eeeadf}
  .intro .hero-mark{top:11%;width:56%;left:22%}
 }
 @media(max-width:355px){.intro .orbit{top:calc(59px + 13vw);width:30%}}
+
+/* Original iPhone App Store artwork; never crop or obscure the submitted screens. */
+.screenshots{border-top:1px solid var(--rule);padding-top:28px;margin-bottom:58px;scroll-margin-top:20px}
+.screenshots .section-title{margin-bottom:10px}
+.screenshots-lead{color:var(--soft);margin-bottom:24px}
+.screenshots-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
+.shot{min-width:0}
+.shot a{display:block;border-radius:12px;overflow:hidden;background:#071121;box-shadow:0 8px 20px rgba(16,22,30,.11)}
+.shot img{width:100%;height:auto;aspect-ratio:1206/2622}
+.shot figcaption{margin-top:11px;color:var(--soft);font:400 12px/1.4 Space,Arial,sans-serif}
+.mobile-swipe{display:none}
+@media(max-width:970px) and (min-width:741px){
+ .screenshots-grid{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:28px}
+}
+@media(max-width:740px){
+ .screenshots{margin-bottom:35px}
+ .screenshots .section-title h2{font-size:clamp(28px,8vw,42px)}
+ .screenshots-grid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:6px 1px 19px;scrollbar-width:thin;scrollbar-color:#a79b84 transparent}
+ .shot{flex:0 0 min(65%,255px);scroll-snap-align:start}
+ .mobile-swipe{display:inline;font-size:9px;white-space:nowrap}
+ .desktop-count{display:none}
+}
