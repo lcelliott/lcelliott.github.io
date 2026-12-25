@@ -584,9 +584,14 @@ function gxDefault(c,classic=false){
  return {font:classic?'Sans':font,weight:classic?700:weight,textScale:100,ink:'#ffffff',panel:classic?'#10131f':panel,
  pattern:classic?'None':pattern,patternSize:100,opacity:20,shiftX:50,shiftY:50,banner:'',
  placement:classic?'Inline':(['goal','rank','feed'].includes(t.kind)?'Left':t.kind==='duel'?'Top':t.kind==='alert'?'Right':'Badge'),
- logoOn:true,logoSize:classic?60:84,gap:16,nameOn:true,communityOn:true,sloganOn:true,panelOverride:false}
+ logoOn:true,logoSize:classic?60:84,gap:16,textOptIn:true,nameOn:false,communityOn:false,sloganOn:false,panelOverride:false}
 }
-function gxDesign(c){return {...gxDefault(c,true),...c}}
+function gxDesign(c){
+ // Older presets enabled all identity text automatically. Keep the stored profile intact.
+ const design={...gxDefault(c,true),...c}
+ if(c.textOptIn!==true)Object.assign(design,{textOptIn:true,nameOn:false,communityOn:false,sloganOn:false})
+ return design
+}
 function gxTexture(c,w,h,id,accent,second){
  const mode=c.pattern,sz=gxBound(c.patternSize,50,220,100)/100,x=gxBound(c.shiftX,0,100,50),y=gxBound(c.shiftY,0,100,50)
  const pic=mode==='Brand'&&c.branded?gxSafePic(creator.identity?.banner):mode==='Upload'?gxSafePic(c.banner):''
@@ -686,7 +691,7 @@ function gxControls(c){
  ${gxToggle('logoOn','Show logo',c.logoOn)}
  ${selectBox('placement','Logo placement',['Left','Right','Top','Badge','Inline'],c.placement)}
  ${gxRange('logoSize','Logo size',c.logoSize,42,126)}${gxRange('gap','Breathing room',c.gap,8,32)}
- <div class="gxChecks">${gxToggle('nameOn','Creator',c.nameOn)}${gxToggle('communityOn','Community',c.communityOn)}${gxToggle('sloganOn','Slogan',c.sloganOn)}</div></details>
+ <small>Optional text uses saved identity fields. Inline logos sit on the left when text is hidden.</small><div class="gxChecks">${gxToggle('nameOn','Creator name',c.nameOn)}${gxToggle('communityOn','Community',c.communityOn)}${gxToggle('sloganOn','Slogan',c.sloganOn)}</div></details>
  <details id="gxType"><summary>Typography &amp; colours</summary>
  <div class="pair"><div>${selectBox('wFont','Font family',Object.keys(gxFonts),c.font)}</div><div>${selectBox('weight','Weight',['400','500','600','700','800','900'],String(c.weight))}</div></div>
  <small>Device fonts with offline fallbacks. Availability and weights vary by device.</small>
@@ -783,7 +788,7 @@ function widgetArt(c,d,serial,mini=false){
  const map=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
  const label=c.label||t.name,num=d.value,ratio=num/Math.max(1,d.target),pct=Math.min(100,Math.round(ratio*100)),who=d.person
  let content='',h=200
- const name=brand?brand.name:''
+ 
  const heading=()=>txt(36,54,label,27,'#fff','start',t.kind==='goal'?395:510)
  const cut=s=>Array.from(String(s)).slice(0,36).join('')
  switch(t.kind){
@@ -823,11 +828,13 @@ function widgetArt(c,d,serial,mini=false){
  const sid='gx'+String(serial).replace(/[^a-zA-Z0-9]/g,'')
  const editorial=c.skin==='Editorial',sport=c.skin==='Stadium',capsule=c.skin==='Capsule'
  const logo=brand&&c.logoOn?safeLogo(brand.logo):''
- const pos=c.placement,space=gxBound(c.gap,8,32,16),diam=gxBound(c.logoSize,42,126,84)
+ const title=brand&&c.nameOn?String(brand.name||'').trim():''
+ const sub=brand?[c.communityOn?brand.community:'',c.sloganOn?brand.slogan:''].map(x=>String(x||'').trim()).filter(Boolean).join('   ·   '):''
+ const hasText=!!(title||sub)
+ const pos=c.placement==='Inline'&&!hasText?'Left':c.placement,space=gxBound(c.gap,8,32,16),diam=gxBound(c.logoSize,42,126,84)
  const badge=pos==='Badge',left=pos==='Left',right=pos==='Right',inline=pos==='Inline'
  const side=logo&&(left||right||badge)?diam+space*2+(badge?18:0):0
- const title=brand&&c.nameOn?brand.name:'',sub=brand?[c.communityOn?brand.community:'',c.sloganOn?brand.slogan:''].filter(Boolean).join('   ·   '):''
- const hasText=!!(title||sub)
+
  const top=logo&&pos==='Top'?diam+space*2:0
  const strip=hasText||logo&&inline?Math.max(hasText?86:0,logo&&inline?diam+2*space:0):0
  const gutter=editorial?28:sport?20:capsule?34:0
@@ -841,7 +848,7 @@ function widgetArt(c,d,serial,mini=false){
  const inset=inline&&logo?diam+2*space+4:0
  const centre=editorial||capsule||top
  const lineX=centre?(640+inset)/2:inset+32,alignment=centre?'middle':'start'
- const tag=strip?`<g data-band="identity" transform="translate(${contentX} ${stripY})">
+ const tag=hasText?`<g data-band="identity" transform="translate(${contentX} ${stripY})">
  ${rect(30,flat?strip-3:0,580,2,second,1,.55)}
  ${title?txt(lineX,strip/2+(sub?-3:9),title,27,'white',alignment,565-inset):''}
  ${sub?txt(lineX,strip/2+(title?24:7),sub,20,second,alignment,565-inset,500):''}</g>`:''
@@ -1450,11 +1457,11 @@ function readPalette(b,prefix){
  return b
 }
 function identityPage(){
- const b=creator.identity||{name:state.name,community:'',slogan:'',primary:'#142632',secondary:'#27e3ed',accent:'#ff4080'}
+ const b=creator.identity||{name:'',community:'',slogan:'',primary:'#142632',secondary:'#27e3ed',accent:'#ff4080'}
  logoDraft=safeLogo(b.logo);identityBanner=gxSafePic(b.banner);readSerial++
  return hero('CREATOR PROFILE','Brand Identity','Give overlays your own look. GOATIX navigation keeps its original colours.')+`<div class="grid">
  <form class="card" oninput="refreshIdentity()" onsubmit="event.preventDefault();saveIdentity()"><h2>Your identity</h2>
- ${inputBox('brandName','Creator name',b.name,'text','required maxlength="48"')}
+ ${inputBox('brandName','Creator name (optional)',b.name,'text','maxlength="48"')}
  ${inputBox('communityName','Community name',b.community,'text','maxlength="50"')}
  ${inputBox('slogan','Slogan',b.slogan,'text','maxlength="90"')}
  ${palette(b,'brand')}
@@ -1520,7 +1527,7 @@ async function validateLogo(el){
 function saveIdentity(){
  if(bannerJobs)return showProblem("Please wait for the banner to finish loading.")
  const b=currentIdentity()
- if(!b.name||[b.name,b.community,b.slogan].some(privateText))return showProblem('Add a creator name and remove links or sensitive details.')
+ if([b.name,b.community,b.slogan].some(privateText))return showProblem('Remove links or sensitive details.')
  if(creator.commit({identity:b})){
  if($('brandSetup'))$('brandSetup').close('apply')
  else showProblem('Identity saved. Linked overlays use this profile. Other overlays are unchanged.')
