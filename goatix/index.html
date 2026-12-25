@@ -839,7 +839,7 @@ const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'
  <button id="skip" autofocus>Skip <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 5 5-5 5M8 3l5 5-5 5"/></svg></button>
 </dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices" aria-label="All studio tools"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav" aria-label="Studio navigation"></nav><div class="asidebottom">CREATOR STUDIO<br>Alpha • browser preview<br>Local storage only</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Public preview · Local only</span><button aria-label="Ask GIX" class="helpButton" onclick="gFull()"><span class="gFace" aria-hidden="true"></span>Ask GIX</button></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
-<script src="motion-r1.js"></script><script>
+<script src="motion-r2.js"></script><script>
 'use strict';
 const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
@@ -1138,9 +1138,9 @@ function sampleScreen(name){
 }
 function quickScreens(){
 return `<details class="card lxLinks"><summary>Follow, Gift &amp; independent chat speech</summary>
- <p>Choose a saved visual in each menu. Every accepted sample of that type plays the artwork only, independent of rule conditions, audio and other actions. Open each test URL in its own tab. Each plays one sample on load, then waits for its own cue from this browser profile. A separate OBS browser or device only gets the opening sample. No live delivery.</p>
+ <p>Choose a saved visual in each menu. Every accepted sample of that type plays the artwork only, independent of rule conditions, audio and other actions. Open each test URL in its own tab. Each stays transparent until you send its cue from this browser profile. Separate browsers and devices cannot receive these samples. No live delivery.</p>
  ${routeNames.map((name,i)=>`${mx.select(name)}<label for="link${name}">${i?'Gift':'Follow'} screen</label><input id="link${name}" readonly value="${esc(routeLink(name))}"><div class="lxButtons"><a href="${esc(routeLink(name))}" target="_blank" rel="noopener">Open sample ↗</a><button onclick="copyScreen('${name}')">Copy URL</button><button data-run onclick="desk.cue('${name}')">Test ${name}</button></div>`).join('')}
- <small>${cueBus?'Test buttons and accepted Follow or Gift events signal their own sample tab.':'This browser supports opening samples only.'}</small>
+ <small>${cueBus?'Test buttons and accepted Follow or Gift events signal their own sample tab.':'This browser cannot receive cues. Use Test in Actions &amp; Events.'}</small>
  <h3>Chat speech · No gift needed</h3><p>Set follower, Super Fan or Fan Club requirements in Voice. Test with the role and level below. Your message stays on this device.</p>
  ${inputBox('lxSpeech','Test chat','Welcome to the studio','text','maxlength="120"')}${selectBox('lxSpeaker','Test role',viewers,'Guest')}${numberBox('lxLevel','Fan Club level',0,0,100)}
  <div class="lxButtons"><button data-run onclick="desk.speak()">Test chat speech</button><button onclick="desk.clear()">Stop all</button></div><small id="lxSpeechStatus" role="status"></small></details>`
@@ -2677,7 +2677,7 @@ function replay(){
  const l=current(),c=source(l),t=typeFor(c),el=$('mixFrame').querySelector('[data-mix="'+sel+'"]')
  if(!el)return toast('Show this layer to test it.')
  const d=previews.get(l)||widgetModel(c);previews.set(l,d)
- d.order=d.board.map(z=>z[0]);d.previous=d.value;d.n++
+ d.order=d.board.map(z=>z[0]);if(t.kind!=='timer')d.previous=d.value;d.n++
  d.person=demoNames[d.n%3];d.message=['Nice play','One more!','So close!'][d.n%3];d.what=t.event==='Any'?'Share':t.event
  if(t.kind==='rank'){const a=d.board.pop();a[1]=d.board[0][1]+1;d.board.unshift(a)}
  else if(t.kind==='feed'){d.feed.unshift([d.person,d.message]);d.feed.length=3}
@@ -3486,7 +3486,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/AW,(vh-80)/AH)
  const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
  const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
- const svg=`<svg ${mini?"":mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)}</g></g></g></svg>`
+ const svg=`<svg ${mini?"":mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
  const box=`left:${(x+(pad+contentX+mediaLeft)*scale)*100/vw}%;top:${(y+(pad+contentY+mediaTop)*scale)*100/vh}%;width:${mediaWidth*scale*100/vw}%;height:${mediaWidth*scale*100/vh}%;`
  return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--tone:`)}</div>`
@@ -3970,7 +3970,7 @@ function testWidget(side=0,bench=false){
  if(e&&c.giftId&&e.gift!==c.giftId)return toast('Expected gift ID '+c.giftId+'. No change.')
  if(e&&widgetSource===e.id)return toast('Already used this event. Reset the test to reuse it.')
  if(e)widgetSource=e.id
- d.order=d.board.map(z=>z[0]);d.previous=d.value;d.n++
+ d.order=d.board.map(z=>z[0]);if(t.kind!=='timer')d.previous=d.value;d.n++
  d.person=demoNames[d.n%(t.kind==='rank'?3:demoNames.length)]
  d.what=e?.event||(t.event==='Any'?['Follow','Like','Share','Gift'][d.n%4]:t.event)
  const delta=d.what==='Gift'?(e?.amount||1):d.what==='Like'?5:1
