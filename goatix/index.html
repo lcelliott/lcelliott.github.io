@@ -603,7 +603,82 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
 #boot #skip{position:absolute;right:calc(18px + env(safe-area-inset-right));top:calc(18px + env(safe-area-inset-top));font:600 14px var(--display);display:flex;gap:8px;align-items:center;justify-content:center;border:1px solid #343949;background:#10131d;color:#e4eafa;min-height:44px;padding:10px 17px;border-radius:24px}
 #boot #skip:focus-visible{outline:2px solid #78f6ff;outline-offset:4px}
 @keyframes welcomeOut{to{opacity:0}}
-@media(prefers-reduced-motion:reduce){#boot[open]{display:none}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+@media(prefers-reduced-motion:reduce){#boot[open]{display:none}}#cutLab{--edge:#293340;--muted:#a4b4c7;--aqua:#67f3fa;max-width:1350px;margin:auto;line-height:1.45}
+#cutLab *{min-width:0;overflow-wrap:anywhere}
+#cutLab :is(h1,h2,p,label){margin:0}
+#cutLab :is(h1,h2,summary){font-family:var(--display);letter-spacing:-.04em}
+#cutLab h1{font-size:clamp(30px,4vw,52px);line-height:1.15}
+#cutLab em{font-style:normal;color:var(--aqua)}
+#cutLab h2{font-size:clamp(18px,1.65vw,23px);line-height:1.15}
+#cutLab :is(small,label,p,#ceStatus){color:var(--muted);font-size:13px}
+#cutLab :is(button,input,select){min-height:44px;font-size:14px;margin:0;border-radius:12px;padding:9px 13px}
+#cutLab button:hover{border-color:var(--aqua)}
+#cutLab button:disabled{opacity:.45;cursor:default}
+#cutLab input:not([type=range]),#cutLab select{background:#070d15;border:1px solid #344151;color:white}
+#cutLab input[type=range]{accent-color:var(--aqua);padding:0;display:block;width:100%;cursor:ew-resize}
+.ceTop,.ceHead,.ceRow,#ceForm,#ceTrim,.cePair{display:flex;align-items:center;gap:9px}
+.ceRow{flex-wrap:wrap}
+.ceTop{justify-content:space-between;margin-bottom:18px}
+.ceTag{color:var(--aqua);font:700 10px var(--display);letter-spacing:.21em}
+.ceGrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(318px,1fr);grid-template-areas:'screen brief' 'track tools';gap:13px}
+#cutLab :is(.ceLead,.ceTrack,.ceStage,#ceInspector,details){border:1px solid var(--edge);background:#0d131e;border-radius:20px;padding:18px}
+#cutLab .ceLead{grid-area:brief;background:radial-gradient(ellipse at 0 0,#10364188,transparent 58%),radial-gradient(ellipse at 105% 85%,#50133150,transparent 58%),#0d131e;display:flex;flex-direction:column;gap:12px;justify-content:center}
+.ceHead .gFace{width:70px;height:70px}
+#cutLab #ceForm{border-radius:15px;padding:4px;background:#050a10;border:1px solid #476778}
+#cutLab #ceAsk{border:0;background:none;flex:1}
+#ceForm button{background:var(--aqua);color:#00121e;width:44px;font-size:22px}
+#cutLab .ceSuggest{gap:5px}
+#cutLab .ceSuggest button{font-size:12px;border-radius:32px;padding:6px 11px}
+#cutLab .ceSuggest button:last-child{color:var(--aqua)}
+#cutLab #ceAnswer{color:#dbebf9;line-height:1.5}
+.ceTools>*{flex:1 1 125px}
+#cutLab .ceStage{grid-area:screen;display:flex;flex-direction:column;padding:7px;overflow:hidden}
+#ceView{position:relative;flex:1;background:radial-gradient(ellipse at 48% 38%,#10364577,transparent 56%),repeating-linear-gradient(135deg,#0e192333 0 1px,transparent 1px 11px),#04070e;border-radius:15px;min-height:285px;display:grid;place-items:center}
+#ceScreen{position:absolute;inset:0;margin:auto;max-width:100%;max-height:100%;aspect-ratio:16/9;overflow:hidden;background:black}
+#ceScreen.portrait{aspect-ratio:9/16;height:100%;width:auto}
+#cutLab #ceFilm{width:100%;height:100%;max-height:none;object-fit:contain;margin:0;border-radius:0}
+#cutLab .portrait #ceFilm{object-fit:cover}
+#ceEmpty{padding:22px;text-align:center;color:#adbfce}
+#ceSub{position:absolute;bottom:10%;left:50%;transform:translateX(-50%);padding:3px 8px;width:max-content;max-width:94%;text-align:center;background:#03060ebb;color:white;border-radius:5px;font:700 clamp(14px,1.5vw,24px) var(--display)}
+#ceSub:empty,#cutLab [hidden]{display:none!important}
+#cutLab .ceBar{padding:8px 6px 1px;justify-content:space-between;font:13px monospace;color:#cce3ef}
+#cutLab #cePlay{color:var(--aqua)}
+#cutLab .ceTrack{grid-area:track;align-self:start;background:linear-gradient(130deg,#101e2b,#0c1019)}
+.ceTrack .ceRow button{margin-left:auto}
+#ceRail{display:flex;gap:4px;overflow:auto;padding:3px}
+#cutLab #ceRail button{background:repeating-linear-gradient(117deg,#18657833 0 2px,transparent 2px 9px),linear-gradient(140deg,#17434c,#122532);text-align:left;padding:12px;min-height:84px;min-width:104px}
+#cutLab #ceRail button:nth-child(even){background:linear-gradient(130deg,#622748,#26182f)}
+#cutLab #ceRail button[aria-pressed=true]{box-shadow:inset 0 0 0 2px #85f8ff}
+#ceRail b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#cutLab #ceRail small{color:white}
+#ceInspector{grid-area:tools;display:grid;gap:10px}
+#ceInspector b{margin-right:auto}
+#ceTrim{align-items:end}
+#cutLab .cePair label,#ceTrim label,#ceFeedback{flex:1}
+#cutLab label{display:grid;gap:4px}
+#cutLab details{margin:12px 0}
+#cutLab summary{cursor:pointer;font-weight:700;font-size:17px}
+#ceBadge{float:right;color:var(--aqua)}
+#cutLab details p{margin:12px 0}
+#cutLab details[open] summary{margin-bottom:12px}
+@media(max-width:1140px){.ceGrid{grid-template-columns:minmax(0,1.1fr) minmax(282px,1fr)}#cutLab :is(.ceLead,.ceTrack,#ceInspector){padding:13px}}
+@media(max-width:990px){.ceGrid{grid-template-columns:100%;grid-template-areas:'brief' 'screen' 'track' 'tools';gap:9px}
+#cutLab .ceLead{gap:8px}#cutLab .ceHead .gFace{width:54px;height:54px}#cutLab #ceView{min-height:0;aspect-ratio:16/9;width:100%}#ceView:has(.portrait){aspect-ratio:4/3!important}
+#cutLab :is(input,select){font-size:16px}#cutLab .ceSuggest{flex-wrap:nowrap;overflow:auto}#cutLab .ceSuggest button{flex:none}
+#cutLab .ceTop{margin-bottom:12px}#cutLab button{padding:8px 10px}#cutLab .ceBar{font-size:12px;padding-inline:0}
+#cutLab #ceRail button{min-height:64px}
+#cutLab .ceTag{font-size:9px;letter-spacing:.1em}}
+@media(max-width:385px){#cutLab .ceTop{flex-wrap:wrap}#cutLab .ceTop .ceRow{flex:1;justify-content:end;gap:4px}#cutLab :is(button,.ceBar){font-size:12px}#cutLab .ceBar{gap:3px}#cutLab #ceTime{font-size:10px}#cutLab .ceTag{display:none}#cutLab h1{font-size:25px}#cutLab .ceHead h2{font-size:17px}#cutLab .ceTools>*{flex-basis:100px}}
+#cutLab #ceFormat{flex:1.5 1 165px}
+#cutLab .ceTools button{flex:1 0 105px}
+#cutLab .ceSuggest{flex-wrap:wrap}
+#cutLab .ceSuggest button{font-size:12px;padding-inline:8px}
+#cutLab .ceBar #ceTime{font-variant-numeric:tabular-nums}
+#cutLab .ceBar button{font-family:var(--display);font-weight:600}
+@media(max-width:385px){#cutLab .ceTools>*{flex-basis:100%!important}}
+@media(max-width:990px){#cutLab .ceSuggest button{padding-inline:7px}#cutLab #ceFormat{font-size:16px}}
+@media(prefers-reduced-motion:no-preference){html:not(.calmStudio) .ceHead .gFace{animation:mascotLook 5s steps(23) infinite alternate}}
+</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -628,7 +703,7 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices" aria-label="All studio tools"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav" aria-label="Studio navigation"></nav><div class="asidebottom">CREATOR STUDIO<br>Alpha • browser preview<br>Local storage only</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Public preview · Local only</span><button aria-label="Ask GIX" class="helpButton" onclick="gFull()"><span class="gFace" aria-hidden="true"></span>Ask GIX</button></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
 <script>
 'use strict';
-const pages=['Overview','Live Studio','AI Editor','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
+const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
 let page='Overview',source=null,sourceUrl='',toastTimer;const app=document.getElementById('app');const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){toast('Storage unavailable; changes only last this session.')}}function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)}
@@ -681,7 +756,7 @@ function wave(){
 }
 function overview(){
  const s=state.sessions.at(-1)
- const tools=[[1,'Live Studio','Event alerts, TTS, scenes & goals · simulator'],[2,'AI Editor','Manual clips & overlap checks'],[4,'Stream Coach','Compare manual reports'],[7,'Creator AI','Preferences & rule-based suggestions'],[3,'Design Studio','Screen templates & SVG export'],[5,'Growth planner',state.tasks.filter(t=>!t.done).length+' open tasks'],[6,'Business','Income, expenses & CSV']]
+ const tools=[[1,'Live Studio','Event alerts, TTS, scenes & goals · simulator'],[2,'GIX Edit','Manual clips & overlap checks'],[4,'Stream Coach','Compare manual reports'],[7,'Creator AI','Preferences & rule-based suggestions'],[3,'Design Studio','Screen templates & SVG export'],[5,'Growth planner',state.tasks.filter(t=>!t.done).length+' open tasks'],[6,'Business','Income, expenses & CSV']]
  return `<section class="console">
  <div class="sky">${wave()}<div class="copy"><div class="eyebrow">STREAM WORKSPACE</div>
  <h1>${esc(state.name)} studio<span>.</span></h1>
@@ -697,7 +772,7 @@ function overview(){
  <p><b>Live tools</b> · Authorised TikTok LIVE events, OBS control, moderation and interactive overlays need connection testing.</p>
  <p><b>Editing &amp; design</b> · Automatic highlights, captions, reframing and original graphics are planned.</p>
  <p><b>Coaching &amp; assistant</b> · AI review, approved memory and publishing workflows are planned. Current reports use manual entries.</p></details></div></section></div>
- <section class="recent"><div class="spread"><h2>Saved clips · ${state.clips.length}</h2><button onclick="go('AI Editor')">Open editor ↗︎</button></div>${list(state.clips.slice(-4).reverse(),c=>row('<b>'+esc(c.title)+'</b><br><small>'+esc(c.status)+'</small>','<small>'+esc(c.start)+'–'+esc(c.end)+'s</small>'))}</section>`
+ <section class="recent"><div class="spread"><h2>Saved clips · ${state.clips.length}</h2><button onclick="go('GIX Edit')">Open editor ↗︎</button></div>${list(state.clips.slice(-4).reverse(),c=>row('<b>'+esc(c.title)+'</b><br><small>'+esc(c.status)+'</small>','<small>'+esc(c.start)+'–'+esc(c.end)+'s</small>'))}</section>`
 }
 function menu(){
  $('sheet').showModal()
@@ -3501,7 +3576,7 @@ function testVoiceLine(){
 }
 const destinations=[
  [1,'Live Studio','Actions & Events, TTS, overlays and alerts','Simulator'],
- [2,'AI Editing','Mark highlights and review your clips.','Manual editor'],
+ [2,'GIX Edit','Brief GIX, trim clips and review a cut.','Local projects'],
  [4,'Stream Coach','Compare streams and plan a test.','Manual reports'],
  [7,'GIX · Creator AI','Save preferences and explore content ideas.','Rule-based'],
  [3,'AI Design','Style and export stream screens.','SVG templates'],
@@ -3533,7 +3608,201 @@ function makePoll(){
 }
 
 function legacyControls(){return btn('View imported drafts',"go('Migration Centre')")+'<div class="note">Simulation only: OBS and TikTok LIVE are not connected. These controls do not affect an actual stream.</div><div id="cueHost">'+cuePanel()+'</div><div class="grid">'+card('Scene preview','<div class="stage"><div>'+esc(state.scene.toUpperCase())+'<br><small>GOATIX</small></div></div><div class="actions" style="margin-top:12px">'+['Starting soon','Gameplay','Just chatting','BRB','Ending','Camera only'].map(s=>btn(s,"scene('"+s+"')")).join('')+'</div>')+card('Live tools','<div class="actions">'+btn('Test alert',"eventTest('Alert test')",true)+btn('Simulate follow',"eventTest('Follow received')")+btn('Simulate gift',"eventTest('Gift received')")+btn('Play sound',"tone()")+btn('TTS: '+(state.tts?'ON':'OFF'),'toggleTTS()')+btn('Mute speech',"if(window.speechSynthesis)speechSynthesis.cancel();toast('Speech stopped')")+'</div>'+field('speech','Custom TTS message')+btn('Speak',"speak(v('speech'))"))+card('Follower goal','<div id="goalStat" class="metric">'+state.count+' / '+state.goal+'</div><div class="bar"><i id="goalBar" style="width:'+Math.min(100,state.count/state.goal*100)+'%"></i></div>'+field('goal','Simulated goal target','number',state.goal)+btn('Save goal',"state.goal=Math.max(1,Number(v('goal'))||25);save();render()"))+card('Event feed (simulated)','<div id="simFeed" class="log">'+list(state.events,e=>row(esc(e.t),'<small>'+esc(e.time)+'</small>'))+'</div>')+'</div>'}
-function editor(){return hero('MANUAL EDITOR','Make more from every stream','Import a local video, preview it and mark highlight ranges.')+'<div class="grid">'+card('Footage preview','<label>Choose a video file (not uploaded)</label><input type="file" accept="video/*" onchange="pickVideo(this.files[0])"><video id="video" controls playsinline '+(sourceUrl?'src="'+esc(sourceUrl)+'"':'')+'></video>'+field('cliptitle','Clip title','text','Highlight')+field('start','Start (seconds)','number','0')+field('end','End (seconds)','number','30')+'<div class="row" style="margin-top:10px">'+btn('Preview range','previewRange()')+btn('Save highlight','addClip()',true)+'</div><div class="note">Local clip metadata only. Automatic AI detection, captions, rendering and MP4 exports require the later backend. Re-select the video after reloading.</div>')+card('Clip review',list(state.clips.slice().reverse(),c=>row('<b>'+esc(c.title)+'</b><br><small>'+esc(c.file)+' • '+c.start+'–'+c.end+'s • '+esc(c.status)+'</small>','<div class="row">'+btn('Approve',"review('"+c.id+"','Approved')")+btn('Reject',"review('"+c.id+"','Rejected')")+'</div>'))+field('editfeedback','Editing feedback')+btn('Save feedback',"if(v('editfeedback')){state.feedback.push(v('editfeedback'));save();toast('Feedback saved');render()}"))+'</div>'}
+const cutLab=(()=>{
+ const formats=['Short · 9:16','Reel · 16:9','Episode · 16:9'],media=new Map(),historyStack=[]
+ const fresh=()=>({format:1,brief:'',cuts:[],approved:false})
+ const safe=p=>p&&Number.isInteger(p.format)&&!!formats[p.format]&&typeof p.brief==='string'&&typeof p.approved==='boolean'&&Array.isArray(p.cuts)&&p.cuts.length<=100&&p.cuts.every(c=>[c.title,c.file,c.caption,c.cue,c.status].every(x=>typeof x==='string')&&[c.bytes,c.duration,c.start,c.end,c.zoom].every(Number.isFinite)&&c.bytes>0&&c.end<=c.duration&&c.start>=0&&c.end>c.start&&c.zoom>=1&&c.zoom<=2)
+ let project=safe(state.cutProject)?state.cutProject:fresh(),index=0,offset=0,run='',raf=0,busy=false,last=''
+ const cuts=()=>project.cuts,cur=()=>cuts()[index],length=c=>c.end-c.start,keyFor=c=>JSON.stringify([c.file,c.bytes]),linked=c=>media.get(keyFor(c)),missing=()=>cuts().filter(c=>!linked(c)).length
+ const at=i=>cuts().slice(0,i).reduce((a,c)=>a+length(c),0),total=()=>at(cuts().length),num=n=>+n.toFixed(3),time=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+(n%60).toFixed(1).padStart(4,'0')
+ function tell(t){last=t;if($('ceStatus'))$('ceStatus').textContent=t}
+ function persist(){state.cutProject=project;try{localStorage.setItem(key,JSON.stringify(state));return true}catch{tell('Storage full. Export a copy before leaving.');toast('Could not save project locally.');return false}}
+ function stop(){run='';cancelAnimationFrame(raf);$('ceFilm')?.pause();if($('cePlay'))$('cePlay').textContent='▶ Play cut'}
+ function change(fn,redraw=true){
+  stop();historyStack.push({p:structuredClone(project),index,offset});if(historyStack.length>30)historyStack.shift()
+  project.approved=false;fn();persist()
+  if(redraw)paint();else update()
+ }
+ function undo(){const x=historyStack.pop();if(!x)return;stop();project=x.p;index=x.index;offset=x.offset;persist();paint();tell('Last change undone.')}
+ function editor(){
+  return `<section id="cutLab">
+  <div class="ceTop"><div><div class="ceTag">LOCAL WORKSPACE</div><h1>GIX <em>Edit</em></h1></div><div class="ceRow"><button id="ceUndo" onclick="cutLab.undo()">Undo</button><button class="primary" onclick="cutLab.review()">Review cut</button></div></div>
+  <div class="ceGrid">
+   <div class="ceLead"><div class="ceHead"><span class="gFace" aria-hidden="true"></span><div><h2>What are we editing today?</h2><small>GIX demo · AI model not connected</small></div></div>
+    <form id="ceForm"><input aria-label="Brief or edit command" id="ceAsk" maxlength="240" placeholder="Make a funny highlights reel…"><button aria-label="Send to GIX" type="submit">↑</button></form>
+    <div class="ceRow ceSuggest"><button onclick="cutLab.ask('Make a funny short')">Funny short</button><button onclick="cutLab.ask('Make a highlight reel')">Highlights</button><button onclick="cutLab.ask('Make a YouTube episode')">Episode</button><button onclick="gFull()">Chat ↗</button></div>
+    <p id="ceAnswer"></p>
+    <div class="ceRow ceTools"><select id="ceFormat" aria-label="Project format" onchange="cutLab.format(this.selectedIndex)">${formats.map(f=>'<option>'+f+'</option>').join('')}</select>
+    <button class="primary" onclick="$('ceFiles').click()">＋ Add clips</button></div>
+    <input type="file" multiple accept="video/*" id="ceFiles" hidden onchange="cutLab.add([...this.files]);this.value=''">
+    <div id="ceStatus" role="status"></div></div>
+   <div class="ceStage">
+    <div id="ceView"><div id="ceScreen"><video id="ceFilm" playsinline preload="auto"></video><strong id="ceSub"></strong></div><div id="ceEmpty"></div></div>
+    <div class="ceRow ceBar"><button id="cePlay" onclick="cutLab.play()">▶ Play cut</button><output id="ceTime"></output><button id="ceOne" onclick="cutLab.play(true)">Solo</button></div>
+   </div>
+   <div class="ceTrack"><div class="ceRow"><b>Timeline</b><small id="ceCount"></small><button onclick="cutLab.split()">Split here</button></div><input id="ceSeek" aria-label="Scrub timeline in seconds" type="range" min="0" step=".01" oninput="cutLab.seek(+this.value)"><div id="ceRail"></div></div>
+   <div id="ceInspector"></div>
+  </div>
+  <details id="ceReview"><summary>Review & export <span id="ceBadge"></span></summary><div id="cePlan"></div></details>
+  <details><summary>Editing feedback & approved preferences</summary><p>Feedback stays local. Choose Review for memory to approve a preference in GIX.</p><div class="ceRow"><input maxlength="160" aria-label="Feedback" id="ceFeedback" placeholder="Keep captions short"><button onclick="cutLab.feedback()">Save feedback</button></div><div id="ceNotes"></div></details>
+  <details><summary>Previous highlights & single-video tools</summary>${previousEditor()}</details>
+  <small>Browser only · Project data saves locally. Re-select footage after reload. Automatic highlights, transcription and video rendering are unavailable.</small></section>`
+ }
+ function init(){
+  const el=$('cutLab');if(!el)return
+  el.ondragover=e=>e.preventDefault();el.ondrop=e=>{e.preventDefault();add([...e.dataTransfer.files])}
+  $('ceForm').onsubmit=e=>{e.preventDefault();ask(v('ceAsk'))}
+  $('ceFilm').onended=()=>{if(run)advance()}
+  $('ceFilm').onerror=()=>{if($('ceFilm')?.hasAttribute('src')){stop();tell('Video could not play. Re-select a supported original.')}} 
+  paint()
+ }
+ function notes(){
+  $('ceNotes').innerHTML=state.feedback.map((t,i)=>'<p>'+esc(t)+' <button onclick="approveFeedback('+i+')">Review for memory</button></p>').join('')+'<small>Approved in GIX · '+esc(creator.prefs.join(' • ')||'None yet')+'</small>'
+ }
+ function feedback(){let f=v('ceFeedback');if(!f||privateText(f))return toast('Enter a short note without private details.');state.feedback.push(f);save();$('ceFeedback').value='';notes()}
+ function update(){
+  if(!$('cutLab'))return
+  $('ceUndo').disabled=!historyStack.length
+  $('ceBadge').textContent=project.approved?'Approved':'Draft'
+  $('ceSub').textContent=cur()?.caption||''
+  $('ceFilm').style.transform='scale('+(cur()?.zoom||1)+')'
+  const railScroll=$('ceRail').scrollLeft; $('ceRail').innerHTML=cuts().map((c,i)=>`<button aria-pressed="${index===i}" onclick="cutLab.select(${i})" style="flex:${length(c)} 0 100px"><small>${String(i+1).padStart(2,'0')} · ${linked(c)?num(length(c))+'s':'Relink'}</small><b>${esc(c.title)}</b></button>`).join('')||'<small>Add footage to start the timeline.</small>'
+  $('ceRail').scrollLeft=railScroll; $('cePlan').innerHTML='<p>'+esc(project.brief||formats[project.format])+'</p>'+cuts().map((c,i)=>`<p><b>${i+1} · ${esc(c.title)}</b> · ${esc(c.file)} · ${c.start}–${c.end}s · ${c.zoom}× · ${esc(c.status)}<br>${esc(c.caption)} ${c.cue?' / SFX note · '+esc(c.cue):''}</p>`).join('')+`<div class="ceRow"><button onclick="cutLab.approve()" ${!cur()||missing()||project.approved?'disabled':''}>Approve cut</button><button class="primary" onclick="cutLab.exportPlan()" ${!cur()?'disabled':''}>Export project JSON</button><button onclick="cutLab.clear()">New project</button></div><p>Edit decisions in seconds, including captions, zoom and sound notes. No footage or rendered MP4.</p>`
+ }
+ function paint(){
+  if(!$('cutLab'))return
+  let c=cur()
+  $('ceFormat').selectedIndex=project.format
+  $('ceCount').textContent=cuts().length+' clips'
+  $('ceAnswer').textContent=gItems().filter(x=>x.place==='GIX Edit'||x.place==='AI Editor').at(-1)?.a||project.brief||'Choose a brief or ask for “Trim 1 to 5”, “Caption Final round” or “Zoom 1.2”.'
+  $('ceStatus').textContent=missing()?'Re-select '+missing()+' missing clip(s) via Add clips. Match original names and sizes.':last||'Drag video here or add clips. Files stay on this device.'
+  $('ceInspector').innerHTML=c?`<div class="ceRow"><b>Clip ${index+1}</b><button aria-label="Move earlier" onclick="cutLab.move(-1)" ${!index?'disabled':''}>←</button><button aria-label="Move later" onclick="cutLab.move(1)" ${index===cuts().length-1?'disabled':''}>→</button><button onclick="cutLab.remove()">Remove</button></div>
+   <p>${esc(c.file)} · ${num(c.duration)}s</p>
+   <div class="cePair"><label>Title<input maxlength="60" id="ceTitle" value="${esc(c.title)}" onchange="cutLab.field('title',this.value)"></label><label>Decision<select onchange="cutLab.field('status',this.value)">${['Review','Approved','Rejected'].map(t=>'<option '+(c.status===t?'selected':'')+'>'+t+'</option>').join('')}</select></label></div>
+   <form id="ceTrim"><label>In · sec<input id="ceIn" required type="number" min="0" step="any" value="${c.start}"></label><label>Out · sec<input id="ceOut" required type="number" min="0" step="any" value="${c.end}"></label><button>Trim</button></form>
+   <label>Caption · entire clip<input id="ceCaption" maxlength="100" value="${esc(c.caption)}" placeholder="Type a caption…" oninput="$('ceSub').textContent=this.value" onchange="cutLab.field('caption',this.value)"></label>
+   <div class="cePair"><label>Zoom <output id="ceScale">${c.zoom}×</output><input type="range" aria-label="Zoom" min="1" max="2" step=".05" value="${c.zoom}" oninput="$('ceFilm').style.transform='scale('+this.value+')';$('ceScale').textContent=this.value+'×'" onchange="cutLab.field('zoom',+this.value)"></label>
+   <label>Sound note only<input id="ceCue" maxlength="80" value="${esc(c.cue)}" placeholder="Impact at start" onchange="cutLab.field('cue',this.value)"></label></div>`:'<b>Clip controls</b><p>Select footage to trim, caption, zoom or change the order.</p>'
+  if(c)$('ceTrim').onsubmit=e=>{e.preventDefault();tell(trim(+v('ceIn'),+v('ceOut')))}
+  update();notes();loadFilm()
+ }
+ function clock(){
+  const n=at(index)+offset
+  $('ceSeek').max=total()||1;$('ceSeek').value=n
+  $('ceTime').textContent=time(n)+' / '+time(total())
+ }
+ function loadFilm(){
+  const c=cur(),m=c&&linked(c),el=$('ceFilm')
+  $('ceScreen').hidden=!m;$('ceEmpty').hidden=!!m;$('cePlay').disabled=$('ceOne').disabled=!m
+  $('ceEmpty').innerHTML=c?'Re-select '+esc(c.file)+' to preview':'<button onclick="$(\'ceFiles\').click()">＋ Choose local videos</button>'
+  $('ceScreen').className=project.format===0?'portrait':''
+  if(!m){el.removeAttribute('src');clock();return}
+  if(el.src!==m.url)el.src=m.url
+  const pos=c.start+offset
+  el.onloadedmetadata=()=>{el.currentTime=pos}
+  if(el.readyState>=1)el.currentTime=pos
+  clock()
+ }
+ function select(i,n=0){stop();index=i;offset=n;paint();$('ceRail').children[i]?.scrollIntoView({block:'nearest',inline:'nearest'})}
+ function seek(t){if(!cur())return;stop();const i=cuts().findIndex((c,i)=>t<at(i+1)),k=i<0?cuts().length-1:i;offset=Math.max(0,t-at(k));if(k!==index){index=k;paint()}else loadFilm()}
+ function tick(){
+  if(!run||!$('ceFilm'))return
+  const c=cur(),el=$('ceFilm')
+  offset=Math.max(0,Math.min(length(c),el.currentTime-c.start));clock()
+  if(el.currentTime>=c.end)return advance()
+  raf=requestAnimationFrame(tick)
+ }
+ function advance(){
+  let next=run==='all'&&index+1<cuts().length
+  stop()
+  if(next){index++;offset=0;paint();play()}else{offset=length(cur());clock()}
+ }
+ function play(one=false){
+  if(run)return stop()
+  if(!cur()||!linked(cur()))return tell('Re-select the original clip.')
+  if(one||offset>=length(cur())-.02){if(!one&&index===cuts().length-1)index=0;offset=0;paint()}
+  if(!linked(cur()))return tell('Re-select the missing source.');run=one?'one':'all';$('cePlay').textContent='Ⅱ Pause'
+  $('ceFilm').play().then(()=>{cancelAnimationFrame(raf);tick()}).catch(e=>{if(e.name!=='AbortError'){stop();tell('Press play again or try a different video format.')}})
+ }
+ async function add(files){
+  if(busy)return tell('Waiting for the previous import.')
+  busy=true;let reports=[]
+  try{for(const f of files.slice(0,100)){
+   const id=keyFor({file:f.name,bytes:f.size})
+   if(media.has(id)&&cuts().some(c=>keyFor(c)===id)){reports.push('Already on timeline — split to reuse separate ranges.');continue}
+   if(!f.size||!/^video\/(mp4|webm|quicktime|ogg|x-m4v)$/i.test(f.type)){reports.push('Unsupported video type.');continue}
+   const url=URL.createObjectURL(f),el=document.createElement('video')
+   tell('Checking '+f.name+'…')
+   const duration=await new Promise(resolve=>{
+    const done=n=>{clearTimeout(timer);el.onloadedmetadata=el.onerror=null;resolve(n)}
+    const timer=setTimeout(()=>done(0),12000)
+    el.preload='metadata';el.onloadedmetadata=()=>done(el.videoWidth?el.duration:0);el.onerror=()=>done(0);el.src=url
+   })
+   el.removeAttribute('src');el.load()
+   const found=cuts().find(c=>keyFor(c)===id)
+   if(!Number.isFinite(duration)||duration<.05||found&&Math.abs(found.duration-duration)>.04||!found&&cuts().length>=100){URL.revokeObjectURL(url);reports.push('Check the original file, codec or 100-clip limit.');continue}
+   if(!found&&state.clips.some(c=>c.file===f.name)&&!confirm('A saved highlight uses this filename. Add the full source to this project?')){URL.revokeObjectURL(url);continue}
+   if(media.has(id))URL.revokeObjectURL(media.get(id).url)
+   media.set(id,{url})
+   if(found){reports.push('Relinked '+f.name);continue}
+   change(()=>{cuts().push({file:f.name,bytes:f.size,duration,start:0,end:Math.floor(duration*1000)/1000,title:f.name.replace(/\.[^.]+$/,'').slice(0,60),caption:'',cue:'',zoom:1,status:'Review'});index=cuts().length-1;offset=0})
+   reports.push('Added '+f.name)
+  }}finally{busy=false;stop();paint();tell(reports.join(' · ')+(missing()?' · '+missing()+' missing.':'')+(files.length>100?' Limit 100 files per batch.':''))}
+ }
+ function field(k,val){if(cur())change(()=>{cur()[k]=val;if(k!=='status')cur().status='Review'},false)}
+ function trim(a,b){
+  const c=cur()
+  if(!c||!Number.isFinite(a+b)||a<0||b-a<.04||b>c.duration)return 'Choose a valid range inside the source.'
+  if(cuts().some(x=>x!==c&&keyFor(x)===keyFor(c)&&a<x.end&&b>x.start))return 'Overlap blocked. This footage is already in the cut.'
+  change(()=>{Object.assign(c,{start:a,end:b,status:'Review'});offset=0})
+  return 'Trimmed to '+a+'–'+b+' seconds.'
+ }
+ function split(){
+  const c=cur();if(!c||offset<.05||offset>length(c)-.05||cuts().length>=100)return tell('Scrub inside a clip first. Limit 100 clips.')
+  change(()=>{const t=num(c.start+offset);c.status='Review';cuts().splice(++index,0,{...c,start:t,title:c.title.slice(0,55)+' · B',cue:''});c.end=t;offset=0})
+  tell('Split at the playhead. Both parts use separate ranges.')
+ }
+ function move(by){if(!cur()||!cuts()[index+by])return;change(()=>{let c=cuts().splice(index,1)[0];index+=by;cuts().splice(index,0,c);offset=0})}
+ function remove(){if(cur())change(()=>{cuts().splice(index,1);index=Math.max(0,index-1);offset=0})}
+ function format(n){change(()=>project.format=n)}
+ function approve(){
+  if(!cur()||missing())return
+  if(cuts().some(c=>c.status==='Rejected'))return toast('Remove or revise rejected clips first.')
+  project.approved=true;cuts().forEach(c=>c.status='Approved');persist();paint();toast('Edit plan approved')
+ }
+ function exportPlan(){
+  if(!cur())return
+  const plan={version:1,format:formats[project.format],brief:project.brief,approved:project.approved,seconds:num(total()),cuts:cuts().map((c,i)=>({...c,timelineStart:num(at(i)),timelineEnd:num(at(i+1))}))}
+  download('GIX-Edit.json',JSON.stringify(plan,null,2),'application/json')
+ }
+ function reset(){stop();for(const m of media.values())URL.revokeObjectURL(m.url);media.clear();historyStack.length=0;index=offset=0;last='';project=safe(state.cutProject)?state.cutProject:fresh()}
+ function clear(){if(busy||!confirm('Clear this project and undo history? Export first to keep a copy. Original videos and previous highlights stay untouched.'))return;delete state.cutProject;reset();persist();paint()}
+ function answer(q){
+  const c=cur(),m=q.match(/^trim\s+([0-9.]+)\s*(?:to|[-–])\s*([0-9.]+)\s*s?$/i),zoom=q.match(/^zoom\s+([0-9.]+)x?$/i)
+  if(/^(trim|caption |zoom |move first|cut that bit out|remove clip)/i.test(q)&&!c)return 'Add footage first, then select a clip.'
+  if(m)return trim(+m[1],+m[2])
+  if(zoom&&+zoom[1]>=1&&+zoom[1]<=2){field('zoom',+zoom[1]);return 'Set the selected clip to '+zoom[1]+'×.'}
+  if(/^caption\s+./i.test(q)){field('caption',q.slice(8).trim().slice(0,100));return 'Caption applied to the selected clip.'}
+  if(/^move first$/i.test(q)){move(-index);return 'Selected clip is first.'}
+  if(/^cut that bit out|^remove clip/i.test(q))return 'Split at both edges of the section, then select it and choose Remove. Undo restores it.'
+  if(/^(make|create|turn|build|brief|i want|please|give me|can you make)\b/i.test(q)){
+   const n=/short|reel for tiktok|vertical/i.test(q)?0:/episode|youtube|long.?form/i.test(q)?2:/highlight|reel/i.test(q)?1:project.format
+   change(()=>{project.brief=(project.brief&&/opening|funnier|ending|shorter|longer/i.test(q)?project.brief+" / "+q:q).slice(-650);project.format=n})
+   return 'Brief saved · '+formats[n]+'. '+(/funny|funnier/i.test(q)?'Put the reaction first, then cut back to the setup.':n===2?'Order the setup, challenge and payoff.':'Lead with the strongest moment, then show the build-up.')+' I can’t analyse footage. '+(c?'Try “Move first” or “Trim 1 to 4”.':'Add clips to start.')
+  }
+  if(/preference|memory|remember|my style/i.test(q))return replyTo(q,'editing')
+  return 'Select a clip and try “Trim 1 to 4”, “Caption Final round”, “Move first” or “Zoom 1.2”. Start a brief with “Make”. I can save a plan and apply these local commands. Automatic editing is offline.'
+ }
+ function ask(q){
+  if(!q||gBusy||privateText(q))return tell('Enter a short brief without links or private details.')
+  stop();askHelper(q);$('ceAsk').value='';$('ceAsk').blur();paint()
+ }
+ function review(){$('ceReview').open=true;$('ceReview').scrollIntoView({block:'center'})}
+ return {safe,editor,init,reset,stop,ask,answer,select,seek,play,add,split,move,remove,field,format,undo,approve,exportPlan,clear,feedback,review,notes}
+})()
+function editor(){return cutLab.editor()}
+
+function previousEditor(){return hero('MANUAL EDITOR','Make more from every stream','Import a local video, preview it and mark highlight ranges.')+'<div class="grid">'+card('Footage preview','<label>Choose a video file (not uploaded)</label><input type="file" accept="video/*" onchange="pickVideo(this.files[0])"><video id="video" controls playsinline '+(sourceUrl?'src="'+esc(sourceUrl)+'"':'')+'></video>'+field('cliptitle','Clip title','text','Highlight')+field('start','Start (seconds)','number','0')+field('end','End (seconds)','number','30')+'<div class="row" style="margin-top:10px">'+btn('Preview range','previewRange()')+btn('Save highlight','addClip()',true)+'</div><div class="note">Local clip metadata only. Automatic AI detection, captions, rendering and MP4 exports require the later backend. Re-select the video after reloading.</div>')+card('Clip review',list(state.clips.slice().reverse(),c=>row('<b>'+esc(c.title)+'</b><br><small>'+esc(c.file)+' • '+c.start+'–'+c.end+'s • '+esc(c.status)+'</small>','<div class="row">'+btn('Approve',"review('"+c.id+"','Approved')")+btn('Reject',"review('"+c.id+"','Rejected')")+'</div>'))+field('editfeedback','Editing feedback')+btn('Save feedback',"if(v('editfeedback')){state.feedback.push(v('editfeedback'));save();toast('Feedback saved');render()}"))+'</div>'}
 function pickVideo(f){if(!f)return;if(sourceUrl)URL.revokeObjectURL(sourceUrl);source=f;sourceUrl=URL.createObjectURL(f);$('video').src=sourceUrl}function range(){const a=Number(v('start')),b=Number(v('end')),video=$('video');if(!source||!Number.isFinite(a)||!Number.isFinite(b)||a<0||b<=a||(Number.isFinite(video.duration)&&b>video.duration)){toast('Select a video and enter a valid range');return null}return [a,b]}function previewRange(){const r=range();if(!r)return;const video=$('video');video.currentTime=r[0];video.ontimeupdate=()=>{if(video.currentTime>=r[1]){video.pause();video.ontimeupdate=null}};video.play().catch(()=>toast('Press play to preview'))}function addClip(){const r=range();if(!r)return;const overlap=state.clips.filter(c=>c.file===source.name&&c.start<r[1]&&r[0]<c.end);if(overlap.some(c=>c.start===r[0]&&c.end===r[1]))return toast('That time range is already saved for this filename.');if(overlap.length&&!confirm('This range overlaps another clip with the same filename. Save it anyway?'))return;state.clips.push({id:uid(),title:v('cliptitle')||'Highlight',file:source.name,start:r[0],end:r[1],status:'Review'});save();render();toast('Highlight saved')}function review(id,status){const c=state.clips.find(x=>x.id===id);if(c)c.status=status;save();render()}
 const creator={
  key:'goatix-creator-v1',data:{identity:null,history:[],retain:false},
@@ -3562,9 +3831,9 @@ function showProblem(msg){
  else toast(msg)
 }
 const topics=[
- ['Which tool should I open?','Start with Live Studio for stream interactions. Choose AI Editing to mark footage or Performance Coach to compare manual reports.','How do I set up my brand?','Open Brand Identity, add your name, logo and colours, then save. In Design Studio choose Apply my identity.'],
+ ['Which tool should I open?','Start with Live Studio for stream interactions. Choose GIX Edit to mark footage or Performance Coach to compare manual reports.','How do I set up my brand?','Open Brand Identity, add your name, logo and colours, then save. In Design Studio choose Apply my identity.'],
  ['How do I test a gift?','Open Actions & Events and choose Thank a gifter. Check the sentence, save and press Test. The test bench lists each action.','Why was a rule skipped?','Check the queue for a cooldown or viewer mismatch. Try a custom event with a fresh ID and a matching viewer role.'],
- ['How do I mark a highlight?','Select local footage, set start and end in seconds and preview the range. Save a highlight for review.','What makes a good short?','Keep one setup, a surprising moment and a clear payoff. Check for repeated footage before approving. This editor saves ranges only.'],
+ ['Make a funny short','Open GIX Edit. Add videos, set In and Out in seconds and select Trim. Play the cut before review.','Make a highlight reel','Keep one setup, a surprising moment and a clear payoff. Check for repeated footage before approving. Export the project JSON to keep edits.'],
  ['How do I use my logo?','Save a PNG or JPEG in Brand Identity. Choose Apply my identity here, review the preview and export your SVG.','Can I change one overlay?','Edit colours or text after applying your identity. These edits affect this screen only. Reset restores the unbranded draft.'],
  ['What can I compare?','Compare average viewers, watch time and follows across two similar streams. A difference alone does not establish a cause.','Suggest an experiment','Try a short opening question for two comparable streams. Keep game and start time steady and compare watch time.'],
  ['What should I post?','Try a short clip that opens with the result. Add a task with a target date, then review the hook before publishing.','How do I plan a week?','Create three tasks for a teaser, one highlight and a community question. Dates are local reminders only.'],
@@ -3762,6 +4031,7 @@ function gLink(k){
 const gProvider={
  answer({question:q,context:k}){
  const p=gFAQ(k),result=(a,target=k)=>({a,target:gStudio.includes(target)?target:''})
+ if(k==='editing')return result(cutLab.answer(q))
  const speech=/\b(tts|voice|speech|text[ -]to[ -]speech|read aloud|speak)\b/i.test(q)
  const gift=/\bgifts?\b/i.test(q),issue=/test|rehears|fail|broke|trouble|didn|doesn|not work|won.t|simulate|isn.t|missing/i.test(q)
  if(/\bobs\b|browser[ -]source/i.test(q))return result('In Overlay Studio choose Export scene. In OBS add a Browser source, enable Local file and choose the exported HTML. Set 1080 × 1920 for portrait or 1920 × 1080 for landscape. This is a transparent snapshot with sample values. It receives no live events and GOATIX does not control OBS.','overlays')
@@ -3811,7 +4081,7 @@ function gResume(){
  gStop();gStop=()=>{}
  page=old.page;liveSection=old.section
  app.dataset.page=pages.indexOf(page)
- app.replaceChildren(...old.nodes)
+ app.replaceChildren(...old.nodes);if(page===pages[2])cutLab.init()
  if($('widgetCanvas')&&widgetData?.end)runWidgetClock(widgetData,widgetConfig)
  navigation()
  if($('lxRoot'))desk.resumeView()
@@ -3879,7 +4149,7 @@ function clearHistory(){
 }
 let prefIndex=-1
 function clearEdit(){prefIndex=-1;$('memoryValue').value='';$('approvalButton').textContent='Approve preference'}
-function paintMemory(){
+function paintMemory(){if($('ceNotes'))cutLab.notes();
  $('gReview').innerHTML='<b>Editing feedback</b>'+list(state.feedback,(f,i)=>row(esc(f),btn('Review for memory','approveFeedback('+i+')')))
 
  $('known').innerHTML=creator.prefs.map((p,i)=>`<div class="listitem"><span>${esc(p)}</span><div class="row"><button onclick="editMemory(${i})">Edit</button><button onclick="forgetOne(${i})">Delete</button></div></div>`).join('')||'<small>No preferences approved.</small>'
@@ -4058,7 +4328,7 @@ try{if(localStorage.getItem('gx-studio-still')==='1')document.documentElement.cl
 function settings(){return hero('WORKSPACE SETTINGS','Your preview workspace','Use a display name and manage local preview data. Export your creator profile separately in Ask GIX → Memory & privacy.')+'<div class="grid">'+card('Profile',field('name','Display name','text',state.name)+btn('Save profile',"state.name=v('name')||'Creator';save();render()",true))+`<section class="card"><h2>Studio motion</h2><label class="consent"><input type="checkbox" id="stillChrome" ${document.documentElement.classList.contains('calmStudio')?'checked':''} onchange="studioMotion(this.checked)">Pause the launcher and workspace animations</label><small>Reduced motion on your device takes priority. Overlay exports stay unchanged.</small></section>`+card('Data and connections',btn('Manage imported drafts separately',"go('Migration Centre')")+'<div class="note">This is a publicly accessible demonstration, not a private account. Data is stored only in this browser. No GitHub tokens, stream credentials or sensitive information should be entered.</div>'+btn('Export workspace data',"download('goatix-data.json',JSON.stringify(state,null,2),'application/json')")+ '<label>Restore GOATIX workspace JSON only · Use Migration Centre for other tools</label><input type="file" accept=".json" onchange="importData(this.files[0])">')+'</div>'}
 async function importData(file){if(!file)return;try{const d=JSON.parse(await file.text());if(!d||typeof d!=='object'||!Array.isArray(d.tasks)||!Array.isArray(d.sessions)||!Array.isArray(d.clips)||!Array.isArray(d.prefs)||!Array.isArray(d.money)||!Array.isArray(d.events)||!Array.isArray(d.feedback)||typeof d.design!=='object'||!/^#[0-9a-f]{6}$/i.test(d.design.colour))throw Error('Invalid');if(![...d.tasks,...d.clips].every(x=>typeof x.id==='string'&&/^[a-z0-9_-]+$/i.test(x.id))||!d.sessions.every(x=>[x.watch,x.follows,x.viewers].every(Number.isFinite)&&typeof x.date==='string')||!d.clips.every(x=>[x.start,x.end].every(Number.isFinite))||!d.money.every(x=>Number.isFinite(x.amount))||![d.goal,d.count].every(Number.isFinite)||typeof d.scene!=='string'||!d.events.every(x=>x&&typeof x==='object'))throw Error('Invalid')
  if(d.poll&&(!Array.isArray(d.poll.votes)||d.poll.votes.length!==2||!d.poll.votes.every(Number.isSafeInteger)))throw Error('Invalid poll');if(!confirm('Replace workspace data with this GOATIX backup? Imported drafts stay separate.'))return
- state={...state,alertRules:{},poll:null,...d};for(const url of cueFiles.values())URL.revokeObjectURL(url);cueFiles.clear();save();render();toast('Data imported')}catch(e){toast('Invalid GOATIX data file')}}
+ if(d.cutProject&&!cutLab.safe(d.cutProject))throw Error();state={...state,alertRules:{},poll:null,...d};cutLab.reset();for(const url of cueFiles.values())URL.revokeObjectURL(url);cueFiles.clear();save();render();toast('Data imported')}catch(e){toast('Invalid GOATIX data file')}}
 
 const categories=['overlay','alert','action','event','tts','soundboard','scene']
 const columns=['category','name','trigger','message','voice','volume','asset','action','x','y','width','height','cooldown']
@@ -4192,5 +4462,5 @@ function symbol(i){
  const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{render();enter()}
+function render(){cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if(page===pages[2])cutLab.init();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{render();enter()}
 </script></body></html>
