@@ -823,6 +823,11 @@ const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'
 .prizeStage.cutoutStage .prizeBox,.cutoutStage .prizeBox>*{background:transparent;border-radius:0;overflow:visible}
 .prizeStage.cutoutStage .prizeBox>span{display:none;border-radius:50%;background:radial-gradient(circle at 33% 16%,#324256,#0b0e19 68%);box-shadow:inset 0 0 0 2cqw currentColor}
 .gxPoster{display:none}
+.thumb:has(.gxThumb){container-type:size;display:flex;align-items:center;justify-content:center;width:100%}
+.thumb .gxThumb,.skinPicker .gxThumb{position:relative;display:block;aspect-ratio:var(--ratio);min-width:0;flex:none;width:min(100%,calc(98cqh * var(--ratio)))}
+.skinPicker .gxThumb{width:min(100%,calc(68px * var(--ratio)))}
+.gxThumb .prizeStage svg{display:block;width:100%!important;height:100%!important;max-height:none}
+.gxThumb .prizeStage{animation:none!important;pointer-events:none}
 .gxDrift,.gxTide{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
 [data-ms="Fast"]{--glide:3.9s}[data-ms="Slow"]{--glide:7.3s}
@@ -2140,7 +2145,7 @@ const giftIcons=(()=>{
  let sample=false,busy=false
  let demo=[]
  function choosePair(){
- const pick=ids=>ids.map(id=>refs.find(r=>r[0]===id&&cache.has(id))).find(Boolean)
+ const pick=ids=>ids.map(id=>refs.find(r=>r[0]===id&&giftLookup(id,r[1]))).find(Boolean)
  const top=pick(['6369','11046','9072','7168','5660','5487','5655'])
  const streak=pick(['7934','5655','5487'].filter(id=>id!==top?.[0]))
  if(!top||!streak)return false
@@ -2169,8 +2174,17 @@ const giftIcons=(()=>{
  return row&&cache.get(row[0])
  }
 let automatic=true,started=false,loading=false,failed=false
- try{automatic=localStorage.getItem(prizeKey)===null}catch{automatic=false}
- const fresh=()=>automatic&&JSON.stringify(rehearsal)===JSON.stringify([samplePrize(0)])&&!prizeFiles.has('101')&&!prizeFiles.has('Aurora')
+
+ // The early workshop wrote [] on Reset and saved the scripted rehearsal
+ // as ordinary records. Match only exact built-in samples, never user gifts.
+ const fresh=()=>automatic&&rehearsal.length<=prizeDemo.length&&rehearsal.every((e,i)=>{
+ const ref=samplePrize(i)
+ return e&&Object.keys(e).length===Object.keys(ref).length&&Object.keys(ref).every(k=>e[k]===ref[k])&&!prizeFiles.has(e.id)&&!prizeFiles.has(e.gift)
+ })
+ function medium(e){
+ const f=e&&giftLookup(e.id,e.gift)
+ return !f?'Placeholder':f.publicIcon?'Static TikTok icon':f.blob.type.startsWith('video/')?'Local video':f.still?'Local image · motion supported':'Local still'
+ }
  function syncIcons(){
  if($('mixArea'))mixer.refreshGifts()
  if($('widgetResults'))showMatches()
@@ -2181,6 +2195,7 @@ let automatic=true,started=false,loading=false,failed=false
  }
  for(const btn of document.querySelectorAll('[data-duo=book],[data-duo=rule]'))btn.parentElement.outerHTML=show(btn.dataset.duo)
  if($('qeSearch'))$('qeSearch').dispatchEvent(new Event('input'))
+ if($('pKey')&&!$('pKey').dataset.edited&&winner(widgetConfig))$('pKey').value=winner(widgetConfig).id
  for(const el of document.querySelectorAll('[data-duo=prize],[data-duo=scene]'))el.parentElement.outerHTML=show(el.dataset.duo,previewPack||house)
  }
  async function preload(retry=false){
@@ -2191,9 +2206,10 @@ let automatic=true,started=false,loading=false,failed=false
  const defaults=fresh(),rank=prizeRank(rehearsal)
  const ids=defaults?['6369','7934']:[rank.gift?.id,rank.streak?.id].filter(Boolean)
  const rows=refs.filter(([id,name])=>ids.includes(id)&&!prizeFiles.has(id)&&!prizeFiles.has(name))
+ if(defaults&&choosePair()){sample=true}
  await Promise.allSettled(rows.map(fetchOne))
- if(defaults&&fresh()&&automatic){
- if(!cache.has('6369')||!cache.has('7934'))await Promise.allSettled(refs.filter(([id])=>id==='11046'||id==='5655').map(fetchOne))
+ if(defaults&&fresh()){
+ if(!choosePair())await Promise.allSettled(refs.filter(([id])=>id==='11046'||id==='5655').map(fetchOne))
  if(fresh())sample=choosePair()
  }
  loading=false;failed=defaults?fresh()&&!sample:rows.some(([id])=>!cache.has(id))
@@ -2210,7 +2226,7 @@ let automatic=true,started=false,loading=false,failed=false
  return '<div><div style="position:relative;aspect-ratio:'+dims[1]+'/'+dims[2]+'">'+html+'</div><small>'+e.gift+' · '+(i?'ongoing':'final')+'</small></div>'
  }).join('')+'</div>'
  }
- const note=loading?'Loading demo icons from TikTok CDN…':failed?'Image unavailable · GOATIX placeholder. Retry or use local media.':enabled?'Demo · Static icons with GOATIX motion · '+cache.size+' of 8 icons loaded · Records unchanged.':cache.size?cache.size+' of 8 loaded · Local files take priority.':'8 sample icons · Loads from TikTok CDN on request.'
+ const note=loading?'Loading demo icons from TikTok CDN…':failed?'Image unavailable · GOATIX placeholder. Retry or use local media.':enabled?'Demo only · '+demo.map(e=>e.gift+' — '+medium(e)).join(' / ')+' · Records unchanged.':cache.size?cache.size+' of 8 loaded · Local files take priority.':'8 sample icons · Loads from TikTok CDN on request.'
  const strip=cache.size?'<div style="display:flex;gap:3px;justify-content:center">'+refs.filter(r=>cache.has(r[0])).map(([id,name])=>'<img style="width:10%;max-width:38px;object-fit:contain" alt="'+name+'" title="'+name+' #'+id+'" src="'+cache.get(id).url+'">').join('')+'</div>':''
  return '<div class="duoBlock"><button type="button" class="bookButton" data-duo="'+place+'" onclick="'+(failed&&place!=='book'&&place!=='rule'?'giftIcons.preload(true)':'giftIcons.toggle(this)')+'">'+(loading?'Loading…':failed&&place!=='book'&&place!=='rule'?'Retry gift images':enabled?'Return to rehearsal':place==='rule'||place==='book'?'Load 8 gift icons':'Show demo gifts')+'</button><small role="status">'+note+'</small>'+art+strip+'<details><summary>Icon sources</summary><small>Partial sample · Observed coins<br>'+refs.map(([id,name,,,,coins])=>name+' #'+id+' · '+coins.toLocaleString('en-US')).join('<br>')+'<br> Static TikTok images with GOATIX motion. The CDN sees your network address and site origin. Commercial rights unverified. <a href="https://overtok.live/tiktok-gifts/png" target="_blank" rel="noopener noreferrer">Overtok</a> · <a href="https://github.com/antiops/tiktok-trending-data/blob/main/live-gift-details.json" target="_blank" rel="noopener noreferrer">ID records</a></small></details></div>'
  }
@@ -2228,10 +2244,9 @@ let automatic=true,started=false,loading=false,failed=false
  }
  if(place==='book'){giftBook.find();btn.parentElement.outerHTML=show(place);return}
  if(place==='rule'){rx.preview();btn.parentElement.outerHTML=show(place);return}
- if($('mixArea'))mixer.redraw()
- if($('pInfo')){paintWidget();btn.parentElement.outerHTML=show('prize')}
+ syncIcons()
  }
- return {show,preload,toggle,get,records:()=>sample?demo:rehearsal,exit(){automatic=false;sample=false}}
+ return {show,preload,toggle,get,syncIcons,medium,records:()=>sample?demo:rehearsal,exit(){automatic=false;sample=false}}
 })()
 function winner(c){return prizeRank(giftIcons.records())[c.type==='topGift'?'gift':'streak']}
 function runPrize(action){
@@ -2261,15 +2276,15 @@ function runPrize(action){
 function prizeInfo(){
  if(!$('pInfo'))return
  const r=prizeRank(giftIcons.records()),lead=[...r.totals].sort((a,b)=>b[1]-a[1])[0],w=winner(widgetConfig)
- $('pInfo').textContent='Event '+r.last+' · Top gifter across completed combos: '+(lead?lead[0]+' · '+lead[1]+' coins':'—')+(w?' · '+w.gift+' #'+w.id+' ×'+w.count+' · '+(giftLookup(w.id,w.gift)?.publicIcon?'TikTok icon · Static':giftLookup(w.id,w.gift)?'Local media':'Missing media · GOATIX sample only'):'')
+ $('pInfo').textContent='Event '+r.last+' · Top gifter across completed combos: '+(lead?lead[0]+' · '+lead[1]+' coins':'—')+(w?' · '+w.gift+' #'+w.id+' ×'+w.count+' · '+(giftIcons.medium(w)):'')
 }
 function prizeControls(c){
  return `<div class="prizeTools">
  ${giftIcons.show('prize')}<button class="bookButton" onclick="giftBook.open('prize')">Choose test gift &amp; media</button><p id="pInfo"></p><small>${c.type==='topGift'?'Top Gift ranks one completed combo by coins per gift × final count. Singles count as one.':'Top Streak ranks the longest uninterrupted combo by one sender of one gift, including progress.'} First to tie keeps the lead. Both cards share this local simulation. Reset each stream.</small>
  <div class="row"><button onclick="paintWidget()">Replay media</button><button onclick="runPrize('repeat')">Repeat event</button><button onclick="runPrize('old')">Old event</button></div>
  <details><summary>Gift media &amp; custom events</summary>
- <small>Match by ID, or use the gift name as the key. Samples use Aurora 101, Comet 202 and Prism 303. Upload only your own authorised, silent media. No TikTok connection.</small>
- ${inputBox('pKey','Gift ID or name',winner(c)?.id||'101','text','maxlength="32"')}
+ <small>Match by ID, or use the gift name as the key. Demo previews use Lion 6369 and Heart Me 7934. Static icons sway. Add an authorised silent clip for video playback. Upload only your own authorised, silent media. No TikTok connection.</small>
+ ${inputBox('pKey','Gift ID or name',winner(c)?.id||'101','text','maxlength="32" oninput="this.dataset.edited=1"')}
  <label>Local silent MP4 / WebM or PNG / JPEG / GIF / WebP<input id="pFile" type="file" accept="video/mp4,video/webm,image/png,image/jpeg,image/gif,image/webp" onchange="putPrize(this)"></label>
  <details><summary>Import a gift image or event reference</summary>
  <small>Use only public, authorised image links. Optional test JSON accepts gift_id, gift_name, gift_image_url and gift_image_hash. No personal data or keys. A hash cannot play a clip.</small>
@@ -2280,7 +2295,7 @@ function prizeControls(c){
  ${inputBox('pCoins','Coins each',100,'number','min="1" max="999999"')}${inputBox('pCount','Combo count so far',3,'number','min="1" max="9999"')}
  <small>Use the cumulative count. Interleaved senders keep separate combos. After 60 seconds idle, a manual test starts a new combo. Only finals add coins.</small><div class="row"><button onclick="runPrize('progress')">Progress</button><button onclick="runPrize('end')">Finish combo</button></div></details>
  <div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">
- ${gxToggle('pLoop','Loop clip',c.pLoop)}${gxToggle('pFlip','Flip to initials after playback',c.pFlip)}${gxToggle('pHide','Hide coins',c.pHide)}${gxToggle('pCrop','Fill media frame (crop)',c.pCrop)}
+ ${gxToggle('pLoop','Loop clip',c.pLoop!==false)}${gxToggle('pFlip','Flip to initials after playback',c.pFlip)}${gxToggle('pHide','Hide coins',c.pHide)}${gxToggle('pCrop','Fill media frame (crop)',c.pCrop)}
  </div><small>Clips play muted in full. Turn off loop for the end flip. Save the preset to keep display options.</small></div>`
 }
 
@@ -2304,6 +2319,37 @@ function giftRaster(buf,mime){
  return rasterSize(buf)
 }
 async function stillGift(f){
+ if(f.blob.type.startsWith('video/')){
+ const video=document.createElement('video')
+ video.muted=true;video.playsInline=true;video.preload='auto'
+ video.style='position:fixed;bottom:0;left:0;width:32px;height:32px;pointer-events:none;opacity:.001'
+ video.setAttribute('aria-hidden','true');document.body.append(video)
+ try{
+ await new Promise((resolve,reject)=>{
+ const end=fn=>()=>{clearTimeout(timer);video.onloadeddata=video.onerror=null;fn()}
+ const timer=setTimeout(end(reject),12000)
+ video.onerror=end(reject);video.onloadeddata=end(resolve);video.src=f.url;video.load()
+ })
+ // WebKit can dispatch loadeddata before the first decoded frame is drawable.
+ await new Promise(done=>{
+ const timer=setTimeout(done,1300)
+ video.onseeked=()=>{clearTimeout(timer);done()}
+ video.currentTime=Math.min(.08,video.duration/3||.05)
+ })
+ const canvas=document.createElement('canvas'),scale=Math.min(1,512/Math.max(video.videoWidth,video.videoHeight))
+ canvas.width=Math.max(1,video.videoWidth*scale);canvas.height=Math.max(1,video.videoHeight*scale)
+ const ctx=canvas.getContext('2d',{willReadFrequently:true})
+ for(let i=0;i<6;i++){
+ ctx.drawImage(video,0,0,canvas.width,canvas.height)
+ if(ctx.getImageData(0,0,canvas.width,canvas.height).data.some((v,j)=>j%4!==3&&v>8))break
+ if(!i)video.play().catch(()=>{})
+ await new Promise(done=>setTimeout(done,60))
+ }
+ video.pause()
+ f.still=canvas.toDataURL('image/png')
+ }finally{video.remove();video.removeAttribute('src');video.load()}
+ return
+ }
  if(!giftFormats.includes(f.blob.type)||f.blob.type==='image/jpeg')return
  const b=new Uint8Array(await f.blob.arrayBuffer())
  if(f.blob.type==='image/png'&&!new TextDecoder('latin1').decode(b.subarray(0,65536)).includes('acTL'))return
@@ -2339,7 +2385,7 @@ function stageGift(){
  const n=$('giftRefNote')
  try{
  const r=giftReference(v('giftRef'))
- $('pKey').value=r.id;$('pGift').value=r.name;$('ownLink').value=r.url
+ $('pKey').dataset.edited=1;$('pKey').value=r.id;$('pGift').value=r.name;$('ownLink').value=r.url
  if(r.count)$('pCount').value=r.count
  $('pCoins').value=giftBook.byID(r.id)?.coins||''
  $('giftRef').value=''
@@ -2387,7 +2433,7 @@ async function savePrize(id,blob){
  if(blob)s.put(record,id);else s.delete(id)
  }}
  })
- await mountPrize(id,blob);if($('pInfo')){listPrize();paintWidget()}
+ await mountPrize(id,blob);giftIcons.syncIcons()
 }
 async function deletePrize(i){
  const key=[...prizeFiles.keys()][i]
@@ -2421,6 +2467,53 @@ async function putPrize(input,key=v('pKey')){
  await savePrize(key,file);toast('Media saved for '+key)
  }catch(e){toast(e.message||'Invalid media file.')}finally{prizeBusy=false;if(url)URL.revokeObjectURL(url)}
 }
+// Shared by preview, individual HTML and multi-layer transparent scenes.
+function gxClips(){
+ const reduce=matchMedia('(prefers-reduced-motion:reduce)')
+ const select='video.prizeMedia[poster]'
+ const visible=new WeakSet()
+ // Some WebKit decoders keep reporting duration on native repeat.
+ // Rewind on actual media completion there, preserving positions on scroll.
+ const explicit=/AppleWebKit/.test(navigator.userAgent)&&!/Chrome|Chromium/.test(navigator.userAgent)
+ const view=typeof IntersectionObserver==='undefined'?null:new IntersectionObserver(events=>{
+ for(const e of events){
+ if(e.isIntersecting)visible.add(e.target);else visible.delete(e.target)
+ update(e.target)
+ }
+ })
+ function update(v){
+ const box=v.closest('.prizeStage')
+ if(!box||!v.isConnected)return
+ const off=reduce.matches||box.querySelector('[data-mx=Off],[data-idle=Off]')
+ v.muted=true;v.playsInline=true
+
+ if(off){
+ v.autoplay=false;v.pause()
+ if(v.readyState>=1)v.currentTime=0
+ }else if(view&&!visible.has(v)){v.autoplay=false;v.pause()}else{
+ v.autoplay=true
+ if(v.ended&&v.dataset.repeat==='yes')v.currentTime=0
+ if(v.paused&&!v.ended)v.play().catch(()=>{})
+ }
+ }
+ const scan=(root,remove=false)=>{
+ if(root.nodeType!==1&&root.nodeType!==9)return
+ function observe(v){
+ if(remove){view?.unobserve(v);visible.delete(v);v.pause();return}
+ if(v.loop&&explicit){
+ v.dataset.repeat='yes';v.loop=false
+ v.addEventListener('ended',()=>{if(!reduce.matches&&(!view||visible.has(v))&&v.isConnected){v.currentTime=0;update(v)}})
+ }
+ view?.observe(v);update(v)
+ }
+ if(root.matches?.(select))observe(root)
+ root.querySelectorAll(select).forEach(observe)
+ }
+ scan(document)
+ reduce.addEventListener('change',()=>scan(document))
+ new MutationObserver(batch=>{for(const m of batch){for(const n of m.removedNodes)scan(n,true);for(const n of m.addedNodes)scan(n)}}).observe(document.documentElement,{childList:true,subtree:true})
+}
+gxClips()
 function playPrize(root){
  const media=root.querySelector('.prizeMedia')
  const stage=root.querySelector('.prizeStage')
@@ -2437,7 +2530,7 @@ function playPrize(root){
  const flip=()=>{if(media.dataset.flip==='yes')media.parentNode.classList.add('turn')}
  const fail=()=>{media.parentNode.hidden=true;const n=document.getElementById('widgetNotice');if(n)n.textContent='Playback unavailable · Replace the local media or use a still.'}
  media.onerror=fail
- if(media.tagName==='VIDEO'){media.muted=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches||stage?.querySelector('[data-mx=Off]')){media.pause();return}media.onended=flip;media.play().catch(()=>{if(media.isConnected)fail()})}
+ if(media.tagName==='VIDEO'){media.muted=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches||stage?.querySelector('[data-mx=Off],[data-idle=Off]')){media.pause();return}media.onended=flip;if(!media.hasAttribute('poster'))media.play().catch(()=>{if(media.isConnected)fail()})}
  else if(media.complete&&!media.naturalWidth)fail()
 }
 async function prizeDownload(doc,asset,name){
@@ -3110,7 +3203,7 @@ const portrait=(x,y,i,name)=>group(x,y,.78,(C?circle(0,0,40,'#ffdae5')+group(0,5
 const asset=(x,y,size,art)=>{
  box=[x-size/2,y-size/2,size]
  const f=activeMedia(c)
- if(f&&!mini)return '';return mini&&f?.blob.type.startsWith('image/')?`<g class="gxDrift"><image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.still||f.url}"/></g>`:`<g class="heroSample"><g class="gxDrift">${group(x,y,size/100,art)}</g></g>`
+ if(f&&(!mini||kind==='prize'))return '';return mini&&f?.blob.type.startsWith('image/')?`<g class="gxDrift"><image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.still||f.url}"/></g>`:`<g class="heroSample"><g class="gxDrift">${group(x,y,size/100,art)}</g></g>`
 }
 const value=d.value,count=value+' / '+d.target,ratio=value/Math.max(1,d.target)
 if(kind==='wheel'){
@@ -3551,15 +3644,15 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  case 'prize':{
  const w=winner(c),run=t.id==='topStreak',cx=run?496:144,cy=146,tx=run?42:286
  h=292
- const tone=brand?second:run?'#ff568f':'#ffeeac',asset=!mini&&w&&activeMedia(c)
+ const tone=brand?second:run?'#ff568f':'#ffeeac',asset=w&&activeMedia(c)
  const pid='medal'+String(serial).replace(/[^a-z0-9]/gi,'')
  const score=w?'×'+w.count:'—',person=w?w.sender:'Waiting for gifts'
  const flag=run?'COMBO':'RECORD'
  const clip=asset&&asset.blob.type.startsWith('video/')
  const initials=safe(person.slice(0,2).toUpperCase())
- const flip=c.pFlip&&(!clip||!c.pLoop)
+ const flip=c.pFlip&&(!clip||c.pLoop===false)
  mediaLeft=cx-108
- mediaLayer=asset?`<div class="prizeBox ${!clip&&flip?'flipAuto':''}" style="--tone:${accent}"><span>${initials}</span><${clip?'video muted autoplay playsinline '+(c.pLoop?'loop':''):'img alt="Gift"'} class="prizeMedia" data-flip="${flip?'yes':'no'}" style="object-fit:${c.pCrop?'cover':'contain'}" src="${asset.url}">${clip?'</video>':''}</div>`:''
+ mediaLayer=asset?`<div class="prizeBox ${!clip&&flip?'flipAuto':''}" style="--tone:${accent}"><span>${initials}</span><${clip?'video muted playsinline preload="metadata" poster="'+(asset.still||'')+'" '+(c.pLoop!==false?'loop':''):'img alt="Gift"'} class="prizeMedia" data-flip="${flip?'yes':'no'}" style="object-fit:${c.pCrop?'cover':'contain'}" src="${asset.url}">${clip?'</video>':''}</div>`:''
  const orbit=`<defs><radialGradient id="${pid}"><stop stop-color="${accent}" stop-opacity=".6"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/></radialGradient></defs>
  <g transform="translate(${cx} ${cy})"><circle r="144" fill="url(#${pid})"/>
  <g class="halo" fill="none" stroke="${accent}"><circle r="120" stroke-dasharray="180 12 6 12 36 8" stroke-width="3"/><circle r="127" stroke-dasharray="1 9" stroke-width="6"/></g>
@@ -3657,20 +3750,21 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  capsule?`<path d="M30 44Q-4 ${H/2} 30 ${H-44}M${W-30} 44Q${W+4} ${H/2} ${W-30} ${H-44}" stroke="${accent}" stroke-width="12" fill="none"/>`:
  `<path d="M0 0H${W}V32L0 ${H*.68}Z" fill="#fff" opacity=".055"/><path d="M44 8H${W-36}" stroke="white" opacity=".6" stroke-width="3"/>`
  const frames=`<defs><clipPath id="${sid}Mask">${shape}</clipPath></defs><g clip-path="url(#${sid}Mask)"><g fill="${panel}" opacity="${c.skin==='Glass'?.87:.98}">${shape}</g>${gxTexture(c,W,H,sid+'Pattern',accent,second)}${rect(0,0,W,H,'#01020b',0,brand?.44:.23)}${deco}</g><g fill="none" stroke="${neon?accent:'#ffffff50'}" stroke-width="2">${shape}</g>`
- const AW=W+2*pad,AH=H+2*pad,vw=tight?AW:c.vertical?1080:1920,vh=tight?AH:c.vertical?1920:1080
+ const AW=W+2*pad,AH=H+2*pad,vw=tight||mini?AW:c.vertical?1080:1920,vh=tight||mini?AH:c.vertical?1920:1080
  const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/AW,(vh-80)/AH)
  const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
  const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
- const svg=`<svg ${mini?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
+ const svg=`<svg ${mini&&!mediaLayer?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
- if(mx.props(c).intensity==='Off'||matchMedia('(prefers-reduced-motion:reduce)').matches)mediaLayer=mediaLayer.replace('autoplay ','')
+ if(mx.props(c).idle==='Off'||mx.props(c).intensity==='Off'||matchMedia('(prefers-reduced-motion:reduce)').matches)mediaLayer=mediaLayer.replace('autoplay ','')
  const f=activeMedia(c)
  if(f?.still)mediaLayer=mediaLayer.replace('class="prizeMedia"','class="prizeMedia gxMotionImage"').replace('</div>','<img class="gxPoster" alt="" style="object-fit:contain" src="'+f.still+'"></div>')
  if(f&&f.blob.type.startsWith('image/')&&!c.pFlip)mediaLayer=mediaLayer.replace(/<span>.*?<\/span>/,'')
  if(t.kind==='prize'&&free&&mx.props(c).idle==='On'&&mx.props(c).intensity!=='Off')mediaLayer=mediaLayer.replace('class="prizeBox','class="prizeBox gxDrift').replace('style="--tone:', 'style="--tone:').replace('><','><')
 
  const box=`left:${(x+(pad+contentX+mediaLeft)*scale)*100/vw}%;top:${(y+(pad+contentY+mediaTop)*scale)*100/vh}%;width:${mediaWidth*scale*100/vw}%;height:${mediaWidth*scale*100/vh}%;`
- return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--glide:${c.pace==="Fast"?3.9:c.pace==="Slow"?7.3:5.6}s;--tone:`)}</div>`
+ const layer=`<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--glide:${c.pace==="Fast"?3.9:c.pace==="Slow"?7.3:5.6}s;--tone:`)}</div>`
+ return mini?`<span class="gxThumb" style="--ratio:${AW/AH}">${layer}</span>`:layer
 
 }
 
@@ -3681,6 +3775,11 @@ const fxStyle=`@keyframes gxDrift{0%,100%{transform:translateY(1.3%) rotate(-3.4
 .prizeStage.cutoutStage .prizeBox,.cutoutStage .prizeBox>*{background:transparent;border-radius:0;overflow:visible}
 .prizeStage.cutoutStage .prizeBox>span{display:none;border-radius:50%;background:radial-gradient(circle at 33% 16%,#324256,#0b0e19 68%);box-shadow:inset 0 0 0 2cqw currentColor}
 .gxPoster{display:none}
+.thumb:has(.gxThumb){container-type:size;display:flex;align-items:center;justify-content:center;width:100%}
+.thumb .gxThumb,.skinPicker .gxThumb{position:relative;display:block;aspect-ratio:var(--ratio);min-width:0;flex:none;width:min(100%,calc(98cqh * var(--ratio)))}
+.skinPicker .gxThumb{width:min(100%,calc(68px * var(--ratio)))}
+.gxThumb .prizeStage svg{display:block;width:100%!important;height:100%!important;max-height:none}
+.gxThumb .prizeStage{animation:none!important;pointer-events:none}
 .gxDrift,.gxTide{transform-box:fill-box;transform-origin:center}
 @media(prefers-reduced-motion:no-preference){
 [data-ms="Fast"]{--glide:3.9s}[data-ms="Slow"]{--glide:7.3s}
@@ -3806,7 +3905,7 @@ function createGiftLibrary(){
  $('giftLibrary').close()
  if(dest==='browse')openWidget(28)
  if(['browse','prize'].includes(dest)){
- $('pKey').value=x.id;$('pCoins').value=x.coins;$('pGift').value=x.name
+ $('pKey').dataset.edited=1;$('pKey').value=x.id;$('pCoins').value=x.coins;$('pGift').value=x.name
  $('pKey').closest('details').open=true;$('pKey').focus();$('pKey').scrollIntoView({block:'center'})
  $('widgetNotice').textContent=info(x)+' · Ready. Choose a local file or finish a test combo.'
  }else if(dest==='rule'){$('rGift').value=x.id;$('rCoin').value=0;summarize();toast(info(x))}
@@ -3927,7 +4026,7 @@ function showMatches(){
  $('presetLink').textContent='My presets · '+widgetPresets.length
  $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):t.kind==='jar'?'jarCard':''}">
  <button class="pickWidget" onclick="openWidget(${t.i},${saved?i:-1})"><span class="thumb tone${t.i%5}">${widgetArt(c,widgetModel(c),i,true)}</span>
- <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${esc(c.pack?collections[c.pack]:"Earlier preset · opens as a copy")}</small></span></button>
+ <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${t.kind==='prize'?giftIcons.medium(winner(c))+' · ':''}${esc(c.pack?collections[c.pack]:"Earlier preset · opens as a copy")}</small></span></button>
  ${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`
 }
 function openWidget(idx,preset=-1){
@@ -5101,6 +5200,10 @@ function exportScreen(){
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){
  if(type==='text/html'&&typeof data==='string'&&data.includes('<style>')){
  if(!data.includes('Content-Security-Policy'))data=data.replace('<title>',`<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:"><title>`)
+ if(data.includes('<video ')&&data.includes(' poster="')){
+ if(!data.includes('script-src '))data=data.replace("default-src 'none';","default-src 'none';script-src 'unsafe-inline';")
+ data=data.replace('</html>',()=>'<script>('+gxClips.toString()+')()<'+ '/script></html>')
+ }
  data=mx.offline(data);data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
  const kit=$('typeKit').textContent.replace(/@font-face\{font-family:([^;]+);[^}]*\}/g,(face,name)=>data.includes('font-family="'+name+',')?face:'')
  data=data.replace('</style>',()=>'</style><style>'+kit+'</style>')
