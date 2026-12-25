@@ -155,7 +155,7 @@ const mx=(()=>{
  const k=c.pack,{intensity,idle}=props(c)
  if(!k||idle==='Off'||intensity==='Off')return ''
  const vivid=intensity==='Expressive',q=t.kind,id=t.id
- const lap=([0,5.8,5.3,4.6,4.9,6][k]+t.i%4*.27)*(vivid?1:1.23)
+ const lap=([0,5.8,5.3,4.6,4.9,6][k]+t.i%4*.27)*(vivid?1:1.23)*(c.pace==='Fast'?.72:c.pace==='Slow'?1.34:1)
  const white='#fff',ice=['','#ffdebf','#cbf6ff','#f4ffca','#ff93ef','#ffdc87'][k]
  const ticker=['','sail','sail','apex','sail','pixel'][k]
  const group=(x,y,inner,cls='')=>`<g transform="translate(${x} ${y})"><g class="${cls}">${inner}</g></g>`
