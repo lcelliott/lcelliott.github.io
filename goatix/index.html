@@ -3,9 +3,9 @@
  // Preload one muted hardware-friendly clip only on first entry.
  const welcomeMedia=(()=>{
   try{
-   if(sessionStorage.getItem('gx-open')==='flight-5'||localStorage.getItem('gx-studio-still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
+   if(sessionStorage.getItem('gx-open')==='arrival-6'||localStorage.getItem('gx-studio-still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
    const v=document.createElement('video')
-   v.muted=true;v.playsInline=true;v.preload='auto';v.src='./gix-hd.mp4';return v
+   v.muted=true;v.playsInline=true;v.preload='auto';v.src='./gix-arrive.mp4';return v
   }catch{}
  })()
  </script><meta name="theme-color" content="#050506"><link rel="icon" href="goatix.png?v=f0dfc7b2"><link rel="apple-touch-icon" href="goatix.png?v=f0dfc7b2"><link rel="manifest" href="studio.webmanifest?v=gx2"><title>GOATIX • Creator Studio</title><style>
@@ -871,6 +871,11 @@ svg[data-demo][data-glide=Subtle] .cutout .gxDrift{animation-name:gxLiftGift!imp
 .gxArrival div:before,.gxArrival div:after{display:none}
 .gxArrival div{background:none}
 .gxArrival video{position:absolute;display:block;opacity:0;inset:-16.6667%;width:133.3333%;height:133.3333%;max-width:none;object-fit:contain;border-radius:50%}
+</style><style>
+.gxArrival div.inFlight #flyby{visibility:hidden}
+.gxArrival div{animation:bootArrival .84s cubic-bezier(.17,.73,.23,1) both}
+@keyframes bootArrival{from{transform:translate(-3%,-3%) rotate(-7deg) scale(.68)}to{transform:none}}
+@media(prefers-reduced-motion:reduce){.gxArrival div{animation:none}}
 </style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
@@ -1001,16 +1006,74 @@ function replayGix(){
  document.body.append(welcomeTemplate.cloneNode(true))
  enter(true)
 }
+// The HD image owns the stage until real decoded frames advance.
+// Keep an independent startup, frame-stall and absolute deadline.
+function playFlight(v,settle) {
+ let active=true, frame=0, timer=0, last=-1, first=-1
+ const start=performance.now(), supportsFrames=typeof v.requestVideoFrameCallback==='function'
+ let advanced=start, visible=false
+ const watch=(target,name,fn)=>{target.addEventListener(name,fn); clean.push(()=>target.removeEventListener(name,fn))}
+ const clean=[]
+ function stop(){
+  if(!active)return
+  active=false
+  clearInterval(timer)
+  if(frame&&supportsFrames)v.cancelVideoFrameCallback(frame)
+  clean.forEach(fn=>fn())
+  v.style.opacity='0'
+  v.parentElement?.classList.remove('inFlight')
+  v.pause()
+ }
+ function finish(){if(active){stop();settle()}}
+ function progress(time){
+  if(!active||!Number.isFinite(time)||time<=last+.003||v.readyState<2||!v.videoWidth)return
+  last=time
+  if(first<0)first=time
+  if(time-first<.024)return
+  advanced=performance.now()
+  if(!visible){
+   visible=true
+   v.style.opacity='1'
+   v.parentElement?.classList.add('inFlight')
+  }
+ }
+ function sample(now,info){
+  if(!active)return
+  progress(info.mediaTime)
+  if(active)frame=v.requestVideoFrameCallback(sample)
+ }
+ function check(){
+  if(!active)return
+  const now=performance.now()
+  if(!supportsFrames&&!v.paused)progress(v.currentTime)
+  if(document.hidden||v.error||v.ended||now-start>3500||now-advanced>(visible?410:1100))finish()
+ }
+ v.defaultMuted=true;v.muted=true;v.playsInline=true
+ v.setAttribute('webkit-playsinline','')
+ v.preload='auto'
+ for(const name of ['ended','error','abort','emptied'])watch(v,name,finish)
+ for(const name of ['waiting','stalled','pause','timeupdate'])watch(v,name,check)
+ watch(document,'visibilitychange',finish)
+ watch(window,'pagehide',finish)
+ watch(window,'pageshow',e=>{if(e.persisted)finish()})
+ watch(window,'orientationchange',finish)
+ timer=window.setInterval(check,90)
+ try{
+  if(supportsFrames)frame=v.requestVideoFrameCallback(sample)
+  v.play()?.catch(finish)
+ }catch{finish()}
+ return stop
+}
 function enter(replay=false){
- const boot=$('boot'),img=$('flyby'),still=img.src
- let seen=false,timer,end
- try{seen=sessionStorage.getItem('gx-open')==='flight-5'}catch{}
+ const boot=$('boot'),img=$('flyby')
+ let seen=false,timer,end,stopClip=()=>{}
+ try{seen=sessionStorage.getItem('gx-open')==='arrival-6'}catch{}
  if((seen&&!replay)||motion.matches||document.documentElement.classList.contains('calmStudio')||!boot.showModal||document.hidden){boot.remove();return}
- try{sessionStorage.setItem('gx-open','flight-5')}catch{}
+ try{sessionStorage.setItem('gx-open','arrival-6')}catch{}
  function leave(){
   clearTimeout(timer);clearTimeout(end)
   motion.removeEventListener('change',leave);document.removeEventListener('visibilitychange',leave)
-  boot.querySelector("video")?.pause()
+  stopClip()
   boot.close();boot.remove();app.focus({preventScroll:true})
  }
  $('skip').onclick=leave;boot.oncancel=e=>{e.preventDefault();leave()}
@@ -1020,18 +1083,11 @@ function enter(replay=false){
  timer=setTimeout(finish,1500)
  const v=(!replay&&welcomeMedia)||document.createElement('video')
  v.muted=true;v.playsInline=true;v.setAttribute('aria-hidden','true')
- if(!v.src)v.src='./gix-hd.mp4'
- v.onplaying=()=>{
-  if(!boot.open||boot.classList.contains('leaving'))return
-  clearTimeout(timer)
-  img.style.visibility='hidden';v.style.opacity='1'
-  timer=setTimeout(finish,2180)
-  v.onplaying=null
- }
- v.onerror=()=>{img.style.visibility='visible';v.style.opacity='0'}
+ if(!v.src)v.src='./gix-arrive.mp4'
  img.after(v)
- v.playbackRate=1000/828
- v.play().catch(()=>{})
+ const onMotion=()=>{if(boot.open&&!boot.classList.contains('leaving')){clearTimeout(timer);timer=setTimeout(finish,2010)}}
+ v.addEventListener('playing',onMotion,{once:true})
+ stopClip=playFlight(v,()=>{v.removeEventListener('playing',onMotion);v.remove()})
 }
 $('sheet').onclose=()=>document.body.classList.remove('locked')
 $('sheet').onclick=e=>{if(e.target===$('sheet')&&e.clientY<$('sheet').getBoundingClientRect().top)$('sheet').close()}
@@ -2461,7 +2517,7 @@ async function putPrize(input,key=v('pKey')){
  }
  if(prizeFiles.has(key)&&!confirm('Replace media for '+key+'?'))return
  await savePrize(key,file);toast('Media saved for '+key)
- }catch(e){toast(e.message||'Invalid media file.')}finally{prizeBusy=false;boot.querySelector("video")?.pause()}
+ }catch(e){toast(e.message||'Invalid media file.')}finally{prizeBusy=false;stopClip()}
 }
 // Shared by preview, individual HTML and multi-layer transparent scenes.
 function gxClips(){
@@ -2680,7 +2736,7 @@ async function gxReadFile(input,prefix){
  if(!gxSafePic(data))throw Error()
  gxSetBanner(prefix,data)
  }catch{if(token===input.dataset.ticket)status.textContent='Invalid image. Use PNG or JPEG within the limits. Previous artwork kept.'}
- finally{boot.querySelector("video")?.pause();bannerJobs--;if(input.dataset.ticket===token)input.value=''}
+ finally{stopClip();bannerJobs--;if(input.dataset.ticket===token)input.value=''}
 }
 function gxRange(id,label,value,min,max){
  return `<label for="${id}" class="spread">${label}<output id="${id}Out">${value}</output></label><input id="${id}" type="range" min="${min}" max="${max}" value="${value}">`
@@ -5219,7 +5275,7 @@ async function validateLogo(el){
  if(!safeLogo(result))throw Error()
  logoDraft=result;refreshIdentity();showProblem('Logo ready. Save identity to keep it.')
  }catch{if(ticket===readSerial&&el.isConnected)showProblem('Choose a valid PNG or JPEG up to 2 MB and 4096 px per side. Previous logo retained.')}
- finally{boot.querySelector("video")?.pause();if(ticket===readSerial&&el.isConnected){el.value='';$('saveBrand').disabled=false}}
+ finally{stopClip();if(ticket===readSerial&&el.isConnected){el.value='';$('saveBrand').disabled=false}}
 }
 function saveIdentity(){
  if(bannerJobs)return showProblem("Please wait for the banner to finish loading.")
