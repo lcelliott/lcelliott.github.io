@@ -839,7 +839,7 @@ const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'
  <button id="skip" autofocus>Skip <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 5 5-5 5M8 3l5 5-5 5"/></svg></button>
 </dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices" aria-label="All studio tools"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav" aria-label="Studio navigation"></nav><div class="asidebottom">CREATOR STUDIO<br>Alpha • browser preview<br>Local storage only</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Public preview · Local only</span><button aria-label="Ask GIX" class="helpButton" onclick="gFull()"><span class="gFace" aria-hidden="true"></span>Ask GIX</button></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
-<script>
+<script src="motion-r1.js"></script><script>
 'use strict';
 const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
@@ -1134,15 +1134,12 @@ function sampleScreen(name){
  document.body.innerHTML=`<main id="sampleOutput" data-route="${name}" aria-live="polite"><span>${gift?'✦':'＋'}</span><div><small>SAMPLE · ${name.toUpperCase()}</small><strong>${gift?'Luna sent Aurora × 1':'Nova followed'}</strong></div></main>`
  document.documentElement.classList.add('sampleOnly')
  const card=$('sampleOutput')
- let timer
- function pulse(){clearTimeout(timer);card.hidden=false;card.classList.remove('arrive');void card.offsetHeight;card.classList.add('arrive');timer=setTimeout(()=>card.hidden=true,5500)}
- if(cueBus)cueBus.onmessage=e=>{if(e.data===name)pulse();else if(e.data==='clear'){clearTimeout(timer);card.hidden=true}}
- pulse()
+ mx.source(name,card,cueBus)
 }
 function quickScreens(){
 return `<details class="card lxLinks"><summary>Follow, Gift &amp; independent chat speech</summary>
- <p>Open each test URL in its own tab. Each plays one sample on load, then waits for its own cue from this browser profile. A separate OBS browser or device only gets the opening sample. No live delivery.</p>
- ${routeNames.map((name,i)=>`<label for="link${name}">${i?'Gift':'Follow'} screen</label><input id="link${name}" readonly value="${esc(routeLink(name))}"><div class="lxButtons"><a href="${esc(routeLink(name))}" target="_blank" rel="noopener">Open sample ↗</a><button onclick="copyScreen('${name}')">Copy URL</button><button data-run onclick="desk.cue('${name}')">Test ${name}</button></div>`).join('')}
+ <p>Choose a saved visual in each menu. Every accepted sample of that type plays the artwork only, independent of rule conditions, audio and other actions. Open each test URL in its own tab. Each plays one sample on load, then waits for its own cue from this browser profile. A separate OBS browser or device only gets the opening sample. No live delivery.</p>
+ ${routeNames.map((name,i)=>`${mx.select(name)}<label for="link${name}">${i?'Gift':'Follow'} screen</label><input id="link${name}" readonly value="${esc(routeLink(name))}"><div class="lxButtons"><a href="${esc(routeLink(name))}" target="_blank" rel="noopener">Open sample ↗</a><button onclick="copyScreen('${name}')">Copy URL</button><button data-run onclick="desk.cue('${name}')">Test ${name}</button></div>`).join('')}
  <small>${cueBus?'Test buttons and accepted Follow or Gift events signal their own sample tab.':'This browser supports opening samples only.'}</small>
  <h3>Chat speech · No gift needed</h3><p>Set follower, Super Fan or Fan Club requirements in Voice. Test with the role and level below. Your message stays on this device.</p>
  ${inputBox('lxSpeech','Test chat','Welcome to the studio','text','maxlength="120"')}${selectBox('lxSpeaker','Test role',viewers,'Guest')}${numberBox('lxLevel','Fan Club level',0,0,100)}
@@ -1192,7 +1189,7 @@ const desk=(()=>{
  if(room.blocked.has(key(e))||e.event==='Chat'&&voiceSettings.deny.split(',').some(x=>x.trim()&&e.text.toLowerCase().includes(x.trim().toLowerCase()))){
  room.muted++;paint();say('Filtered locally · No actions queued.');return
  }
- if(['Follow','Gift'].includes(e.event))cueBus?.postMessage(e.event.toLowerCase())
+ if(['Follow','Gift'].includes(e.event))cueBus?.postMessage({route:e.event.toLowerCase(),sample:e})
  room.rows.unshift(e);lastSynthetic=e;seenEvents.add(e.id);if(seenEvents.size>1000)seenEvents.delete(seenEvents.values().next().value)
  if(e.event==='Gift'){
  room.total+=e.amount;room.coin+=e.amount*e.coins;room.gifts.set(e.gift,(room.gifts.get(e.gift)||0)+e.amount)
@@ -1541,7 +1538,7 @@ function clean(o={}){
  pick('style',packs,packs[1])
  if(o.style==='Apex · Gaming')c.style=packs[2]
  c.legacy=o.legacy===true||(!o.revision&&!!o.style&&!!o.primary)
- c.edge=edges.clean(o.edge);c.revision=3;c.banner=gxSafePic(o.banner)
+ Object.assign(c,mx.props(o));c.edge=edges.clean(o.edge);c.revision=3;c.banner=gxSafePic(o.banner)
  const [p,s,a,f,ink]=tones[packs.indexOf(c.style)]
  for(let [k,d] of Object.entries({primary:p,secondary:s,accent:a==='#fff'?'#ffffff':a,ink}))c[k]=/^#[a-f0-9]{6}$/i.test(o[k])?o[k]:d
  pick('font',Object.keys(gxFonts),f);pick('weight',['500','700','900'],String(defaults[packs.indexOf(c.style)+1][4]))
@@ -1669,7 +1666,7 @@ function output(r,e,play,pic,media=false){
  const {svg,h}=media?{svg:pic,h:480}:artwork(r,e,c,pic)
  const w=Math.min(c.width*(wide?.56:1),98*640/h/ratio),height=w*h/640*ratio
  const x=num(c.x,w/2,100-w/2,50),y=num(c.y,height/2,100-height/2,34)
- return `<div class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none','Pack motion':['scale(.6) translateY(18%) rotate(-4deg)','translateY(8%)','translateX(-28%) skewX(-9deg)','scale(1.08)','scaleY(.06)'][packs.indexOf(c.style)]})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
+ return `<div ${mx.data({...c,pack:packs.indexOf(c.style)+1},{id:"alert",kind:"cast"},{})} class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none','Pack motion':['scale(.6) translateY(18%) rotate(-4deg)','translateY(8%)','translateX(-28%) skewX(-9deg)','scale(1.08)','scaleY(.06)'][packs.indexOf(c.style)]})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
 }
 function stage(){return `<style>${css}</style><div id="rxStage"><div class="spread"><b id="rxMode">Alert preview</b><div class="row"><button id="rxClear" aria-pressed="${clear}" onclick="rx.toggle(1)">Checkerboard</button></div></div><div id="rxCanvas" aria-label="Sample action output" class="${clear?'rxClear':''}"></div>
  <div id="rxLooks">${packs.map((name,i)=>`<button onclick="rx.pickStyle(${i})" aria-label="${name}"><span>${name.split(' · ')[0]}</span>${name.split(' · ')[1]}</button>`).join('')}</div>
@@ -1738,7 +1735,7 @@ function panel(){
  <div class="rxPair">${sel('style','Stream pack',packs)}${sel('motion','Entrance',['Pack motion','Rise','Glide','Pop','Fade'])}</div>
  <div class="row"><button type="button" onclick="rx.brand()">Apply my identity</button><button type="button" onclick="rx.undo()" ${last?'':'disabled'}>Undo look</button></div>
  <small id="rxNote" role="status">${c.legacy?'Saved artwork · Choose a pack to update this alert.':'Colours and optional artwork from Brand Identity'}</small>
- ${edges.panel('a',c)}<div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
+ ${mx.panel('a',c)}${edges.panel('a',c)}<div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
  <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns)}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${range('duration','Seconds',1,15)}${range('logoSize','Logo size',36,100)}${range('opacity','Texture %',0,75)}</div>
  <details id="rxBanner"><summary>Pattern &amp; custom banner</summary>${gxUpload('rxBannerPic',c.banner)}${range('patternSize','Scale',50,220)}${range('shiftX','Horizontal',0,100)}${range('shiftY','Vertical',0,100)}</details>
  <details id="rxPlace"><summary>Position &amp; export size</summary>
@@ -1809,11 +1806,11 @@ function toggle(n){
  $('rxCanvas').className=clear?'rxClear':''
  $('rxClear').setAttribute('aria-pressed',clear);if($('rxFormat'))$('rxFormat').textContent=(wide?'16:9':'9:16')+' ⇄';preview()
 }
-return {edge(e){form.edge=e;preview()},pickStyle,banner(pic){
+return {output,edge(e){form.edge=e;preview()},pickStyle,banner(pic){
  form.banner=pic;form.pattern=pic?'Upload':'None';if(!form.manual.includes('pattern'))form.manual.push('pattern')
  $('rx_pattern').value=form.pattern;$('rxBannerPicSample').innerHTML=gxExample('rxBannerPic',pic)
  $('rxBannerPicStatus').textContent=pic?'Image applied · Save the rule to keep it.':'Image removed.';preview()
-},normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion});refresh('Pack defaults restored')},css,media(r,el){
+},normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion,intensity:form.intensity,pace:form.pace});refresh('Pack defaults restored')},css,media(r,el){
  const box=$('rxCanvas');box.innerHTML=output({...r,look:{...clean(r.look),duration:3.5}},null,false,'',true);box.firstChild.firstChild.append(el)
 }}
 })()
@@ -2608,7 +2605,7 @@ function source(l){
  if(typeof e.logoOn==='boolean')c.logoOn=e.logoOn
  if(typeof e.label==='string')c.label=e.label.slice(0,48)
  for(let k of ['target','value'])if(Number.isInteger(e[k])&&e[k]>=0&&e[k]<=9999999)c[k]=e[k]
- if(e.edge)c.edge=edges.clean(e.edge);if(gxFonts[e.font])c.font=e.font
+ Object.assign(c,mx.props({...c,...e}));if(e.intensity&&e.intensity!=='Off'&&c.motion==='None')c.motion='Rise';if(e.edge)c.edge=edges.clean(e.edge);if(gxFonts[e.font])c.font=e.font
  return c
 }
 function quick(l){
@@ -2630,6 +2627,7 @@ function change(k,v,live=false){
  if(!v||!Number.isInteger(+v)||+v<(k==='target'?1:0)||+v>9999999){if(!live){toast('Enter a valid number up to 9,999,999');refresh()}return}
  v=+v
  }
+ if(k==='value'||k==='target')previews.delete(l)
  const before=state()
  l.edit={...l.edit,[k]:v}
  if(k==='identity'&&v)delete l.edit.color
@@ -2674,10 +2672,26 @@ function advanced(){
  <div class="mixToolbar"><button onclick="mixer.act('clear')">Reset styling</button><button onclick="mixer.exportScene(true)">Export this layer</button></div><small>For media, patterns and event tests, edit a preset below and add it from My presets.</small></details>`:''
 }
 function name(l){return source(l)?.name||'Missing preset'}
-function art(l,j){
+const previews=new WeakMap()
+function replay(){
+ const l=current(),c=source(l),t=typeFor(c),el=$('mixFrame').querySelector('[data-mix="'+sel+'"]')
+ if(!el)return toast('Show this layer to test it.')
+ const d=previews.get(l)||widgetModel(c);previews.set(l,d)
+ d.order=d.board.map(z=>z[0]);d.previous=d.value;d.n++
+ d.person=demoNames[d.n%3];d.message=['Nice play','One more!','So close!'][d.n%3];d.what=t.event==='Any'?'Share':t.event
+ if(t.kind==='rank'){const a=d.board.pop();a[1]=d.board[0][1]+1;d.board.unshift(a)}
+ else if(t.kind==='feed'){d.feed.unshift([d.person,d.message]);d.feed.length=3}
+ else if(t.kind==='stats')d.stats[0]++
+ else if(t.kind==='timer')d.value=d.value>0?d.value-1:c.value
+ else d.value+=t.id==='likes'?5:1
+ el.outerHTML=layer(l,sel)
+ $('mixFrame').scrollIntoView({block:'center'})
+ toast(t.kind==='prize'?'Sample reveal · Test rankings in Preset workshop':'Sample only · Saved values unchanged')
+}
+function art(l,j,output=false){
  const c=source(l)
  if(!c)return ''
- return widgetArt(c,widgetModel(c),'mix'+j,false,true)
+ return widgetArt(c,!output&&previews.get(l)||widgetModel(c),'mix'+j,false,true)
 }
 function fit(l,ratio){
  l.w=Math.min(96,Math.max(12,l.w),98*H()/W()/ratio)
@@ -2690,7 +2704,7 @@ function getRatio(a){
 }
 const place=l=>`left:${l.x}%;top:${l.y}%;width:${l.w}%;`
 function layer(l,j,output=false){
- const a=art(l,j)
+ const a=art(l,j,output)
  if(!a||l.off)return ''
  const ratio=getRatio(a)
  l={...l};fit(l,ratio)
@@ -2705,7 +2719,7 @@ function panel(){
  return `<div class="mixTools">${clean?'':`<div class="mixToolbar"><select aria-label="Select layer" onchange="mixer.pick(+this.value)">${items.length?items.map((v,j)=>`<option value="${j}" ${j===sel?'selected':''}>${j+1} · ${esc(name(v))}${v.off?' (hidden)':''}</option>`).reverse().join(''):'<option>Empty scene</option>'}</select><button id="mixUndo" onclick="mixer.undo()" ${history.length?'':'disabled'}>Undo</button></div>
  ${l?`${quick(l)}<div class="mixFields">${['x','y','w'].map((f,j)=>`<label>${['X px','Y px','Width %'][j]}<input type="number" inputmode="numeric" id="mix${f}" min="0" max="${[W(),H(),96][j]}" value="${Math.round(l[f]*[W()/100,H()/100,1][j])}" onchange="mixer.field('${f}',this)"></label>`).join('')}</div>
  <input id="mixSize" aria-label="Layer width" type="range" min="12" max="96" value="${l.w}" oninput="mixer.size(this)" onchange="mixer.endSize()">
- <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div>${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
+ <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div>${mx.panel('s',source(l))}${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
  <details><summary>Alignment &amp; scene reset</summary>
  <div class="mixToolbar"><select id="mixAdd" aria-label="Add overlay"><optgroup label="Demo widgets">${widgetTypes.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</optgroup><optgroup label="My presets">${widgetPresets.map((p,j)=>p.pack?`<option value="${31+j}">${esc(p.name)}</option>`:'').join('')}</optgroup></select><button onclick="mixer.act('add')">Add</button></div>
  <div class="mixToolbar"><button onclick="mixer.toggle(this)" aria-pressed="${snap}">Snap ${snap?'on':'off'}</button><button onclick="mixer.act('center')">Centre</button><button onclick="if(confirm('Reset this scene? You can undo this change.'))mixer.act('reset')">Reset scene</button></div>
@@ -2803,7 +2817,7 @@ async function exportScene(single=false){
  download(`goatix-scene-${W()}x${H()}.html`,`<!doctype html><html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:;media-src data:"><title>GOATIX · Local snapshot</title><style>${fxStyle}body{margin:0;background:transparent;overflow:hidden}main{position:absolute;inset:0;margin:auto;aspect-ratio:${W()}/${H()};width:min(100vw,${W()/H()*100}vh)}svg{width:100%;height:100%;display:block}</style><main>${html}</main></html>`,'text/html')
  }catch{toast('Scene export failed. Check mapped files and storage.')}
 }
-return {change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
+return {replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
 }
 const mixer=makeLayout()
 function shop(){
@@ -2978,7 +2992,7 @@ if(kind==='goal'||kind==='challenge'){
  out+=lanes(false)+'<g clip-path="url(#'+sid+'progress)"><g class="liquidIn">'+lanes(true)+'</g></g>'
  }else if(heart){
  const pulse='M99 78H224L238 64L252 94L268 58L281 78H611'
- out+=path(pulse,'none','stroke="#08101e" stroke-width="15" stroke-linejoin="round"')+line(pulse,'#717888',7)+path(pulse,'none',`stroke="${a}" stroke-width="8" pathLength="100" stroke-dasharray="${100*r} 100"`)
+ out+=path(pulse,'none','stroke="#08101e" stroke-width="15" stroke-linejoin="round"')+line(pulse,'#717888',7)+path(pulse,'none',`stroke="${a}" data-beat="" stroke-width="8" pathLength="100" stroke-dasharray="${100*r} 100"`)
  }else if(r)out+='<g class="liquidIn">'+(N?tube(fill)+tube('M'+at+' 71v14',detail):C?line(fill,a,15)+line('M'+x0+' 74H'+at,'#ffd9cf',4)+group(at,78,.5,petal):line(fill,a,9)+circle(at,78,13,paper)+circle(at,78,9,a))+'</g>'
  }else{
  out=bed(7,5,626,C?90:R?88:79)+logo
@@ -3013,14 +3027,14 @@ if(kind==='goal'||kind==='challenge'){
  const f=medal(i),j=offset+(N?74:49)
  const dx=offset+(N?22:0)
  const ribbon=G?path('M2 66L25 1H574L522 66Z',paper,'opacity=".6"'):C?group(j,32,.82,petal):N?circle(j,32,28,paper,`stroke="${i?a:b}" stroke-width="4"`):R?map(3,k=>panel(310+k*64,59,58,3,[a,b,detail][k],0,.6)):''
- return group(0,y,1,(i===0?line('M28 0H606',a,3,.86):line('M104 0H607',ink,1.5,.34))+ribbon+
+ return '<g data-jump="'+((d.order?.indexOf(user)??i)-i)+'">'+group(0,y,1,(i===0?line('M28 0H606',a,3,.86):line('M104 0H607',ink,1.5,.34))+ribbon+
  (N?'':G?path('M'+(j-32)+' 59l17 -52h58l-17 52Z',f):R?panel(j-29,8,64,51,f,4):circle(j,32,28,f)+circle(j,32,23,'none','stroke="#7c451b" stroke-opacity=".45" stroke-width="2"'))+
- T(j+(G?6:0),46,i+1,39,41,'middle',N?ink:'#151421')+unboxed(104+dx,50,user,i?49:52,326-dx)+unboxed(607,50,tightNumber(v),49,157,'end',i?ink:a))
+ T(j+(G?6:0),46,i+1,39,41,'middle',N?ink:'#151421')+unboxed(104+dx,50,user,i?49:52,326-dx)+unboxed(607,50,tightNumber(v),49,157,'end',i?ink:a))+'</g>'
  }
  let row=bed(10+offset,y,619-offset,66,i!==0)
  if(rank)row+=medallion(56+offset,y+33,i)+T(103+offset,y+46,user,i?41:45,310-offset)+T(587,y+46,tightNumber(v),44,152,'end',scoreInk)+(i?'':hair(112,y+64,145))
  else row+=circle(41+offset,y+33,7,i%2?detail:a)+T(61+offset,y+46,user,38,154)+panel(226+offset,y+14,2,39,a)+T(243+offset,y+45,v,35,335-offset)
- return row
+ return '<g data-jump="'+(rank?(d.order?.indexOf(user)??i)-i:-1)+'">'+row+'</g>'
  }).join('')
 
 }else if(kind==='prize'||id==='giftAlert'){
@@ -3472,7 +3486,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/AW,(vh-80)/AH)
  const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
  const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}</g></g></g></svg>`
+ const svg=`<svg ${mini?"":mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
  const box=`left:${(x+(pad+contentX+mediaLeft)*scale)*100/vw}%;top:${(y+(pad+contentY+mediaTop)*scale)*100/vh}%;width:${mediaWidth*scale*100/vw}%;height:${mediaWidth*scale*100/vh}%;`
  return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--tone:`)}</div>`
@@ -3744,7 +3758,7 @@ function drawEditor(){
  ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':'<small>Transparent canvas · Patterns stay inside the artwork.</small>'}
  ${t.kind==='prize'&&c.floating?`<div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">${gxToggle('showSender','Viewer name',c.showSender!==false)}${gxToggle('showAvatar','Sample portrait',!!c.showAvatar)}</div>`:''}
  ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
- ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}${packButtons(c)}${edges.panel("w",c)}
+ ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}${packButtons(c)}${mx.panel("w",c)}${edges.panel("w",c)}
  <div class="widgetFields" oninput="readWidget(event)">
  ${inputBox('wLabel','Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Display name',c.person||'Nova','text','maxlength="28"'):''}
@@ -3794,7 +3808,7 @@ function readWidget(event){
  if(event.target.id==='wColor')c.manualHighlight=true
  if(event.target.id==='wColor'&&c.branded){c.brandAuto=false;c.customBrandColor=v('wColor')}
  c.label=v('wLabel');c.name=v('wName');c.color=safeColour(v('wColor'));c.font=v('wFont')
- c.position=v('wPosition');c.size=+v('wSize');c.motion=v('wMotion')
+ c.position=v('wPosition');c.size=+v('wSize');if(c.motion!==v('wMotion')){c.intensity=v('wMotion')==='None'?'Off':'Expressive';$('wintensity').value=c.intensity}c.motion=v('wMotion')
  if($('wValue'))c.value=+v('wValue')
  if($('wTarget'))c.target=+v('wTarget')
  if($('wA')){c.a=v('wA');c.b=v('wB')}
@@ -3956,7 +3970,7 @@ function testWidget(side=0,bench=false){
  if(e&&c.giftId&&e.gift!==c.giftId)return toast('Expected gift ID '+c.giftId+'. No change.')
  if(e&&widgetSource===e.id)return toast('Already used this event. Reset the test to reuse it.')
  if(e)widgetSource=e.id
- d.n++
+ d.order=d.board.map(z=>z[0]);d.previous=d.value;d.n++
  d.person=demoNames[d.n%(t.kind==='rank'?3:demoNames.length)]
  d.what=e?.event||(t.event==='Any'?['Follow','Like','Share','Gift'][d.n%4]:t.event)
  const delta=d.what==='Gift'?(e?.amount||1):d.what==='Like'?5:1
@@ -3967,7 +3981,7 @@ function testWidget(side=0,bench=false){
  runWidgetClock(d,c)
  }else if(t.kind==='rank'){
  const entry=d.board.find(x=>x[0]===d.person)
- if(entry)entry[1]+=delta
+ if(entry)entry[1]+=e?delta:Math.max(delta,d.board[0][1]-entry[1]+1)
  else d.board.push([d.person,delta])
  d.board.sort((a,b)=>b[1]-a[1])
  }else if(t.kind==='feed'){
@@ -4874,7 +4888,7 @@ function exportScreen(){
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){
  if(type==='text/html'&&typeof data==='string'&&data.includes('<style>')){
  if(!data.includes('Content-Security-Policy'))data=data.replace('<title>',`<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:"><title>`)
- data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
+ data=mx.offline(data);data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
  const kit=$('typeKit').textContent.replace(/@font-face\{font-family:([^;]+);[^}]*\}/g,(face,name)=>data.includes('font-family="'+name+',')?face:'')
  data=data.replace('</style>',()=>'</style><style>'+kit+'</style>')
  }
