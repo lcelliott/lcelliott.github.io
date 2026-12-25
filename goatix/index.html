@@ -2131,17 +2131,23 @@ let rehearsal=[samplePrize(0)]
 try{const a=JSON.parse(localStorage.getItem(prizeKey));if(Array.isArray(a)&&a.length<=200)rehearsal=a}catch{}
 // Static image references only. Cross-checked against Overtok and antiops live-gift-details.
 const giftIcons=(()=>{
- const refs=[
- ['5655','Rose','eba3a9bb85c33e017f3648eaf88d7189~tplv-obj','6a93376be38ca1f34569ea6c6910a3dda10b26de6ff610927b43091b6b244cce',195],
- ['7934','Heart Me','d56945782445b0b8c8658ed44f894c7b~tplv-resize:258:258','658b7a0a55d894e71503eb1da14767db4b2748d8e2412e0aede1f437191d7c29',258]]
+ const refs=[["5655","Rose","maliva/webcast-va/eba3a9bb85c33e017f3648eaf88d7189~tplv-obj","6a93376be38ca1f34569ea6c6910a3dda10b26de6ff610927b43091b6b244cce",195,1],["7934","Heart Me","maliva/webcast-va/d56945782445b0b8c8658ed44f894c7b~tplv-resize:258:258","658b7a0a55d894e71503eb1da14767db4b2748d8e2412e0aede1f437191d7c29",258,1],["5487","Finger Heart","maliva/webcast-va/a4c4dc437fd3a6632aba149769491f49.png~tplv-obj","4de7efeea48108a1651e984109df93d431c5b5b449658df0be35cc61c9437869",195,5],["5660","Hand Heart","alisg/webcast-sg/resource/374dfe46d5b09ce1db19be06202d34f5.png~tplv-obj","3d83780371bb130b7a9c01aee73566cd9e723014d7a74abeebdbcfcbeea0796c",168,100],["7168","Money Gun","maliva/webcast-va/e0589e95a2b41970f0f30f6202f5fce6~tplv-obj","8818690442dd3a9b32a4620d4fe7ad6bd28f9260e6c6f0cca29084f278a8788c",168,500],["11046","Galaxy","maliva/webcast-va/resource/79a02148079526539f7599150da9fd28.png~tplv-obj","7990802c6f7170507cdda33c5c4a54af5662dd00ec8e17c46c84eb0c8f002486",168,1000],["6369","Lion","maliva/webcast-va/4fb89af2082a290b37d704e20f4fe729~tplv-obj","71c3896fef0826a47116eea43ecdc3410f1ac5b4bf1b3dcb46e29f30a6e5c984",168,29999],["9072","TikTok Universe","maliva/webcast-va/8f471afbcebfda3841a6cc515e381f58~tplv-obj","c48d2b6a2dc9653c9ffe795688fdcf7e3fafd3276c2f554e73fcda34886b9599",168,44999]]
  const cache=new Map()
  let sample=false,busy=false
- const demo=refs.map(([id,gift],i)=>({id,gift,seq:i+1,combo:'icons'+i,coins:1,sender:i?'Mika':'Luna',count:i?12:5,end:!i}))
+ let demo=[]
+ function choosePair(){
+ const pick=ids=>ids.map(id=>refs.find(r=>r[0]===id&&cache.has(id))).find(Boolean)
+ const top=pick(['6369','11046','9072','7168','5660','5487','5655'])
+ const streak=pick(['7934','5655','5487'].filter(id=>id!==top?.[0]))
+ if(!top||!streak)return false
+ demo=[top,streak].map(([id,gift,,,,coins],i)=>({id,gift,seq:i+1,combo:'icons'+i,coins,sender:i?'Mika':'Luna',count:i?12:1,end:!i}))
+ return true
+ }
  async function fetchOne([id,name,path,digest,size]){
  if(cache.has(id))return
  const timeout=new AbortController(),timer=setTimeout(()=>timeout.abort(),24000)
  try{
- const res=await fetch('https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/'+path+'.webp',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:timeout.signal,cache:'default'})
+ const res=await fetch('https://p16-webcast.tiktokcdn.com/img/'+path+'.webp',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:timeout.signal,cache:'default'})
  if(!res.ok||res.headers.get('content-type')?.split(';')[0]!=='image/webp'||+res.headers.get('content-length')>65536)throw Error()
  const reader=res.body.getReader(),parts=[]
  let n=0
@@ -2169,23 +2175,24 @@ const giftIcons=(()=>{
  return '<div><div style="position:relative;aspect-ratio:'+dims[1]+'/'+dims[2]+'">'+html+'</div><small>'+e.gift+' · '+(i?'ongoing':'final')+'</small></div>'
  }).join('')+'</div>'
  }
- const note=enabled?'Demo records only · Your rehearsal is unchanged.':cache.size===2?'Two icons ready in this tab · Local files take priority.':'Two static icons · Loads from TikTok CDN on request.'
- return '<div class="duoBlock"><button type="button" class="bookButton" data-duo="'+place+'" onclick="giftIcons.toggle(this)">'+(enabled?'Return to rehearsal':place==='rule'||place==='book'?'Load Rose + Heart Me icons':'Preview Rose + Heart Me')+'</button><small role="status">'+note+'</small>'+art+'<details><summary>Icon sources</summary><small>Rose #5655 and Heart Me #7934 · 1 coin each, observed. Static TikTok images with GOATIX motion. Only these two icons are linked. The CDN sees your network address and site origin. Commercial rights unverified. <a href="https://overtok.live/tiktok-gifts/png" target="_blank" rel="noopener noreferrer">Overtok</a> · <a href="https://github.com/antiops/tiktok-trending-data/blob/main/live-gift-details.json" target="_blank" rel="noopener noreferrer">ID records</a></small></details></div>'
+ const note=enabled?'Demo only · '+cache.size+' of 8 icons loaded · Records unchanged.':cache.size?cache.size+' of 8 loaded · Local files take priority.':'8 sample icons · Loads from TikTok CDN on request.'
+ const strip=cache.size?'<div style="display:flex;gap:3px;justify-content:center">'+refs.filter(r=>cache.has(r[0])).map(([id,name])=>'<img style="width:10%;max-width:38px;object-fit:contain" alt="'+name+'" title="'+name+' #'+id+'" src="'+cache.get(id).url+'">').join('')+'</div>':''
+ return '<div class="duoBlock"><button type="button" class="bookButton" data-duo="'+place+'" onclick="giftIcons.toggle(this)">'+(enabled?'Return to rehearsal':place==='rule'||place==='book'?'Load 8 gift icons':'Preview Lion + Heart Me')+'</button><small role="status">'+note+'</small>'+art+strip+'<details><summary>Icon sources</summary><small>Partial sample · Observed coins<br>'+refs.map(([id,name,,,,coins])=>name+' #'+id+' · '+coins.toLocaleString('en-US')).join('<br>')+'<br> Static TikTok images with GOATIX motion. The CDN sees your network address and site origin. Commercial rights unverified. <a href="https://overtok.live/tiktok-gifts/png" target="_blank" rel="noopener noreferrer">Overtok</a> · <a href="https://github.com/antiops/tiktok-trending-data/blob/main/live-gift-details.json" target="_blank" rel="noopener noreferrer">ID records</a></small></details></div>'
  }
  async function toggle(btn){
  if(busy)return
  const place=btn.dataset.duo,preview=place==='scene'||place==='prize',status=btn.nextElementSibling
  if(preview&&sample)sample=false
  else{
- busy=true;btn.disabled=true;status.textContent='Checking the two images…'
+ busy=true;btn.disabled=true;status.textContent='Checking 8 images…'
  await Promise.allSettled(refs.map(fetchOne))
  busy=false;btn.disabled=false
  if(!btn.isConnected)return
- if(cache.size!==2){status.textContent='Unavailable or changed: '+refs.filter(r=>!cache.has(r[0])).map(r=>r[1]).join(', ')+'. Retry or attach your own image.';return}
+ if(preview?!choosePair():!cache.size){status.textContent='Unavailable or changed: '+refs.filter(r=>!cache.has(r[0])).map(r=>r[1]).join(', ')+'. Retry or attach your own image.';return}
  if(preview)sample=true
  }
- if(place==='book'){giftBook.find();status.textContent='Icons ready. Search Rose or Heart Me.';return}
- if(place==='rule'){rx.preview();status.textContent='Ready · Select gift ID 5655 or 7934.';return}
+ if(place==='book'){giftBook.find();btn.parentElement.outerHTML=show(place);return}
+ if(place==='rule'){rx.preview();btn.parentElement.outerHTML=show(place);return}
  if($('mixArea'))mixer.redraw()
  if($('pInfo')){paintWidget();btn.parentElement.outerHTML=show('prize')}
  }
