@@ -543,10 +543,11 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
 #boot:before,#boot:after{content:"";position:absolute;pointer-events:none;z-index:-1;inset:0}
 #boot:before{background:radial-gradient(ellipse 46% 48% at 3% 55%,#00eaff10,transparent),radial-gradient(ellipse 45% 49% at 97% 54%,#ff317912,transparent),radial-gradient(#90aee229 .85px,transparent 1px) center/18px 18px;mask-image:linear-gradient(transparent 5%,black 48%,transparent 84%)}
 #boot:after{inset:65% 0 0;background:linear-gradient(180deg,#517ac816,transparent 38%);mask-image:linear-gradient(transparent,black 14%)}
-#boot .gixStage{display:block;--u:min(83vw,48svh,370px);width:var(--u);height:calc(1.65 * var(--u));position:relative;top:-1.5%;isolation:isolate}
-#boot #emblem{position:absolute;inset:50% auto auto 50%;margin:0;width:100%;aspect-ratio:1;transform:translate(-49%,-49%);mix-blend-mode:screen;mask-image:none;-webkit-mask-image:none;z-index:4;animation:welcomeLogo 1.14s ease-in-out both;will-change:transform}
+#boot .gixStage{display:block;--u:min(83vw,48svh,370px);width:var(--u);height:calc(1.65 * var(--u));position:relative;top:-1.5%}
+#boot .gixRig{position:absolute;inset:0;mix-blend-mode:screen;animation:welcomeRig 1.14s ease-in-out both;will-change:transform}
+#boot #emblem{position:absolute;inset:50% auto auto 50%;margin:0;width:100%;aspect-ratio:1;transform:translate(-49%,-25%);mix-blend-mode:normal;z-index:4}
 /* GIX in a 1200-unit camera space. Keep the chin and torso behind the lip at y=792. */
-#boot .gixOrbit{position:absolute;left:6%;top:11.6%;width:96%;aspect-ratio:1;z-index:5;pointer-events:none;animation:welcomeLip 1.14s ease-in-out both;will-change:transform}
+#boot .gixOrbit{position:absolute;left:6%;top:11.6%;width:96%;aspect-ratio:1;z-index:5;pointer-events:none;}
 #boot #gixWave{position:absolute;inset:0;clip-path:inset(0 0 34%);animation:welcomeGrip .19s .827s both;will-change:clip-path}
 #boot .gixLean{position:absolute;inset:0;animation:welcomeJump .49s .43s cubic-bezier(.32,.04,.24,1) both;will-change:transform;transform-origin:50% 66%}
 #boot .gixLean i{position:absolute;display:block;background-size:100% 100%;background-repeat:no-repeat}
@@ -570,19 +571,13 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
 #boot #phase:after{background:linear-gradient(90deg,#ff609d 54%,transparent 54% 69%,#ff609d66 69%)}
 #boot[open],#boot[open]::backdrop{animation:welcomeOut .24s ease-in 1.96s forwards}
 #boot[open]:not(.playing),#boot[open]:not(.playing)::backdrop,#boot:not(.playing) .gixStage *,#boot:not(.playing) .gixStage:before{animation-play-state:paused}
-@keyframes welcomeLogo{
-0%{opacity:.9;transform:translate(-49%,-49%) scale(1.05)}
-28%,36%{opacity:1;transform:translate(-49%,-49%) scale(1.16)}
-45%{transform:translate(-49%,-51%) scale(1.13)}
-77%{transform:translate(-49%,-22%)}
-90%{transform:translate(-49%,-26%)}
-100%{transform:translate(-49%,-25%)}}
-@keyframes welcomeLip{
-0%,36%{transform:translateY(-25%)}
-45%{transform:translateY(-29%)}
-77%{transform:translateY(3.125%)}
-90%{transform:translateY(-1.04167%)}
-100%{transform:none}}
+@keyframes welcomeRig{
+ 0%{transform:translateY(-15%) scale(1.04)}
+ 32%{transform:translateY(-16.5%) scale(1.14)}
+ 45%{transform:translateY(-17%) scale(1.12)}
+ 77%{transform:translateY(1.6%) scale(1)}
+ 90%{transform:translateY(-.5%) scale(1)}
+ 100%{transform:none}}
 @keyframes welcomeGrip{0%{clip-path:inset(0 0 34%)}100%{clip-path:inset(0 0 25%)}}
 @keyframes welcomeJump{
 0%{transform:translateY(62%)}
@@ -624,9 +619,9 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
  </details></div><small role="status" id="helperStatus"></small>
  </dialog><dialog id="boot" aria-label="Welcome to GOATIX">
  <div class="gixStage">
- <img id="emblem" alt="GOATIX" src="goatix.png?v=f0dfc7b2" fetchpriority="high">
+ <div class="gixRig"><img id="emblem" alt="GOATIX" src="goatix.png?v=f0dfc7b2" fetchpriority="high">
  <div class="gixOrbit" aria-hidden="true"><div id="gixWave"><div class="gixLean"><i class="gixNeck"></i><i class="gixHead"></i><i class="gixPaw"></i><i class="gixArm"></i><span id="gixStrip"></span></div></div></div>
- <div id="phase" role="status">Creator studio</div>
+ </div><div id="phase" role="status">Creator studio</div>
  </div>
  <button id="skip" autofocus>Skip <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 5 5-5 5M8 3l5 5-5 5"/></svg></button>
 </dialog>
