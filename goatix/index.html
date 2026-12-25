@@ -130,7 +130,29 @@ html.sampleOnly,html.sampleOnly body{background:transparent!important;margin:0;p
 @keyframes celebrate{0%{opacity:0;transform:scale(.3) rotate(-12deg)}55%{transform:scale(1.055) rotate(3deg)}100%{opacity:1;transform:none}}}
 :is(.skinPicker,.gxStill,.adjusting,.thumb:not(:hover)) :is(.gemFloat,.gemSpark,.tokenFall,.elastic,.spinChoice,.alertReveal){animation:none}
 .widgetTile .thumb{background:radial-gradient(ellipse at 38% 12%,#24425c77,transparent 64%),linear-gradient(130deg,#111827,#1e1227);aspect-ratio:1.46;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:5%}.widgetTile .thumb svg{width:100%;height:100%;flex:1;min-width:0}.widgetTile.feature .thumb{aspect-ratio:1.16;background:radial-gradient(circle at 52% 54%,#283853,#120e21 78%)}.widgetTile.feature.run .thumb{background:radial-gradient(circle at 52% 47%,#58223d,#151323 72%)}.widgetTile.jarCard .thumb{aspect-ratio:1.16;background:radial-gradient(circle at 45% 60%,#41215e,#101425 68%)}.skinPicker button svg{width:100%;height:72px;max-height:72px}.skinPicker button{min-width:0}.skinPicker{grid-template-columns:repeat(3,minmax(0,1fr))}.cutChoice{display:flex;gap:6px;margin:10px 0}.cutChoice button{flex:1;font-size:14px;padding:9px;min-height:44px}.cutChoice [aria-pressed=true]{background:#15353d;border-color:cyan;color:#b9ffff}.widgetCanvas.gamePreview,.gamePreview{background:radial-gradient(ellipse at 70% 58%,#ffc879aa,transparent 25%),linear-gradient(158deg,transparent 60%,#24384d 60.5% 67%,transparent 67.5%),linear-gradient(207deg,transparent 53%,#485573 53.5% 66%,transparent 66.5%),linear-gradient(#497fbe,#ffb38c 61%,#5e82ab 62%,#121c42)!important}.widgetCanvas.lightPreview{background:repeating-conic-gradient(#dfe2e9 0 25%,#fafafa 0 50%) 0 0/30px 30px!important}
-@media(max-width:620px){.widgetTile.feature,.widgetTile.jarCard{grid-column:auto}.widgetTile .thumb,.widgetTile.feature .thumb,.widgetTile.jarCard .thumb{aspect-ratio:1}.widgetTile .tileText b{font-size:14px}.widgetTile .tileText small{font-size:11px}.skinPicker button svg{height:60px}.skinPicker button{font-size:11px;padding:5px}}#giftLibrary{margin:auto;width:min(690px,96vw);max-height:88dvh;overflow:auto;background:#0c101a;color:white;border:1px solid #415068;border-radius:22px;padding:clamp(14px,3vw,26px);overscroll-behavior:contain}#giftLibrary::backdrop{background:#03050bd9}#giftLibrary :is(a,summary,#bookNote){color:#80f4ff}#giftLibrary :is(input,select,button){min-width:0;min-height:44px;max-width:100%;font-size:15px}#giftLibrary summary{padding:14px 0;cursor:pointer}#giftLibrary small{display:block;font-size:13px;line-height:1.58;color:#b9c6da}#bookReview{max-height:200px;overflow:auto}#giftLibrary article{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #343849;padding:12px 0;overflow-wrap:anywhere}#giftLibrary article button{flex:none;color:#78f6fb}#giftLibrary .spread{flex-wrap:wrap}.bookFilters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:10px 0 18px}.bookFilters>div{min-width:0}.bookFilters label{font-size:13px}.bookFilters input,.bookFilters select{width:100%}#lxGiftBox button{grid-column:1/-1}#bookNote{overflow-wrap:anywhere}.bookButton{margin:6px 0 12px;color:#7ef8fc}.giftSelection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.giftSelection small{overflow-wrap:anywhere}@media(max-width:650px){.bookFilters{grid-template-columns:1fr 1fr}#giftLibrary :is(input,select){font-size:16px}#giftLibrary h2{font-size:22px}}@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+@media(max-width:620px){.widgetTile.feature,.widgetTile.jarCard{grid-column:auto}.widgetTile .thumb,.widgetTile.feature .thumb,.widgetTile.jarCard .thumb{aspect-ratio:1}.widgetTile .tileText b{font-size:14px}.widgetTile .tileText small{font-size:11px}.skinPicker button svg{height:60px}.skinPicker button{font-size:11px;padding:5px}}#giftLibrary{margin:auto;width:min(690px,96vw);max-height:88dvh;overflow:auto;background:#0c101a;color:white;border:1px solid #415068;border-radius:22px;padding:clamp(14px,3vw,26px);overscroll-behavior:contain}#giftLibrary::backdrop{background:#03050bd9}#giftLibrary :is(a,summary,#bookNote){color:#80f4ff}#giftLibrary :is(input,select,button){min-width:0;min-height:44px;max-width:100%;font-size:15px}#giftLibrary summary{padding:14px 0;cursor:pointer}#giftLibrary small{display:block;font-size:13px;line-height:1.58;color:#b9c6da}#bookReview{max-height:200px;overflow:auto}#giftLibrary article{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #343849;padding:12px 0;overflow-wrap:anywhere}#giftLibrary article button{flex:none;color:#78f6fb}#giftLibrary .spread{flex-wrap:wrap}.bookFilters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:10px 0 18px}.bookFilters>div{min-width:0}.bookFilters label{font-size:13px}.bookFilters input,.bookFilters select{width:100%}#lxGiftBox button{grid-column:1/-1}#bookNote{overflow-wrap:anywhere}.bookButton{margin:6px 0 12px;color:#7ef8fc}.giftSelection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.giftSelection small{overflow-wrap:anywhere}@media(max-width:650px){.bookFilters{grid-template-columns:1fr 1fr}#giftLibrary :is(input,select){font-size:16px}#giftLibrary h2{font-size:22px}}@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}@media(prefers-reduced-motion:no-preference){
+.cutout .liquidIn{transform-box:fill-box;animation:surge .88s both}
+.cutout .heartBeat{animation:pulses 1.6s infinite}
+.cutout .paperFly{animation:paperLift 3.1s ease-in-out infinite}
+.cutout .trackIn{animation:drawIn .85s ease-out}
+.themeTube{animation:ignite .64s ease-out}
+.themeAir{animation:airSlide .48s ease-out}
+.themeGold{transform-origin:320px 120px;animation:stampIn .74s ease-out}
+.themeBeat{animation:stepsUp .6s cubic-bezier(.1,.82,.3,1.15)}
+.themeOrbit{transform-origin:320px 95px;animation:orbitIn .78s ease-out}
+@keyframes orbitIn{from{transform:rotate(-6deg) scale(.85);opacity:0}}
+@keyframes stepsUp{from{transform:translateY(26px);opacity:0}}
+@keyframes stampIn{from{transform:scale(1.12);opacity:0}}
+@keyframes airSlide{from{transform:translateX(-66px);opacity:0}}
+@keyframes ignite{0%,21%{opacity:.1}12%,43%{opacity:1}52%{opacity:.68}}
+@keyframes drawIn{from{stroke-dasharray:0 101}}
+@keyframes surge{from{transform:scaleX(.01)}70%{transform:scaleX(1.015)}}
+@keyframes pulses{15%,37%{transform:scale(1.09)}25%,50%{transform:scale(1)}}
+@keyframes paperLift{50%{transform:translate(4px,-6px) rotate(-4deg)}}
+}
+:is(.gxStill,.adjusting,.skinPicker,.thumb) .cutout *{animation:none!important}
+.customWidget .skinPicker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.customWidget .skinPicker button{padding:10px 5px;background:radial-gradient(ellipse at 50% 10%,#242b40,#101117);display:grid;grid-template-columns:1fr;justify-items:center;gap:3px;font-size:14px}.customWidget .skinPicker button[aria-pressed=true]{background:linear-gradient(155deg,#122f37,#141424);border:1px solid #50f2ff;box-shadow:inset 0 0 0 1px #75f7ff}.customWidget .skinPicker button svg{height:82px;width:100%;min-width:0;max-height:none}.customWidget .skinPicker small{font:12px system-ui;color:#bac5de;margin:0}.pngPanel{margin:9px 0}.pngPanel summary{cursor:pointer;padding:12px 0;color:#7cf5ff}.pngPanel input,.pngPanel button{min-height:44px;max-width:100%}.pngPanel small{display:block;margin:8px 0}.customWidget .skinPicker svg text{fill-opacity:1}.customWidget .skinPicker button svg{stroke:none}.customWidget .skinPicker button svg text{stroke:none}
+@media(max-width:490px){.customWidget .skinPicker button svg{height:63px}.customWidget .skinPicker button{min-height:103px}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle">AI Assistant</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Rule-based preview · No AI model or account sync. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1011,7 +1033,7 @@ const prizeReady=new Promise(resolve=>{
  cursor.onsuccess=()=>{
  const c=cursor.result
  if(c){mountPrize(c.key,c.value instanceof Blob?c.value:new Blob([c.value.bytes],{type:c.value.type}));c.continue();return}
- resolve(true);if($('pInfo')||$('widgetCanvas')&&widgetConfig.type==='giftAlert'){listPrize();paintWidget()}
+ resolve(true);if($('widgetResults'))showMatches();if($('pInfo')||$('widgetCanvas')&&['gifts','challenge','giftAlert'].includes(widgetConfig.type)){listPrize();paintWidget()}
  }}
  }catch{resolve(false)}
 })
@@ -1034,8 +1056,8 @@ async function deletePrize(i){
  const key=[...prizeFiles.keys()][i]
  if(key&&!prizeBusy&&confirm('Remove local media for '+key+' from both cards?'))try{await savePrize(key,null)}catch(e){toast(e.message)}
 }
-async function putPrize(input){
- const file=input.files[0],key=v('pKey');input.value=''
+async function putPrize(input,key=v('pKey')){
+ const file=input.files[0];input.value=''
  if(!file||prizeBusy)return
  if(!key||privateText(key)||key.length>32)return toast('Choose a short gift ID or name.')
  prizeBusy=true
@@ -1324,7 +1346,11 @@ function initialWidget(t){
  const next={type:t.id,id:'',name:t.name,person:'Nova',label:t.label,value:t.value,target:t.target,a:pair[0],b:pair[1],skin:skinNames[t.i%3],font:'Sans',color:colorways[t.i%5],size:58,position:'Centre',motion:'Rise',branded:false}
  next.skin=skinNames[t.i%6];if(t.kind==='prize'){next.size=84;next.skin=t.id==='topGift'?'Editorial':'Stadium';next.color=t.id==='topGift'?'#ffc359':'#52f4ff'}Object.assign(next,gxDefault(next))
  next.floating=true;next.size=82;next.font='Avenir';next.weight=900
- if(t.kind==='goal')next.color='#fc43ac'
+ if(t.kind==='goal'){
+ next.skin=({follow:'Glass',likes:'Neon',shares:'Broadcast',gifts:'Stadium'})[t.id]
+ next.color=({follow:'#69ebff',likes:'#fc319a',shares:'#6cfbc9',gifts:'#ff58a3'})[t.id]
+ }
+ if(t.kind==='timer')next.skin='Glass'
  if(t.kind==='jar'){next.color='#40efff';next.skin='Glass'}
  if(t.kind==='rank')next.color='#66fbff'
  if(t.id==='wheel')next.wedges='Dance,Hydrate,Stretch,Wave,Pose,Cheer,Clap,Smile'
@@ -1363,7 +1389,7 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  const label=c.giftId&&c.label===t.label&&['goal','alert'].includes(t.kind)?c.giftName:c.label||t.name
  const floating=html=>`<g class="gemFloat">${html}</g>`
 
- const theme=skinNames.indexOf(c.skin)
+ const theme=Math.max(0,skinNames.indexOf(c.skin))
  if(t.kind==='prize'){
  const w=winner(c),run=t.id==='topStreak',displayName=c.showSender!==false&&w,showValue=run||!c.pHide
  const art=run?flower:fox
@@ -1485,6 +1511,133 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  out=center(55,label,44)+map(10,i=>group(61+i*58,136,1.08,i<Math.min(10,10*d.value/Math.max(1,d.target))?coin:circle(0,0,21,'#0c1021','stroke="white" stroke-width="3" opacity=".62"')))+center(239,d.value>=d.target?'COMPLETE':d.value+' / '+d.target,49,accent)
  }
 
+ 
+ const r=Math.min(1,Math.max(0,d.value/Math.max(1,d.target))),count=d.value.toLocaleString('en-US')+' / '+d.target.toLocaleString('en-US'),pct=Math.floor(r*100)+'%'
+ const light='#f8fdff',shade='#100e22',a=accent,b=c.branded?second:({follow:'#66e6ff',gifts:'#ffbc31',shares:'#49ffd2',likes:'#ff92ca'}[t.id]||'#a988ff')
+ const tube=grad('radiant',b+' '+a,'h'),lens=grad('lens','#ffffff '+a+' #342f58 #121833 '+a),chrome=grad('chrome','#ffffff #adcbef #4f5874 #dffbff'),juice=grad('juice','#fff '+a+' '+a+' #452444')
+ const pane=(x,y,w,z,f,rad=0,style='')=>`<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${z}" rx="${rad}" fill="${f}" ${style}/>`
+ const edge=(clr,width=3)=>`stroke="${clr}" stroke-width="${width}" stroke-linejoin="round"`
+ const anim=(style,body)=>`<g class="${style}">${body}</g>`
+ const glow=(p,f=a,w=9)=>line(p,f,w+16,.12)+line(p,f,w+7,.29)+line(p,f,w)+line(p,light,Math.max(1.6,w*.23),.96)
+ const rail=(p,w=14)=>line(p,shade,w+7)+line(p,'#555a7a',w)+`<path d="${p}" fill="none" pathLength="100" stroke="${tube}" stroke-width="${w}" stroke-linecap="round" opacity="${r?1:0}" stroke-dasharray="${100*r} 101" class="trackIn"/>`
+ const ring=(x,y,rad,w)=>circle(x,y,rad,'none',edge('#15132e',w+8))+circle(x,y,rad,'none',edge('#58657c',w))+circle(x,y,rad,'none',`${edge(tube,w)} pathLength="100" stroke-linecap="round" stroke-dasharray="${100*r} 101" opacity="${r?1:0}" transform="rotate(-90 ${x} ${y})" class="trackIn"`)
+ const front=(x,y,w,z)=>pane(x,y,w,z,lens,z*.44,`fill-opacity=".65" ${edge(chrome,3)}`)+pane(x+4,y+4,w-8,z*.4,light,z*.23,'opacity=".18"')+line(`M${x+z*.5} ${y+6}h${w-z}`,light,3,.85)
+ const pill=(x,y,w,z)=>front(x,y,w,z)+anim('liquidIn',pane(x+6,y+6,(w-12)*r,z-12,juice,z*.4))+line(`M${x+z*.42} ${y+10}h${w-z}`,light,3,.72)
+ const markHeart=path('M0 38 C-16 24 -53 1 -39 -24 Q-20 -49 0 -22 Q20 -49 39 -24 C53 1 16 24 0 38Z',pink,edge('#ffdbfb',2))+line('M-31 -13Q-27 -27 -17 -25',light,5)
+ const ship=path('M-49 -14L56 -40L12 42L-4 9L-49 -14Z',chrome,edge('#24315b',3))+path('M-4 9L56 -40L-16 2L-17 30Z',ice)+path('M-4 9L12 42L56 -40Z',tube)
+ const present=pane(-44,-12,88,63,ruby,10,edge('#692043'))+pane(-50,-24,100,22,pink,6)+pane(-10,-24,20,75,gold,3)+mirror(path('M0 -24C-86 -22 -24 -84 0 -24Z',gold)+path('M-8 -29Q-48 -30 -28 -43Z','#c2690f'))+circle(0,-24,10,gold)+line('M-35 7V30','#ffb4ba',4)
+ const slot=(x,y,size)=>{
+ box=[x-size/2,y-size/2,size]
+ const asset=activeMedia(c)
+ if(mini&&asset?.blob.type==='image/png')return `<image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" preserveAspectRatio="xMidYMid meet" href="${asset.url}"/>`
+ return anim('heroSample',group(x,y,size/110,present))
+ }
+ const head=(x,y,width=305,z=35)=>txt(x,y,label,z,light,'start',width)
+ const score=(x,y,width=230,z=37,col=light)=>txt(x,y,count,z,col,'end',width)
+ const dot=(x,y,k)=>circle(x,y,14,shade)+circle(x,y,10,k<=r?gold:'#7d87a5')
+ const base=t.kind==='goal'||t.kind==='challenge'
+ if(base)h=220
+
+ if(t.id==='follow'){
+ if(theme===0)out=front(103,52,508,119)+ring(112,109,82,15)+group(112,109,1.4,avatar(0))+head(217,105,216)+score(581,105,135,29)+pill(213,126,363,26)
+ if(theme===1)out=glow('M59 65V43H167M473 43H586V64',b,5)+center(62,label,39,light,275)+rail('M68 139H572',8)+map(5,i=>group(68+i*126,139,.77,avatar(i),0,`opacity="${r>=(i+1)/5?1:.44}"`))+center(207,count,30,a)
+ if(theme===2)out=path('M28 54H617L582 160H28Z',shade)+path('M28 54H206L168 160H28Z',tube)+group(97,108,1,avatar(1))+head(210,102,198,32)+score(565,102,144,29)+map(14,i=>group(208+25.8*i,121,1,path('M0 0H21L14 23H-7Z',r*14>=i+1?tube:'#534e69')))
+ if(theme===3){h=308;out=group(320,113,1,mirror(map(9,i=>group(-104*Math.cos(i*.24-.5),100*Math.sin(i*.24-.5),1,oval(-7,-8,10,23,i/9<r?gold:chrome),i*12-24))))+group(320,103,1.35,avatar(2))+group(320,36,.78,crown)+center(234,label,49)+center(286,count,40,'#ffda8f')+line('M101 272H203M437 272H539',gold,3)}
+ if(theme===4)out=map(7,i=>group(60+i*86,156-i*8,1,group(0,0,.6,avatar(i))+pane(-34,35,68,9+i*8,r*7>=i+1?ice:'#312d4b',4),0,`opacity="${i<r*7?1:.6}"`))+head(33,59)+score(601,59,202,42,a)
+ if(theme===5)out=group(103,114,1.25,avatar(2))+group(160,110,1.38,avatar(1))+group(224,103,1.55,avatar(0))+ring(224,103,78,8)+head(333,96,264,39)+score(587,157,242,48,b)
+ }
+ if(t.id==='likes'){
+ if(theme===0)out=front(35,49,565,125)+group(117,106,1.55,anim('heartBeat',markHeart))+head(210,101,179,38)+score(565,101,178,32)+pill(207,119,357,33)
+ if(theme===1){const p='M45 141H157L175 108L197 166L220 82L251 176L276 120L298 141H355L374 122L388 151L413 97L435 141H590'
+ out=head(45,56)+score(594,56,247)+glow(p,a,6)+rail(p,4)+group(50+540*r,138,.61,anim('heartBeat',markHeart))}
+ if(theme===2)out=pane(27,25,172,165,shade,18)+group(113,86,1.06,markHeart)+txt(111,167,pct,40,light,'middle',144)+head(230,74,160)+score(600,74,178,29)+map(25,i=>pane(231+15*i,171-(i%4*9+25+i*1.1),10,i%4*9+25+i*1.1,i<25*r?juice:'#44425c',4))
+ if(theme===3){h=302;out=stars(320,122,168)+group(320,117,.69,heart)+center(238,label,40)+center(289,count,44,b)}
+ if(theme===4)out=head(38,60)+score(600,60,246)+map(10,i=>group(61+57*i,139+(i%2)*10,.58,anim(i===Math.floor(r*10)-1?'heartBeat':'',markHeart),0,`opacity="${i<r*10?1:.24}"`))
+ if(theme===5)out=group(160,110,1,ring(0,0,88,17)+group(0,0,1.34,anim('heartBeat',markHeart)))+head(292,97)+txt(292,163,count,52,b,'start',310)
+ }
+
+ if(t.id==='shares'){
+ const plane=(x,y,z=1)=>group(x,y,z,anim('paperFly',ship))
+ if(theme===0){
+ const y=161-85*r
+ out=front(22,37,370,145)+head(64,93,293,40)+txt(67,149,count,42,b,'start',290)+ring(502,110,85,10)+plane(502,110,1.16)
+ }
+ if(theme===1){
+ h=258
+ out=head(40,54)+score(598,54)+glow('M41 193C196 29 292 325 573 116',a,5)+map(6,i=>{
+ const z=i/5,m=1-z
+ return dot(41*m*m*m+3*196*m*m*z+3*292*m*z*z+573*z*z*z,193*m*m*m+3*29*m*m*z+3*325*m*z*z+116*z*z*z,z)
+ })+plane(554,122,.91)
+ }
+ if(theme===2)out=plane(87,111,1.15)+head(181,85,241,34)+score(584,85,160)+map(8,i=>group(174+i*52,119,1,path('M0 0H31L54 28L30 56H0L24 28Z',i/8<r?tube:'#373952')))
+ if(theme===3){h=286;out=group(320,128,1,mirror(map(5,i=>group(-68-i*43,11-i*11,1,path('M8 8Q-38 24 -55 -45L-9 -25Z',i<r*5?gold:silver),-14))))+plane(320,98,1.35)+center(207,label,48)+center(268,count,43,b)}
+ if(theme===4)out=path('M20 176L510 91L470 176Z',shade)+path(`M20 176L${20+490*r} ${176-85*r}L${20+450*r} 176Z`,tube)+line('M48 193H447',b,4)+plane(530,120,1.34)+head(34,65,277,39)+score(592,53,205,36)
+ if(theme===5){h=278;out=group(135,137,1,ring(0,0,107,8)+map(3,i=>group(73*Math.cos(i*2.094),73*Math.sin(i*2.094),.59,avatar(i)))+plane(0,0,.53))+head(284,114,307,42)+txt(285,181,count,54,b,'start',310)}
+ }
+ if(t.id==='gifts'){
+ if(theme===0)out=pill(43,84,551,96)+slot(109,97,143)+head(205,64,358,39)+score(566,147,312,45)+map(3,i=>dot(202+40*i,132,(i+1)/4))
+ if(theme===1)out=glow('M88 20L164 64V150L88 194L16 150V64Z',a,6)+slot(90,107,107)+head(202,84,199,33)+score(596,84,177,32)+rail('M211 146H578',9)+map(5,i=>group(211+92*i,146,.62,i/4<=r?coin:circle(0,0,21,shade,edge(a))))
+ if(theme===2)out=path('M28 53H601L566 167H28Z',shade)+path('M390 53H601L566 167H353Z',juice)+head(56,102,288,37)+map(10,i=>pane(55+i*28,123,22,18,(i+1)/10<=r?gold:'#685d6f',3))+score(487,125,111,30)+slot(553,73,113)
+ if(theme===3){h=344;out=stars(320,117,154)+map(6,i=>group(86+94*i,162+25*Math.cos(i*1.26),.74,coin,23*i,`opacity="${i<r*6?1:.25}"`))+slot(320,104,162)+center(254,label,50)+center(317,count,49,'#ffda82')}
+ if(theme===4){h=265;out=slot(104,136,174)+head(205,61,203,34)+score(597,61,160)+map(9,i=>group(227+i*43,210,1,pane(-16,-22-i*12,32,22+i*12,(i+1)/9<=r?juice:shade,5,edge(chrome,2))+((i+1)/9<=r?group(0,-42-i*12,.57,coin):'')))}
+ if(theme===5)out=ring(133,108,89,14)+slot(133,108,137)+head(264,87,322,42)+txt(264,147,count,49,'#ffda70','start',310)+map(12,i=>pane(265+i*26,172,21,8,i/12<r?tube:'#54576d',4))
+ }
+ 
+ if(t.kind==='challenge'){
+ h=260
+ const n=Math.max(1,Math.min(7,d.target))
+ const stamps=(art,z,y=152)=>map(n,i=>{
+ const x=n===1?320:88+i*464/(n-1)
+ return group(x,y,1,circle(0,0,34,shade,edge((i+1)/n<=r?gold:chrome,3))+group(0,0,z,art,0,`opacity="${(i+1)/n<=r?1:.28}"`))
+ })
+ if(theme===0)out=front(29,38,582,186)+head(75,100,307,39)+score(561,100,125,38)+stamps(present,.53,165)
+ if(theme===1)out=glow('M80 71L146 14H494L560 71V162L494 220H146L80 162Z',a,6)+center(82,label,38,light,390)+center(158,count,67,b)+group(77,116,1.62,coin)+group(563,116,1.62,coin)+rail('M173 194h294',7)
+ if(theme===2)out=path('M41 73H615L576 192H13Z',shade)+path('M63 34H368L345 92H39Z',tube)+head(77,76,253,31)+score(556,156,169,57)+map(5,i=>group(88+i*63,143,1,group(0,0,.58,crown,0,`opacity="${(i+1)/5<=r?1:.26}"`)+pane(-26,24,52,7,i<5*r?gold:'#3a394f',4)))
+ if(theme===3){h=316;out=group(320,125,.67,flower)+group(320,99,1,mirror(map(4,i=>group(-118-i*48,12+15*i,1,oval(-4,7,12,32,i/4<r?gold:silver),-58))))+center(243,label,47)+center(300,count,45,'#ffde8a')}
+ if(theme===4){out=head(40,65,317,41)+score(575,62,169,41,b)+map(9,i=>group(67+i*62,221,1,pane(-24,-25-i*12,48,25+i*12,(i+1)/9<=r?juice:'#302d48',8,edge(chrome,2))+group(0,-55-i*12,.56,markHeart,0,`opacity="${(i+1)/9<=r?1:.24}"`)))}
+ if(theme===5)out=group(150,134,1,ring(0,0,104,13)+group(0,0,.59,fox))+head(292,110,300,41)+txt(295,195,count,69,b,'start',292)
+ }
+if(t.kind==='timer'&&theme!==0){
+ const time=String(Math.floor(d.value/60)).padStart(2,'0')+':'+String(d.value%60).padStart(2,'0')
+ const clock=(x,y,size,w)=>txt(x,y,time,size,light,'middle',w,900,'data-timer="1"')
+ const dial=(p,w)=>`<path d="${p}" fill="none" data-ring="1" stroke="${tube}" stroke-width="${w}" pathLength="100" stroke-linecap="round" stroke-dasharray="${100*d.value/Math.max(1,c.value)} 100"/>`
+ const arc='M170 156a150 124 0 1 1 300 0a150 124 0 1 1 -300 0'
+ if(theme===1){h=318;out=glow(arc,a,5)+dial(arc,10)+center(116,label,34,b,227)+clock(320,202,71,246)}
+ if(theme===2){h=195;out=path('M30 35H611L570 154H30Z',shade)+path('M248 35H611L570 154H208Z',juice)+head(54,108,150)+clock(395,121,79,254)+dial('M39 165H566',7)}
+ if(theme===3){h=295;out=group(320,45,1,crown)+center(115,label,39,'#ffe296')+clock(320,230,126,470)+dial('M117 265H523',6)}
+ if(theme===4){h=240;out=pane(87,65,466,135,shade,12,edge(chrome))+map(4,i=>pane(98+i*105+(i>1?32:0),75,94,114,'#252035',6))+center(46,label,37)+clock(320,172,105,380)+dial('M96 218H545',8)}
+ if(theme===5){h=213;out=front(32,42,573,126)+head(75,117,189)+clock(432,131,72,253)+dial('M80 182H555',9)}
+ }
+ if(t.kind==='prize'||t.kind==='alert'&&t.id!=='spot'){
+ const y=t.kind==='prize'?268:168,rad=t.kind==='prize'?178:146
+ const steps=winner(c)?.count||1
+ let flourish=''
+ if(theme===0)flourish=circle(320,y,rad,lens,`fill-opacity=".32" ${edge(chrome,4)}`)+line(`M${334-rad} ${y}q0 -118 120 -142`,light,8,.78)
+ if(theme===1)flourish=group(320,y,rad/168,glow('M-80 -144L-171 -87V81L-72 139M81 -144L171 -87V81L73 139',a,6))
+ if(theme===2)flourish=group(320,y,1,mirror(path('M-122 -120L-239 -33L-137 107L-154 38L-196 -24Z',tube)))
+ if(theme===3)flourish=group(320,y,1,mirror(map(7,i=>group(-182+8*i,18*i,1,oval(-19,0,10,23,gold),-36))))
+ if(theme===4)flourish=group(320,y,1,mirror(map(9,i=>pane(-289+16*i,119-(12+i*17),11,12+i*17,i<Math.min(9,steps)?juice:'#5e596e',4))))
+ if(theme===5)flourish=stars(320,y,rad*1.22)
+ out=flourish+out
+ }
+ if(!base&&!['jar','timer','prize','alert'].includes(t.kind)){
+ const w=12
+ const deco=[
+ front(24,12,591,h-24),
+ glow(`M86 15H16V${h-16}H83M554 15H623V${h-16}H557`,a,4),
+ path(`M10 9H598L630 ${h-10}H43Z`,shade,'opacity=".78"')+line(`M42 ${h-9}H232`,a,9),
+ group(320,h/2,1,mirror(line(`M-298 ${-h/2+8}V${h/2-8}`,gold,4)+group(-298,0,.74,shine))),
+ map(4,i=>path(`M${25+i*34} ${h-14}h24l-9 12h-24z`,tube))+map(4,i=>path(`M${485+i*34} 2h24l-9 12h-24z`,tube)),
+ ''
+ ]
+ if(t.kind!=='wheel')out=deco[theme]+out
+ }
+ if(base)out=anim(['themeLens','themeTube','themeAir','themeGold','themeBeat','themeOrbit'][theme],out)
+
+ if(t.kind==='challenge'&&c.giftId){
+ out=group(145,0,.77,out);h=Math.max(h*.8,160)
+ out+=slot(82,h/2,123)
+ }
  return {h,box,content:`<defs>${defs}</defs><g class="cutout">${out}</g>`}
 
 }
@@ -1575,7 +1728,7 @@ function widgetArt(c,d,serial,mini=false){
  const art=studioArt(c,d,t,serial,mini,txt,accent,second,map,content,h)
  content=art.content;h=art.h
  if(art.box)[mediaLeft,mediaTop,mediaWidth]=art.box
- if(t.id==='giftAlert'&&!mini&&activeMedia(c)){
+ if(['giftAlert','gifts','challenge'].includes(t.id)&&!mini&&activeMedia(c)){
  const f=activeMedia(c),video=f.blob.type.startsWith('video/')
  mediaLayer=`<div class="prizeBox" style="--tone:${accent}"><${video?'video muted autoplay playsinline':'img alt="Gift"'} class="prizeMedia" style="object-fit:contain" src="${f.url}">${video?'</video>':''}</div>`
  }
@@ -1626,7 +1779,28 @@ function widgetArt(c,d,serial,mini=false){
 
 }
 
-const fxStyle=`@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
+const fxStyle=`@media(prefers-reduced-motion:no-preference){
+.cutout .liquidIn{transform-box:fill-box;animation:surge .88s both}
+.cutout .heartBeat{animation:pulses 1.6s infinite}
+.cutout .paperFly{animation:paperLift 3.1s ease-in-out infinite}
+.cutout .trackIn{animation:drawIn .85s ease-out}
+.themeTube{animation:ignite .64s ease-out}
+.themeAir{animation:airSlide .48s ease-out}
+.themeGold{transform-origin:320px 120px;animation:stampIn .74s ease-out}
+.themeBeat{animation:stepsUp .6s cubic-bezier(.1,.82,.3,1.15)}
+.themeOrbit{transform-origin:320px 95px;animation:orbitIn .78s ease-out}
+@keyframes orbitIn{from{transform:rotate(-6deg) scale(.85);opacity:0}}
+@keyframes stepsUp{from{transform:translateY(26px);opacity:0}}
+@keyframes stampIn{from{transform:scale(1.12);opacity:0}}
+@keyframes airSlide{from{transform:translateX(-66px);opacity:0}}
+@keyframes ignite{0%,21%{opacity:.1}12%,43%{opacity:1}52%{opacity:.68}}
+@keyframes drawIn{from{stroke-dasharray:0 101}}
+@keyframes surge{from{transform:scaleX(.01)}70%{transform:scaleX(1.015)}}
+@keyframes pulses{15%,37%{transform:scale(1.09)}25%,50%{transform:scale(1)}}
+@keyframes paperLift{50%{transform:translate(4px,-6px) rotate(-4deg)}}
+}
+:is(.gxStill,.adjusting,.skinPicker,.thumb) .cutout *{animation:none!important}
+@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
 @keyframes appearName{0%,27%,87%,100%{opacity:0}35%,80%{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
 .gemFloat{animation:gentle 2.6s ease-in-out infinite alternate}
@@ -1743,7 +1917,66 @@ function createGiftLibrary(){
 }
 const giftBook=createGiftLibrary()
 
+
+ function goalImageOptions(c){
+ const id=c.giftId
+ if(!id)return '<small>Original GOATIX artwork. Choose a gift to use a PNG you have permission to share.</small>'
+ const has=prizeFiles.get(id)?.blob.type==='image/png'
+ return `<details class="pngPanel"><summary>${has?'Local PNG':c.type==='giftAlert'&&activeMedia(c)?'Local media':'Sample art · Add PNG'} · #${esc(id)}</summary><small>Use only artwork you can share. This file replaces the local media for the same ID across widgets. Transparent layouts show your image. Framed designs use their built-in artwork.</small>
+ <label>PNG up to 8 MiB<input type="file" accept="image/png" onchange="goalPNG(this)"></label>
+ <label>Public HTTPS PNG URL<input id="ownLink" type="url" autocomplete="off" placeholder="https://example.org/your-file.png"></label>
+ <button type="button" onclick="pullPNG()">Load authorised PNG</button>
+ <small>Only on request. The host sees your network address and site origin. No sign-in links or redirects. The browser must allow cross-origin access. Only image bytes are saved.</small><p id="pngResult" role="status"></p></details>`
+ }
+ async function goalPNG(input,key=widgetConfig.giftId){
+ const file=input.files[0];input.value=''
+ if(!file||!key)return
+ const status=$('pngResult')
+ if(file.type!=='image/png'||file.size>8*MB||file.size<24){status.textContent='Choose a PNG under 8 MiB.';return}
+ await putPrize({files:[file],value:''},key)
+ if(prizeFiles.get(key)?.blob===file&&widgetConfig?.giftId===key&&$('widgetCanvas')){
+ const notice='PNG ready for #'+key+'. Save the preset to keep the selected ID.'
+ drawEditor();gxSync();$('widgetNotice').textContent=notice
+ }else if(status)status.textContent='No change. Check file type, dimensions or browser storage.'
+ }
+ async function pullPNG(){
+ const status=$('pngResult'),key=widgetConfig.giftId
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
+ try{
+ const u=new URL(v('ownLink'))
+ if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!/\.[a-z]{2,}$/i.test(u.hostname)||/\.(local|internal|localhost|lan|home|test|invalid)$/i.test(u.hostname)||!u.pathname.toLowerCase().endsWith('.png'))throw Error()
+ if(!confirm('Fetch this authorised public PNG once from '+u.hostname+'?'))return
+ status.textContent='Checking PNG…'
+ const res=await fetch(u,{mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
+ if(!res.ok||res.headers.get('content-type')?.split(';')[0]!=='image/png'||Number(res.headers.get('content-length'))>8*MB)throw Error()
+ const reader=res.body.getReader(),chunks=[]
+ let total=0
+ for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>8*MB){controller.abort();throw Error()}chunks.push(value)}
+ if(status.isConnected)await goalPNG({files:[new File(chunks,'gift.png',{type:'image/png'})]},key)
+ }catch{status.textContent='Unable to load this public PNG. Check its size, URL and host permissions, or choose a local file.'}
+ finally{clearTimeout(timer)}
+ }
+ const goalNames={
+ follow:['Portrait','Link up','Team tag','Laurels','Podium','Squad'],
+ likes:['Love tank','Pulse','Equaliser','Crowned','Heart row','Vitals'],
+ shares:['Compass','Flight path','Express','Wings','Launch','Network'],
+ gifts:['Vault','Conduit','Ticket','Treasury','Climb','Orbit'],
+ challenge:['Parcels','Coins','Crowns','Roses','Hearts','Foxes'],
+ timer:['Dial','Circuit','Studio','Gala','Scoreboard','Capsule']
+ }
+ function lookButtons(c,t){
+ return skinNames.map((n,i)=>{
+ const name=c.floating&&t.kind==='jar'?['Ribbon','Daisy','Jack','Frost','Crystal','Heart'][i]:n
+ const sub=c.floating&&goalNames[t.id]?.[i]
+ return `<button aria-pressed="${n===c.skin}" onclick="skinWidget(${i})">${widgetArt({...c,skin:n},widgetData,'style'+i,true)}<strong>${name}</strong>${sub?`<small>${sub}</small>`:''}</button>`
+ }).join('')
+ }
+
 function activeMedia(c){
+ if(c.floating&&['gifts','challenge'].includes(c.type)){
+ const media=prizeFiles.get(c.giftId)
+ return media?.blob.type==='image/png'?media:null
+ }
  const id=c.type==='giftAlert'&&c.floating?c.giftId:typeFor(c).kind==='prize'?winner(c)?.id:null
  return id?prizeFiles.get(id):null
 }
@@ -1762,7 +1995,7 @@ function filterWidgets(group){
 function showMatches(){
  if(!$('widgetResults'))return
  const saved=widgetGroup==='Saved'
- const pool=saved?widgetPresets:[28,29,7,10,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![28,29,7,10,3,30,1,6].includes(i))].map(i=>initialWidget(widgetTypes[i]))
+ const pool=saved?widgetPresets:[10,0,8,9,20,2,28,29,7,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![10,0,8,9,20,2,28,29,7,3,30,1,6].includes(i))].map(i=>initialWidget(widgetTypes[i]))
  const matches=pool.map((c,i)=>({c,i,t:typeFor(c)})).filter(({c,t})=>(saved||widgetGroup==='All'||widgetGroup===t.group)&&[t.name,t.event,t.group,t.kind,c.name,c.label,c.skin,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'timer countdown':''].join(' ').toLowerCase().includes(widgetTerm.trim().toLowerCase()))
  $('resultCount').textContent=matches.length+(saved?' presets':' widgets')
  $('presetLink').textContent='My presets · '+widgetPresets.length
@@ -1804,7 +2037,7 @@ function drawEditor(){
  ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':`<div class="cutChoice"><button aria-pressed="${!!c.floating}" onclick="setCut(true)">Transparent</button><button aria-pressed="${!c.floating}" onclick="setCut(false)">Framed</button></div><small>${c.floating?'Floating artwork · Switch to Framed for background patterns.':'Framed artwork · Switch to Transparent to remove the panel.'}</small>`}
  ${t.kind==='prize'&&c.floating?`<div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">${gxToggle('showSender','Viewer name',c.showSender!==false)}${gxToggle('showAvatar','Sample portrait',!!c.showAvatar)}</div>`:''}
  ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
- <div class="skinPicker">${skinNames.map((n,i)=>`<button aria-pressed="${n===c.skin}" onclick="skinWidget(${i})">${widgetArt({...initialWidget(t),...gxDefault({type:t.id,skin:n}),skin:n,floating:c.floating},widgetModel(initialWidget(t)),'style'+i,true)}${c.floating&&t.kind==='jar'?['Ribbon','Daisy','Jack','Frost','Crystal','Heart'][i]:n}</button>`).join('')}</div>
+ ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}<div class="skinPicker">${lookButtons(c,t)}</div>
  <div class="widgetFields" oninput="readWidget(event)">
  ${inputBox('wLabel','Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Display name',c.person||'Nova','text','maxlength="28"'):''}
@@ -1844,6 +2077,7 @@ function skinWidget(i){
  const next=gxDefault(c)
  for(const k of ['font','weight','pattern','panel'])if(c[k]===prior[k]&&!(k==='panel'&&c.panelOverride))c[k]=next[k]
  drawEditor();gxSync()
+ $('customWidget').querySelectorAll('.skinPicker button')[i].focus({preventScroll:true})
 }
 function readWidget(event){
  if(event.target.closest('#gxOptions'))return
