@@ -114,7 +114,7 @@ html{scroll-padding-top:94px}#companion{position:fixed;margin:0 0 0 auto;inset:0
 @media(max-width:950px){.lxGrid{grid-template-columns:minmax(0,1fr)}#lxSummary{grid-template-columns:repeat(3,minmax(0,1fr))}.subnav{display:flex;gap:6px;flex-wrap:wrap}.subnav button{flex:auto;min-height:44px;padding:8px 9px}#lxRoot :is(input,select){font-size:16px}#lxRoot .card{padding:15px}.lxGrid>div{display:contents}.lxScreen{grid-row:2}#lxRoot .spread{flex-wrap:wrap}}
 #lxPulse{display:flex;align-items:center;gap:17px;margin-bottom:22px;padding:18px;background:linear-gradient(112deg,#172530,#101423 55%,#35142e);border:1px solid #ffffff25;border-radius:16px;color:white}#lxPulse span{flex:none;display:grid;place-items:center;border-radius:50%;width:62px;height:62px;font-size:21px;background:linear-gradient(#12141f,#181424) padding-box,linear-gradient(140deg,var(--lx),#ff4887) border-box;border:3px solid transparent}#lxPulse small{display:block;color:var(--lx);font-size:12px}#lxPulse strong{font-size:clamp(19px,2vw,28px);line-height:1.22;display:block}#lxCollection .lit,#lxRanks b{color:var(--lx)}#lxRoot #lxFill{background:linear-gradient(90deg,var(--lx),#ff4887)}#lxAccent{padding:4px}#lxRoot [hidden]{display:none!important}#lxRoot button.primary:disabled{display:none}#lxRoot #lxStart:disabled{display:none}#lxRoot button.primary[data-run]:disabled{display:inline-block}#lxRoot input{scroll-margin:110px 0}#lxRoot .lxPair>div{min-width:0}
 html.sampleOnly,html.sampleOnly body{background:transparent!important;margin:0;padding:0;display:grid;place-items:center;height:100%;width:100%;overflow:hidden}html.sampleOnly body:before,html.sampleOnly body:after,#sampleOutput[hidden]{display:none!important}#sampleOutput{display:flex;align-items:center;gap:1em;border:1px solid #57f2ff;border-radius:1.2em;color:#fff;background:linear-gradient(118deg,#113844,#0d1020 70%);font:700 clamp(15px,3vw,54px) system-ui;padding:1em 1.4em;margin:0;width:auto;max-width:94vw}#sampleOutput[data-route=gift]{background:linear-gradient(118deg,#471637,#121128);border-color:#ff589a}#sampleOutput small,#sampleOutput strong{display:block;color:inherit}#sampleOutput small{font-size:.5em;letter-spacing:.2em;opacity:.8}#sampleOutput span{font-size:2em;color:#72f6ff}#sampleOutput[data-route=gift] span{color:#ff589a}#lxRoot .lxLinks a{display:grid;place-items:center;color:#66f5fc;padding:10px}#lxRoot .lxLinks summary{font-weight:700}#lxRoot .lxLinks{padding:8px 15px}#lxRoot .lxLinks p{font-size:14px}#lxRoot .lxLinks input[readonly]{font:13px monospace}
-.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
+.collection.cutout text{stroke:none!important;stroke-width:0!important}.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
 @keyframes appearName{0%,27%,87%,100%{opacity:0}35%,80%{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
 .gemFloat{animation:gentle 2.6s ease-in-out infinite alternate}
@@ -152,7 +152,7 @@ html.sampleOnly,html.sampleOnly body{background:transparent!important;margin:0;p
 }
 :is(.gxStill,.adjusting,.skinPicker,.thumb) .cutout *{animation:none!important}
 .customWidget .skinPicker{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.customWidget .skinPicker button{padding:10px 5px;background:radial-gradient(ellipse at 50% 10%,#242b40,#101117);display:grid;grid-template-columns:1fr;justify-items:center;gap:3px;font-size:14px}.customWidget .skinPicker button[aria-pressed=true]{background:linear-gradient(155deg,#122f37,#141424);border:1px solid #50f2ff;box-shadow:inset 0 0 0 1px #75f7ff}.customWidget .skinPicker button svg{height:82px;width:100%;min-width:0;max-height:none}.customWidget .skinPicker small{font:12px system-ui;color:#bac5de;margin:0}.pngPanel{margin:9px 0}.pngPanel summary{cursor:pointer;padding:12px 0;color:#7cf5ff}.pngPanel input,.pngPanel button{min-height:44px;max-width:100%}.pngPanel small{display:block;margin:8px 0}.customWidget .skinPicker svg text{fill-opacity:1}.customWidget .skinPicker button svg{stroke:none}.customWidget .skinPicker button svg text{stroke:none}
-@media(max-width:490px){.customWidget .skinPicker button svg{height:63px}.customWidget .skinPicker button{min-height:103px}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+@media(max-width:490px){.customWidget .skinPicker button svg{height:63px}.customWidget .skinPicker button{min-height:103px}}#streamShop{padding:18px;background:#10141e;border-radius:20px;margin-bottom:26px}.shopInner{display:grid;grid-template-columns:1.3fr 1fr;align-items:center;gap:18px;margin-top:12px}.streamScene{position:relative;background:linear-gradient(#474b75,#ffb99c 41%,#eec1ac);border-radius:12px;overflow:hidden;line-height:0}.streamScene svg{width:100%;height:auto}.packRow{display:flex;flex-wrap:wrap;gap:6px}.packRow button{min-height:44px}.packRow button[aria-pressed=true]{border-color:#57eeff;color:#57eeff}.packPicks{margin-bottom:18px}@media(max-width:1050px){.shopInner{grid-template-columns:1fr}}@media(max-width:520px){#streamShop{padding:10px}.packRow button{font-size:12px;padding:8px}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle">AI Assistant</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Rule-based preview · No AI model or account sync. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1162,7 +1162,7 @@ function gxDefault(c,classic=false){
 }
 function gxDesign(c){
  // Older presets enabled all identity text automatically. Keep the stored profile intact.
- const design={...gxDefault(c,true),...c}
+ const design={...gxDefault(c,true),...c};if(!Number.isInteger(c.pack)||!defaults[c.pack])design.pack=0
  if(c.textOptIn!==true)Object.assign(design,{textOptIn:true,nameOn:false,communityOn:false,sloganOn:false})
  return design
 }
@@ -1303,12 +1303,12 @@ function gxRefresh(){
 function gxSync(){
  widgetDirty=true;gxRefresh();paintWidget(true)
  $('saveHint').textContent='Unsaved styling · Save your preset to keep it.'
- $('widgetNotice').textContent=widgetConfig.skin+' · '+widgetConfig.font+' · '+(widgetConfig.floating?'Transparent':widgetConfig.pattern)+' · Preview updated'
+ $('widgetNotice').textContent=(collections[widgetConfig.pack]||widgetConfig.skin)+' · '+widgetConfig.font+' · '+(widgetConfig.floating?'Transparent':widgetConfig.pattern)+' · Preview updated'
 }
 function gxSelect(i){
  const c=widgetConfig
  c.pattern=gxPatterns[i]
- if(c.type!=='wheel'&&c.floating&&c.pattern!=='None'){c.floating=false;drawEditor();$('gxPattern').open=true;toast('Framed mode enabled for this pattern.')}
+ if(!c.pack&&c.type!=='wheel'&&c.floating&&c.pattern!=='None'){c.floating=false;drawEditor();$('gxPattern').open=true;toast('Framed mode enabled for this pattern.')}
  if(['Upload','Brand'].includes(c.pattern))c.patternSize=Math.max(100,c.patternSize)
  gxSync()
  if(c.pattern==='Upload'&&!c.banner)$('widgetBannerFile').focus()
@@ -1328,8 +1328,8 @@ function gxInput(e){
 function gxRestore(){
  if(!confirm('Restore the selected template styling and remove this overlay’s custom banner? Your saved identity and widget content stay unchanged.'))return
  const c=widgetConfig
- Object.assign(c,gxDefault(c))
- c.color=c.branded&&creator.identity?safeColour(creator.identity.accent):initialWidget(typeFor(c)).color
+ Object.assign(c,gxDefault(c));if(c.pack)Object.assign(c,dress(c,c.pack,true),{size:c.size})
+ c.color=c.branded&&creator.identity?safeColour(creator.identity.accent):c.pack?defaults[c.pack][0]:initialWidget(typeFor(c),true).color
  c.brandAuto=!!c.branded;delete c.customBrandColor
  drawEditor();gxSync()
 }
@@ -1341,7 +1341,54 @@ let widgetPresets=[],widgetConfig=null,widgetData=null,widgetClock=0,widgetDirty
 try{const data=JSON.parse(localStorage.getItem(widgetStore));if(Array.isArray(data))widgetPresets=data.filter(x=>x&&widgetTypes.some(t=>t.id===x.type)&&['name','label','a','b','color','font','position','skin','id'].every(k=>typeof x[k]==='string')&&[x.value,x.target,x.size].every(k=>Number.isInteger(k)&&k>=0&&k<=999999)&&x.size>=25&&x.size<=90).slice(0,40)}catch{}
 const typeFor=c=>widgetTypes.find(t=>t.id===c.type)
 const demoNames=['Nova','Echo','Sol','Juno','Ray']
-function initialWidget(t){
+
+const collections=['Classic','Petal · Cute','Form · Minimal','Apex · Gamer','Flux · Neon','Relay · Retro']
+const defaults=[null,['#d46688','#503649','#fff1ef','Trebuchet',700],['#efefef','#ffffff','#111315','Helvetica',500],['#c7ff34','#ffffff','#0e141d','Impact',900],['#54f6ec','#f6fcff','#100e24','Avenir',700],['#ff9367','#fff4d7','#272544','Courier',700]]
+let house=2,undoHouse=null,previewPack
+try{const v=JSON.parse(localStorage.getItem('gx-house-v1'));if(collections[v?.now]){house=v.now;undoHouse=v.prev}}catch{}
+function dress(original,i,first=false){
+ const c={...original}
+ if(!i)return c
+ const old=defaults[c.pack]||[],fields=['color','ink','panel','font','weight']
+ fields.forEach((f,j)=>{
+ if(f==='color'&&c.branded||f==='panel'&&c.panelOverride)return
+ if(first||(!c.pack&&(!c.id||c[f]===gxDefault(c)[f]||f==='color'&&c.color===initialWidget(typeFor(c),true).color))||old[j]===c[f])c[f]=defaults[i][j]
+ })
+ if(first||!c.pack&&c.pattern===gxDefault(c).pattern)c.pattern='None'
+ if(first)c.size=['jar','prize','wheel'].includes(typeFor(c).kind)?25:30
+ c.pack=i;c.floating=true
+ return c
+}
+function classicDress(c){
+ if(!c.pack)return c
+ const out={...c,pack:0},defaultArt=gxDefault(c)
+ ;['color','ink','panel','font','weight'].forEach((f,j)=>{if(c[f]===defaults[c.pack][j]&&!(c.branded&&f==='color')&&!(f==='panel'&&c.panelOverride))out[f]=f==='color'?initialWidget(typeFor(c),true).color:defaultArt[f]})
+ return out
+}
+function useCollection(i){
+ widgetConfig=dress(widgetConfig,i);drawEditor();gxSync();$('widgetNotice').textContent=collections[i]+' · Save to keep this version.'
+}
+function chooseHouse(i,undo=false){
+ const prev=undo?null:house
+ try{localStorage.setItem('gx-house-v1',JSON.stringify({now:i,prev}))}catch{return toast('Storage full. No changes saved.')}
+ house=i;undoHouse=prev;previewPack=i||1
+ $('streamShop').innerHTML=shop();showMatches();toast('Gallery updated · Saved presets preserved')
+}
+function scene(i){
+ return `<div class="streamScene"><svg viewBox="0 0 960 540" style="width:100%"><circle cx="611" cy="170" r="87" fill="#fff4cd"/><path fill="#817c9a" d="M0 112L220 240L372 128L470 231L582 198L766 104L960 208V540H0Z"/><path fill="#434665" d="M0 93L133 157L298 319L491 358L689 267L894 122L960 136V540H0Z"/><path fill="#242f48" d="M0 239L452 361H571L960 206V540H0Z"/><path fill="#68607a" d="M470 354H512L926 540H45Z"/><path fill="#f0b188" d="M470 354L187 540H136ZM512 354L865 540H823Z"/><path fill="#ffdd91" d="M490 371L487 409H494ZM485 445L473 540H507Z"/>${Array.from({length:26},(_,j)=>`<path transform="translate(${j*39} ${340-Math.abs(13-j)*7}) scale(${.25+Math.abs(13-j)*.08})" d="M-21 0L0 -${70+j%4*26}L21 0Z" fill="#232f48"/>`).join('')}</svg>${[[0,3,5,33],[3,74,6,23],[5,3,65,25],[17,33,76,34]].map(([j,x,y,w])=>{
+ const c=dress(initialWidget(widgetTypes[j],true),i,true)
+ return `<div style="position:absolute;left:${x}%;top:${y}%;width:${w}%">${widgetArt(c,widgetModel(c),'scene'+j,true)}</div>`
+ }).join('')}</div>`
+}
+function shop(){
+ const i=previewPack||house||1
+ return `<div class="spread"><h2>Stream packs</h2><small>Active · ${collections[house]}</small></div><div class="shopInner">${scene(i)}<div><div class="packRow">${collections.slice(1).map((name,j)=>`<button aria-pressed="${i===j+1}" onclick="previewPack=${j+1};$('streamShop').innerHTML=shop()">${name}</button>`).join('')}</div><p>Illustrated scene · Sample art, no official gift media. Changes all 31 gallery defaults. Your saved presets stay separate.</p><div class="row"><button class="primary" onclick="chooseHouse(${i})">Apply ${collections[i].split(' ')[0]} to all</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}<button onclick="chooseHouse(0)">Classic gallery</button></div></div></div>`
+}
+function packButtons(c){
+ return `<h3>Stream packs</h3><div class="skinPicker packPicks">${collections.slice(1).map((n,j)=>`<button aria-pressed="${c.pack===j+1}" onclick="useCollection(${j+1})">${widgetArt(dress(c,j+1),widgetData,'pk'+j,true)}<strong>${n}</strong></button>`).join('')}</div><h3>Classic styles</h3>`
+}
+
+function initialWidget(t,raw=false){
  const pair=t.id==='poll'?['Solo','Squads']:t.id==='battle'?['Orbit','Comet']:t.id==='news'?['Q&A in five','Final round']:t.id==='social'?['@creator','@studio']:['What a play!','One more round?']
  const next={type:t.id,id:'',name:t.name,person:'Nova',label:t.label,value:t.value,target:t.target,a:pair[0],b:pair[1],skin:skinNames[t.i%3],font:'Sans',color:colorways[t.i%5],size:58,position:'Centre',motion:'Rise',branded:false}
  next.skin=skinNames[t.i%6];if(t.kind==='prize'){next.size=84;next.skin=t.id==='topGift'?'Editorial':'Stadium';next.color=t.id==='topGift'?'#ffc359':'#52f4ff'}Object.assign(next,gxDefault(next))
@@ -1354,7 +1401,7 @@ function initialWidget(t){
  if(t.kind==='jar'){next.color='#40efff';next.skin='Glass'}
  if(t.kind==='rank')next.color='#66fbff'
  if(t.id==='wheel')next.wedges='Dance,Hydrate,Stretch,Wave,Pose,Cheer,Clap,Smile'
- return next
+ return raw?next:dress(next,house,true)
 }
 function widgetModel(c){
  return {n:0,value:c.value,target:c.target,person:c.person||demoNames[0],what:'Follow',message:c.type==='spot'?c.a:'What a play!',stats:[26,c.value,7],board:[['Nova',8],['Echo',5],['Sol',3]],feed:[['Nova',c.type==='ticker'?'Follow':c.a],['Echo',c.type==='ticker'?'Like':c.b],['Sol',c.type==='ticker'?'Gift':'Let’s go!']],end:0}
@@ -1389,7 +1436,116 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  const label=c.giftId&&c.label===t.label&&['goal','alert'].includes(t.kind)?c.giftName:c.label||t.name
  const floating=html=>`<g class="gemFloat">${html}</g>`
 
- const theme=Math.max(0,skinNames.indexOf(c.skin))
+ function packArt(){
+const k=c.pack-1,C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,kind=t.kind,id=t.id
+const a=accent,b=c.branded?second:['#f7bd89','#cad4da','#8f9daa','#ff66ce','#5ccbc1'][k],ink=safeColour(c.ink),paper=safeColour(c.panel)
+const paint=grad('wash',a+' '+b,'h'),light=grad('shine','#ffffff '+a+' '+b,'r')
+const panel=(x,y,w,z,f=paper,rad=0,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${z}" rx="${rad}" fill="${f}" opacity="${o}"/>`
+const T=(x,y,str,size,width,align='start',fill=ink,tag='')=>txt(x,y,str,size,fill,align,width,700,(G?'font-style="italic" ':'')+tag)
+const title=(x,y,str,width,align='start')=>T(x,y,C?str:String(str).toUpperCase(),M?23:25,width,align,ink,'style="letter-spacing:.025em"')
+const tube=(curve,col=a)=>line(curve,col,17,.10)+line(curve,col,9,.28)+line(curve,col,4)+line(curve,'#fff',1.3)
+let seq=0
+function plate(x,y,w,z,small=false){
+ const u=sid+'plate'+ ++seq,r=Math.min(z*.5,38)
+ const shape=C?panel(0,0,w,z,paper,r):G?path(`M19 0H${w}V${z-19}L${w-19} ${z}H0V19Z`,paper):panel(0,0,w,z,paper,N?22:M?8:2)
+ defs+=`<clipPath id="${u}">${shape}</clipPath>`
+ return group(x,y,1,(R?panel(6,6,w,z,b):C?panel(0,4,w,z,'#dbacc0',r):'')+shape+`<g clip-path="url(#${u})">${gxTexture(c,w,z,u+'p',a,b)}</g>`+
+ (C?`<rect x="4" y="4" width="${w-8}" height="${z-8}" rx="${r-4}" stroke="white" stroke-width="3" fill="none" opacity=".78"/>`:
+ M?panel(0,16,4,z-32,a,2):G?path(`M0 21L21 0H52L43 8H24L0 32ZM${w} ${z-29}l-29 29h-26l8 -8h14l33 -32Z`,a):
+ N?tube(`M${w*.44} 2H25Q2 2 2 25V${z-24}Q2 ${z-2} 25 ${z-2}H51`)+tube(`M${w*.6} ${z-2}H${w-24}Q${w-2} ${z-2} ${w-2} ${z-24}V24Q${w-2} 2 ${w-24} 2H${w-50}`,b):
+ map(3,i=>panel(w-69+19*i,0,16,8,[a,'#ffd581',b][i]))+panel(0,0,9,z,a)))
+}
+const petal=map(5,i=>group(0,0,1,oval(0,-20,15,21,a),72*i))+circle(0,0,12,'#fff4be')
+const bunny=mirror(oval(18,-28,12,29,'#fff')+oval(18,-30,6,20,'#ffd0db'))+oval(0,3,44,35,'#fff')+mirror(oval(15,2,3,5,'#543b4a')+oval(27,11,7,4,'#ffb3be')+line('M0 9q3 7 7 2','#543b4a',2))+group(29,-25,.39,petal)
+const heartLine='M0 34C-82 -14 -22 -56 0 -24C25 -56 79 -14 0 34Z'
+const motif=id==='likes'||kind==='hearts'?heartLine:id==='shares'?'M-40 -9L40 -32L6 35L-4 6Z M-4 6L40 -32':id==='follow'||kind==='counter'?'M-34 30Q-28 -6 4 2Q22 4 26 30Z M-6 -5a15 15 0 1 1 .01 0 M23 -19h17m-8 -9v18':'M-32 -15H32V31H-32ZM-36 -15V-27H36V-15M0 -27V31M0 -27Q-38 -53 -26 -28M0 -27Q38 -53 26 -28'
+const badge=C&&id==='follow'?bunny:N?tube(motif):path(motif,'none',`stroke="${a}" stroke-width="${M?4:6}" stroke-linejoin="round" stroke-linecap="round"`)
+const portrait=(x,y,i,name)=>group(x,y,.78,(C?circle(0,0,40,'#ffdae5')+group(0,5,.74,bunny):G?path('M-39 -22L-25 -36H39V22L25 36H-39Z',a):circle(0,0,36,N?paper:a,`stroke="${a}" stroke-width="4"`))+(!C?T(0,13,String(name).slice(0,1).toUpperCase(),37,54,'middle',N?ink:paper):''))
+function gauge(x,y,w,r){
+ r=Math.min(1,Math.max(0,r))
+ const z=M?6:C?15:12
+ return group(x,y,1,panel(0,0,w,z,ink,z/2,.18)+`<g class="liquidIn">`+(G||R?map(24,i=>group(i*w/24,0,1,path(`M0 ${z}l${G?5:0} -${z}h${w/24-4}l${G?-5:0} ${z}Z`,i<24*r?R&&i>15?b:a:'none'))):N&&r?tube(`M0 6H${w*r}`):panel(0,0,w*r,z,C?paint:a,z/2))+'</g>'+(C?group(w*r,7,.47,petal):''))
+}
+const asset=(x,y,size,art)=>{
+ box=[x-size/2,y-size/2,size]
+ const f=activeMedia(c)
+ return mini&&f?.blob.type.startsWith('image/')?`<image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.url}"/>`:`<g class="heroSample">${floating(group(x,y,size/100,art))}</g>`
+}
+const value=d.value,count=value+' / '+d.target,ratio=value/Math.max(1,d.target)
+if(kind==='goal'||kind==='challenge'){
+ const shift=M&&id==='follow'?49:141
+ h=M?132:R?156:152
+ out=plate(16,14,608,h-32)+(shift>50?(id==='gifts'||kind==='challenge'?asset(80,h/2,92,badge):group(80,h/2,.96,badge)):'')+
+ T(shift,h/2-4,label,C?32:30,583-shift-184)+T(588,h/2-4,count,32,174,'end',C?ink:a)+gauge(shift,h/2+17,584-shift,ratio)
+ 
+ if(id==='likes'){
+ h=152;const wave='M142 102H254L269 89L284 116L304 83L316 102H583'
+ out=plate(16,14,608,120)+group(79,76,1.02,`<g class="heartBeat">${badge}</g>`)+T(139,69,label,33,245)+T(585,69,count,31,178,'end',C?ink:a)+line(wave,ink,7,.17)+'<path d="'+wave+'" fill="none" stroke="'+paint+'" stroke-width="7" pathLength="100" stroke-dasharray="'+Math.min(100,ratio*100)+' 102" class="trackIn"/>'
+ }
+ if(id==='shares'||kind==='challenge'){
+ h=181
+ out=plate(16,14,608,146)+(kind==='challenge'?asset(82,86,91,badge):group(83,88,.94,badge))+title(149,65,label,278)+T(584,67,count,34,148,'end',C?ink:a)+map(10,i=>group(162+45*i,112,.51,kind==='challenge'?path('M0 -24L24 0L0 24L-24 0Z',i<ratio*10?a:ink,i<ratio*10?'':'opacity=".22"'):path('M-24 -22H-5L20 0L-5 22H-24L0 0Z',i<ratio*10?a:ink,i<ratio*10?'':'opacity=".24"')))
+ }
+ if(id==='gifts'&&(G||R)){
+ h=180;out=plate(19,14,600,144)+asset(89,86,106,badge)+title(166,59,label,406)+T(166,125,count,48,200)+map(10,i=>panel(397+i*18,130-i*6-19,13,19+i*6,i<ratio*10?a:ink,1,i<ratio*10?1:.24))
+ }
+}else if(kind==='feed'||kind==='rank'){
+ const rank=kind==='rank',list=(rank?d.board:d.feed).slice(0,3)
+ h=350;out=plate(17,12,606,64)+title(54,53,label,526)+list.map(([n,v],i)=>{
+ const y=87+i*85,x=G?17+16*i:C?17+9*(i%2):17
+ return plate(x,y,623-x,76)+portrait(x+53,y+38,i,n)+T(x+101,y+49,n,31,rank?310:165)+T(585,y+49,v,rank?35:29,rank?126:284,'end',C?ink:a)
+ }).join('')
+ if(rank)out=plate(15,12,610,320)+title(55,61,label,515)+list.map(([n,v],i)=>{const y=i*79+114
+ return line('M49 '+(y-37)+'H581',ink,1,.22)+T(52,y+11,'0'+(i+1),29,52,'start',C?ink:a)+portrait(154,y,i,n)+T(209,y+12,n,34,242)+T(579,y+12,v,37,107,'end',C?ink:a)}).join('')
+}else if(kind==='duel'||kind==='stats'){
+ h=202;out=plate(16,14,606,166)+title(320,59,label,515,'middle')
+ if(kind==='duel')out+=T(49,116,c.a+'  '+value,36,253)+T(590,116,d.target+'  '+c.b,36,253,'end')+panel(49,137,540,12,b,6)+gauge(49,137,540,value/Math.max(1,value+d.target))
+ else out+=map(3,i=>T(145+i*175,115,d.stats[i],46,160,'middle',C?ink:a)+T(145+i*175,151,['Viewers','Likes','Follows'][i],24,151,'middle'))
+}else if(kind==='timer'){
+ h=218;out=plate(67,14,506,184)+title(320,60,label,439,'middle')+T(320,148,String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0'),86,401,'middle',ink,'data-timer=""')+`<path data-ring="" d="M112 173H528" pathLength="100" fill="none" stroke="${a}" stroke-width="${M?4:9}" stroke-linecap="round"/>`
+ if(G||M||R){h=153;out=plate(15,14,610,118)+title(59,82,label,206)+panel(275,38,2,64,a)+T(437,99,String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0'),70,260,'middle',ink,'data-timer=""')+'<path data-ring="" d="M58 115H579" pathLength="100" stroke="'+a+'" stroke-width="5"/>'}
+}else if(kind==='prize'||id==='giftAlert'){
+ const w=kind==='prize'?winner(c):null,run=id==='topStreak',who=kind==='prize'?(c.showSender!==false?w?.sender:''):d.person
+ const score=w&&(run||!c.pHide)?run?'×'+w.count:(w.count*w.coins)+' coins':''
+ h=who||score?509:391
+ const gem=path('M-48 -11L-25 -34H25L48 -11L0 42Z',paint)+path('M-48 -11H-20L0 42Z',b)+path('M-20 -11L0 -34L20 -11Z',light)+path('M20 -11H48L0 42Z',a)+path('M-25 -34H0L-20 -11Z M20 -11L25 -34L48 -11Z','#fff','opacity=".68"')+line('M-48 -11H48M-20 -11L0 42L20 -11','#fff',1,.7)
+ const halo=C?map(7,i=>group(0,0,1,group(0,-139,.44,petal),i*51.43)):M?circle(0,0,147,'none',`stroke="${ink}" stroke-width="3" stroke-dasharray="205 26"`):G?mirror(path('M-150 -94L-180 -40V98L-124 147L-158 76Z',a)):N?tube('M-96 -108A146 146 0 0 0 -90 113')+tube('M96 -108A146 146 0 0 1 90 113',b):map(8,i=>panel(-141,16+14*i,282,8,i<4?a:b))
+ out=group(320,222,1,circle(0,0,142,paper,'opacity=".86"')+halo)+plate(92,10,456,65)+title(320,52,label,398,'middle')+asset(320,220,245,C?(run?group(0,0,1.06,petal)+group(0,0,.56,bunny):group(0,5,.86,bunny)):run?path('M4 -45L-36 8H-6L-18 45L35 -9H7L23 -45Z',light):id==='giftAlert'?badge:gem)
+ if(c.showAvatar&&w)out+=portrait(471,316,0,w.sender)
+ if(w&&c.pFlip)out+=`<g class="sampleFlip">${group(320,219,2.9,avatar(w.seq%3))}</g>`
+ if(who||score)out+=plate(52,380,536,109)+T(320,who&&score?429:449,who||score,45,471,'middle')+(who&&score?T(320,471,score,34,439,'middle',C?ink:a):'')
+}else if(kind==='wheel'){
+ h=632
+ const labels=(c.wedges||'').split(',')
+ out=group(320,316,1,circle(0,0,290,paper,`stroke="${a}" stroke-width="7"`)+`<g transform="rotate(${-45*(d.n%8)})"><g class="spinChoice">`+map(8,i=>group(0,0,1,path('M0 0L-104 -251A272 272 0 0 1 104 -251Z',i%2?paper:C?'#ffdae2':G?'#273340':N?'#211d47':R?'#3b3456':'#25272a',`stroke="${a}" stroke-width="${M?1:4}"`)+group(0,-166,1,T(0,10,labels[i],30,176,'middle'),-90),45*i))+'</g></g>'+circle(0,0,50,a)+(C?group(0,2,.8,bunny):G?path('M-29 15L0 -23L29 15L0 -2Z',paper):N?circle(0,0,41,paper):R?map(3,i=>panel(-31,-19+i*15,62,7,paper)):circle(0,0,14,paper))+path('M-30 -306H30L0 -246Z',a))
+}else if(['wall','burst','hearts'].includes(kind)){
+ h=336
+ const symbol=kind==='hearts'?heartLine:kind==='burst'?'M0 -43Q6 -8 38 0Q6 7 0 43Q-5 8 -38 0Q-6 -8 0 -43Z':'M0 -41L37 -19V19L0 41L-37 19V-19Z'
+ out=map(7,i=>group(68+i*84,147-68*Math.sin(i*.98+d.n*.5),i===3?1.08:.55+i%3*.08,`<g class="gemFloat" style="animation-delay:-${i*.29}s">${C&&kind==='wall'?bunny:N?tube(symbol,i%2?a:b):path(symbol,i%2?a:paint,`stroke="${paper}" stroke-width="4"`)}</g>`))+plate(52,226,536,88)+T(320,282,label+(kind==='wall'?'':'   '+value),34,450,'middle')
+}else{
+ const counter=kind==='counter'||kind==='level',message=id==='spot'?d.message:counter?value:kind==='banner'||kind==='social'?d.n%2?c.b:c.a:d.person
+ const cap=id==='spot'||kind==='level'?label+'  ·  '+d.person:id==='last'?label+'  ·  '+d.what:label
+ h=counter?147:171
+ const left=['latest','alert','level'].includes(kind)
+ out=plate(18,13,602,h-33)+(left?portrait(83,h/2,0,d.person):'')
+ if(counter)out+=title(left?139:54,81,cap,left?252:337)+T(581,92,message,61,174,'end',C?ink:a)
+ else out+=title(left?144:320,64,cap,left?436:505,left?'start':'middle')+T(left?144:320,121,message,48,left?436:507,left?'start':'middle')
+ if(kind==='latest'){
+ h=119
+ out=plate(16,12,605,87)+(id==='lastFollow'?group(68,54,.58,circle(0,-12,13,a)+path('M-28 26Q0 -18 28 26Z',a)):id==='lastGift'?group(68,54,.51,badge):circle(66,54,10,a))+title(114,65,cap,215)+T(582,68,message,37,224,'end',C?ink:a)
+ }
+ if(kind==='social'||id==='welcome'){
+ h=202
+ out=plate(39,55,560,125)+plate(164,10,312,67)+title(320,53,cap,256,'middle')+T(320,149,message,55,395,'middle')+(C?group(93,113,.74,bunny)+group(548,112,.47,petal):G?group(320,118,1,mirror(path('M-304 -29L-262 0L-304 29L-282 0Z',a))):N?tube('M78 98V134')+tube('M555 98V134',b):R?map(3,i=>panel(60,99+14*i,42,8,[a,b,ink][i])):'')
+ }
+ if(kind==='counter'){
+ h=132;out=plate(55,13,530,98)+group(113,62,.6,id==='watch'?path('M-50 0Q0 -62 50 0Q0 62 -50 0Z','none','stroke="'+a+'" stroke-width="6"')+circle(0,0,17,a):badge)+title(171,72,label,215)+T(550,82,message,55,145,'end',C?ink:a)
+ }
+}
+return {h,box,content:`<defs>${defs}</defs><g class="cutout collection">${out}</g>`}
+}
+ if(defaults[c.pack]&&t.kind!=="jar")return packArt()
+ const theme=c.pack?[0,0,1,4,3,2][c.pack]:Math.max(0,skinNames.indexOf(c.skin))
  if(t.kind==='prize'){
  const w=winner(c),run=t.id==='topStreak',displayName=c.showSender!==false&&w,showValue=run||!c.pHide
  const art=run?flower:fox
@@ -1402,7 +1558,7 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  if(c.pFlip&&w)out+=`<g class="sampleFlip">${group(320,270,3.6,avatar(w.seq%3))}</g>`
  }else if(t.kind==='jar'){
  h=586
- const tint=['#ff75c1','#ffcc57','#ff8123','#7deaff','#a589ff','#fa548a'][theme]
+ const tint=c.pack?accent:['#ff75c1','#ffcc57','#ff8123','#7deaff','#a589ff','#fa548a'][theme]
  const vessel=[
  'M-141 79C-142 132 -182 113 -182 180V388Q-182 451 0 451Q182 451 182 388V180C182 113 142 132 141 79Z',
  'M-114 79C-111 160 -203 121 -203 268Q-208 445 0 448Q208 445 203 268C203 121 111 160 114 79Z',
@@ -1440,17 +1596,17 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  const flight=Math.sqrt(2*Math.max(1,y-18)/1700)
  coins+=fall?`<g class="tokenFall" style="--fall:${-y+18}px;--drift:${lane-x}px;--bounce:${-Math.max(0,y-18)*.08}px;animation-duration:${flight*1.61}s;animation-delay:${d.n?0:(i-count+4)*.13}s">${token}</g>`:token
  }
- body+=`<g clip-path="url(#${sid}jar)">${coins}${path(vessel,glass,'opacity=".12"')}${mirror(line('M-148 156Q-176 256 -146 379','white',12,.42)+line('M-135 180L-139 222','white',7,.76))}${line('M-193 365Q0 478 193 365',edge,6,.77)}${path('M-210 120L193 141L-204 293Z','white','opacity=".08"')}</g>`+
+ body+=`<g clip-path="url(#${sid}jar)">${c.pack?group(-220,0,1,gxTexture(c,440,450,sid+'jarPattern',accent,second)):''}${coins}${path(vessel,glass,'opacity=".12"')}${mirror(line('M-148 156Q-176 256 -146 379','white',12,.42)+line('M-135 180L-139 222','white',7,.76))}${line('M-193 365Q0 478 193 365',edge,6,.77)}${path('M-210 120L193 141L-204 293Z','white','opacity=".08"')}</g>`+
  path(vessel,'none',`stroke="${tint}" stroke-width="14" opacity=".33"`)+path(vessel,'none',`stroke="${edge}" stroke-width="4"`)+
  `<ellipse cy="76" rx="${r+7}" ry="28" fill="none" stroke="${edge}" stroke-width="11"/>`+
  line(`M-${r} 70Q0 16 ${r} 70`,'white',3,.9)+line(`M-${r} 101Q0 154 ${r} 101`,tint,14,.94)
- if(theme===0)body+=group(-104,119,1,mirror(path('M0 0Q-93 -81 -61 19Q-54 36 0 0',pink)+path('M0 0L-54 80L-29 69L-14 85L5 6',ruby)+line('M0 0L-47 -10','#ffd3e7',4))+circle(0,0,17,pink),-16)+line('M107 108V217',gold,4)+group(107,222,.29,heart)
- if(theme===1)body+=map(7,i=>group(-144+48*i,122+30*Math.sin(Math.PI*i/6),.86,map(6,j=>group(0,0,1,oval(0,-14,9,15,cream),j*60))+circle(0,0,10,gold)))
- if(theme===2)body+=mirror(path('M-138 185L-39 231L-104 250Z',gold))+path('M-154 281L-89 317L-69 299L0 341L51 303L83 319L154 281Q70 430 -42 366L-52 346L-74 354Z',gold)+group(-78,102,.6,crown,-14)
- if(theme===3)body+=line('M-151 125Q0 228 151 125','#093961',7)+map(11,i=>oval(-142+i*28,146+47*Math.sin(i*Math.PI/10),8,16,[ruby,gold,mint][i%3]))+group(117,90,1,map(6,j=>group(0,0,1,line('M0 0V-49M-10 -39L0 -28L10 -39','white',6),j*60)))
- if(theme===4)body+=mirror(line('M-197 226L0 300L-80 445M-104 137L0 300',edge,4,.65))+group(0,113,.77,crown)
- if(theme===5)body+=group(0,116,.46,heart)
- out=group(320,0,1,body)+stars(320,248,206)+`<rect x="139" y="484" width="362" height="80" rx="40" fill="#061329" stroke="${accent}" stroke-width="6"/>`+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,'white','middle',245)
+ if(c.pack){body+=c.pack===1?group(-112,116,.8,mirror(path("M0 0Q-93 -81 -61 19Q-54 36 0 0",pink))+circle(0,0,16,pink)):c.pack===2?line("M-84 150H84",accent,4):c.pack===3?mirror(path("M-154 195L-60 270L-141 237Z",accent)):c.pack===4?mirror(line("M-159 185V374L-128 406",accent,9)+line("M-159 185V374L-128 406","#ffffff",2)):map(3,i=>line("M-145 "+(170+i*16)+"h290",[accent,"#ffd990","#62dac6"][i],11))}else if(!c.pack&&theme===0)body+=group(-104,119,1,mirror(path('M0 0Q-93 -81 -61 19Q-54 36 0 0',pink)+path('M0 0L-54 80L-29 69L-14 85L5 6',ruby)+line('M0 0L-47 -10','#ffd3e7',4))+circle(0,0,17,pink),-16)+line('M107 108V217',gold,4)+group(107,222,.29,heart)
+ if(!c.pack&&theme===1)body+=map(7,i=>group(-144+48*i,122+30*Math.sin(Math.PI*i/6),.86,map(6,j=>group(0,0,1,oval(0,-14,9,15,cream),j*60))+circle(0,0,10,gold)))
+ if(!c.pack&&theme===2)body+=mirror(path('M-138 185L-39 231L-104 250Z',gold))+path('M-154 281L-89 317L-69 299L0 341L51 303L83 319L154 281Q70 430 -42 366L-52 346L-74 354Z',gold)+group(-78,102,.6,crown,-14)
+ if(!c.pack&&theme===3)body+=line('M-151 125Q0 228 151 125','#093961',7)+map(11,i=>oval(-142+i*28,146+47*Math.sin(i*Math.PI/10),8,16,[ruby,gold,mint][i%3]))+group(117,90,1,map(6,j=>group(0,0,1,line('M0 0V-49M-10 -39L0 -28L10 -39','white',6),j*60)))
+ if(!c.pack&&theme===4)body+=mirror(line('M-197 226L0 300L-80 445M-104 137L0 300',edge,4,.65))+group(0,113,.77,crown)
+ if(!c.pack&&theme===5)body+=group(0,116,.46,heart)
+ out=group(320,0,1,body)+(c.pack?"":stars(320,248,206))+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,'white','middle',245)
  if(c.label!=='Fill the jar')out+=center(256,label,40,'white',290)
  }else if(t.kind==='goal'){
  h=174
@@ -1620,7 +1776,7 @@ if(t.kind==='timer'&&theme!==0){
  if(theme===5)flourish=stars(320,y,rad*1.22)
  out=flourish+out
  }
- if(!base&&!['jar','timer','prize','alert'].includes(t.kind)){
+ if(!c.pack&&!base&&!['jar','timer','prize','alert'].includes(t.kind)){
  const w=12
  const deco=[
  front(24,12,591,h-24),
@@ -1638,7 +1794,7 @@ if(t.kind==='timer'&&theme!==0){
  out=group(145,0,.77,out);h=Math.max(h*.8,160)
  out+=slot(82,h/2,123)
  }
- return {h,box,content:`<defs>${defs}</defs><g class="cutout">${out}</g>`}
+ return {h,box,content:`<defs>${defs}</defs><g class="cutout ${c.pack?"collection":""}">${out}</g>`}
 
 }
 function widgetArt(c,d,serial,mini=false){
@@ -1800,7 +1956,7 @@ const fxStyle=`@media(prefers-reduced-motion:no-preference){
 @keyframes paperLift{50%{transform:translate(4px,-6px) rotate(-4deg)}}
 }
 :is(.gxStill,.adjusting,.skinPicker,.thumb) .cutout *{animation:none!important}
-@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
+@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}.collection.cutout text{stroke:none!important;stroke-width:0!important}.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
 @keyframes appearName{0%,27%,87%,100%{opacity:0}35%,80%{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
 .gemFloat{animation:gentle 2.6s ease-in-out infinite alternate}
@@ -1968,7 +2124,7 @@ const giftBook=createGiftLibrary()
  return skinNames.map((n,i)=>{
  const name=c.floating&&t.kind==='jar'?['Ribbon','Daisy','Jack','Frost','Crystal','Heart'][i]:n
  const sub=c.floating&&goalNames[t.id]?.[i]
- return `<button aria-pressed="${n===c.skin}" onclick="skinWidget(${i})">${widgetArt({...c,skin:n},widgetData,'style'+i,true)}<strong>${name}</strong>${sub?`<small>${sub}</small>`:''}</button>`
+ return `<button aria-pressed="${n===c.skin}" onclick="skinWidget(${i})">${widgetArt({...classicDress(c),skin:n},widgetData,'style'+i,true)}<strong>${name}</strong>${sub?`<small>${sub}</small>`:''}</button>`
  }).join('')
  }
 
@@ -1981,7 +2137,7 @@ function activeMedia(c){
  return id?prizeFiles.get(id):null
 }
 function overlayPage(){
- return `<section id="widgetHub">
+ return `<section id="widgetHub"><section id="streamShop">${shop()}</section>
  <div class="spread hubHeader"><div><h2>Find an overlay</h2><p>Choose a widget to style, test and export.</p></div><button class="bookButton" onclick="giftBook.open()">Gift library</button><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
  <div class="finder"><input type="search" id="widgetSearch" aria-label="Search overlays" placeholder="Search goals, gifts, timers…" value="${esc(widgetTerm)}" oninput="widgetTerm=this.value;showMatches()">
  <select id="widgetFilter" aria-label="Category" onchange="widgetGroup=this.value;showMatches()">${['All',...new Set(widgetTypes.map(t=>t.group)),'Saved'].map(g=>`<option value="${g}" ${g===widgetGroup?'selected':''}>${g==='All'?'All types':g}</option>`).join('')}</select></div>
@@ -2001,7 +2157,7 @@ function showMatches(){
  $('presetLink').textContent='My presets · '+widgetPresets.length
  $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):t.kind==='jar'?'jarCard':''}">
  <button class="pickWidget" onclick="openWidget(${t.i},${saved?i:-1})"><span class="thumb tone${t.i%5}">${widgetArt(c,widgetModel(c),i,true)}</span>
- <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${esc(c.skin)}</small></span></button>
+ <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${esc(collections[c.pack]||c.skin)}</small></span></button>
  ${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`
 }
 function openWidget(idx,preset=-1){
@@ -2023,7 +2179,7 @@ function drawEditor(){
  <div class="widgetBench">
  <section class="stagePanel">
  <div class="widgetCanvas" id="widgetCanvas"></div>
- <div class="row testLine"><button onclick="cycleScene(this)">Backdrop · Grid</button>${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
+ <div class="row testLine"><button id="detailZoom" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');this.textContent=this.getAttribute('aria-pressed')==='true'?'Show full canvas':'Zoom preview';paintWidget(true)">Zoom preview</button><button onclick="cycleScene(this)">Backdrop · Grid</button>${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
  <button onclick="resetWidget()">${t.kind==='prize'?'Reset stream':'Reset test'}</button>
  ${t.kind!=='prize'&&lastSynthetic&&[lastSynthetic.event,'Any'].includes(t.event)?'<button onclick="testWidget(0,true)">Use last bench event</button>':''}</div>
  <div id="widgetNotice" role="status">${t.kind==='prize'?'Synthetic gift stream · Sample animation or your local file':'Try a sample event. Reset to return to your starting values.'}</div>${t.kind==='prize'?prizeControls(c):''}
@@ -2034,10 +2190,10 @@ function drawEditor(){
  </details></section>
  <section class="card customWidget" id="customWidget"><h2>Style</h2>
  ${t.event==='Gift'&&t.kind!=='prize'?`<div class="giftSelection"><button class="bookButton" onclick="giftBook.open('widget')">Choose gift</button>${c.giftId?`<button onclick="delete widgetConfig.giftId;delete widgetConfig.giftName;delete widgetConfig.unitCoins;drawEditor();gxSync()">Any gift</button><small>${esc(c.giftName)} · #${esc(c.giftId)} · ${esc(c.unitCoins)} coins each. Bench events must match this ID.</small>`:''}</div>`:''}
- ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':`<div class="cutChoice"><button aria-pressed="${!!c.floating}" onclick="setCut(true)">Transparent</button><button aria-pressed="${!c.floating}" onclick="setCut(false)">Framed</button></div><small>${c.floating?'Floating artwork · Switch to Framed for background patterns.':'Framed artwork · Switch to Transparent to remove the panel.'}</small>`}
+ ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':`<div class="cutChoice"><button aria-pressed="${!!c.floating}" onclick="setCut(true)">Transparent</button><button aria-pressed="${!c.floating}" onclick="setCut(false)">Framed</button></div><small>${c.pack?'Pack artwork · Patterns apply inside the design. Framed switches to Classic.':c.floating?'Floating artwork · Switch to Framed for background patterns.':'Framed artwork · Switch to Transparent to remove the panel.'}</small>`}
  ${t.kind==='prize'&&c.floating?`<div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">${gxToggle('showSender','Viewer name',c.showSender!==false)}${gxToggle('showAvatar','Sample portrait',!!c.showAvatar)}</div>`:''}
  ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
- ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}<div class="skinPicker">${lookButtons(c,t)}</div>
+ ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}${packButtons(c)}<div class="skinPicker classic">${lookButtons(c,t)}</div>
  <div class="widgetFields" oninput="readWidget(event)">
  ${inputBox('wLabel','Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Display name',c.person||'Nova','text','maxlength="28"'):''}
@@ -2065,19 +2221,19 @@ function cycleScene(el){
  }
  function paintWidget(editing=false){
  if(!$('widgetCanvas'))return
- $('widgetCanvas').innerHTML=widgetArt(widgetConfig,widgetData,'preview')
+ $('widgetCanvas').innerHTML=widgetArt($('detailZoom')?.getAttribute('aria-pressed')==='true'?{...widgetConfig,size:88,position:'Centre'}:widgetConfig,widgetData,'preview')
  $('widgetCanvas').classList.toggle('adjusting',editing)
  if($('pInfo'))listPrize();playPrize($('widgetCanvas'))
 }
-function setCut(f){widgetConfig.floating=f;drawEditor();gxSync()}
+function setCut(f){if(!f)widgetConfig=classicDress(widgetConfig);widgetConfig.floating=f;drawEditor();gxSync()}
 function skinWidget(i){
  const c=widgetConfig
  const prior=gxDefault(c)
- c.skin=skinNames[i]
+ if(c.pack)Object.assign(c,classicDress(c));c.skin=skinNames[i]
  const next=gxDefault(c)
  for(const k of ['font','weight','pattern','panel'])if(c[k]===prior[k]&&!(k==='panel'&&c.panelOverride))c[k]=next[k]
  drawEditor();gxSync()
- $('customWidget').querySelectorAll('.skinPicker button')[i].focus({preventScroll:true})
+ $('customWidget').querySelectorAll('.classic button')[i].focus({preventScroll:true})
 }
 function readWidget(event){
  if(event.target.closest('#gxOptions'))return
