@@ -114,7 +114,23 @@ html{scroll-padding-top:94px}#companion{position:fixed;margin:0 0 0 auto;inset:0
 @media(max-width:950px){.lxGrid{grid-template-columns:minmax(0,1fr)}#lxSummary{grid-template-columns:repeat(3,minmax(0,1fr))}.subnav{display:flex;gap:6px;flex-wrap:wrap}.subnav button{flex:auto;min-height:44px;padding:8px 9px}#lxRoot :is(input,select){font-size:16px}#lxRoot .card{padding:15px}.lxGrid>div{display:contents}.lxScreen{grid-row:2}#lxRoot .spread{flex-wrap:wrap}}
 #lxPulse{display:flex;align-items:center;gap:17px;margin-bottom:22px;padding:18px;background:linear-gradient(112deg,#172530,#101423 55%,#35142e);border:1px solid #ffffff25;border-radius:16px;color:white}#lxPulse span{flex:none;display:grid;place-items:center;border-radius:50%;width:62px;height:62px;font-size:21px;background:linear-gradient(#12141f,#181424) padding-box,linear-gradient(140deg,var(--lx),#ff4887) border-box;border:3px solid transparent}#lxPulse small{display:block;color:var(--lx);font-size:12px}#lxPulse strong{font-size:clamp(19px,2vw,28px);line-height:1.22;display:block}#lxCollection .lit,#lxRanks b{color:var(--lx)}#lxRoot #lxFill{background:linear-gradient(90deg,var(--lx),#ff4887)}#lxAccent{padding:4px}#lxRoot [hidden]{display:none!important}#lxRoot button.primary:disabled{display:none}#lxRoot #lxStart:disabled{display:none}#lxRoot button.primary[data-run]:disabled{display:inline-block}#lxRoot input{scroll-margin:110px 0}#lxRoot .lxPair>div{min-width:0}
 html.sampleOnly,html.sampleOnly body{background:transparent!important;margin:0;padding:0;display:grid;place-items:center;height:100%;width:100%;overflow:hidden}html.sampleOnly body:before,html.sampleOnly body:after,#sampleOutput[hidden]{display:none!important}#sampleOutput{display:flex;align-items:center;gap:1em;border:1px solid #57f2ff;border-radius:1.2em;color:#fff;background:linear-gradient(118deg,#113844,#0d1020 70%);font:700 clamp(15px,3vw,54px) system-ui;padding:1em 1.4em;margin:0;width:auto;max-width:94vw}#sampleOutput[data-route=gift]{background:linear-gradient(118deg,#471637,#121128);border-color:#ff589a}#sampleOutput small,#sampleOutput strong{display:block;color:inherit}#sampleOutput small{font-size:.5em;letter-spacing:.2em;opacity:.8}#sampleOutput span{font-size:2em;color:#72f6ff}#sampleOutput[data-route=gift] span{color:#ff589a}#lxRoot .lxLinks a{display:grid;place-items:center;color:#66f5fc;padding:10px}#lxRoot .lxLinks summary{font-weight:700}#lxRoot .lxLinks{padding:8px 15px}#lxRoot .lxLinks p{font-size:14px}#lxRoot .lxLinks input[readonly]{font:13px monospace}
-</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
+@keyframes appearName{0%,27%,87%,100%{opacity:0}35%,80%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.gemFloat{animation:gentle 2.6s ease-in-out infinite alternate}
+.gemSpark{animation:twinkle 2s ease-in-out infinite}
+.tokenFall{animation:fallIn .94s linear both}
+.elastic{transform-box:fill-box;animation:extendMeter .82s both}
+.spinChoice{animation:land 2.1s cubic-bezier(.15,.65,.1,1) both}
+.alertReveal{transform-box:fill-box;transform-origin:center;animation:celebrate .75s both}
+@keyframes gentle{to{transform:translateY(-8px)}}@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:1}}
+@keyframes fallIn{0%{transform:translate(var(--drift),var(--fall));animation-timing-function:cubic-bezier(.4,0,.75,.6)}58%{transform:translateY(0);animation-timing-function:ease-out}73%{transform:translateY(var(--bounce));animation-timing-function:ease-in}86%{transform:translateY(0)}93%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes extendMeter{0%{transform:scaleX(.05)}58%{transform:scaleX(1.025)}78%{transform:scaleX(.965)}100%{transform:scaleX(1)}}
+@keyframes land{from{transform:rotate(-720deg)}to{transform:rotate(0)}}
+@keyframes celebrate{0%{opacity:0;transform:scale(.3) rotate(-12deg)}55%{transform:scale(1.055) rotate(3deg)}100%{opacity:1;transform:none}}}
+:is(.skinPicker,.gxStill,.adjusting,.thumb:not(:hover)) :is(.gemFloat,.gemSpark,.tokenFall,.elastic,.spinChoice,.alertReveal){animation:none}
+.widgetTile .thumb{background:radial-gradient(ellipse at 38% 12%,#24425c77,transparent 64%),linear-gradient(130deg,#111827,#1e1227);aspect-ratio:1.46;display:flex;align-items:center;justify-content:center;overflow:hidden;padding:5%}.widgetTile .thumb svg{width:100%;height:100%;flex:1;min-width:0}.widgetTile.feature .thumb{aspect-ratio:1.16;background:radial-gradient(circle at 52% 54%,#283853,#120e21 78%)}.widgetTile.feature.run .thumb{background:radial-gradient(circle at 52% 47%,#58223d,#151323 72%)}.widgetTile.jarCard .thumb{aspect-ratio:1.16;background:radial-gradient(circle at 45% 60%,#41215e,#101425 68%)}.skinPicker button svg{width:100%;height:72px;max-height:72px}.skinPicker button{min-width:0}.skinPicker{grid-template-columns:repeat(3,minmax(0,1fr))}.cutChoice{display:flex;gap:6px;margin:10px 0}.cutChoice button{flex:1;font-size:14px;padding:9px;min-height:44px}.cutChoice [aria-pressed=true]{background:#15353d;border-color:cyan;color:#b9ffff}.widgetCanvas.gamePreview,.gamePreview{background:radial-gradient(ellipse at 70% 58%,#ffc879aa,transparent 25%),linear-gradient(158deg,transparent 60%,#24384d 60.5% 67%,transparent 67.5%),linear-gradient(207deg,transparent 53%,#485573 53.5% 66%,transparent 66.5%),linear-gradient(#497fbe,#ffb38c 61%,#5e82ab 62%,#121c42)!important}.widgetCanvas.lightPreview{background:repeating-conic-gradient(#dfe2e9 0 25%,#fafafa 0 50%) 0 0/30px 30px!important}
+@media(max-width:620px){.widgetTile.feature,.widgetTile.jarCard{grid-column:auto}.widgetTile .thumb,.widgetTile.feature .thumb,.widgetTile.jarCard .thumb{aspect-ratio:1}.widgetTile .tileText b{font-size:14px}.widgetTile .tileText small{font-size:11px}.skinPicker button svg{height:60px}.skinPicker button{font-size:11px;padding:5px}}#giftLibrary{margin:auto;width:min(690px,96vw);max-height:88dvh;overflow:auto;background:#0c101a;color:white;border:1px solid #415068;border-radius:22px;padding:clamp(14px,3vw,26px);overscroll-behavior:contain}#giftLibrary::backdrop{background:#03050bd9}#giftLibrary :is(a,summary,#bookNote){color:#80f4ff}#giftLibrary :is(input,select,button){min-width:0;min-height:44px;max-width:100%;font-size:15px}#giftLibrary summary{padding:14px 0;cursor:pointer}#giftLibrary small{display:block;font-size:13px;line-height:1.58;color:#b9c6da}#bookReview{max-height:200px;overflow:auto}#giftLibrary article{display:flex;align-items:center;justify-content:space-between;gap:12px;border-top:1px solid #343849;padding:12px 0;overflow-wrap:anywhere}#giftLibrary article button{flex:none;color:#78f6fb}#giftLibrary .spread{flex-wrap:wrap}.bookFilters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:8px;margin:10px 0 18px}.bookFilters>div{min-width:0}.bookFilters label{font-size:13px}.bookFilters input,.bookFilters select{width:100%}#lxGiftBox button{grid-column:1/-1}#bookNote{overflow-wrap:anywhere}.bookButton{margin:6px 0 12px;color:#7ef8fc}.giftSelection{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.giftSelection small{overflow-wrap:anywhere}@media(max-width:650px){.bookFilters{grid-template-columns:1fr 1fr}#giftLibrary :is(input,select){font-size:16px}#giftLibrary h2{font-size:22px}}@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle">AI Assistant</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Rule-based preview · No AI model or account sync. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -584,7 +600,7 @@ function deskPage(){
  <form onsubmit="event.preventDefault();desk.send()">
  <div class="lxPair"><div>${selectBox('lxKind','Event',kinds,'Gift')}</div><div>${inputBox('lxWho','Test alias','Luna','text','required maxlength="28"')}</div></div>
  <div class="lxPair"><div>${selectBox('lxRole','Role',viewers,'Guest')}</div><div id="lxQty">${numberBox('lxAmount','Count',1,0,9999)}</div></div>
- <div id="lxGiftBox" class="lxPair"><div>${inputBox('lxGift','Gift name or ID','Aurora','text','maxlength="28"')}</div><div>${numberBox('lxCoin','Coins each',120,0,999999)}</div></div>
+ <div id="lxGiftBox" class="lxPair"><div>${inputBox('lxGift','Gift name or ID','Aurora','text','maxlength="28"')}</div><div>${numberBox('lxCoin','Coins each',120,0,999999)}</div><button type="button" onclick="giftBook.open('desk')">Choose a gift</button></div>
  <div id="lxMsg">${numberBox('lxFan','Fan Club level',0,0,100)}${inputBox('lxChat','Chat preview','!hello','text','maxlength="120"')}<small>Use !points or !answer followed by your answer. Links and blocked words are filtered.</small></div>
  <div class="lxButtons"><button data-run class="primary">Send test</button><button type="button" data-run onclick="desk.repeat()">Repeat ID</button></div></form>
  <details><summary>Compatibility samples</summary><small>Built-in TikFinity-shaped fixtures only. No socket, credentials or incoming data. Missing gift values use zero.</small>${selectBox('lxFrame','Fixture',['gift','chat','member','subscribe'],'gift')}<button data-run onclick="desk.fixture()">Replay fixture</button></details>
@@ -700,7 +716,7 @@ function composeRule(i=-1,template=-1){
  <div id="timerArea">${numberBox('seconds','Timer length in seconds',r.seconds,1,600)}</div>
  <details><summary>Optional limits &amp; permissions</summary>
  ${selectBox('audience','Eligible viewers',roles,r.role)}
- <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}</div>
+ <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button></div>
  ${numberBox('rPersonal','Seconds per viewer',r.personal||0,0,3600)}
  ${selectBox('rChannel','Alert and media channel',['Main','Side'],r.channel||'Main')}
  ${selectBox('rDelivery','Centre delivery',['Sequential','Review'],r.delivery||'Sequential')}
@@ -954,7 +970,7 @@ function prizeInfo(){
 }
 function prizeControls(c){
  return `<div class="prizeTools">
- <p id="pInfo"></p><small>${c.type==='topGift'?'Top Gift ranks one completed combo by coins per gift × final count. Singles count as one.':'Top Streak ranks the longest uninterrupted combo by one sender of one gift, including progress.'} First to tie keeps the lead. Both cards share this local simulation. Reset each stream.</small>
+ <button class="bookButton" onclick="giftBook.open('prize')">Choose test gift &amp; media</button><p id="pInfo"></p><small>${c.type==='topGift'?'Top Gift ranks one completed combo by coins per gift × final count. Singles count as one.':'Top Streak ranks the longest uninterrupted combo by one sender of one gift, including progress.'} First to tie keeps the lead. Both cards share this local simulation. Reset each stream.</small>
  <div class="row"><button onclick="paintWidget()">Replay media</button><button onclick="runPrize('repeat')">Repeat event</button><button onclick="runPrize('old')">Old event</button></div>
  <details><summary>Gift media &amp; custom events</summary>
  <small>Match by ID, or use the gift name as the key. Samples use Aurora 101, Comet 202 and Prism 303. Upload only your own authorised, silent media. No TikTok connection.</small>
@@ -995,7 +1011,7 @@ const prizeReady=new Promise(resolve=>{
  cursor.onsuccess=()=>{
  const c=cursor.result
  if(c){mountPrize(c.key,c.value instanceof Blob?c.value:new Blob([c.value.bytes],{type:c.value.type}));c.continue();return}
- resolve(true);if($('pInfo')){listPrize();paintWidget()}
+ resolve(true);if($('pInfo')||$('widgetCanvas')&&widgetConfig.type==='giftAlert'){listPrize();paintWidget()}
  }}
  }catch{resolve(false)}
 })
@@ -1080,7 +1096,7 @@ const widgetTypes=[
  ['battle','Team battle','Interactive','Score','duel','Team scores',12,9],
  ['chat','Chat feed','Activity','Chat','feed','Chat room',0,0],
  ['hearts','Like fountain','Effects','Like','hearts','Love from chat',12,1],
- ['jar','Star jar','Effects','Gift','jar','Fill the jar',6,12],
+ ['jar','Glass coin jar','Effects','Gift','jar','Fill the jar',6,12],
  ['likes','Like goal','Goals','Like','goal','Likes',740,1000],
  ['shares','Share goal','Goals','Share','goal','Share the stream',32,50],
  ['gifts','Gift goal','Goals','Gift','goal','Stars collected',19,30],
@@ -1102,7 +1118,8 @@ const widgetTypes=[
  ['ticker','Activity feed','Activity','Any','feed','Recent events',0,1],
  ['spot','Chat spotlight','Activity','Chat','alert','From chat',0,1],
  ['topGift','Top Gift','Gift records','Gift','prize','Top Gift',1,1],
- ['topStreak','Top Streak','Gift records','Gift','prize','Top Streak',1,1]
+ ['topStreak','Top Streak','Gift records','Gift','prize','Top Streak',1,1],
+ ['wheel','Prompt wheel','Interactive','Next','wheel','Choose a prompt',1,1]
 ].map(([id,name,group,event,kind,label,value,target],i)=>({id,name,group,event,kind,label,value,target,i}))
 const gxFonts={
  'Sans':'Arial, sans-serif','Mono':'monospace','Serif':'Georgia, serif',
@@ -1176,6 +1193,7 @@ function gxSetBanner(prefix,pic){
  if(isBrand)identityBanner=pic
  else{
  widgetConfig.banner=pic;widgetConfig.pattern=pic?'Upload':'None'
+ if(pic&&widgetConfig.floating&&widgetConfig.type!=='wheel'){widgetConfig.floating=false;drawEditor();$('gxPattern').open=true;toast('Framed mode enabled for your banner.')}
  if(pic)widgetConfig.patternSize=125
  gxSync()
  }
@@ -1233,7 +1251,7 @@ function gxControls(c){
  ${gxRange('textScale','Type scale (%)',c.textScale,80,110)}
  <div class="palette">${[['ink','Text'],['wColor','Accent'],['panel','Panel']].map(([id,label])=>`<label>${label}<input id="${id}" type="color" value="${safeColour(id==='wColor'?c.color:id==='panel'&&c.branded&&!c.panelOverride&&b?b.primary:c[id])}"><small id="${id}Code"></small></label>`).join('')}</div>
  <small id="gxContrast"></small></details>
- <details id="gxPattern"><summary>Banner &amp; patterns</summary>
+ <details id="gxPattern" ${c.type==='wheel'?'hidden':''}><summary>Banner &amp; patterns</summary>
  <div class="gxSwatches">${gxPatterns.map((mode,i)=>`<button type="button" onclick="gxSelect(${i})" aria-pressed="${mode===c.pattern}" data-gx="${mode}"><svg viewBox="0 0 122 50" aria-hidden="true">${gxTexture({...c,pattern:mode,opacity:70,patternSize:65},122,50,'swatch'+i,'#78e8e8','#ff6789')}</svg>${mode}</button>`).join('')}</div>
  <small id="patternHint" role="status"></small>${gxUpload('widgetBanner',c.banner)}
  ${gxRange('opacity','Opacity (%)',c.opacity,0,75)}
@@ -1263,11 +1281,12 @@ function gxRefresh(){
 function gxSync(){
  widgetDirty=true;gxRefresh();paintWidget(true)
  $('saveHint').textContent='Unsaved styling · Save your preset to keep it.'
- $('widgetNotice').textContent=widgetConfig.skin+' · '+widgetConfig.font+' · '+widgetConfig.pattern+' · Preview updated'
+ $('widgetNotice').textContent=widgetConfig.skin+' · '+widgetConfig.font+' · '+(widgetConfig.floating?'Transparent':widgetConfig.pattern)+' · Preview updated'
 }
 function gxSelect(i){
  const c=widgetConfig
  c.pattern=gxPatterns[i]
+ if(c.type!=='wheel'&&c.floating&&c.pattern!=='None'){c.floating=false;drawEditor();$('gxPattern').open=true;toast('Framed mode enabled for this pattern.')}
  if(['Upload','Brand'].includes(c.pattern))c.patternSize=Math.max(100,c.patternSize)
  gxSync()
  if(c.pattern==='Upload'&&!c.banner)$('widgetBannerFile').focus()
@@ -1303,10 +1322,171 @@ const demoNames=['Nova','Echo','Sol','Juno','Ray']
 function initialWidget(t){
  const pair=t.id==='poll'?['Solo','Squads']:t.id==='battle'?['Orbit','Comet']:t.id==='news'?['Q&A in five','Final round']:t.id==='social'?['@creator','@studio']:['What a play!','One more round?']
  const next={type:t.id,id:'',name:t.name,person:'Nova',label:t.label,value:t.value,target:t.target,a:pair[0],b:pair[1],skin:skinNames[t.i%3],font:'Sans',color:colorways[t.i%5],size:58,position:'Centre',motion:'Rise',branded:false}
- next.skin=skinNames[t.i%6];if(t.kind==='prize'){next.size=84;next.skin=t.id==='topGift'?'Editorial':'Stadium';next.color=t.id==='topGift'?'#ffc359':'#52f4ff'}Object.assign(next,gxDefault(next));return next
+ next.skin=skinNames[t.i%6];if(t.kind==='prize'){next.size=84;next.skin=t.id==='topGift'?'Editorial':'Stadium';next.color=t.id==='topGift'?'#ffc359':'#52f4ff'}Object.assign(next,gxDefault(next))
+ next.floating=true;next.size=82;next.font='Avenir';next.weight=900
+ if(t.kind==='goal')next.color='#fc43ac'
+ if(t.kind==='jar'){next.color='#40efff';next.skin='Glass'}
+ if(t.kind==='rank')next.color='#66fbff'
+ if(t.id==='wheel')next.wedges='Dance,Hydrate,Stretch,Wave,Pose,Cheer,Clap,Smile'
+ return next
 }
 function widgetModel(c){
  return {n:0,value:c.value,target:c.target,person:c.person||demoNames[0],what:'Follow',message:c.type==='spot'?c.a:'What a play!',stats:[26,c.value,7],board:[['Nova',8],['Echo',5],['Sol',3]],feed:[['Nova',c.type==='ticker'?'Follow':c.a],['Echo',c.type==='ticker'?'Like':c.b],['Sol',c.type==='ticker'?'Gift':'Let’s go!']],end:0}
+}
+function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
+ const sid='cut'+String(serial).replace(/\W/g,'')
+ let defs=''
+ function grad(n,values,axis='v'){
+ const tag=axis==='r'?'radialGradient':'linearGradient'
+ defs+=`<${tag} id="${sid+n}" ${axis==='r'?'cx=".32" cy=".2" r=".82"':axis==='h'?'':'x2="0" y2="1"'}>${values.split(' ').map((x,i,a)=>`<stop offset="${i/(a.length-1)}" stop-color="${x}"/>`).join('')}</${tag}>`
+ return `url(#${sid+n})`
+ }
+ const gold=grad('gold','#fffad1 #ffdc41 #ffab12 #c55700 #fff093'),orange=grad('orange','#fff694 #ffbd40 #fb721a #bd3210','r'),cream=grad('cream','#ffffff #fff5e3 #fcc788'),pink=grad('pink','#fff0d9 #ff95ba #fb2264 #910348','r'),black=grad('eye','#573458 #261120 #0d081e','r'),mint=grad('mint','#b4fff2 #29e6c4 #006657','r'),ruby=grad('ruby','#ffb6b1 #ff3967 #b20539 #680029'),silver=grad('silver','#ffffff #acd2fa #62739c #f4feff'),iris=grad('iris','#38203e #7f3426 #ffb23b'),ice=grad('ice','#ffffff '+accent+' #354672','r')
+ const path=(p,f,x='')=>`<path d="${p}" fill="${f}" ${x}/>`
+ const circle=(x,y,r,f,extra='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${f}" ${extra}/>`
+ const oval=(x,y,rx,ry,f,a=1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="${f}" opacity="${a}"/>`
+ const line=(p,col,w=3,o=1)=>path(p,'none',`stroke="${col}" stroke-width="${w}" opacity="${o}" stroke-linecap="round"`)
+ const group=(x,y,zoom,html,angle=0,style='')=>`<g transform="translate(${x} ${y}) rotate(${angle}) scale(${zoom})" ${style}>${html}</g>`
+ const mirror=x=>x+`<g transform="scale(-1 1)">${x}</g>`
+ const shine=path('M0 -17 Q2 -2 14 0Q2 2 0 17Q-2 2 -14 0Q-2 -2 0 -17','#fff')
+ const stars=(x,y,r)=>map(8,i=>group(x+r*Math.sin(i*2.4),y+r*.78*Math.cos(i*2.4),.4+i%3*.32,shine,12*i,`class="gemSpark" style="animation-delay:-${i*.37}s"`))
+ const coin=circle(0,3,23,'#ae5106')+circle(0,0,23,gold,'stroke="#ffea8c" stroke-width="2"')+circle(0,0,18,'#e08308')+circle(0,1,16,gold)+path('M0 -13L5 -4L14 -3L7 4L9 13L0 8L-10 13L-8 3L-14 -2L-5 -5Z','#c46b00')+line('M-17 -9Q-10 -21 1 -19','#fffbd8',3)
+ const crown=path('M-43 -18L-18 -4L0 -32L19 -4L43 -18L32 14Q0 24 -32 14Z',gold,'stroke="#a54606" stroke-width="2"')+line('M-29 10Q0 17 29 10','#fff9b0',4)+circle(0,0,8,ruby)+circle(0,-32,6,gold)+mirror(circle(42,-18,5,gold))
+ const ear=path('M-105 -12Q-130 -115 -103 -120Q-75 -120 -30 -72Z',orange,'stroke="#8d301e" stroke-width="3"')+path('M-96 -30Q-116 -102 -98 -106Q-74 -98 -53 -59Z',pink)+line('M-108 -79Q-112 -114 -99 -113','#ffe3a5',5)
+ const eye=oval(-46,-8,27,32,'#69251a')+oval(-46,-6,26,30,black)+oval(-46,-3,22,25,iris)+oval(-44,-8,18,22,'#130d22')+circle(-52,-19,8,'white')+circle(-37,-7,4,'white')+line('M-58 13Q-46 23 -34 12','#ffdf72',3)+line('M-62 -46Q-54 -53 -42 -51','#7a3214',6)
+ const fox=group(0,-14,1,path('M45 108Q135 100 111 13Q175 38 147 112Q123 163 42 132Z',orange)+path('M111 13Q156 23 153 79L134 65L132 84L111 65Z',cream)+oval(0,92,72,61,orange)+oval(0,107,44,47,cream)+mirror(oval(-51,138,28,18,cream))+path('M-73 58Q0 84 68 47L63 79Q0 102 -69 80Z',ice)+group(0,90,.78,coin)+mirror(ear)+path('M-102 4Q-108 -75 -27 -83L-45 -97Q-15 -99 3 -85L20 -103L23 -83Q109 -78 103 7L120 5Q113 62 33 72Q0 86 -42 72Q-110 59 -120 8Z',orange,'stroke="#873119" stroke-width="3"')+path('M-111 14Q-69 0 -36 27Q-9 4 0 15Q15 5 37 27Q89 -2 110 14Q95 68 0 76Q-96 67 -111 14Z',cream)+mirror(eye+oval(-79,21,16,9,'#ff806f',.62)+line('M-85 -32L-95 -22M-82 -22L-89 -15','#ad4316',5))+path('M-17 36Q0 44 18 35Q15 63 1 63Q-14 61 -17 36Z','#53202b')+oval(1,54,11,7,pink)+mirror(oval(-15,28,21,13,cream))+path('M-14 20Q0 13 14 20Q14 30 0 33Q-14 30 -14 20Z',black)+oval(-4,21,5,2,'white',.85)+group(7,-91,1,crown,-9))
+ const flower=path('M-4 31Q31 89 3 152L21 145Q46 85 5 19Z',mint)+mirror(path('M12 117Q45 53 123 70Q93 134 12 117Z',mint)+line('M18 115Q52 95 100 79','#9fffc8',3,.5))+map(6,i=>group(0,-28,1,path('M-28 0C-165 -108 17 -151 45 -67Q63 -11 -28 0',i%2?pink:ruby)+line('M-69 -71Q-50 -121 9 -96','#ffb0b6',5,.72),i*60))+group(0,-28,1,path('M-70 18Q-118 -60 -30 -78Q21 -100 65 -38Q99 14 36 52Z',ruby)+path('M-90 -20Q-22 3 77 -49Q79 75 -7 71Q-77 70 -90 -20',pink)+path('M-66 -29C-40 -91 37 -88 52 -28Q-20 13 -66 -29',ruby)+path('M-35 -42Q-14 -72 32 -40Q-34 -45 11 -17Q-32 -15 -35 -42',pink)+line('M-79 -20Q0 7 72 -45','#ffd8cd',5))
+ const heart=path('M0 118C-203 2 -100 -153 0 -66C102 -153 202 2 0 118Z',pink,'stroke="#ffcb74" stroke-width="10"')+path('M-96 -14Q-103 -88 -44 -73Q-87 -62 -96 -14','white')+mirror(oval(-40,-5,10,15,black)+circle(-42,-9,4,'white'))+path('M-31 19Q0 28 31 19Q0 83 -31 19',black)+oval(0,42,14,6,ruby)+group(0,-102,1.1,crown,-11)
+ const avatar=i=>circle(0,0,47,'#100e22','stroke="white" stroke-width="4"')+circle(0,0,43,[ice,pink,mint][i%3])+group(0,0,.252,[fox,heart,flower][i%3])
+ let h=oldH,out=prior,box=null
+ const center=(y,str,z,col='white',mw=570)=>txt(320,y,str,z,col,'middle',mw)
+ const label=c.giftId&&c.label===t.label&&['goal','alert'].includes(t.kind)?c.giftName:c.label||t.name
+ const floating=html=>`<g class="gemFloat">${html}</g>`
+
+ const theme=skinNames.indexOf(c.skin)
+ if(t.kind==='prize'){
+ const w=winner(c),run=t.id==='topStreak',displayName=c.showSender!==false&&w,showValue=run||!c.pHide
+ const art=run?flower:fox
+ const y=displayName?602:510
+ h=showValue?y+34:y-53
+ box=[144,89,352]
+ out=center(61,label.toUpperCase(),56)+stars(320,270,214)+`<g class="heroSample">${floating(group(320,268,1.11,art))}</g>`+
+ (displayName?center(517,w.sender,80):'')+(showValue?center(y,w?run?'×'+w.count:(w.count*w.coins).toLocaleString('en-US')+' coins':'—',68,'#ffda35'):'')+
+ (c.showAvatar&&w?group(512,397,.95,avatar(w.seq%3)):'')
+ if(c.pFlip&&w)out+=`<g class="sampleFlip">${group(320,270,3.6,avatar(w.seq%3))}</g>`
+ }else if(t.kind==='jar'){
+ h=586
+ const tint=['#ff75c1','#ffcc57','#ff8123','#7deaff','#a589ff','#fa548a'][theme]
+ const vessel=[
+ 'M-141 79C-142 132 -182 113 -182 180V388Q-182 451 0 451Q182 451 182 388V180C182 113 142 132 141 79Z',
+ 'M-114 79C-111 160 -203 121 -203 268Q-208 445 0 448Q208 445 203 268C203 121 111 160 114 79Z',
+ 'M-126 79L-128 126Q-236 168 -216 323Q-188 460 0 443Q188 460 216 323Q236 168 128 126L126 79Z',
+ 'M-145 79V119L-180 164V391L-131 441Q0 460 131 441L180 391V164L145 119V79Z',
+ 'M-103 79V136L-203 224L-166 390L-87 446H87L166 390L203 224L103 136V79Z',
+ 'M-79 79L-79 116C-276 69 -271 291 0 455C271 291 276 69 79 116L79 79Z'][theme]
+ const r=[141,114,126,145,103,79][theme]
+ const glass=grad('glass','#ffffff '+tint+' #27124b #ebffff #341250 #26152d '+tint+' #ffffff','h')
+ const edge=grad('edge',tint+' #fff '+tint+' #fff '+tint,'h')
+ defs+=`<clipPath id="${sid}jar">${path(vessel,'white')}</clipPath>`
+ let body=path(vessel,'#0d122d','fill-opacity=".38"')+path(vessel,glass,`fill-opacity=".26" stroke="${edge}" stroke-width="7"`)+oval(0,76,r,26,'#080821',.67)
+ const count=Math.min(42,Math.max(0,Math.floor(d.value)))
+ let coins=''
+
+ // Pack identical discs in a curved basin. Solve for the lowest free
+ // landing point across the mouth, biased toward each drop's entry lane.
+ const settled=[]
+ for(let i=0;i<count;i++){
+ let x=0,y=-1e3,score=-1e3
+ const lane=Math.sin(37*i+1)*r*.68
+ for(let u=-116;u<=116;u+=4){
+ const edge=Math.abs(u)
+ let floor=404-edge**2*(theme===1?.0026:.0014)-(theme===5?edge*.76:0)
+ for(const p of settled){
+ const dx=u-p.x
+ if(Math.abs(dx)<42)floor=Math.min(floor,p.y-Math.sqrt(42*42-dx*dx))
+ }
+ const grade=floor-.48*Math.abs(lane-u)
+ if(grade>score){x=u;y=floor;score=grade}
+ }
+ settled.push({x,y})
+ const token=group(x,y,.87,coin,(i*47)%120-60)
+ const fall=i===count-1||(!d.n&&i>=count-4)
+ const flight=Math.sqrt(2*Math.max(1,y-18)/1700)
+ coins+=fall?`<g class="tokenFall" style="--fall:${-y+18}px;--drift:${lane-x}px;--bounce:${-Math.max(0,y-18)*.08}px;animation-duration:${flight*1.61}s;animation-delay:${d.n?0:(i-count+4)*.13}s">${token}</g>`:token
+ }
+ body+=`<g clip-path="url(#${sid}jar)">${coins}${path(vessel,glass,'opacity=".12"')}${mirror(line('M-148 156Q-176 256 -146 379','white',12,.42)+line('M-135 180L-139 222','white',7,.76))}${line('M-193 365Q0 478 193 365',edge,6,.77)}${path('M-210 120L193 141L-204 293Z','white','opacity=".08"')}</g>`+
+ path(vessel,'none',`stroke="${tint}" stroke-width="14" opacity=".33"`)+path(vessel,'none',`stroke="${edge}" stroke-width="4"`)+
+ `<ellipse cy="76" rx="${r+7}" ry="28" fill="none" stroke="${edge}" stroke-width="11"/>`+
+ line(`M-${r} 70Q0 16 ${r} 70`,'white',3,.9)+line(`M-${r} 101Q0 154 ${r} 101`,tint,14,.94)
+ if(theme===0)body+=group(-104,119,1,mirror(path('M0 0Q-93 -81 -61 19Q-54 36 0 0',pink)+path('M0 0L-54 80L-29 69L-14 85L5 6',ruby)+line('M0 0L-47 -10','#ffd3e7',4))+circle(0,0,17,pink),-16)+line('M107 108V217',gold,4)+group(107,222,.29,heart)
+ if(theme===1)body+=map(7,i=>group(-144+48*i,122+30*Math.sin(Math.PI*i/6),.86,map(6,j=>group(0,0,1,oval(0,-14,9,15,cream),j*60))+circle(0,0,10,gold)))
+ if(theme===2)body+=mirror(path('M-138 185L-39 231L-104 250Z',gold))+path('M-154 281L-89 317L-69 299L0 341L51 303L83 319L154 281Q70 430 -42 366L-52 346L-74 354Z',gold)+group(-78,102,.6,crown,-14)
+ if(theme===3)body+=line('M-151 125Q0 228 151 125','#093961',7)+map(11,i=>oval(-142+i*28,146+47*Math.sin(i*Math.PI/10),8,16,[ruby,gold,mint][i%3]))+group(117,90,1,map(6,j=>group(0,0,1,line('M0 0V-49M-10 -39L0 -28L10 -39','white',6),j*60)))
+ if(theme===4)body+=mirror(line('M-197 226L0 300L-80 445M-104 137L0 300',edge,4,.65))+group(0,113,.77,crown)
+ if(theme===5)body+=group(0,116,.46,heart)
+ out=group(320,0,1,body)+stars(320,248,206)+`<rect x="139" y="484" width="362" height="80" rx="40" fill="#061329" stroke="${accent}" stroke-width="6"/>`+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,'white','middle',245)
+ if(c.label!=='Fill the jar')out+=center(256,label,40,'white',290)
+ }else if(t.kind==='goal'){
+ h=174
+ const len=580*Math.min(1,d.value/Math.max(1,d.target)),fill=grad('meter','#fff '+accent+' '+accent+' #8c1757')
+ out=`<rect x="20" y="32" width="600" height="109" rx="40" fill="${accent}" opacity=".32" style="filter:blur(10px)"/><rect x="26" y="38" width="588" height="97" rx="32" stroke="${accent}" stroke-width="5" fill="#130e24" fill-opacity=".83"/><g class="elastic"><rect x="30" y="42" width="${len}" height="89" rx="${Math.min(len/2,29)}" fill="${fill}"/>${len>24?line('M50 54H'+(len+12),'white',4,.66):''}</g>`+group(79,86,1.13,coin)+txt(120,99,label,33,'white','start',246)+txt(588,99,`${d.value} / ${d.target}`,34,'white','end',206)
+ }else if(t.kind==='rank'){
+ h=425
+ out=txt(58,60,label,48,accent)+d.board.slice(0,3).map(([user,val],i)=>{
+ const y=134+113*i
+ return group(81,y,.98,path('M-19 -43H19L9 0H-9Z',['#ff3968','#449fff','#9b54ff'][i])+circle(0,8,27,[gold,silver,orange][i]))+txt(81,y+17,i+1,25,'white','middle',36)+group(178,y,1.02,avatar(i))+txt(252,y-6,user,40,'white','start',325)+txt(253,y+35,String(val),32,accent)
+ }).join('')
+ }else if(t.kind==='alert'&&t.id!=='spot'){
+ h=519;box=[161,19,298]
+ out=stars(320,164,190)+`<g class="heroSample alertReveal">${group(320,168,.96,t.event==='Gift'?fox:heart)}</g>`+group(449,272,.83,avatar(d.n%3))+center(392,d.person,64)+center(461,label,43,accent)
+ }else if(t.kind==='hearts'){
+ h=432
+ out=stars(320,160,196)+floating(group(320,169,1.07,heart))+center(365,label,43)+center(419,d.value,46,accent)
+ }else if(t.kind==='wheel'){
+ h=648
+ const labels=(c.wedges||'Dance,Hydrate,Stretch,Wave,Pose,Cheer,Clap,Smile').split(',').slice(0,8)
+ const colors=['#fa4a8f','#7252ed','#20dec5','#ffb241','#dc3a69','#208dfe','#642ab7','#14c2df']
+ let wheel=map(8,i=>group(0,0,1,path('M0 0L-98 -237A257 257 0 0 1 98 -237Z',colors[i],'stroke="#151535" stroke-width="3"')+group(0,-160,1,txt(0,9,labels[i]||String(i+1),27,'white','middle',115),-90)+circle(0,-234,6,'white'),i*45))
+ const angle=-45*(d.n%8)
+ out=group(320,319,1,circle(0,9,287,black)+circle(0,0,284,silver)+circle(0,0,273,black)+`<g transform="rotate(${angle})"><g class="spinChoice">${wheel}</g></g>`+circle(0,0,51,gold)+circle(0,0,42,black)+group(0,0,.76,crown)+path('M-35 -295Q0 -310 35 -295L0 -225Z',gold,'stroke="#47223e" stroke-width="5"'))+center(638,labels[d.n%8]||'',34)
+ }
+ 
+ if(t.kind==='wall'){
+ h=338
+ out=center(60,label,44,accent)+map(10,i=>group(94+i%5*112,140+120*Math.floor(i/5),1,avatar((i+d.n)%3),(i%3-1)*9,`class="gemSpark" style="animation-delay:-${i*.25}s"`))
+ }
+ if(t.kind==='burst'){
+ h=380
+ out=center(351,label,47)+map(16,i=>{
+ const x=60+(i*167+d.n*39)%520,y=40+(i*89+d.n*57)%213
+ return group(x,y,.75+(i%3)*.21,coin,i*33,`class="coinShower" style="--x:${320-x}px;--y:${298-y}px;animation-delay:${i*.04}s"`)
+ })+group(320,275,.46,crown)+stars(320,179,197)
+ }
+ if(t.kind==='latest'||t.id==='spot'||t.kind==='level'){
+ h=196
+ const name=t.id==='spot'?d.message:t.kind==='level'?d.person+' · LV '+d.value:t.id==='last'?d.person+' · '+d.what:d.person
+ out=group(105,100,1.56,avatar(d.n%3))+txt(206,75,t.id==='spot'?label+' · '+d.person:label,31,accent,'start',385)+txt(206,147,name,57,'white','start',392)
+ }
+ if(t.kind==='timer'){
+ h=288
+ out=group(143,145,1,circle(0,0,112,'#12162e','fill-opacity=".62" stroke="#fff" stroke-opacity=".6" stroke-width="12"')+`<circle data-ring="1" r="112" fill="none" stroke="${accent}" stroke-width="12" pathLength="100" stroke-linecap="round" stroke-dasharray="${100*d.value/Math.max(1,c.value)} 100" transform="rotate(-90)"/>`+map(12,i=>group(0,0,1,line('M0 -92V-78',silver,4),i*30))+line('M0 -55V0L38 23','white',9)+circle(0,0,9,gold))+txt(285,116,label,41,accent,'start',314)+txt(282,209,String(Math.floor(d.value/60)).padStart(2,'0')+':'+String(d.value%60).padStart(2,'0'),88,'white','start',325,900,'data-timer="1"')
+ }
+ if(t.kind==='duel'){
+ h=255
+ const edge=70+500*d.value/Math.max(1,d.value+d.target)
+ out=center(53,label,42)+path('M24 82H616L596 159H44Z',ruby)+path(`M24 82H${edge+12}L${edge-12} 159H44Z`,ice)+group(edge,119,.74,coin)+txt(45,219,c.a+'  '+d.value,36,'white','start',258)+txt(596,219,d.target+'  '+c.b,36,'white','end',258)
+ }
+ if(t.kind==='feed'){
+ h=333
+ out=txt(34,49,label,40,accent)+d.feed.map(([user,msg],i)=>group(76,107+i*88,.77,avatar((i+d.n)%3))+txt(135,105+i*88,user,28,accent,'start',445)+txt(135,139+i*88,msg,30,'white','start',450)).join('')
+ }
+ if(t.kind==='challenge'){
+ h=270
+ out=center(55,label,44)+map(10,i=>group(61+i*58,136,1.08,i<Math.min(10,10*d.value/Math.max(1,d.target))?coin:circle(0,0,21,'#0c1021','stroke="white" stroke-width="3" opacity=".62"')))+center(239,d.value>=d.target?'COMPLETE':d.value+' / '+d.target,49,accent)
+ }
+
+ return {h,box,content:`<defs>${defs}</defs><g class="cutout">${out}</g>`}
+
 }
 function widgetArt(c,d,serial,mini=false){
  c=gxDesign(c)
@@ -1389,6 +1569,17 @@ function widgetArt(c,d,serial,mini=false){
  content=`<circle cx="107" cy="100" r="68" fill="${accent}" fill-opacity=".14" stroke="${accent}" stroke-width="3"/>`+mark(107,123,glyph,accent,63)+txt(204,77,t.id==='spot'?label+' · '+who:label,23,accent,'start',404)+txt(204,144,message,51,'white','start',405)
  }}
  const sid='gx'+String(serial).replace(/[^a-zA-Z0-9]/g,'')
+ const free=c.floating===true||t.kind==='wheel'
+ let mediaTop=38,mediaWidth=216
+ if(free){
+ const art=studioArt(c,d,t,serial,mini,txt,accent,second,map,content,h)
+ content=art.content;h=art.h
+ if(art.box)[mediaLeft,mediaTop,mediaWidth]=art.box
+ if(t.id==='giftAlert'&&!mini&&activeMedia(c)){
+ const f=activeMedia(c),video=f.blob.type.startsWith('video/')
+ mediaLayer=`<div class="prizeBox" style="--tone:${accent}"><${video?'video muted autoplay playsinline':'img alt="Gift"'} class="prizeMedia" style="object-fit:contain" src="${f.url}">${video?'</video>':''}</div>`
+ }
+ }
  const editorial=c.skin==='Editorial',sport=c.skin==='Stadium',capsule=c.skin==='Capsule'
  const logo=brand&&c.logoOn?safeLogo(brand.logo):''
  const title=brand&&c.nameOn?String(brand.name||'').trim():''
@@ -1400,9 +1591,9 @@ function widgetArt(c,d,serial,mini=false){
 
  const top=logo&&pos==='Top'?diam+space*2:0
  const strip=hasText||logo&&inline?Math.max(hasText?86:0,logo&&inline?diam+2*space:0):0
- const gutter=editorial?28:sport?20:capsule?34:0
- const ribbon=flat?40:editorial?24:sport?18:0
- const W=640+side+2*gutter,H=h+strip+top+ribbon+(editorial?20:0)
+ const gutter=free?0:editorial?28:sport?20:capsule?34:0
+ const ribbon=free?0:flat?40:editorial?24:sport?18:0
+ const W=640+side+2*gutter,H=h+strip+top+ribbon+(editorial&&!free?20:0)
  const contentX=gutter+(left||badge?side:0),contentY=top+ribbon+(flat?strip:0)
  const stripY=flat?top+ribbon:contentY+h
  const logoX=right?W-gutter-space-diam:left?gutter+space:badge?gutter+space+9:inline?contentX+space+8:(W-diam)/2
@@ -1428,23 +1619,137 @@ function widgetArt(c,d,serial,mini=false){
  const scale=mini?1:Math.min(1920*gxBound(c.size,25,90,58)/100/W,1008/H)
  const x=mini?0:c.position.includes('left')?36:c.position.includes('right')?1920-W*scale-36:(1920-W*scale)/2
  const y=mini?0:c.position.includes('Top')?34:c.position.includes('Bottom')?1080-H*scale-34:(1080-H*scale)/2
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?W+' '+H:'1920 1080'}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x} ${y}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${content}</g></g></g></svg>`
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?W+' '+H:'1920 1080'}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x} ${y}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${content}</g></g></g></svg>`
  if(!mediaLayer)return svg
- const box=`left:${(x+(contentX+mediaLeft)*scale)/19.2}%;top:${(y+(contentY+38)*scale)/10.8}%;width:${216*scale/19.2}%;height:${216*scale/10.8}%;`
- return `<div class="prizeStage ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--tone:`)}</div>`
+ const box=`left:${(x+(contentX+mediaLeft)*scale)/19.2}%;top:${(y+(contentY+mediaTop)*scale)/10.8}%;width:${mediaWidth*scale/19.2}%;height:${mediaWidth*scale/10.8}%;`
+ return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--tone:`)}</div>`
 
 }
 
-const fxStyle=`.prizeStage{position:absolute;inset:0}.prizeStage>.prizeBox{position:absolute;container-type:inline-size}.prizeBox span{font-size:31cqw}.widgetCanvas{position:relative}.prizeStage svg{width:100%;height:100%}.prizeStage .prizeMedia{border:0;max-width:none}.prizeBox{width:100%;height:100%;position:relative;overflow:hidden;border-radius:22%;background:#080912;color:var(--tone);font:bold 72px sans-serif}.prizeBox[hidden]{display:none}.prizeBox>*{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;background:#080912}.halo{animation:prSpin 19s linear infinite}.jewel{animation:prHover 2.7s ease-in-out infinite alternate}.turn .prizeMedia{animation:prTurn 4s forwards}.flipAuto .prizeMedia{animation:prTurn 8s infinite}.sampleFlip{transform-box:fill-box;transform-origin:center;animation:prBack 8s infinite}.gxStill :is(.jewel,.halo,.barFlow,.sampleFlip){animation:none}.gxStill .sampleFlip{opacity:0}.barFlow{transform-box:fill-box;animation:prFill .85s ease-out}.gxPop .barFlow{animation-timing-function:cubic-bezier(.25,1.4,.4,1)}
+const fxStyle=`@media(prefers-reduced-motion:no-preference){.coinShower{animation:rainCoins 1.2s both}@keyframes rainCoins{0%{translate:var(--x) var(--y);opacity:0}40%{opacity:1}70%{translate:0 -12px}100%{translate:0 0}}}.thumb .coinShower,.skinPicker .coinShower,.gxStill .coinShower{animation:none}.cutout text{paint-order:stroke fill;stroke:#0b0713!important;stroke-linejoin:round;stroke-width:.16em!important;letter-spacing:-.02em}.cutout text[font-weight="900"]{font-family:inherit}.cutoutStage .prizeBox,.cutoutStage .prizeMedia{background:transparent;border-radius:0}.cutoutStage .prizeBox span{opacity:0;background:transparent;color:white;text-shadow:0 2px 6px black}.cutoutStage .turn span,.cutoutStage .flipAuto span{animation:appearName 4s both}.cutoutStage .flipAuto span{animation:appearName 8s infinite}.cutoutStage:has(.prizeBox:not([hidden])) :is(.heroSample,.sampleFlip){display:none}
+@keyframes appearName{0%,27%,87%,100%{opacity:0}35%,80%{opacity:1}}
+@media(prefers-reduced-motion:no-preference){
+.gemFloat{animation:gentle 2.6s ease-in-out infinite alternate}
+.gemSpark{animation:twinkle 2s ease-in-out infinite}
+.tokenFall{animation:fallIn .94s linear both}
+.elastic{transform-box:fill-box;animation:extendMeter .82s both}
+.spinChoice{animation:land 2.1s cubic-bezier(.15,.65,.1,1) both}
+.alertReveal{transform-box:fill-box;transform-origin:center;animation:celebrate .75s both}
+@keyframes gentle{to{transform:translateY(-8px)}}@keyframes twinkle{0%,100%{opacity:.12}50%{opacity:1}}
+@keyframes fallIn{0%{transform:translate(var(--drift),var(--fall));animation-timing-function:cubic-bezier(.4,0,.75,.6)}58%{transform:translateY(0);animation-timing-function:ease-out}73%{transform:translateY(var(--bounce));animation-timing-function:ease-in}86%{transform:translateY(0)}93%{transform:translateY(-5px)}100%{transform:translateY(0)}}
+@keyframes extendMeter{0%{transform:scaleX(.05)}58%{transform:scaleX(1.025)}78%{transform:scaleX(.965)}100%{transform:scaleX(1)}}
+@keyframes land{from{transform:rotate(-720deg)}to{transform:rotate(0)}}
+@keyframes celebrate{0%{opacity:0;transform:scale(.3) rotate(-12deg)}55%{transform:scale(1.055) rotate(3deg)}100%{opacity:1;transform:none}}}
+:is(.skinPicker,.gxStill,.adjusting,.thumb:not(:hover)) :is(.gemFloat,.gemSpark,.tokenFall,.elastic,.spinChoice,.alertReveal){animation:none}
+.prizeStage{position:absolute;inset:0}.prizeStage>.prizeBox{position:absolute;container-type:inline-size}.prizeBox span{font-size:31cqw}.widgetCanvas{position:relative}.prizeStage svg{width:100%;height:100%}.prizeStage .prizeMedia{border:0;max-width:none}.prizeBox{width:100%;height:100%;position:relative;overflow:hidden;border-radius:22%;background:#080912;color:var(--tone);font:bold 72px sans-serif}.prizeBox[hidden]{display:none}.prizeBox>*{display:grid;place-items:center;position:absolute;inset:0;width:100%;height:100%;background:#080912}.halo{animation:prSpin 19s linear infinite}.jewel{animation:prHover 2.7s ease-in-out infinite alternate}.turn .prizeMedia{animation:prTurn 4s forwards}.flipAuto .prizeMedia{animation:prTurn 8s infinite}.sampleFlip{transform-box:fill-box;transform-origin:center;animation:prBack 8s infinite}.gxStill :is(.jewel,.halo,.barFlow,.sampleFlip){animation:none}.gxStill .sampleFlip{opacity:0}.barFlow{transform-box:fill-box;animation:prFill .85s ease-out}.gxPop .barFlow{animation-timing-function:cubic-bezier(.25,1.4,.4,1)}
 @keyframes prFill{from{transform:scaleX(0)}}@keyframes prSpin{to{transform:rotate(360deg)}}@keyframes prHover{from{transform:translateY(-8px) rotate(-6deg)}to{transform:translateY(8px) rotate(6deg)}}@keyframes prTurn{0%,20%,98%,100%{transform:scaleX(1)}32%,80%{transform:scaleX(0)}}@keyframes prBack{0%,56%,99%,100%{transform:scaleX(0)}65%,90%{transform:scaleX(1)}}
 @media(prefers-reduced-motion:reduce){.halo,.jewel,.barFlow,.sampleFlip,.prizeMedia{animation:none!important}.sampleFlip{opacity:0}}.gxLift{animation:gxSlide .53s ease-out both}@keyframes gxSlide{from{transform:translateX(-42px);opacity:0}to{transform:translateX(0);opacity:1}}.gxRise{animation:gxIn .47s ease-out both}.gxPop{transform-box:fill-box;transform-origin:center;animation:gxScale .42s cubic-bezier(.2,.8,.3,1.22) both}.gxRise .particle,.gxPop .particle{animation:gxLift 1.8s ease-in-out infinite alternate}
 @keyframes gxLift{from{transform:translateY(11px);opacity:.5}to{transform:translateY(-18px);opacity:1}}
 @keyframes gxIn{from{transform:translateY(16px);opacity:0}to{transform:translateY(0);opacity:1}}
 @keyframes gxScale{from{transform:scale(.84);opacity:0}to{transform:scale(1);opacity:1}}
 @media(prefers-reduced-motion:reduce){.gxRise,.gxPop,.particle{animation:none!important}}`
+function createGiftLibrary(){
+ const source='TikTools',storeID='goatix-catalogue-1',base=[["9072","TikTok Universe",44999],["8582","TikTok Stars",39999],["7823","Leon and Lion",34000],["6369","Lion",29999],["7610","Dragon Flame",26999],["7319","Phoenix",25999],["5478","Castle Fantasy",20000],["9843","Yacht",20000],["8708","Diamond Flight",18000],["9466","Amusement Park",17000],["6149","Interstellar",10000],["6089","Sports Car",7000],["8469","Wolf",5500],["10588","Diamond Gun",5000],["13937","Love Surprise",4999],["6646","Leon the Kitten",4888],["5767","Private Jet",4888],["1297820","Sakura Train",3999],["6563","Meteor Shower",3000],["6820","Whale diving",2150],["16026","Airship",1999],["7467","Chasing the Dream",1500],["7894","Cherry Blossoms",1500],["5556","Diamond Crown",1499],["6031","Gaming Chair",1200],["58843","Take a Drive",1200],["7963","Diamond Tree",1088],["6090","Fireworks",1088],["5680","Disco ball",1000],["6199","Email Message",1000],["11046","Galaxy",1000],["6842","Gerry the Giraffe",1000],["5587","Gold Mine",1000],["14754","The Magic Lamp",1000],["6781","Watermelon Love",1000],["6233","Travel with You",999],["5978","Train",899],["5897","Swan",699],["55685","Record Player",600],["7168","Money Gun",500],["8648","Window Basket",500],["5731","Coral",499],["14753","Magic Potion",499],["12580","Panda Hug",499],["1399643","Cotton the Seal",399],["8327","Flower Flight",399],["8914","Forever Rosa",399],["7895","Gamer Cyber Mask",399],["5843","Campfire",388],["17167","Air Dancer",300],["6007","Boxing Gloves",299],["6267","Corgi",299],["8260","Elephant trunk",299],["11179","Naughty Chicken",299],["6437","Garland Headpiece",199],["5586","Hearts",199],["6564","Indoor Fan",199],["6671","Love You",199],["8600","Sending positivity",199],["5509","Sunglasses",199],["5284","Kiss",150],["5585","Confetti",100],["5660","Hand Heart",100],["5465","Mishka Bear",100],["6104","Cap",99],["6427","Hat and Mustache",99],["6097","Little Crown",99],["11180","Love Painting",99],["5659","Paper Crane",99],["1033576","Ruby red",88],["13776","Capybara",30],["5879","Doughnut",30],["5658","Perfume",20],["6052","Gamepad",10],["5487","Finger Heart",5],["5757","Ice cream",5],["263473","Brat",1],["5333","Coffee",1],["16728","Daisies",1],["6093","Football",1],["6064","GG",1],["7934","Heart Me",1],["5827","Ice Cream Cone",1],["7842","Ice Cube",1],["5655","Rose",1],["9541","Squirrel",1],["5269","TikTok",1]].map(([id,name,coins])=>({id,name,coins,region:'Unknown',source,date:'2026-12-19',animation:'unknown'}))
+ let customs=[],pool=[],pending=[],dest='',pageIndex=0,results=[],busy=false
+ function check(a){
+ if(!Array.isArray(a)||!a.length||a.length>10000)throw Error('Use 1–10,000 rows.')
+ const ids=new Set()
+ return a.map((x,i)=>{
+ const invalid=()=>{throw Error('Invalid row '+(i+1)+'. Check ID, coins, date, text and allowed columns.')}
+ if(!x||typeof x!=='object'||Object.keys(x).some(k=>!['id','name','coins','region','source','date','animation'].includes(k)))invalid()
+ const {name,region='Unknown',source,date}=x,id=String(x.id),coins=Number(x.coins),animation=String(x.animation??'unknown').toLowerCase()
+ if(!['number','string'].includes(typeof x.id)||typeof x.id==='number'&&!Number.isSafeInteger(x.id)||!/^[1-9]\d{0,18}$/.test(id)||!['number','string'].includes(typeof x.coins)||!/^\d{1,6}$/.test(String(x.coins))||coins<1)invalid()
+ if(![name,source,region].every(k=>typeof k==='string'&&k.trim()&&k.length<=72&&!privateText(k)&&!/[<>\x00-\x1f]|^\s*[+=@-]/.test(k)))invalid()
+ if(typeof date!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(Date.parse(date))||new Date(date).toISOString().slice(0,10)!==date||!['true','false','unknown'].includes(animation))invalid()
+ if(ids.has(id))throw Error('Duplicate ID '+id+'. Keep one observation per ID.')
+ ids.add(id);return {id,name:name.trim(),region:region.trim(),source:source.trim(),date,coins,animation}
+ })
+ }
+ function union(a,b){return [...new Map([...a,...b].map(x=>[x.id,x])).values()]}
+ function rebuild(){pool=union(base,customs).sort((a,b)=>b.coins-a.coins||a.name.localeCompare(b.name))}
+ let warning=''
+ try{const raw=localStorage.getItem(storeID);if(raw)customs=check(JSON.parse(raw))}catch{warning='Stored catalogue unavailable. Back it up before making changes.'}
+ rebuild()
+ const tier=n=>n<10?'1–9':n<100?'10–99':n<1000?'100–999':'1,000+'
+ const info=x=>`${x.name} · #${x.id} · ${x.coins} coins`
+ function open(target='browse'){
+ dest=target;pending=[];pageIndex=0
+ let el=$('giftLibrary')
+ if(!el){el=document.createElement('dialog');el.id='giftLibrary';el.setAttribute('aria-labelledby','bookHead');document.body.appendChild(el)}
+ el.innerHTML=`<div class="spread"><h2 id="bookHead">Gift library</h2><button onclick="document.getElementById('giftLibrary').close()">Close</button></div>
+ <small>Partial • Observed coins, not current availability. No official art or live sync. Local media stays linked by gift ID.</small>
+ <details><summary>Sources &amp; update catalogue</summary>
+ <p>87 observations from <a href="https://tik.tools" target="_blank" rel="noopener">TikTools</a>, 19 Dec 2026 · <a href="https://github.com/tiktool/tiktok-gift-list/blob/main/data/gifts.json" target="_blank" rel="noopener">data</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Kept IDs, names and coin counts. Removed estimates and added local price bands. Region and animation unknown unless supplied. Check availability on <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>.</p>
+ <p>Import an authorised CSV or JSON array up to 3 MiB. Required fields are id, name, coins, source and date (YYYY-MM-DD). Optional region and animation (true, false or unknown). Use a source label, no URLs, credentials or assets. One observation per ID. Updates replace matching IDs only.</p>
+ <div class="row"><button onclick="giftBook.template()">CSV template</button><button onclick="giftBook.backup()">Export catalogue</button><button onclick="giftBook.restore()">Restore built-ins</button></div>
+ <label>Authorised data<input type="file" accept=".json,.csv" onchange="giftBook.read(this)"></label><div id="bookReview"></div><button id="bookSave" hidden onclick="giftBook.apply()">Apply reviewed data</button>
+ </details>
+ <div role="status" id="bookNote">${esc(warning)}</div>
+ <div oninput="giftBook.find()" class="bookFilters"><div>${inputBox('bookQ','Search name or ID','','search','placeholder="Rose or 5655"')}</div><div>${selectBox('bookRegion','Region',['All',...new Set(pool.map(x=>x.region))],'All')}</div>
+ <div>${inputBox('bookLow','Min coins','','number','min="0"')}</div><div>${inputBox('bookHigh','Max coins','','number','min="0"')}</div></div>
+ <div class="spread"><small id="bookCount"></small><div class="row"><button id="bookPrev" onclick="giftBook.find(-1)">Prev</button><button id="bookNext" onclick="giftBook.find(1)">Next</button></div></div>
+ <div id="bookRows"></div>`
+ el.showModal();find();$('bookQ').focus()
+ }
+ function find(step=0){
+ const q=v('bookQ').toLowerCase(),lo=Number(v('bookLow')),hi=v('bookHigh')?Number(v('bookHigh')):Infinity,region=v('bookRegion')
+ results=pool.filter(x=>(x.name.toLowerCase().includes(q)||x.id.includes(q))&&(region==='All'||x.region===region)&&x.coins>=lo&&x.coins<=hi)
+ pageIndex=step?Math.max(0,Math.min(pageIndex+step,Math.ceil(results.length/20)-1)):0
+ const start=20*pageIndex
+ $('bookCount').textContent=`${results.length} of ${pool.length} unique IDs · Page ${pageIndex+1}`
+ $('bookPrev').disabled=!pageIndex;$('bookNext').disabled=start+20>=results.length
+ $('bookRows').innerHTML=results.slice(start,start+20).map((x,i)=>`<article><div><b>${esc(info(x))}</b><small>${esc(x.region)} · ${esc(x.source)} · ${x.date} · ${tier(x.coins)} · Animation ${x.animation}${prizeFiles.has(x.id)?' · Local file':''}</small></div><button onclick="giftBook.use(${start+i})">${dest==='browse'?'Map media':dest==='prize'?'Fill test':'Select'}</button></article>`).join('')||'<p>No matching IDs.</p>'
+ $('giftLibrary').scrollTop=0
+ }
+ function use(i){
+ const x=results[i];if(!x)return
+ $('giftLibrary').close()
+ if(dest==='browse')openWidget(28)
+ if(['browse','prize'].includes(dest)){
+ $('pKey').value=x.id;$('pCoins').value=x.coins;$('pGift').value=x.name
+ $('pKey').closest('details').open=true;$('pKey').focus();$('pKey').scrollIntoView({block:'center'})
+ $('widgetNotice').textContent=info(x)+' · Ready. Choose a local file or finish a test combo.'
+ }else if(dest==='rule'){$('rGift').value=x.id;$('rCoin').value=0;summarize();toast(info(x))}
+ else if(dest==='desk'){$('lxGift').value=x.id;$('lxCoin').value=x.coins;toast(info(x))}
+ else if(dest==='widget'){
+ const c=widgetConfig
+ c.giftId=x.id;c.giftName=x.name;c.unitCoins=x.coins
+ drawEditor();gxSync();$('widgetNotice').textContent=info(x)+' · Counting matching gifts'
+ }
+ }
+ async function read(el){
+ const file=el.files[0];el.value=''
+ if(!file||busy)return
+ busy=true;pending=[];$('bookSave').hidden=true;$('bookReview').textContent=''
+ try{
+ if(!/\.(json|csv)$/i.test(file.name)||file.size>3145728)throw Error('Choose a JSON or CSV up to 3 MiB.')
+ const raw=(await file.text()).replace(/^\uFEFF/,'')
+ if(!el.isConnected)return
+ pending=check(/\.csv$/i.test(file.name)?csvRows(raw):JSON.parse(raw))
+ const ids=new Set(pool.map(x=>x.id)),matches=pending.filter(x=>ids.has(x.id)).length
+ $('bookReview').innerHTML=`<p>${pending.length} rows · ${matches} replacements · ${pending.length-matches} additions</p>`+pending.map(x=>`<small>${ids.has(x.id)?'Replace':'Add'} · ${esc(info(x))} · ${esc(x.region)} · ${esc(x.source)} · ${x.date} · ${x.animation}</small>`).join('')
+ $('bookNote').textContent='Preview only. Review updates before applying.';$('bookSave').hidden=false
+ }catch(e){$('bookNote').textContent=e instanceof SyntaxError?'Invalid JSON.':e.message}
+ finally{busy=false}
+ }
+ function commit(next){
+ try{
+ if(next.length>10000)throw Error()
+ if(next.length)localStorage.setItem(storeID,JSON.stringify(next));else localStorage.removeItem(storeID)
+ }catch{return $('bookNote').textContent='Could not save. Check browser storage or the 10,000 imported ID limit. Existing records kept.'}
+ customs=next;rebuild();warning='';$('giftLibrary').close();open(dest);$('bookNote').textContent=pool.length+' IDs available. Media and presets unchanged.'
+ }
+ return {open,find,use,read,check,apply(){if(pending.length&&!warning)commit(union(customs,pending))},restore(){if(confirm('Remove imported catalogue metadata? Presets and media stay.'))commit([])},template(){download('gift-template.csv','id,name,coins,region,source,date,animation\n5655,Rose,1,Unknown,TikTools,2026-12-19,unknown','text/csv')},backup(){download('gift-metadata.json',JSON.stringify(pool,null,2),'application/json')}}
+}
+const giftBook=createGiftLibrary()
+
+function activeMedia(c){
+ const id=c.type==='giftAlert'&&c.floating?c.giftId:typeFor(c).kind==='prize'?winner(c)?.id:null
+ return id?prizeFiles.get(id):null
+}
 function overlayPage(){
  return `<section id="widgetHub">
- <div class="spread hubHeader"><div><h2>Find an overlay</h2><p>Choose a widget to style, test and export.</p></div><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
+ <div class="spread hubHeader"><div><h2>Find an overlay</h2><p>Choose a widget to style, test and export.</p></div><button class="bookButton" onclick="giftBook.open()">Gift library</button><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
  <div class="finder"><input type="search" id="widgetSearch" aria-label="Search overlays" placeholder="Search goals, gifts, timers…" value="${esc(widgetTerm)}" oninput="widgetTerm=this.value;showMatches()">
  <select id="widgetFilter" aria-label="Category" onchange="widgetGroup=this.value;showMatches()">${['All',...new Set(widgetTypes.map(t=>t.group)),'Saved'].map(g=>`<option value="${g}" ${g===widgetGroup?'selected':''}>${g==='All'?'All types':g}</option>`).join('')}</select></div>
  <div class="spread counts"><small id="resultCount" role="status"></small><small>Sample data · No live connection</small></div>
@@ -1457,11 +1762,11 @@ function filterWidgets(group){
 function showMatches(){
  if(!$('widgetResults'))return
  const saved=widgetGroup==='Saved'
- const pool=saved?widgetPresets:[...widgetTypes.slice(-2),...widgetTypes.slice(0,-2)].map(initialWidget)
+ const pool=saved?widgetPresets:[28,29,7,10,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![28,29,7,10,3,30,1,6].includes(i))].map(i=>initialWidget(widgetTypes[i]))
  const matches=pool.map((c,i)=>({c,i,t:typeFor(c)})).filter(({c,t})=>(saved||widgetGroup==='All'||widgetGroup===t.group)&&[t.name,t.event,t.group,t.kind,c.name,c.label,c.skin,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'timer countdown':''].join(' ').toLowerCase().includes(widgetTerm.trim().toLowerCase()))
  $('resultCount').textContent=matches.length+(saved?' presets':' widgets')
  $('presetLink').textContent='My presets · '+widgetPresets.length
- $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):''}">
+ $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):t.kind==='jar'?'jarCard':''}">
  <button class="pickWidget" onclick="openWidget(${t.i},${saved?i:-1})"><span class="thumb tone${t.i%5}">${widgetArt(c,widgetModel(c),i,true)}</span>
  <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${esc(c.skin)}</small></span></button>
  ${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`
@@ -1480,12 +1785,12 @@ function drawEditor(){
  const c=widgetConfig,t=typeFor(c),duo=t.kind==='duel',pair=['banner','social','feed'].includes(t.kind)&&t.id!=='ticker'||duo
  const valued=['goal','counter','timer','stats','duel','jar','challenge','level','hearts','burst'].includes(t.kind)
  const target=['goal','challenge','jar','duel'].includes(t.kind)
- const testLabel=t.kind==='prize'?'Next sample':{Start:'Start timer',Next:'Next message',Any:'Send event',Join:'Add viewer',Level:'Level up'}[t.event]||'Test '+t.event.toLowerCase()
+ const testLabel=t.kind==='wheel'?'Spin to next prompt':t.kind==='prize'?'Next sample':{Start:'Start timer',Next:'Next message',Any:'Send event',Join:'Add viewer',Level:'Level up'}[t.event]||'Test '+t.event.toLowerCase()
  $('widgetHub').innerHTML=`<div class="spread editHeading"><button onclick="backGallery()">‹ Gallery</button><h2>${esc(t.name)}</h2><small>Local simulation</small></div>
  <div class="widgetBench">
  <section class="stagePanel">
  <div class="widgetCanvas" id="widgetCanvas"></div>
- <div class="row testLine">${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
+ <div class="row testLine"><button onclick="cycleScene(this)">Backdrop · Grid</button>${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
  <button onclick="resetWidget()">${t.kind==='prize'?'Reset stream':'Reset test'}</button>
  ${t.kind!=='prize'&&lastSynthetic&&[lastSynthetic.event,'Any'].includes(t.event)?'<button onclick="testWidget(0,true)">Use last bench event</button>':''}</div>
  <div id="widgetNotice" role="status">${t.kind==='prize'?'Synthetic gift stream · Sample animation or your local file':'Try a sample event. Reset to return to your starting values.'}</div>${t.kind==='prize'?prizeControls(c):''}
@@ -1495,7 +1800,11 @@ function drawEditor(){
  <button onclick="exportWidget()">Download HTML</button>
  </details></section>
  <section class="card customWidget" id="customWidget"><h2>Style</h2>
- <div class="skinPicker">${skinNames.map((n,i)=>`<button aria-pressed="${n===c.skin}" onclick="skinWidget(${i})">${widgetArt({...initialWidget(t),...gxDefault({type:t.id,skin:n}),skin:n},widgetModel(initialWidget(t)),'style'+i,true)}${n}</button>`).join('')}</div>
+ ${t.event==='Gift'&&t.kind!=='prize'?`<div class="giftSelection"><button class="bookButton" onclick="giftBook.open('widget')">Choose gift</button>${c.giftId?`<button onclick="delete widgetConfig.giftId;delete widgetConfig.giftName;delete widgetConfig.unitCoins;drawEditor();gxSync()">Any gift</button><small>${esc(c.giftName)} · #${esc(c.giftId)} · ${esc(c.unitCoins)} coins each. Bench events must match this ID.</small>`:''}</div>`:''}
+ ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':`<div class="cutChoice"><button aria-pressed="${!!c.floating}" onclick="setCut(true)">Transparent</button><button aria-pressed="${!c.floating}" onclick="setCut(false)">Framed</button></div><small>${c.floating?'Floating artwork · Switch to Framed for background patterns.':'Framed artwork · Switch to Transparent to remove the panel.'}</small>`}
+ ${t.kind==='prize'&&c.floating?`<div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">${gxToggle('showSender','Viewer name',c.showSender!==false)}${gxToggle('showAvatar','Sample portrait',!!c.showAvatar)}</div>`:''}
+ ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
+ <div class="skinPicker">${skinNames.map((n,i)=>`<button aria-pressed="${n===c.skin}" onclick="skinWidget(${i})">${widgetArt({...initialWidget(t),...gxDefault({type:t.id,skin:n}),skin:n,floating:c.floating},widgetModel(initialWidget(t)),'style'+i,true)}${c.floating&&t.kind==='jar'?['Ribbon','Daisy','Jack','Frost','Crystal','Heart'][i]:n}</button>`).join('')}</div>
  <div class="widgetFields" oninput="readWidget(event)">
  ${inputBox('wLabel','Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Display name',c.person||'Nova','text','maxlength="28"'):''}
@@ -1516,12 +1825,18 @@ function drawEditor(){
  gxRefresh();paintWidget(true)
 }
 function inputBoxLine(id,label,val){return '<div>'+inputBox(id,label,val,'text','maxlength="28"')+'</div>'}
-function paintWidget(editing=false){
+function cycleScene(el){
+ const canvas=$('widgetCanvas'),i=(Number(el.dataset.scene||0)+1)%3
+ canvas.classList.toggle('gamePreview',i===1);canvas.classList.toggle('lightPreview',i===2)
+ el.dataset.scene=i;el.textContent='Backdrop · '+['Grid','Landscape','Light'][i]
+ }
+ function paintWidget(editing=false){
  if(!$('widgetCanvas'))return
  $('widgetCanvas').innerHTML=widgetArt(widgetConfig,widgetData,'preview')
  $('widgetCanvas').classList.toggle('adjusting',editing)
- if($('pInfo')){listPrize();playPrize($('widgetCanvas'))}
+ if($('pInfo'))listPrize();playPrize($('widgetCanvas'))
 }
+function setCut(f){widgetConfig.floating=f;drawEditor();gxSync()}
 function skinWidget(i){
  const c=widgetConfig
  const prior=gxDefault(c)
@@ -1690,6 +2005,7 @@ function resetWidget(){
 function testWidget(side=0,bench=false){
  if(typeFor(widgetConfig).kind==='prize')return runPrize('next')
  const c=widgetConfig,t=typeFor(c),d=widgetData,e=bench?lastSynthetic:null
+ if(e&&c.giftId&&e.gift!==c.giftId)return toast('Expected gift ID '+c.giftId+'. No change.')
  if(e&&widgetSource===e.id)return toast('Already used this event. Reset the test to reuse it.')
  if(e)widgetSource=e.id
  d.n++
@@ -1734,6 +2050,7 @@ function persistWidgets(next){
  catch{toast('Storage unavailable or full. Export your preview instead.');return false}
 }
 function validateWidget(){
+ if(widgetConfig.type==='wheel'&&(!widgetConfig.wedges||widgetConfig.wedges.split(',').length!==8||widgetConfig.wedges.split(',').some(s=>!s.trim()||s.length>16)))return toast('Use eight prompts, 1–16 characters each.')
  if(bannerJobs){toast('Wait for the banner to finish loading.');return false}
  if(widgetConfig.pattern==='Upload'&&!gxSafePic(widgetConfig.banner)||widgetConfig.pattern==='Brand'&&(!widgetConfig.branded||!gxSafePic(creator.identity?.banner))){toast('Add a banner or select another pattern.');return false}
  for(const el of $('customWidget').querySelectorAll('input'))if(!el.reportValidity())return false
@@ -1762,7 +2079,7 @@ function exportWidget(){
  const c=widgetConfig,t=typeFor(c)
  const data=t.kind==='timer'?widgetModel(c):widgetData
  const timer=t.kind==='timer'?`<script>const total=${Number(c.value)},end=Date.now()+total*1000;${updateCountdown.toString()};const tick=setInterval(()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));updateCountdown(document,n,total);if(!n)clearInterval(tick)},200)<`+'/script>':''
- const asset=t.kind==='prize'&&prizeFiles.get(winner(c)?.id)
+ const asset=activeMedia(c)
  const player=asset?'<script>('+playPrize.toString()+')(document)<'+ '/script>':''
  const doc=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; media-src data:; script-src ${timer||asset?"'unsafe-inline'":"'none'"}"><title>GOATIX · ${esc(t.name)}</title><style>html,body,svg{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;display:block}${fxStyle}</style><body>${widgetArt(c,data,'file')}${timer}${player}</body></html>`
  if(asset)return prizeDownload(doc,asset,'goatix-'+t.id+'.html')
@@ -1868,7 +2185,7 @@ const destinations=[
 ]
 function home(){
  return `<div class="welcome">${wave()}<div class="eyebrow">CREATOR STUDIO</div><h1>Welcome, ${esc(state.name)}<span>.</span></h1><p>Choose a tool to get started.</p></div>
- <button class="goWidget" onclick="go(pages[1]);openStudio(2)">${symbol(3)} Open Overlay Studio · 30 widgets</button><div class="launchpad">${destinations.map(([i,title,copy,badge])=>`<button class="door" onclick="go(pages[${i}])"><span class="spread">${symbol(i)}<svg class="tileArrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6h12v12"/></svg></span><strong>${title}</strong><span class="blurb">${copy}</span><small>${badge}</small></button>`).join('')}</div>
+ <button class="goWidget" onclick="go(pages[1]);openStudio(2)">${symbol(3)} Open Overlay Studio · 31 widgets</button><div class="launchpad">${destinations.map(([i,title,copy,badge])=>`<button class="door" onclick="go(pages[${i}])"><span class="spread">${symbol(i)}<svg class="tileArrow" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6h12v12"/></svg></span><strong>${title}</strong><span class="blurb">${copy}</span><small>${badge}</small></button>`).join('')}</div>
  <p class="muted homeNote">Public preview · Sample data only · AI services and live accounts are disconnected.</p>
  <details class="overviewFold"><summary>Quick controls, saved clips &amp; reports</summary>${overview()}</details>`
 }
