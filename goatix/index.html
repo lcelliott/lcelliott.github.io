@@ -816,7 +816,37 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 let typesReady=false
 const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'].map(name=>document.fonts.load('700 36px '+name))).then(()=>{typesReady=true})
 </script><style>.edCard{margin:14px 0;padding:10px;border:1px solid #343a4b;border-radius:13px;background:#101520;min-width:0}.edCard summary{font-weight:700;cursor:pointer;padding:6px}.edCard label{display:block;font-size:13px;margin:10px 0;min-width:0}.edCard :is(select,input){width:100%;display:block;min-width:0;margin:6px 0 0;height:42px}.edCard input{padding:2px;accent-color:#79eeff}.edPair,.edShapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.edPair[hidden]{display:none}.edShapes{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0}.edCard .edShapes button{display:block;padding:8px 0;font-size:clamp(10px,2.7vw,12px);min-width:0;border-radius:9px}.edShapes i{display:block;width:68%;max-width:46px;height:20px;margin:0 auto 8px;background:#8d99ad}.edShapes button:first-child i{background:linear-gradient(115deg,#ff61ac 48%,transparent 48% 53%,#78eaff 53%)}.edShapes button:nth-child(3) i{border-radius:6px}.edShapes button:nth-child(4) i{border-radius:30px}.edShapes button:nth-child(5) i{clip-path:polygon(25% 0,100% 0,100% 55%,75% 100%,0 100%,0 45%)}.edShapes button[aria-pressed=true]{color:#90f2fe;border-color:#63e3fc;background:#183341}.edShapes [aria-pressed=true] i{background:#81effa}.edCard output{float:right;color:#81effa}.edCard .row{margin-top:15px}.edCard .row button{font-size:13px;padding:10px}.edPair[data-box=radius]{grid-template-columns:1fr}#mixPanel details.edCard{padding:10px}.edCard summary:focus-visible,.edCard button:focus-visible{outline:2px solid #7ff3ff}
-</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+</style><style>@keyframes gxDrift{0%,100%{transform:translateY(1.3%) rotate(-3.4deg)}25%{transform:translateY(-2.6%) rotate(-.8deg)}50%{transform:translateY(-.6%) rotate(3.6deg)}75%{transform:translateY(-3%) rotate(1.1deg)}}
+@keyframes gxLiftGift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-1.8%) rotate(1.3deg)}}
+@keyframes gxSparkTrail{0%,100%{opacity:.12;transform:translateY(3px) scale(.7)}54%{opacity:.9;transform:translateY(-8px) scale(1.1)}}
+@keyframes gxBackFace{0%,32%,80%,100%{transform:scaleX(0)}40%,72%{transform:scaleX(1)}}
+.prizeStage.cutoutStage .prizeBox,.cutoutStage .prizeBox>*{background:transparent;border-radius:0;overflow:visible}
+.prizeStage.cutoutStage .prizeBox>span{display:none;border-radius:50%;background:radial-gradient(circle at 33% 16%,#324256,#0b0e19 68%);box-shadow:inset 0 0 0 2cqw currentColor}
+.gxPoster{display:none}
+.gxDrift,.gxTide{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+[data-ms="Fast"]{--glide:3.9s}[data-ms="Slow"]{--glide:7.3s}
+[data-idle=On]:not([data-mx=Off]) .gxDrift{animation:gxDrift var(--glide,5.6s) ease-in-out infinite}
+[data-idle=On][data-mx=Subtle] .gxDrift{animation-name:gxLiftGift}
+[data-mi=topStreak] .gxDrift{animation-delay:-1.55s!important}
+[data-idle=On]:not([data-mx=Off]) .gxTide{animation:gxSparkTrail var(--glide,5.6s) ease-in-out infinite}
+.cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox:is(.flipAuto,.turn)>span{display:grid;animation:gxBackFace 8s infinite}
+.cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox.turn>span{animation:gxBackFace 4s both}
+.cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox.turn .prizeMedia{animation:prTurn 4s both}
+}
+:is([data-idle=Off],[data-mx=Off]) .gxMotionImage{display:none}
+:is([data-idle=Off],[data-mx=Off]) .gxPoster{display:inline}
+@media(prefers-reduced-motion:reduce){.gxMotionImage{display:none}.gxPoster{display:inline}}
+.cutoutStage .prizeBox>.gxPoster{display:none}
+.cutoutStage :is([data-idle=Off],[data-mx=Off])+.prizeBox .gxMotionImage{display:none}
+.cutoutStage :is([data-idle=Off],[data-mx=Off])+.prizeBox .gxPoster{display:block}
+@media(prefers-reduced-motion:no-preference){
+.prizeStage.cutoutStage .prizeBox.gxDrift{animation:gxDrift var(--glide,5.6s) ease-in-out infinite}
+.prizeStage.cutoutStage [data-mx=Subtle]+.prizeBox.gxDrift{animation-name:gxLiftGift}
+.prizeStage.cutoutStage [data-mi=topStreak]+.prizeBox.gxDrift{animation-delay:-1.6s}
+[data-idle=On]:not([data-mx=Off]):is([data-mk=counter],[data-mk=latest],[data-mk=level],[data-mk=alert]) .gxAmbient .shine{animation:gxSparkTrail var(--glide,5.6s) ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.cutoutStage .prizeBox .gxMotionImage{display:none}.cutoutStage .prizeBox .gxPoster{display:block}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1554,8 +1584,12 @@ function init(r){
 }
 function sample(r){return {id:uid(),event:r.event,user:'Nova',gift:r.gift||'Aurora',coins:Math.max(1,Math.ceil((r.minCoin||0)/Math.max(1,r.amount))),viewer:r.role==='Everyone'?'Guest':r.role,amount:r.event==='Gift'?r.amount:1,text:r.event==='Chat'?r.word+' Hello studio':''}}
 function tokens(t,e){
- const fields={viewer:e.user||'Guest',event:e.event,gift:e.event==='Gift'?e.gift:'',count:e.amount,coins:(e.amount||1)*(e.coins||0),message:e.text}
+ const fields={viewer:e.user||'Guest',event:e.event,gift:e.event==='Gift'?(giftBook.byID(e.gift)?.name||e.gift):'',count:e.amount,coins:(e.amount||1)*(e.coins||0),message:e.text}
  return t.replace(/\{(viewer|gift|coins|count|event|message)\}/g,(_,k)=>fields[k]??'')
+}
+function picture(pic,e,image){
+ const f=prizeFiles.get(e.gift)
+ return f?.still?image(f.still).replace('<image ','<image class="gxPoster" ')+image(pic).replace('<image ','<image class="gxMotionImage" '):image(pic)
 }
 function artwork(r,e,c,pic){
  if(c.legacy)return oldArtwork(r,e,c,pic)
@@ -1565,7 +1599,7 @@ function artwork(r,e,c,pic){
  const L=Math.min(c.logoSize,Math.max(75,c.size+53)),margin=c.edge.shape==='Pill'||c.edge.shape==='Soft'&&c.edge.radius>40?74:G?65:C?54:38,top=R?48:G?8:0
  const stamp=!logo&&!pic
  const x=margin+(left?L+18:0)+(pic?90:0),w=640-x-margin-(right?L+18:0)-(stamp?(C||N?148:G?201:151):0)
- const family=gxFonts[font],label=e.event==='Gift'?`${e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
+ const family=gxFonts[font],label=e.event==='Gift'?`${giftBook.byID(e.gift)?.name||e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
  function line(t,xx,y,z,col,bold,max,mid=false,gap=0,extra=''){
  gxMeasure.font=bold+' '+z+'px '+family
  const len=gxMeasure.measureText(t).width+gap*t.length
@@ -1625,7 +1659,7 @@ function artwork(r,e,c,pic){
  const rim=edges.rim(ed,path)
  if(custom)body+=rim
  else body=body.replace(base,()=>base+rim)
- body+=(logo?image(logo,left?margin:640-margin-L,L):'')+(pic?image(pic,x-90,76):'')
+ body+=(logo?image(logo,left?margin:640-margin-L,L):'')+(pic?picture(pic,e,xsrc=>image(xsrc,x-90,76)):'')
  if(float)body=body.replace('class="castPanel"','class="castPanel" stroke="#060813" stroke-width="4" paint-order="stroke fill"')+'<g stroke="#080a10" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">'
  body+=line(G?head.toUpperCase():head,xx,y,size,ink,weight,w-(G?14:0),center,N?2:0,G?'font-style="italic"':'')
  body+=lines.map((l,i)=>line(l,xx,y+35+i*34,28,ink,500,w,center)).join('')
@@ -1656,9 +1690,9 @@ function oldArtwork(r,e,c,pic){
  `<path fill="${p}" d="M4 34L34 4H180L164 14H42L20 40V${h-4}H4Z"/><path stroke="${a}" stroke-width="9" d="M560 ${h-12}l18 -20m1 20l18 -20m1 20l18 -20"/>`,
  `<path d="${path}" fill="none" stroke="${p}" stroke-width="12" opacity=".24"/><path d="M460 ${h-8}h108" stroke-linecap="round" stroke="${a}" stroke-width="7"/>`,
  `<path stroke="${p}" stroke-width="10" d="M18 18V${h-18}"/><path stroke="${a}" stroke-width="4" d="M31 14V${h-14}M598 14h24v24"/>`][k]
- const label=e.event==='Gift'?`${e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
+ const label=e.event==='Gift'?`${giftBook.byID(e.gift)?.name||e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
  const image=(src,pos)=>`<image href="${esc(src)}" x="${pos}" y="${m-40}" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>`
- return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}"><defs><clipPath id="rxTrim"><path d="${path}"/></clipPath><linearGradient id="wash"><stop stop-color="${s}"/><stop offset="1" stop-color="#080b14"/></linearGradient></defs><path d="${path}" fill="url(#wash)" fill-opacity=".96" stroke="${p}" stroke-width="${[5,0,2,4,6][k]}"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true,opacity:27},640,h,'rxFabric',p,a)}<path d="${path}" fill="#020414" opacity=".34"/></g>${detail}${logo?image(logo,left?44:514):''}${pic?image(pic,x-94):''}<g stroke="#0008" stroke-width="2" paint-order="stroke">${line(label.toUpperCase(),44,24,p,'900',2)}${line(tokens(c.head,e),53+size,size,ink)}${lines.map((l,i)=>line(l,87+size+i*34,29,ink,'500')).join('')}</g></svg>`}
+ return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}"><defs><clipPath id="rxTrim"><path d="${path}"/></clipPath><linearGradient id="wash"><stop stop-color="${s}"/><stop offset="1" stop-color="#080b14"/></linearGradient></defs><path d="${path}" fill="url(#wash)" fill-opacity=".96" stroke="${p}" stroke-width="${[5,0,2,4,6][k]}"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true,opacity:27},640,h,'rxFabric',p,a)}<path d="${path}" fill="#020414" opacity=".34"/></g>${detail}${logo?image(logo,left?44:514):''}${pic?picture(pic,e,xsrc=>image(xsrc,x-94)):''}<g stroke="#0008" stroke-width="2" paint-order="stroke">${line(label.toUpperCase(),44,24,p,'900',2)}${line(tokens(c.head,e),53+size,size,ink)}${lines.map((l,i)=>line(l,87+size+i*34,29,ink,'500')).join('')}</g></svg>`}
 }
 const css=`.rxOut{position:absolute;line-height:0;transform:translate(-50%,-50%)}.rxOut svg,.rxOut video,.rxOut img{width:100%;height:auto;display:block;max-width:none}.rxOut video,.rxOut img{height:100%;object-fit:contain}.rxPlay{animation:rxCycle var(--time) both}@keyframes rxCycle{0%{opacity:0;transform:var(--enter)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8%)}}@media(prefers-reduced-motion:reduce){.rxPlay{animation:rxStill var(--time) both}}@keyframes rxStill{0%,99%{opacity:1}100%{opacity:0}}`
 function output(r,e,play,pic,media=false){
@@ -2109,7 +2143,7 @@ function runPrize(action){
  }else if(action==='repeat')e=rehearsal.at(-1)
  else if(action==='old')e=rehearsal[0]
  else{
- if(!key||!sender||[key,sender,v('pGift')].some(privateText))return toast('Use short synthetic names without links.')
+ if(!v('pCoins')||coins<1)return toast('Enter coins per gift before testing.');if(!key||!sender||[key,sender,v('pGift')].some(privateText))return toast('Use short synthetic names without links.')
  e={sender,id:key,gift:v('pGift')||key,coins,count,end:action==='end',seq,at:Date.now(),combo:currentCombo(r,sender,key,seq,Date.now())}
  }
  next=[...rehearsal,e]
@@ -2122,7 +2156,7 @@ function runPrize(action){
 function prizeInfo(){
  if(!$('pInfo'))return
  const r=prizeRank(rehearsal),lead=[...r.totals].sort((a,b)=>b[1]-a[1])[0],w=winner(widgetConfig)
- $('pInfo').textContent='Event '+r.last+' · Top gifter across completed combos: '+(lead?lead[0]+' · '+lead[1]+' coins':'—')+(w?' · '+(prizeFiles.has(w.id)?'Local media':'Synthetic animation'):'')
+ $('pInfo').textContent='Event '+r.last+' · Top gifter across completed combos: '+(lead?lead[0]+' · '+lead[1]+' coins':'—')+(w?' · '+w.gift+' #'+w.id+' ×'+w.count+' · '+(giftLookup(w.id,w.gift)?'Local media':'Missing media · GOATIX sample only'):'')
 }
 function prizeControls(c){
  return `<div class="prizeTools">
@@ -2131,7 +2165,11 @@ function prizeControls(c){
  <details><summary>Gift media &amp; custom events</summary>
  <small>Match by ID, or use the gift name as the key. Samples use Aurora 101, Comet 202 and Prism 303. Upload only your own authorised, silent media. No TikTok connection.</small>
  ${inputBox('pKey','Gift ID or name',winner(c)?.id||'101','text','maxlength="32"')}
- <label>Local MP4, WebM, JPEG or PNG<input id="pFile" type="file" accept="video/mp4,video/webm,image/png,image/jpeg" onchange="putPrize(this)"></label>
+ <label>Local silent MP4 / WebM or PNG / JPEG / GIF / WebP<input id="pFile" type="file" accept="video/mp4,video/webm,image/png,image/jpeg,image/gif,image/webp" onchange="putPrize(this)"></label>
+ <details><summary>Import a gift image or event reference</summary>
+ <small>Use only public, authorised image links. Optional test JSON accepts gift_id, gift_name, gift_image_url and gift_image_hash. No personal data or keys. A hash cannot play a clip.</small>
+ <label>Sample metadata<textarea id="giftRef" maxlength="4096" placeholder='{"gift_id":101,"gift_name":"Aurora"}'></textarea></label><button onclick="stageGift()">Review reference</button><small id="giftRefNote" role="status"></small>
+ <label>Public HTTPS image for the ID above<input type="url" id="ownLink" autocomplete="off"></label><button onclick="pullPNG(true)">Save authorised image</button><small id="pngResult" role="status">Manual download only. Host sees your network address and site origin. No redirects or credentials.</small></details>
  <small id="pStorage" role="status"></small><div id="pList"></div>
  ${inputBox('pGift','Gift name (optional)','','text','maxlength="32"')}${inputBox('pSender','Test sender','Nova','text','maxlength="24"')}
  ${inputBox('pCoins','Coins each',100,'number','min="1" max="999999"')}${inputBox('pCount','Combo count so far',3,'number','min="1" max="9999"')}
@@ -2149,11 +2187,70 @@ function listPrize(){
  $('pList').innerHTML=[...prizeFiles.keys()].map((id,i)=>`<button onclick="deletePrize(${i})">Remove · ${esc(id)}</button>`).join('')
  prizeInfo()
 }
-function mountPrize(id,blob){
+const giftFormats=['image/png','image/jpeg','image/gif','image/webp']
+function giftRaster(buf,mime){
+ const b=new Uint8Array(buf),v=new DataView(buf),tag=(x,n=4)=>String.fromCharCode(...b.slice(x,x+n))
+ if(/^GIF8[79]a$/.test(tag(0,6))&&mime==='image/gif')return [v.getUint16(6,true),v.getUint16(8,true),mime]
+ if(tag(0)==='RIFF'&&tag(8)==='WEBP'&&mime==='image/webp'){
+ if(tag(12)==='VP8X')return [1+(v.getUint32(24,true)&16777215),1+(v.getUint32(27,true)&16777215),mime]
+ if(tag(12)==='VP8 ')return [v.getUint16(26,true)&16383,v.getUint16(28,true)&16383,mime]
+ if(tag(12)==='VP8L')return [1+(v.getUint32(21,true)&16383),1+((v.getUint32(21,true)>>14)&16383),mime]
+ }
+ return rasterSize(buf)
+}
+async function stillGift(f){
+ if(!giftFormats.includes(f.blob.type)||f.blob.type==='image/jpeg')return
+ const b=new Uint8Array(await f.blob.arrayBuffer())
+ if(f.blob.type==='image/png'&&!new TextDecoder('latin1').decode(b.subarray(0,65536)).includes('acTL'))return
+ if(f.blob.type==='image/webp'&&!(b[20]&2))return
+ const img=new Image();img.src=f.url;await img.decode()
+ const canvas=document.createElement('canvas'),s=Math.min(1,480/Math.max(img.naturalWidth,img.naturalHeight))
+ canvas.width=Math.max(1,img.naturalWidth*s);canvas.height=Math.max(1,img.naturalHeight*s)
+ canvas.getContext('2d').drawImage(img,0,0,canvas.width,canvas.height)
+ f.still=canvas.toDataURL()
+}
+function giftImage(f,x,y,z){
+ const layer=(src,cls)=>'<image class="'+cls+'" x="'+x+'" y="'+y+'" width="'+z+'" height="'+z+'" preserveAspectRatio="xMidYMid meet" href="'+src+'"/>'
+ return f.still?layer(f.still,'gxPoster')+layer(f.url,'gxMotionImage'):layer(f.url,'gxImage')
+}
+function giftLookup(id,name){
+ if(id&&prizeFiles.has(String(id)))return prizeFiles.get(String(id))
+ if(name&&!/^\d+$/.test(name))return prizeFiles.get(name)
+}
+function giftReference(raw){
+ const frame=JSON.parse(raw),d=frame.data||frame
+ if(!Number.isSafeInteger(d.gift_id)||d.gift_id<=0||d.gift_id>9999999999)throw Error('Use a positive numeric gift_id.')
+ const id=String(d.gift_id),name=d.gift_name||id,url=d.gift_image_url||'',hash=d.gift_image_hash||''
+ if(typeof name!=='string'||!name.trim()||name.length>32||privateText(name)||/[<>]/.test(name)||typeof hash!=='string'||!/^[a-zA-Z0-9_-]{0,128}$/.test(hash)||typeof url!=='string'||url.length>1500)throw Error('Check the name, image address and hash.')
+ if(url)giftURL(url)
+ const type=frame.event||frame.type
+ const streak=type==='gift_streak',count=streak?d.streak_count:d.gift_count
+ if(type&&(!['gift','gift_streak'].includes(type)||!Number.isSafeInteger(count)||count<1||count>9999||!Number.isSafeInteger(d.gift_count)||d.gift_count<1||d.gift_count>count||streak&&typeof d.streak_ended!=='boolean'))throw Error('Check gift_count and cumulative streak_count.')
+ if(d.gift_value!=null&&(!Number.isSafeInteger(d.gift_value)||d.gift_value<0||d.gift_total_value!=null&&d.gift_total_value!==d.gift_count*d.gift_value))throw Error('Check diamond units.')
+ return {id,name,hash,url,count,streak,type}
+}
+function stageGift(){
+ const n=$('giftRefNote')
+ try{
+ const r=giftReference(v('giftRef'))
+ $('pKey').value=r.id;$('pGift').value=r.name;$('ownLink').value=r.url
+ if(r.count)$('pCount').value=r.count
+ $('pCoins').value=giftBook.byID(r.id)?.coins||''
+ $('giftRef').value=''
+ n.textContent='#'+r.id+' · '+(prizeFiles.has(r.id)?'Cached on device. Replace only if changed. ':'No media saved. ')+(r.hash?'Hash is a cache hint only. ':'')+(r.streak?'Progress only. Use Finish only for the completed gift total. ':'')+'Review coins before testing. Diamonds are never converted. No event fired.'
+ }catch(e){n.textContent='Check the JSON, gift ID, counts and public image address. No files fetched.'}
+}
+function giftURL(value){
+ const u=new URL(value)
+ if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!/[.][a-z]{2,}$/i.test(u.hostname)||/\.(local|internal|localhost|lan|home|test|invalid)$/i.test(u.hostname))throw Error()
+ return u
+}
+
+async function mountPrize(id,blob){
  const prev=prizeFiles.get(id)
  if(prev)URL.revokeObjectURL(prev.url)
  prizeFiles.delete(id)
- if(blob&&['video/mp4','video/webm','image/jpeg','image/png'].includes(blob.type))prizeFiles.set(id,{blob,url:URL.createObjectURL(blob)})
+ if(blob&&['video/mp4','video/webm',...giftFormats].includes(blob.type)){const f={blob,url:URL.createObjectURL(blob)};prizeFiles.set(id,f);try{await stillGift(f)}catch{URL.revokeObjectURL(f.url);prizeFiles.delete(id);toast('Media unavailable · Replace the file for this ID')}}
 }
 const prizeReady=new Promise(resolve=>{
  try{
@@ -2162,11 +2259,11 @@ const prizeReady=new Promise(resolve=>{
  req.onerror=req.onblocked=()=>resolve(false)
  req.onsuccess=()=>{
  prizeDB=req.result
- const cursor=prizeDB.transaction('clips').objectStore('clips').openCursor()
+ const pendingMedia=[];const cursor=prizeDB.transaction('clips').objectStore('clips').openCursor()
  cursor.onerror=()=>resolve(false)
- cursor.onsuccess=()=>{
+ cursor.onsuccess=async()=>{
  const c=cursor.result
- if(c){mountPrize(c.key,c.value instanceof Blob?c.value:new Blob([c.value.bytes],{type:c.value.type}));c.continue();return}
+ if(c){pendingMedia.push(mountPrize(c.key,c.value instanceof Blob?c.value:new Blob([c.value.bytes],{type:c.value.type})));c.continue();return}await Promise.all(pendingMedia)
  resolve(true);if($('mixArea'))mixer.redraw();if($('widgetResults'))showMatches();if($('pInfo')||$('widgetCanvas')&&['gifts','challenge','giftAlert'].includes(widgetConfig.type)){listPrize();paintWidget()}
  }}
  }catch{resolve(false)}
@@ -2184,16 +2281,16 @@ async function savePrize(id,blob){
  if(blob)s.put(record,id);else s.delete(id)
  }}
  })
- mountPrize(id,blob);if($('pInfo')){listPrize();paintWidget()}
+ await mountPrize(id,blob);if($('pInfo')){listPrize();paintWidget()}
 }
 async function deletePrize(i){
  const key=[...prizeFiles.keys()][i]
- if(key&&!prizeBusy&&confirm('Remove local media for '+key+' from both cards?'))try{await savePrize(key,null)}catch(e){toast(e.message)}
+ if(key&&!prizeBusy&&confirm('Remove local media for '+key+' from all widgets?'))try{await savePrize(key,null)}catch(e){toast(e.message)}
 }
 async function putPrize(input,key=v('pKey')){
  const file=input.files[0];input.value=''
  if(!file||prizeBusy)return
- if(!key||privateText(key)||key.length>32)return toast('Choose a short gift ID or name.')
+ if(!key||!key.trim()||privateText(key)||key.length>32||/^0[0-9]*$/.test(key))return toast('Choose a short gift ID or name.')
  prizeBusy=true
  let url
  try{
@@ -2210,8 +2307,8 @@ async function putPrize(input,key=v('pKey')){
  })
  if(!el.videoWidth||el.videoWidth>4096||el.videoHeight>4096)throw Error('Use a clip up to 4096 px per side.')
  }else{
- const [w,h,mime]=rasterSize(buf)
- if(!w||!h||w>4096||h>4096||mime!==file.type||!['image/png','image/jpeg'].includes(mime))throw Error('Invalid PNG or JPEG. Maximum 4096 px per side.')
+ const [w,h,mime]=giftRaster(buf,file.type)
+ if(!w||!h||w>4096||h>4096||mime!==file.type||!giftFormats.includes(mime))throw Error('Invalid image. Maximum 4096 px per side.')
  const img=new Image();img.src=url;await img.decode()
  }
  if(prizeFiles.has(key)&&!confirm('Replace media for '+key+'?'))return
@@ -2232,15 +2329,15 @@ function playPrize(root){
  }
  if(!media)return
  const flip=()=>{if(media.dataset.flip==='yes')media.parentNode.classList.add('turn')}
- const fail=()=>{media.parentNode.hidden=true;const n=document.getElementById('widgetNotice');if(n)n.textContent='Playback unavailable · Showing synthetic animation.'}
+ const fail=()=>{media.parentNode.hidden=true;const n=document.getElementById('widgetNotice');if(n)n.textContent='Playback unavailable · Replace the local media or use a still.'}
  media.onerror=fail
- if(media.tagName==='VIDEO'){media.muted=true;media.onended=flip;media.play().catch(()=>{if(media.isConnected)fail()})}
+ if(media.tagName==='VIDEO'){media.muted=true;if(matchMedia('(prefers-reduced-motion:reduce)').matches||stage?.querySelector('[data-mx=Off]')){media.pause();return}media.onended=flip;media.play().catch(()=>{if(media.isConnected)fail()})}
  else if(media.complete&&!media.naturalWidth)fail()
 }
 async function prizeDownload(doc,asset,name){
  if(!confirm('Embed the complete original file, including any audio track and metadata, in this HTML? Playback is muted. Export only media you have rights to share.'))return
  const reader=new FileReader()
- reader.onload=()=>{download(name,doc.replace('src="'+asset.url+'"','src="'+reader.result+'"'),'text/html');toast('Self-contained card exported')}
+ reader.onload=()=>{download(name,doc.replaceAll(asset.url,reader.result),'text/html');toast('Self-contained card exported')}
  reader.onerror=()=>toast('Could not embed media.')
  reader.readAsDataURL(asset.blob)
 }
@@ -2811,7 +2908,7 @@ async function exportScene(single=false){
  if(files.size&&!confirm('Embed mapped files including original audio and metadata? Only export media you may share. Playback stays muted.'))return
  for(const file of files){
  const data=await new Promise((yes,no)=>{const r=new FileReader();r.onload=()=>yes(r.result);r.onerror=no;r.readAsDataURL(file.blob)})
- html=html.replaceAll('src="'+file.url+'"','src="'+data+'"')
+ html=html.replaceAll(file.url,data)
  }
  if(width!==W()||height!==H()||html.includes('src="blob:'))throw Error()
  download(`goatix-scene-${W()}x${H()}.html`,`<!doctype html><html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:;media-src data:"><title>GOATIX · Local snapshot</title><style>${fxStyle}body{margin:0;background:transparent;overflow:hidden}main{position:absolute;inset:0;margin:auto;aspect-ratio:${W()}/${H()};width:min(100vw,${W()/H()*100}vh)}svg{width:100%;height:100%;display:block}</style><main>${html}</main></html>`,'text/html')
@@ -2882,7 +2979,7 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  const avatar=i=>circle(0,0,47,'#100e22','stroke="white" stroke-width="4"')+circle(0,0,43,[ice,pink,mint][i%3])+group(0,0,.252,[fox,heart,flower][i%3])
  let h=oldH,out=prior,box=null
  const center=(y,str,z,col='white',mw=570)=>txt(320,y,str,z,col,'middle',mw)
- const label=c.giftId&&c.label===t.label&&['goal','alert'].includes(t.kind)?c.giftName:c.label||t.name
+ const label=c.giftId&&c.label===t.label&&['goal','alert'].includes(t.kind)?(c.giftName||c.label):c.label||t.name
  const floating=html=>`<g class="gemFloat">${html}</g>`
 
  function packArt(){
@@ -2907,7 +3004,7 @@ const portrait=(x,y,i,name)=>group(x,y,.78,(C?circle(0,0,40,'#ffdae5')+group(0,5
 const asset=(x,y,size,art)=>{
  box=[x-size/2,y-size/2,size]
  const f=activeMedia(c)
- return mini&&f?.blob.type.startsWith('image/')?`<image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.url}"/>`:`<g class="heroSample">${floating(group(x,y,size/100,art))}</g>`
+ if(f&&!mini)return '';return mini&&f?.blob.type.startsWith('image/')?`<image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.url}"/>`:`<g class="heroSample"><g class="gxDrift">${group(x,y,size/100,art)}</g></g>`
 }
 const value=d.value,count=value+' / '+d.target,ratio=value/Math.max(1,d.target)
 if(kind==='wheel'){
@@ -2916,8 +3013,8 @@ if(kind==='wheel'){
  out=group(320,316,1,circle(0,0,290,paper,`stroke="${a}" stroke-width="7"`)+`<g transform="rotate(${-45*(d.n%8)})"><g class="spinChoice">`+map(8,i=>group(0,0,1,path('M0 0L-104 -251A272 272 0 0 1 104 -251Z',i%2?paper:C?'#ffdae2':G?'#273340':N?'#211d47':R?'#3b3456':'#25272a',`stroke="${a}" stroke-width="${M?1:4}"`)+group(0,-166,1,T(0,10,labels[i],30,176,'middle'),-90),45*i))+'</g></g>'+circle(0,0,50,a)+circle(0,0,46,'none',`stroke="${detail}" stroke-width="3"`)+(C?group(0,2,.8,bunny):G?path('M-29 15L0 -23L29 15L0 -2Z',paper):N?circle(0,0,41,paper):R?map(3,i=>panel(-31,-19+i*15,62,7,paper)):circle(0,0,14,paper))+path('M-30 -306H30L0 -246Z',a))
 }else if(['wall','burst','hearts'].includes(kind)){
  h=336
- const symbol=kind==='hearts'?heartLine:kind==='burst'?'M0 -43Q6 -8 38 0Q6 7 0 43Q-5 8 -38 0Q-6 -8 0 -43Z':'M0 -41L37 -19V19L0 41L-37 19V-19Z'
- out=map(7,i=>group(68+i*84,kind==='burst'?59+Math.abs(i-3)*36+7*Math.sin(i+d.n):kind==='hearts'?126-57*Math.sin(i*1.23+d.n*.5):122+23*Math.cos(i*3.14+d.n),i===3?1.08:.55+i%3*.08,`<g class="gemFloat" style="animation-delay:-${i*.29}s">${kind==='wall'&&C?bunny:(N?tube(symbol,i%2?a:b):path(symbol,i%2?a:paint,`stroke="${paper}" stroke-width="4"`))+(kind==='wall'?mirror(oval(13,-7,4,8,paper))+line(i%2?'M-14 9Q0 27 14 9':'M-12 12H12',paper,5):kind==='hearts'&&!N?line('M-31 -10Q-28 -24 -17 -24','#fff',4,.7):kind==='burst'?group(32,-30,.5,shine):'')}</g>`))
+ if(kind==='burst'&&activeMedia(c))defs+='<g id="'+sid+'burst">'+giftImage(activeMedia(c),-48,-48,96)+'</g>';const symbol=kind==='hearts'?heartLine:kind==='burst'?'M0 -43Q6 -8 38 0Q6 7 0 43Q-5 8 -38 0Q-6 -8 0 -43Z':'M0 -41L37 -19V19L0 41L-37 19V-19Z'
+ out=map(7,i=>group(68+i*84,kind==='burst'?59+Math.abs(i-3)*36+7*Math.sin(i+d.n):kind==='hearts'?126-57*Math.sin(i*1.23+d.n*.5):122+23*Math.cos(i*3.14+d.n),i===3?1.08:.55+i%3*.08,`<g class="gemFloat" style="animation-delay:-${i*.29}s">${kind==='burst'&&activeMedia(c)?'<use href="#'+sid+'burst"/>':kind==='wall'&&C?bunny:(N?tube(symbol,i%2?a:b):path(symbol,i%2?a:paint,`stroke="${paper}" stroke-width="4"`))+(kind==='wall'?mirror(oval(13,-7,4,8,paper))+line(i%2?'M-14 9Q0 27 14 9':'M-12 12H12',paper,5):kind==='hearts'&&!N?line('M-31 -10Q-28 -24 -17 -24','#fff',4,.7):kind==='burst'?group(32,-30,.5,shine):'')}</g>`))
 }
 {
 const airy=c.edge.shape==='Theme'&&c.edge.border==='Off'&&(!c.pattern||c.pattern==='None')&&!c.panelOverride
@@ -3015,7 +3112,7 @@ if(kind==='goal'||kind==='challenge'){
 }else if(kind==='feed'||kind==='rank'){
  const rank=kind==='rank'
  h=295
- out=group(46,32,.79,rank&&M?crown:badgeFace)+titleInk(102,49,G||R?label.toUpperCase():label,47,rank&&airy&&(G||R)?355:503)
+ out=(rank&&activeMedia(c)?giftImage(activeMedia(c),13,0,66):group(46,32,.79,rank&&M?crown:badgeFace))+titleInk(102,49,G||R?label.toUpperCase():label,47,rank&&airy&&(G||R)?355:503)
  if(rank&&airy){
  if(N)out+=tube('M19 78V253Q19 280 46 280',detail)
  if(G&&String(label).length<14)out+=path('M510 11H606L565 47H469Z',a)+map(3,i=>path('M'+(511+i*24)+' 16l-29 26h14l29 -26Z',paper))
@@ -3047,9 +3144,9 @@ if(kind==='goal'||kind==='challenge'){
  const sun=map(10,i=>group(0,0,1,path('M0 -44L11 -27L0 -14L-11 -27Z',i%2?gold:metal),i*36))+circle(0,0,30,metal)+circle(0,0,24,paper)+group(0,0,.49,crown)
  const symbol=run?(G?fire:R?group(0,0,.98,fire)+mirror(path('M22 39L44 13L42 31Z',gold)):group(0,0,.29,flower)):C?group(0,0,.3,fox):G?cup:R?sun:gem
  const orbit=C?map(4,i=>group(0,0,1,group(0,-168,.36,petal),i*90+46)):M?'':G?mirror(path('M-126 97L-190 44V15L-126 81ZM-135 53L-190 4V-9L-135 38Z',a)):N?tube('M-145 83A167 167 0 0 1 -50 -159')+tube('M145 -83A167 167 0 0 1 50 159',detail):map(5,i=>panel(-166,18+i*19,332,11,i<3?b:a,3,.66))
- out=unboxed(320,77,label.toUpperCase(),77,563,'middle')+group(320,279,1,orbit+group(159,-83,1.28,shine)+group(-166,68,.85,shine))+asset(320,280,374,symbol)
- if(c.showAvatar&&w)out+=portrait(508,403,0,w.sender)
- if(c.pFlip&&w)out+=`<g class="sampleFlip">${group(320,285,3,avatar(w.seq%3))}</g>`
+ out=unboxed(320,77,label.toUpperCase(),77,563,'middle')+group(320,279,1,orbit+'<g class="gxTide">'+group(159,-83,1.28,shine)+group(-166,68,.85,shine)+'</g>')+asset(320,280,374,symbol)
+ if(w&&!run&&w.count>1)out+=unboxed(550,277,'×'+w.count,50,126,'middle',scoreInk);if(c.showAvatar&&w)out+=portrait(508,403,0,w.sender)
+ if(c.pFlip&&w&&!activeMedia(c))out+=`<g class="sampleFlip">${group(320,285,3,avatar(w.seq%3))}</g>`
  h=465
  if(who){h+=91;out+=unboxed(320,h-18,who,88,592,'middle')}
  if(score){h+=87;out+=unboxed(320,h-18,score,91,573,'middle',c.branded||c.color!==defaults[c.pack][0]?scoreInk:'#ffdb68')}
@@ -3080,7 +3177,7 @@ if(kind==='goal'||kind==='challenge'){
  }else if(kind==='alert'){
  out=airy?group(50,45,.71,C?petal:emblem(id))+unboxed(103,56,G?heading.toUpperCase():heading,36,238)+hair(104,71,96)+unboxed(610,61,message,57,243,'end',scoreInk):bed(8,6,624,76)+group(65,43,.69,C?petal:emblem(id))+T(112,56,G?heading.toUpperCase():heading,33,213)+line('M340 25V63',a,3)+T(586,61,message,49,221,'end',scoreInk)
  }else{
- out=airy?group(59,45,.74,emblem(id))+unboxed(105,55,heading,35,191)+hair(318,41,33)+unboxed(607,61,message,46,234,'end',scoreInk):bed(11,7,618,74)+group(61,43,.62,emblem(id))+T(105,55,heading,32,196)+T(586,59,message,43,262,'end',scoreInk)
+ out=airy?(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):group(59,45,.74,emblem(id)))+unboxed(105,55,heading,35,191)+hair(318,41,33)+unboxed(607,61,message,46,234,'end',scoreInk):bed(11,7,618,74)+(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):group(61,43,.62,emblem(id)))+T(105,55,heading,32,196)+T(586,59,message,43,262,'end',scoreInk)
  }
 }
 
@@ -3101,10 +3198,10 @@ return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>
  out=center(61,label.toUpperCase(),56)+stars(320,270,214)+`<g class="heroSample">${floating(group(320,268,1.11,art))}</g>`+
  (displayName?center(517,w.sender,80):'')+(showValue?center(y,w?run?'×'+w.count:(w.count*w.coins).toLocaleString('en-US')+' coins':'—',68,'#ffda35'):'')+
  (c.showAvatar&&w?group(512,397,.95,avatar(w.seq%3)):'')
- if(c.pFlip&&w)out+=`<g class="sampleFlip">${group(320,270,3.6,avatar(w.seq%3))}</g>`
+ if(c.pFlip&&w&&!activeMedia(c))out+=`<g class="sampleFlip">${group(320,270,3.6,avatar(w.seq%3))}</g>`
  }else if(t.kind==='jar'){
  h=586
- const tint=c.pack?accent:['#ff75c1','#ffcc57','#ff8123','#7deaff','#a589ff','#fa548a'][theme]
+ if(activeMedia(c))defs+='<g id="'+sid+'token">'+giftImage(activeMedia(c),-26,-26,52)+'</g>';const tint=c.pack?accent:['#ff75c1','#ffcc57','#ff8123','#7deaff','#a589ff','#fa548a'][theme]
  const vessel=[
  'M-141 79C-142 132 -182 113 -182 180V388Q-182 451 0 451Q182 451 182 388V180C182 113 142 132 141 79Z',
  'M-114 79C-111 160 -203 121 -203 268Q-208 445 0 448Q208 445 203 268C203 121 111 160 114 79Z',
@@ -3137,7 +3234,7 @@ return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>
  if(grade>score){x=u;y=floor;score=grade}
  }
  settled.push({x,y})
- const token=group(x,y,.87,coin,(i*47)%120-60)
+ const token=group(x,y,.87,activeMedia(c)?'<use href="#'+sid+'token"/>':coin,(i*47)%120-60)
  const fall=i===count-1||(!d.n&&i>=count-4)
  const flight=Math.sqrt(2*Math.max(1,y-18)/1700)
  coins+=fall?`<g class="tokenFall" style="--fall:${-y+18}px;--drift:${lane-x}px;--bounce:${-Math.max(0,y-18)*.08}px;animation-duration:${flight*1.61}s;animation-delay:${d.n?0:(i-count+4)*.13}s">${token}</g>`:token
@@ -3376,7 +3473,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  case 'prize':{
  const w=winner(c),run=t.id==='topStreak',cx=run?496:144,cy=146,tx=run?42:286
  h=292
- const tone=brand?second:run?'#ff568f':'#ffeeac',asset=!mini&&w&&prizeFiles.get(w.id)
+ const tone=brand?second:run?'#ff568f':'#ffeeac',asset=!mini&&w&&activeMedia(c)
  const pid='medal'+String(serial).replace(/[^a-z0-9]/gi,'')
  const score=w?'×'+w.count:'—',person=w?w.sender:'Waiting for gifts'
  const flag=run?'COMBO':'RECORD'
@@ -3488,12 +3585,49 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
  const svg=`<svg ${mini?"":mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
+ if(mx.props(c).intensity==='Off'||matchMedia('(prefers-reduced-motion:reduce)').matches)mediaLayer=mediaLayer.replace('autoplay ','')
+ const f=activeMedia(c)
+ if(f?.still)mediaLayer=mediaLayer.replace('class="prizeMedia"','class="prizeMedia gxMotionImage"').replace('</div>','<img class="gxPoster" alt="" style="object-fit:contain" src="'+f.still+'"></div>')
+ if(f&&f.blob.type.startsWith('image/')&&!c.pFlip)mediaLayer=mediaLayer.replace(/<span>.*?<\/span>/,'')
+ if(t.kind==='prize'&&free&&mx.props(c).idle==='On'&&mx.props(c).intensity!=='Off')mediaLayer=mediaLayer.replace('class="prizeBox','class="prizeBox gxDrift').replace('style="--tone:', 'style="--tone:').replace('><','><')
+
  const box=`left:${(x+(pad+contentX+mediaLeft)*scale)*100/vw}%;top:${(y+(pad+contentY+mediaTop)*scale)*100/vh}%;width:${mediaWidth*scale*100/vw}%;height:${mediaWidth*scale*100/vh}%;`
- return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--tone:`)}</div>`
+ return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--glide:${c.pace==="Fast"?3.9:c.pace==="Slow"?7.3:5.6}s;--tone:`)}</div>`
 
 }
 
-const fxStyle=`.collection.cutout text{paint-order:stroke fill;stroke:var(--outline,#0a0c18)!important;stroke-width:.067em!important;stroke-linejoin:round;letter-spacing:0}@media(prefers-reduced-motion:no-preference){
+const fxStyle=`@keyframes gxDrift{0%,100%{transform:translateY(1.3%) rotate(-3.4deg)}25%{transform:translateY(-2.6%) rotate(-.8deg)}50%{transform:translateY(-.6%) rotate(3.6deg)}75%{transform:translateY(-3%) rotate(1.1deg)}}
+@keyframes gxLiftGift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-1.8%) rotate(1.3deg)}}
+@keyframes gxSparkTrail{0%,100%{opacity:.12;transform:translateY(3px) scale(.7)}54%{opacity:.9;transform:translateY(-8px) scale(1.1)}}
+@keyframes gxBackFace{0%,32%,80%,100%{transform:scaleX(0)}40%,72%{transform:scaleX(1)}}
+.prizeStage.cutoutStage .prizeBox,.cutoutStage .prizeBox>*{background:transparent;border-radius:0;overflow:visible}
+.prizeStage.cutoutStage .prizeBox>span{display:none;border-radius:50%;background:radial-gradient(circle at 33% 16%,#324256,#0b0e19 68%);box-shadow:inset 0 0 0 2cqw currentColor}
+.gxPoster{display:none}
+.gxDrift,.gxTide{transform-box:fill-box;transform-origin:center}
+@media(prefers-reduced-motion:no-preference){
+[data-ms="Fast"]{--glide:3.9s}[data-ms="Slow"]{--glide:7.3s}
+[data-idle=On]:not([data-mx=Off]) .gxDrift{animation:gxDrift var(--glide,5.6s) ease-in-out infinite}
+[data-idle=On][data-mx=Subtle] .gxDrift{animation-name:gxLiftGift}
+[data-mi=topStreak] .gxDrift{animation-delay:-1.55s!important}
+[data-idle=On]:not([data-mx=Off]) .gxTide{animation:gxSparkTrail var(--glide,5.6s) ease-in-out infinite}
+.cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox:is(.flipAuto,.turn)>span{display:grid;animation:gxBackFace 8s infinite}
+.cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox.turn>span{animation:gxBackFace 4s both}
+.cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox.turn .prizeMedia{animation:prTurn 4s both}
+}
+:is([data-idle=Off],[data-mx=Off]) .gxMotionImage{display:none}
+:is([data-idle=Off],[data-mx=Off]) .gxPoster{display:inline}
+@media(prefers-reduced-motion:reduce){.gxMotionImage{display:none}.gxPoster{display:inline}}
+.cutoutStage .prizeBox>.gxPoster{display:none}
+.cutoutStage :is([data-idle=Off],[data-mx=Off])+.prizeBox .gxMotionImage{display:none}
+.cutoutStage :is([data-idle=Off],[data-mx=Off])+.prizeBox .gxPoster{display:block}
+@media(prefers-reduced-motion:no-preference){
+.prizeStage.cutoutStage .prizeBox.gxDrift{animation:gxDrift var(--glide,5.6s) ease-in-out infinite}
+.prizeStage.cutoutStage [data-mx=Subtle]+.prizeBox.gxDrift{animation-name:gxLiftGift}
+.prizeStage.cutoutStage [data-mi=topStreak]+.prizeBox.gxDrift{animation-delay:-1.6s}
+[data-idle=On]:not([data-mx=Off]):is([data-mk=counter],[data-mk=latest],[data-mk=level],[data-mk=alert]) .gxAmbient .shine{animation:gxSparkTrail var(--glide,5.6s) ease-in-out infinite}
+}
+@media(prefers-reduced-motion:reduce){.cutoutStage .prizeBox .gxMotionImage{display:none}.cutoutStage .prizeBox .gxPoster{display:block}}
+.collection.cutout text{paint-order:stroke fill;stroke:var(--outline,#0a0c18)!important;stroke-width:.067em!important;stroke-linejoin:round;letter-spacing:0}@media(prefers-reduced-motion:no-preference){
 .cutout .liquidIn{transform-box:fill-box;animation:surge .88s both}
 .cutout .heartBeat{animation:pulses 1.6s infinite}
 .cutout .paperFly{animation:paperLift 3.1s ease-in-out infinite}
@@ -3627,47 +3761,47 @@ function createGiftLibrary(){
  }catch{return $('bookNote').textContent='Could not save. Check browser storage or the 10,000 imported ID limit. Existing records kept.'}
  customs=next;rebuild();warning='';$('giftLibrary').close();open(dest);$('bookNote').textContent=pool.length+' IDs available. Media and presets unchanged.'
  }
- return {open,find,use,read,check,apply(){if(pending.length&&!warning)commit(union(customs,pending))},restore(){if(confirm('Remove imported catalogue metadata? Presets and media stay.'))commit([])},template(){download('gift-template.csv','id,name,coins,region,source,date,animation\n5655,Rose,1,Unknown,TikTools,2026-12-19,unknown','text/csv')},backup(){download('gift-metadata.json',JSON.stringify(pool,null,2),'application/json')}}
+ return {byID:id=>pool.find(x=>x.id===id),open,find,use,read,check,apply(){if(pending.length&&!warning)commit(union(customs,pending))},restore(){if(confirm('Remove imported catalogue metadata? Presets and media stay.'))commit([])},template(){download('gift-template.csv','id,name,coins,region,source,date,animation\n5655,Rose,1,Unknown,TikTools,2026-12-19,unknown','text/csv')},backup(){download('gift-metadata.json',JSON.stringify(pool,null,2),'application/json')}}
 }
 const giftBook=createGiftLibrary()
 
 
  function goalImageOptions(c){
  const id=c.giftId
- if(!id)return '<small>Original GOATIX artwork. Choose a gift to use a PNG you have permission to share.</small>'
- const has=prizeFiles.get(id)?.blob.type==='image/png'
- return `<details class="pngPanel"><summary>${has?'Local PNG':c.type==='giftAlert'&&activeMedia(c)?'Local media':'Sample art · Add PNG'} · #${esc(id)}</summary><small>Use only artwork you can share. This file replaces the local media for the same ID across widgets. Your file is embedded only with consent.</small>
- <label>PNG up to 8 MiB<input type="file" accept="image/png" onchange="goalPNG(this)"></label>
- <label>Public HTTPS PNG URL<input id="ownLink" type="url" autocomplete="off" placeholder="https://example.org/your-file.png"></label>
- <button type="button" onclick="pullPNG()">Load authorised PNG</button>
+ if(!id)return '<small>Original GOATIX artwork. Choose a gift to use your authorised image.</small>'
+ const has=activeMedia(c)?.blob.type.startsWith('image/')
+ return `<details class="pngPanel"><summary>${has?'Local image':activeMedia(c)?'Local clip':'Missing image · GOATIX sample'} · #${esc(id)}</summary><small>Use only artwork you can share. This file replaces the local media for the same ID across widgets. Your file is embedded only with consent.</small>
+ <label>PNG, JPEG, animated WebP or GIF up to 8 MiB<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="goalPNG(this)"></label>
+ <label>Public HTTPS image URL<input id="ownLink" type="url" autocomplete="off" placeholder="https://example.org/your-file.png"></label>
+ <button type="button" onclick="pullPNG()">Load authorised image</button>
  <small>Only on request. The host sees your network address and site origin. No sign-in links or redirects. The browser must allow cross-origin access. Only image bytes are saved.</small><p id="pngResult" role="status"></p></details>`
  }
  async function goalPNG(input,key=widgetConfig.giftId){
  const file=input.files[0];input.value=''
  if(!file||!key)return
  const status=$('pngResult')
- if(file.type!=='image/png'||file.size>8*MB||file.size<24){status.textContent='Choose a PNG under 8 MiB.';return}
+ if(!giftFormats.includes(file.type)||file.size>8*MB||file.size<24){status.textContent='Choose an image under 8 MiB.';return}
  await putPrize({files:[file],value:''},key)
  if(prizeFiles.get(key)?.blob===file&&widgetConfig?.giftId===key&&$('widgetCanvas')){
- const notice='PNG ready for #'+key+'. Save the preset to keep the selected ID.'
+ const notice='Image ready for #'+key+'. Save the preset to keep the selected ID.'
  drawEditor();gxSync();$('widgetNotice').textContent=notice
  }else if(status)status.textContent='No change. Check file type, dimensions or browser storage.'
  }
- async function pullPNG(){
- const status=$('pngResult'),key=widgetConfig.giftId
+ async function pullPNG(prize=false){
+ const status=$('pngResult'),key=prize?v('pKey'):widgetConfig.giftId;if(!key||key.length>32||privateText(key))return status.textContent='Check gift ID.'
  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),12000)
  try{
- const u=new URL(v('ownLink'))
- if(u.protocol!=='https:'||u.port||u.username||u.password||u.search||u.hash||!/\.[a-z]{2,}$/i.test(u.hostname)||/\.(local|internal|localhost|lan|home|test|invalid)$/i.test(u.hostname)||!u.pathname.toLowerCase().endsWith('.png'))throw Error()
- if(!confirm('Fetch this authorised public PNG once from '+u.hostname+'?'))return
- status.textContent='Checking PNG…'
+ const u=giftURL(v('ownLink'))
+
+ if(!confirm('Fetch this authorised public image for '+key+' once from '+u.hostname+'?'))return
+ status.textContent='Checking image…'
  const res=await fetch(u,{mode:'cors',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',cache:'no-store',signal:controller.signal})
- if(!res.ok||res.headers.get('content-type')?.split(';')[0]!=='image/png'||Number(res.headers.get('content-length'))>8*MB)throw Error()
+ if(!res.ok||!giftFormats.includes(res.headers.get('content-type')?.split(';')[0])||Number(res.headers.get('content-length'))>8*MB)throw Error()
  const reader=res.body.getReader(),chunks=[]
  let total=0
  for(;;){const {done,value}=await reader.read();if(done)break;total+=value.length;if(total>8*MB){controller.abort();throw Error()}chunks.push(value)}
- if(status.isConnected)await goalPNG({files:[new File(chunks,'gift.png',{type:'image/png'})]},key)
- }catch{status.textContent='Unable to load this public PNG. Check its size, URL and host permissions, or choose a local file.'}
+ if(status.isConnected){const file=new File(chunks,'gift',{type:res.headers.get('content-type').split(';')[0]});if(prize){await putPrize({files:[file]},key);status.textContent=prizeFiles.get(key)?.blob===file?'Saved locally for #'+key:'No change. Check the file or storage.'}else await goalPNG({files:[file]},key)}
+ }catch{status.textContent='Unable to load this public image. Check its size, URL and host permissions, or choose a local file.'}
  finally{clearTimeout(timer)}
  }
  const goalNames={
@@ -3687,12 +3821,11 @@ const giftBook=createGiftLibrary()
  }
 
 function activeMedia(c){
- if(c.floating&&['gifts','challenge'].includes(c.type)){
- const media=prizeFiles.get(c.giftId)
- return media?.blob.type==='image/png'?media:null
- }
- const id=c.type==='giftAlert'&&c.floating?c.giftId:typeFor(c).kind==='prize'?winner(c)?.id:null
- return id?prizeFiles.get(id):null
+ const t=typeFor(c)
+ if(t.kind==='prize'){const w=winner(c);return w&&giftLookup(w.id,w.gift)}
+ if(!c.floating||t.event!=='Gift'||!c.giftId)return null
+ const f=giftLookup(c.giftId,c.giftName)
+ return f&&(f.blob.type.startsWith('image/')||t.id==='giftAlert')?f:null
 }
 function overlayPage(){
  return `<section id="widgetHub"><section id="streamShop">${shop()}</section>
@@ -3758,7 +3891,7 @@ function drawEditor(){
  ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':'<small>Transparent canvas · Patterns stay inside the artwork.</small>'}
  ${t.kind==='prize'&&c.floating?`<div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">${gxToggle('showSender','Viewer name',c.showSender!==false)}${gxToggle('showAvatar','Sample portrait',!!c.showAvatar)}</div>`:''}
  ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
- ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}${packButtons(c)}${mx.panel("w",c)}${edges.panel("w",c)}
+ ${t.event==='Gift'&&t.kind!=='prize'?goalImageOptions(c):''}${packButtons(c)}${mx.panel("w",c)}${edges.panel("w",c)}
  <div class="widgetFields" oninput="readWidget(event)">
  ${inputBox('wLabel','Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Display name',c.person||'Nova','text','maxlength="28"'):''}
@@ -4888,7 +5021,7 @@ function exportScreen(){
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){
  if(type==='text/html'&&typeof data==='string'&&data.includes('<style>')){
  if(!data.includes('Content-Security-Policy'))data=data.replace('<title>',`<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:"><title>`)
- data=mx.offline(data);data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
+ if(data.includes('gxMotionImage')&&data.includes('rxOut'))data=data.replace('</style>','.gxPoster{display:none}[data-mx=Off] .gxPoster{display:inline}[data-mx=Off] .gxMotionImage{display:none}@media(prefers-reduced-motion:reduce){.gxPoster{display:inline}.gxMotionImage{display:none}}</style>');data=mx.offline(data);data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
  const kit=$('typeKit').textContent.replace(/@font-face\{font-family:([^;]+);[^}]*\}/g,(face,name)=>data.includes('font-family="'+name+',')?face:'')
  data=data.replace('</style>',()=>'</style><style>'+kit+'</style>')
  }
