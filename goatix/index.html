@@ -675,6 +675,21 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
 #visualRules #rxMini svg{height:auto!important;width:100%!important;max-width:100%!important;flex:1;stroke:none;fill:initial}#rxMini svg text{letter-spacing:inherit}#rxStage .spread{margin:0 0 10px;gap:8px}#rxStage .row{flex-wrap:wrap}#rxStage button[aria-pressed=true]{border-color:#4df3ee;color:#74f7ff}#rxStage #rxHint{font-size:12px}#rxDesign{scroll-margin-top:90px}#rxMode{display:flex;align-items:center;gap:7px}#rxMode:before{content:'';display:inline-block;width:7px;height:7px;background:#6ef7ff;border-radius:50%}#rxStage .rxJump{background:transparent;color:#74f7ff;border:0}#rxStage:not(#visualRules #rxStage) .rxJump{display:none}
 #visualRules #composer .rxFooter{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#visualRules #composer .rxFooter button{flex:1}
 #visualRules .lab #traces{max-height:135px}
+</style><style>#rxStage #rxCanvas{position:relative;isolation:isolate;display:grid;place-items:center;overflow:hidden;width:100%;padding:24px 3%;margin:12px auto;background:#080a11;min-height:155px;border:1px solid #ffffff13;border-radius:14px;line-height:0}
+#rxStage #rxCanvas.rxClear,#rxMap{background:repeating-conic-gradient(#161b26 0 25%,#1e2430 0 50%) center / 22px 22px}
+#rxStage #rxCanvas .rxOut{position:relative;left:auto!important;top:auto!important;transform:none;width:100%!important;height:auto!important;cursor:default;touch-action:pan-y}
+#rxStage #rxCanvas .rxOut svg{height:auto;width:100%;display:block}
+#rxStage #rxCanvas :is(img,video){max-height:230px;object-fit:contain}
+#rxStage #rxCanvas:empty:after{content:"Ready for a test";color:#b0bbcc;font-size:13px}
+#rxStage #rxLooks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px;margin:10px 0 17px}
+#rxStage #rxLooks[hidden],#rxStage:not(#visualRules #rxStage) #rxLooks{display:none!important}
+#rxStage #rxLooks button{font-size:11px;padding:9px 0;display:block;color:#a9b4c6;border-radius:10px;min-width:0}
+#rxLooks span{display:block;font-weight:700;font-size:14px;color:#fff;margin-bottom:4px}
+#rxStage #rxLooks button[aria-pressed=true]{background:#122b35;color:#72edfe}
+#rxMap{margin:12px auto;width:min(100%,238px);position:relative;overflow:hidden;border:1px solid #8695ad;border-radius:5px}#rxMap .rxOut{background:#61edfdaa;cursor:move;border:1px solid cyan;touch-action:none}#rxMap .rxOut:after{content:'';position:absolute;inset:-15px}
+#rxPlace,#rxBanner{margin:14px 0}#rxStage .rxJump{width:100%}#rxHint{min-height:18px}
+@media(max-width:480px){#rxStage #rxLooks{gap:3px}#rxLooks span{font-size:12px}#rxStage #rxLooks button{font-size:10px}#rxStage #rxCanvas{min-height:122px;padding:18px 1%}#rxStage .spread{justify-content:space-between}#rxStage #rxTools button{font-size:12px;padding:6px}#rxStage #rxClear{font-size:11px}}
+
 </style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
@@ -1274,7 +1289,7 @@ try{
  }
 }catch{}
 function storeActions(){
- try{localStorage.setItem(configKey,JSON.stringify({version:2,rules,speech:voiceSettings}));return true}
+ try{localStorage.setItem(configKey,JSON.stringify({version:3,rules,speech:voiceSettings}));return true}
  catch{toast('Storage full or unavailable. Changes last only in this tab.');return false}
 }
 function selectBox(id,title,values,value){
@@ -1315,20 +1330,25 @@ return `<div class="firstRun"><div class="eyebrow">START HERE · SIMULATOR READY
 function openStudio(i){
  liveSection=i;render();window.scrollTo(0,0)
 }
+const collections=['Archive','Petal · Cute','Form · Minimal','Apex · Gamer','Flux · Neon','Relay · Retro']
+const defaults=[null,['#d46688','#503649','#fff1ef','Trebuchet',700],['#efefef','#ffffff','#111315','Helvetica',500],['#c7ff34','#ffffff','#0e141d','Impact',900],['#54f6ec','#f6fcff','#100e24','Avenir',700],['#ff9367','#fff4d7','#272544','Courier',700]]
 const rx=(()=>{
-const packs=['Petal · Cute','Form · Minimal','Apex · Gaming','Flux · Neon','Relay · Retro']
-const tones=[['#ffaccb','#532742','#ffe3a6','Trebuchet'],['#72f6ef','#151924','#fff','Helvetica'],['#c4ff44','#171f2c','#fff','Impact'],['#53f5ff','#1b1039','#ff589d','Avenir'],['#ffa972','#312947','#ff7288','Courier']]
-let form,wide=false,clear=false,last,grab,runId
+const packs=collections.slice(1)
+const tones=defaults.slice(1).map(([p,ink,s,font],k)=>[p,s,['#f7bd89','#cad4da','#8f9daa','#ff66ce','#5ccbc1'][k],font,ink])
+let form,wide=false,clear=true,last,grab,runId
 const num=(x,a,b,d)=>Number.isFinite(+x)?Math.max(a,Math.min(b,+x)):d
 function clean(o={}){
  o=o||{};const c={},pick=(k,list,d)=>c[k]=list.includes(o[k])?o[k]:d
  pick('style',packs,packs[1])
- const [p,s,a,f]=tones[packs.indexOf(c.style)]
- for(let [k,d] of Object.entries({primary:p,secondary:s,accent:a==='#fff'?'#ffffff':a,ink:'#ffffff'}))c[k]=/^#[a-f0-9]{6}$/i.test(o[k])?o[k]:d
- pick('font',Object.keys(gxFonts),f);pick('weight',['500','700','900'],'700')
- pick('logo',['Off','Left','Right'],'Off');pick('pattern',gxPatterns.slice(0,-1),'None')
- pick('motion',['Rise','Glide','Pop','Fade'],'Rise')
- for(let [k,v] of Object.entries({size:[30,58,45],width:[32,100,86],x:[0,100,50],y:[0,100,34],duration:[1,15,4]}))c[k]=num(o[k],...v)
+ if(o.style==='Apex · Gaming')c.style=packs[2]
+ c.legacy=o.legacy===true||(!o.revision&&!!o.style&&!!o.primary)
+ c.revision=3;c.banner=gxSafePic(o.banner)
+ const [p,s,a,f,ink]=tones[packs.indexOf(c.style)]
+ for(let [k,d] of Object.entries({primary:p,secondary:s,accent:a==='#fff'?'#ffffff':a,ink}))c[k]=/^#[a-f0-9]{6}$/i.test(o[k])?o[k]:d
+ pick('font',Object.keys(gxFonts),f);pick('weight',['500','700','900'],String(defaults[packs.indexOf(c.style)+1][4]))
+ pick('logo',['Off','Left','Right'],'Off');pick('pattern',gxPatterns,'None')
+ pick('motion',['Pack motion','Rise','Glide','Pop','Fade'],'Pack motion')
+ for(let [k,v] of Object.entries({logoSize:[36,100,76],patternSize:[50,220,100],opacity:[0,75,21],shiftX:[0,100,50],shiftY:[0,100,50],size:[30,58,45],width:[32,100,86],x:[0,100,50],y:[0,100,34],duration:[1,15,4]}))c[k]=num(o[k],...v)
  c.branded=o.branded===true; c.head=typeof o.head==='string'?o.head.slice(0,64):'{viewer}'
  c.manual=Array.isArray(o.manual)?o.manual.filter(x=>Object.hasOwn(c,x)):[]
  return c
@@ -1342,6 +1362,50 @@ function tokens(t,e){
  return t.replace(/\{(viewer|gift|coins|count|event|message)\}/g,(_,k)=>fields[k]??'')
 }
 function artwork(r,e,c,pic){
+ if(c.legacy)return oldArtwork(r,e,c,pic)
+ const {primary:p,secondary:s,accent:a,ink,font,size,weight}=c,k=packs.indexOf(c.style)
+ const C=k===0,M=k===1,G=k===2,N=k===3,R=k===4
+ const logo=c.logo!=='Off'&&safeLogo(creator.identity?.logo),left=logo&&c.logo==='Left',right=logo&&!left
+ const L=Math.min(c.logoSize,Math.max(75,c.size+53)),margin=G?65:C?54:38,top=R?48:G?8:0
+ const x=margin+(left?L+18:0)+(pic?90:0),w=640-x-margin-(right?L+18:0)
+ const family=gxFonts[font],label=e.event==='Gift'?`${e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
+ function line(t,xx,y,z,col,bold,max,mid=false,gap=0,extra=''){
+ gxMeasure.font=bold+' '+z+'px '+family
+ const len=gxMeasure.measureText(t).width+gap*t.length
+ return `<text x="${xx}" y="${y}" text-anchor="${mid?'middle':'start'}" font-family="${family}" font-size="${z}" font-weight="${bold}" letter-spacing="${gap}" fill="${col}" ${len>max?'textLength="'+max+'" lengthAdjust="spacingAndGlyphs"':''} ${extra}>${esc(t)}</text>`
+ }
+ const lines=[''];gxMeasure.font='500 28px '+family
+ for(const word of tokens(r.message,e).split(/\s+/)){
+ const i=lines.length-1,t=(lines[i]+' '+word).trim()
+ if(lines[i]&&gxMeasure.measureText(t).width>w&&i<3)lines.push(word);else lines[i]=t
+ }
+ const h=[137,99,116,160,134][k]+size+(lines.length-1)*34,m=(h+top)/2
+ const path=[
+ `M73 33H567C664 33 649 ${h-10} 566 ${h-10}H74C-9 ${h-10} -24 33 73 33Z`,
+ `M7 7H633V${h-7}H7Z`,
+ `M9 54L62 1H437L459 21H633V${h-48}L585 ${h}H9Z`,
+ `M44 38H596Q627 38 627 69V${h-45}Q627 ${h-14} 596 ${h-14}H44Q13 ${h-14} 13 ${h-45}V69Q13 38 44 38Z`,
+ `M6 6H619V${h-15}H6Z`][k]
+ const contrast=hex=>[.299,.587,.114].reduce((v,f,i)=>v+parseInt(hex.slice(1+i*2,3+i*2),16)*f,0)>144?'#0d1120':'#ffffff'
+ const base=`<path d="${path}" fill="${s}" opacity="${M?.9:.98}"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true},640,h,'rxFabric',p,a)}</g>`
+ const flower=(xx,yy,z)=>`<g transform="translate(${xx} ${yy}) scale(${z})">${[0,72,144,216,288].map(deg=>`<ellipse cy="-13" rx="11" ry="14" fill="${p}" transform="rotate(${deg})"/>`).join('')}<circle r="10" fill="${a}"/><circle cx="-3" cy="-4" r="3" fill="white"/></g>`
+ const tube=(d,col)=>[18,10,5,1.5].map((n,i)=>`<path d="${d}" fill="none" stroke="${i===3?'#fff':col}" stroke-width="${n}" opacity="${[.11,.32,1,.95][i]}" stroke-linecap="round"/>`).join('')
+ let body=base
+ if(C)body=`<path d="${path}" fill="${p}" transform="translate(0 7)"/>`+base+`<path d="${path}" fill="none" stroke="${p}" stroke-width="3"/><rect x="155" y="5" width="330" height="52" rx="26" fill="${p}"/>`+flower(145,34,1.12)+flower(494,35,.75)+line(label,320,40,25,contrast(p),700,272,true)
+ if(M)body+=`<path stroke="${p}" d="M8 7V${h-7}" stroke-width="7"/><circle cx="${x+6}" cy="28" r="6" fill="${a}"/>`+line(label.toUpperCase(),x+23,36,22,p,700,w-23,false,3)
+ if(G)body+=`<path fill="${p}" d="M0 54L54 0H438L394 44H64L0 108Z"/><path stroke="${a}" stroke-width="12" d="M7 132L43 96M7 158L43 122"/><path fill="${a}" d="M440 ${h-9}H573L613 ${h-49}V${h-32}L582 ${h}H429Z"/>`+line(label.toUpperCase(),77,31,24,contrast(p),900,293,false,1.6,'font-style="italic"')
+ if(N)body+=tube(`M132 38H44Q13 38 13 69V${h-45}Q13 ${h-14} 44 ${h-14}H260`,p)+tube(`M508 38H596Q627 38 627 69V${h-45}Q627 ${h-14} 596 ${h-14}H300`,a)+`<rect x="155" y="10" width="330" height="55" rx="27" fill="#0c0c1c" stroke="${p}" stroke-width="3"/>`+line(label.toUpperCase(),320,46,23,p,700,288,true,2)
+ if(R)body=`<path d="${path}" fill="${a}" transform="translate(13 12)"/>`+base+`<path stroke="${p}" stroke-width="6" d="${path}" fill="none"/><path fill="${p}" d="M4 4H622V49H4Z"/><path fill="${a}" d="M451 5H619V48H408Z"/><path stroke="${s}" stroke-width="10" d="M454 44L490 9M490 44L526 9M526 44L562 9"/>`+line(label.toUpperCase(),28,36,25,contrast(p),900,361,false,1)
+ const center=C||N,xx=center?x+w/2:x,y=[67,44,53,80,65][k]+size
+ const image=(src,pos,z)=>`<image href="${esc(src)}" x="${pos}" y="${m+(C||N?21:G?12:0)-z/2}" width="${z}" height="${z}" preserveAspectRatio="xMidYMid meet"/>`
+ const head=tokens(c.head,e)
+ body+=(logo?image(logo,left?margin:640-margin-L,L):'')+(pic?image(pic,x-90,76):'')
+ body+=line(G?head.toUpperCase():head,xx,y,size,ink,weight,w-(G?14:0),center,N?2:0,G?'font-style="italic"':'')
+ body+=lines.map((l,i)=>line(l,xx,y+35+i*34,28,ink,500,w,center)).join('')
+ return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}"><defs><clipPath id="rxTrim"><path d="${path}"/></clipPath></defs>${body}</svg>`}
+}
+
+function oldArtwork(r,e,c,pic){
  const {primary:p,secondary:s,accent:a,ink,font,size,weight}=c,k=packs.indexOf(c.style)
  const logo=c.logo!=='Off'&&safeLogo(creator.identity?.logo),left=logo&&c.logo==='Left',right=logo&&!left
  const x=46+(left?94:0)+(pic?94:0),w=640-x-46-(right?94:0)
@@ -1373,22 +1437,25 @@ function output(r,e,play,pic,media=false){
  const {svg,h}=media?{svg:pic,h:480}:artwork(r,e,c,pic)
  const w=Math.min(c.width*(wide?.56:1),98*640/h/ratio),height=w*h/640*ratio
  const x=num(c.x,w/2,100-w/2,50),y=num(c.y,height/2,100-height/2,34)
- return `<div class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none'})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
+ return `<div class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none','Pack motion':['scale(.6) translateY(18%) rotate(-4deg)','translateY(8%)','translateX(-28%) skewX(-9deg)','scale(1.08)','scaleY(.06)'][packs.indexOf(c.style)]})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
 }
-function stage(){return `<style>${css}</style><div id="rxStage"><div class="spread"><b id="rxMode">Stream preview</b><div class="row"><button id="rxFormat" onclick="rx.toggle(0)">${wide?'16:9':'9:16'} ⇄</button><button id="rxClear" aria-pressed="${clear}" onclick="rx.toggle(1)">Transparent</button></div></div><div id="rxCanvas" aria-label="Simulated stream output" class="portraitDemo ${wide?'rxWide':''} ${clear?'rxClear':''}" onpointerdown="rx.down(event)" onpointermove="rx.move(event)" onpointercancel="rx.up()" onlostpointercapture="rx.up()"></div>
- <div id="rxTools" class="row"><button class="primary" onclick="rx.test()">▶ Test event</button><button onclick="rx.preview()">Still</button><button onclick="rx.out()">Export HTML</button></div>
+function stage(){return `<style>${css}</style><div id="rxStage"><div class="spread"><b id="rxMode">Alert preview</b><div class="row"><button id="rxClear" aria-pressed="${clear}" onclick="rx.toggle(1)">Checkerboard</button></div></div><div id="rxCanvas" aria-label="Sample action output" class="${clear?'rxClear':''}"></div>
+ <div id="rxLooks">${packs.map((name,i)=>`<button onclick="rx.pickStyle(${i})" aria-label="${name}"><span>${name.split(' · ')[0]}</span>${name.split(' · ')[1]}</button>`).join('')}</div>
+ <div id="rxTools"  class="row"><button class="primary" onclick="rx.test()">▶ Test event</button><button onclick="rx.preview()">Still</button><button onclick="rx.out()">Export HTML</button></div>
  <button id="rxJump" type="button" class="rxJump" onclick="document.getElementById('rxDesign').scrollIntoView({block:'start'})">Edit appearance ↓</button><small id="rxHint"  role="status">Local simulation · No live connection</small><small id="rxHelp">Export plays the sample alert once on a transparent background. Audio and other actions stay here.</small></div>`}
 function paint(r,e,play=false){
+ if($('rxMap')&&!play)map(r,e)
  const f=e.event==='Gift'&&prizeFiles.get(e.gift),pic=f&&f.blob.type.startsWith('image/')?f.url:''
  if(!play&&$('rxMini'))$('rxMini').innerHTML='<svg viewBox="0 0 640 '+artwork(r,e,r.look,pic).h+'">'+artwork(r,e,r.look,pic).svg.split('>').slice(1).join('>').replaceAll('rxTrim','miniTrim').replaceAll('rxFabric','miniFabric').replaceAll('wash','miniWash')
  $('rxCanvas').innerHTML=output(r,e,play,pic)
- $('rxMode').textContent=play?(r.channel||'Main')+' · '+e.event:'Stream preview'
- $('rxHint').textContent=play?'Simulated · '+(e.user||'Guest')+' · '+r.look.duration+'s':'Drag the alert to move it · Demo footage'+(e.event==='Gift'&&!pic?' · No matching still attached':'')
+ $('rxMode').textContent=play?(r.channel||'Main')+' · '+e.event:'Alert preview'
+ $('rxHint').textContent=play?'Simulated · '+(e.user||'Guest')+' · '+r.look.duration+'s':'Sample output · No live connection'+(e.event==='Gift'&&!pic?' · No matching still attached':'')
 }
 function preview(){
  if(!$('rxCanvas')||playingFx||!$('rxTitle'))return
  const r=draftRule(),has=r.acts.includes(0)
- $('rxDesign').hidden=$('rxJump').hidden=!has
+ $('rxDesign').hidden=$('rxJump').hidden=$('rxLooks').hidden=!has
+ ;[...$('rxLooks').children].forEach((b,i)=>b.setAttribute('aria-pressed',!form.legacy&&form.style===packs[i]))
  $('rxTools').lastElementChild.disabled=!has
  $('rxTools').firstElementChild.textContent='▶ Test '+r.event.toLowerCase()
  if(has)paint(r,sample(r))
@@ -1399,7 +1466,7 @@ function preview(){
 }
 function stop(){
  if(!$('rxCanvas'))return
- $('rxCanvas').innerHTML='';$('rxMode').textContent='Stream preview'
+ $('rxCanvas').innerHTML='';$('rxMode').textContent='Alert preview'
  $('rxHint').textContent='Ready · Local simulator'
 }
 function test(){
@@ -1423,17 +1490,29 @@ async function out(){
  download('GOATIX-alert-'+dims+'.html',`<!doctype html><meta charset="utf-8"><title>GOATIX · Local sample alert · ${dims}</title><style>body{margin:0;background:transparent}main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:${wide?'16/9':'9/16'};width:min(100vw,${wide?'177.77778':'56.25'}vh)}${css}</style><main>${output(r,e,true,pic)}</main>`,'text/html')
  toast('Sample alert only · Replays on opening · No live feed or audio')
 }
+function map(r,e){
+ const area=$('rxMap')
+ area.style.width=wide?'min(100%,300px)':'138px';area.style.aspectRatio=wide?'16/9':'9/16'
+ const t=document.createElement('div');t.innerHTML=output(r,e,false,'')
+ area.replaceChildren(t.firstChild);area.firstChild.innerHTML=''
+}
+function pickStyle(i){if(!$('rx_style'))return;if(playingFx)return toast('Wait for the alert to finish.');$('rx_style').value=packs[i];input($('rx_style'));preview()}
 function panel(){
  let c=form
  const sel=(k,t,l)=>'<div>'+selectBox('rx_'+k,t,l,c[k])+'</div>',range=(k,t,a,b)=>`<div><label for="rx_${k}">${t} <output id="ro${k}">${c[k]}</output></label><input id="rx_${k}" type="range" min="${a}" max="${b}" value="${c[k]}"></div>`
- return `<div class="eyebrow">03 · On screen</div><button id="rxMini" type="button" aria-label="Return to stream preview" onclick="document.getElementById('rxStage').scrollIntoView({block:'center'})"></button>
+ return `<div class="eyebrow">03 · On screen</div><button id="rxMini" type="button" aria-label="Return to alert preview" onclick="document.getElementById('rxStage').scrollIntoView({block:'center'})"></button>
  ${inputBox('rx_head','Headline',c.head,'text','maxlength="64"')}
  <small>Use {viewer}, {event}, {gift}, {count}, {coins} or {message} in either line.</small>
- <div class="rxPair">${sel('style','Stream pack',packs)}${sel('motion','Entrance',['Rise','Glide','Pop','Fade'])}</div>
+ <div class="rxPair">${sel('style','Stream pack',packs)}${sel('motion','Entrance',['Pack motion','Rise','Glide','Pop','Fade'])}</div>
  <div class="row"><button type="button" onclick="rx.brand()">Apply my identity</button><button type="button" onclick="rx.undo()" ${last?'':'disabled'}>Undo look</button></div>
- <small id="rxNote" role="status">Colours and optional artwork from Brand Identity</small>
+ <small id="rxNote" role="status">${c.legacy?'Saved artwork · Choose a pack to update this alert.':'Colours and optional artwork from Brand Identity'}</small>
  <div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
- <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns.slice(0,-1))}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${range('duration','Seconds',1,15)}${range('width','Width',32,100)}${range('x','Across',0,100)}${range('y','Down',0,100)}</div>
+ <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns)}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${range('duration','Seconds',1,15)}${range('logoSize','Logo size',36,100)}${range('opacity','Texture %',0,75)}</div>
+ <details id="rxBanner"><summary>Pattern &amp; custom banner</summary>${gxUpload('rxBannerPic',c.banner)}${range('patternSize','Scale',50,220)}${range('shiftX','Horizontal',0,100)}${range('shiftY','Vertical',0,100)}</details>
+ <details id="rxPlace"><summary>Position &amp; export size</summary>
+ <div class="spread"><small>Drag the marker · Output only</small><button type="button" id="rxFormat" onclick="rx.toggle(0)">${wide?'16:9':'9:16'} ⇄</button></div>
+ <div id="rxMap" onpointerdown="rx.down(event)" onpointermove="rx.move(event)" onlostpointercapture="rx.up()" onpointercancel="rx.up()"></div>
+ <div class="rxPair">${range('width','Width',32,100)}${range('x','Across',0,100)}${range('y','Down',0,100)}</div></details>
  <details><summary>Brand multiple alerts</summary><small>Manual colour, logo and pattern choices stay in place. Reset the look first to replace them.</small>
  ${rules.map((r,i)=>r.acts.includes(0)&&i!==editing?`<label><input type="checkbox" class="rxBatch" value="${i}"> ${esc(r.title||r.event)}</label>`:'').join('')}
  <button type="button" onclick="rx.brand(true)">Brand draft + selected saved alerts</button></details>
@@ -1442,6 +1521,7 @@ function panel(){
 function refresh(msg){
  $('rxDesign').innerHTML=panel();$('rxNote').textContent=msg;summarize()
 }
+function readable(hex){return [.299,.587,.114].reduce((v,f,i)=>v+parseInt(hex.slice(1+i*2,3+i*2),16)*f,0)>144?'#111315':'#ffffff'}
 function brand(batch=false){
  const b=creator.identity
  if(!b)return setupMissing(()=>brand(batch))
@@ -1450,7 +1530,7 @@ function brand(batch=false){
  if(safeLogo(b.logo)&&c.logo==='Off')d.logo='Left'
  if(gxSafePic(b.banner))d.pattern='Brand'
  for(const [k,v] of Object.entries(d))if(!c.manual.includes(k))c[k]=v
- c.branded=true;return clean(c)}
+ if(!c.manual.includes('ink')&&!c.legacy)c.ink=readable(c.secondary);c.branded=true;return clean(c)}
  const selected=batch?[...document.querySelectorAll('.rxBatch:checked')]:[]
  if(selected.length){
  if(!confirm('Update '+selected.length+' saved alerts now? The open draft still needs Save.'))return
@@ -1463,11 +1543,14 @@ function brand(batch=false){
  $('rxStage').scrollIntoView({block:'center'});toast('Identity applied · Manual choices kept')
 }
 function input(el){
- if(!el.id.startsWith('rx_'))return
+ if(!el.id.startsWith('rx_')||!el.isConnected)return
  const k=el.id.slice(3)
+ if(k==='logoSize'||k==='opacity'||k==='patternSize'||k==='shiftX'||k==='shiftY')form.legacy=false
  if(k==='style'){
  const d=clean({style:el.value})
- for(const name of ['primary','secondary','accent','font'])if(!form.manual.includes(name)&&(!form.branded||name==="font"))form[name]=d[name]
+ last=structuredClone(form);form.legacy=false
+ for(const name of ['primary','secondary','accent','font','ink','weight'])if(!form.manual.includes(name)&&(!form.branded||['font','weight'].includes(name)))form[name]=d[name]
+ if(form.branded&&!form.manual.includes('ink'))form.ink=readable(form.secondary)
  form.style=el.value;refresh('Pack changed · Custom choices kept');return
  }
  if(!form.manual.includes(k))form.manual.push(k)
@@ -1477,9 +1560,9 @@ function input(el){
 }
 function down(e){
  if(!e.target.closest('.rxOut')||!$('rxTitle')||playingFx)return
- const b=$('rxCanvas').getBoundingClientRect(),a=$('rxCanvas').firstChild.getBoundingClientRect()
+ const b=$('rxMap').getBoundingClientRect(),a=$('rxMap').firstChild.getBoundingClientRect()
  grab={b,id:e.pointerId,dx:e.clientX-a.x-a.width/2,dy:e.clientY-a.y-a.height/2}
- $('rxCanvas').setPointerCapture(e.pointerId)
+ $('rxMap').setPointerCapture(e.pointerId)
 }
 function move(e){
  if(!grab||grab.id!==e.pointerId||playingFx)return
@@ -1491,10 +1574,14 @@ function move(e){
 function toggle(n){
  if(playingFx)return toast('Stop the queue before switching view.')
  if(n)clear=!clear;else wide=!wide
- $('rxCanvas').className='portraitDemo '+(wide?'rxWide ':'')+(clear?'rxClear':'')
- $('rxClear').setAttribute('aria-pressed',clear);$('rxFormat').textContent=(wide?'16:9':'9:16')+' ⇄';preview()
+ $('rxCanvas').className=clear?'rxClear':''
+ $('rxClear').setAttribute('aria-pressed',clear);if($('rxFormat'))$('rxFormat').textContent=(wide?'16:9':'9:16')+' ⇄';preview()
 }
-return {normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion});refresh('Pack defaults restored')},css,media(r,el){
+return {pickStyle,banner(pic){
+ form.banner=pic;form.pattern=pic?'Upload':'None';if(!form.manual.includes('pattern'))form.manual.push('pattern')
+ $('rx_pattern').value=form.pattern;$('rxBannerPicSample').innerHTML=gxExample('rxBannerPic',pic)
+ $('rxBannerPicStatus').textContent=pic?'Image applied · Save the rule to keep it.':'Image removed.';preview()
+},normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion});refresh('Pack defaults restored')},css,media(r,el){
  const box=$('rxCanvas');box.innerHTML=output({...r,look:{...clean(r.look),duration:3.5}},null,false,'',true);box.firstChild.firstChild.append(el)
 }}
 })()
@@ -1537,7 +1624,7 @@ function releaseFile(id){
  if(attachments.has(id))URL.revokeObjectURL(attachments.get(id))
  attachments.delete(id)
 }
-function closeComposer(){editing=-1;rx.stop();$('composer').innerHTML=starterPanel();$('rxTools').hidden=true}
+function closeComposer(){editing=-1;rx.stop();$('composer').innerHTML=starterPanel();$('rxLooks').hidden=$('rxJump').hidden=$('rxTools').hidden=true}
 function composeRule(i=-1,template=-1,quiet=false){
  editing=i
  const r={...baseRule,...(rules[i]||examples[template])}
@@ -1577,7 +1664,7 @@ function summarize(){
  }
  $('sentence').textContent=describeRule(r);rx.preview()
 }
-function saveRule(){
+function saveRule(){if(bannerJobs)return toast('Wait for the image to finish loading.')
  const r=draftRule(),old=rules[editing],f=$('asset').files[0]
  function issue(t){$('ruleError').textContent=t}
  if(!old&&rules.length>=30)return issue('Remove a rule first. This preview supports 30.')
@@ -2029,6 +2116,7 @@ function gxExample(prefix,banner){
  return gxSafePic(banner)?`<div class="row"><img src="${gxSafePic(banner)}" alt="Banner thumbnail"><button type="button" onclick="gxSetBanner('${prefix}','')">Remove banner</button></div>`:''
 }
 function gxSetBanner(prefix,pic){
+ if(prefix==='rxBannerPic')return rx.banner(pic)
  const isBrand=prefix==='brandBanner'
  if(isBrand)identityBanner=pic
  else{
@@ -2160,8 +2248,6 @@ try{const data=JSON.parse(localStorage.getItem(widgetStore));if(Array.isArray(da
 const typeFor=c=>widgetTypes.find(t=>t.id===c.type)
 const demoNames=['Nova','Echo','Sol','Juno','Ray']
 
-const collections=['Archive','Petal · Cute','Form · Minimal','Apex · Gamer','Flux · Neon','Relay · Retro']
-const defaults=[null,['#d46688','#503649','#fff1ef','Trebuchet',700],['#efefef','#ffffff','#111315','Helvetica',500],['#c7ff34','#ffffff','#0e141d','Impact',900],['#54f6ec','#f6fcff','#100e24','Avenir',700],['#ff9367','#fff4d7','#272544','Courier',700]]
 let house=2,undoHouse=null,previewPack
 try{const v=JSON.parse(localStorage.getItem('gx-house-v1'));if(defaults[v?.now]){house=v.now;undoHouse=defaults[v.prev]?v.prev:null}}catch{}
 function dress(original,i,first=false){
