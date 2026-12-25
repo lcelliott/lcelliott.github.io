@@ -813,7 +813,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 </style><script>
 let typesReady=false
 const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'].map(name=>document.fonts.load('700 36px '+name))).then(()=>{typesReady=true})
-</script></head><body><dialog id="companion" aria-labelledby="helpTitle">
+</script><style>.edCard{margin:14px 0;padding:10px;border:1px solid #343a4b;border-radius:13px;background:#101520;min-width:0}.edCard summary{font-weight:700;cursor:pointer;padding:6px}.edCard label{display:block;font-size:13px;margin:10px 0;min-width:0}.edCard :is(select,input){width:100%;display:block;min-width:0;margin:6px 0 0;height:42px}.edCard input{padding:2px;accent-color:#79eeff}.edPair,.edShapes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px}.edPair[hidden]{display:none}.edShapes{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0}.edCard .edShapes button{display:block;padding:8px 0;font-size:clamp(10px,2.7vw,12px);min-width:0;border-radius:9px}.edShapes i{display:block;width:68%;max-width:46px;height:20px;margin:0 auto 8px;background:#8d99ad}.edShapes button:first-child i{background:linear-gradient(115deg,#ff61ac 48%,transparent 48% 53%,#78eaff 53%)}.edShapes button:nth-child(3) i{border-radius:6px}.edShapes button:nth-child(4) i{border-radius:30px}.edShapes button:nth-child(5) i{clip-path:polygon(25% 0,100% 0,100% 55%,75% 100%,0 100%,0 45%)}.edShapes button[aria-pressed=true]{color:#90f2fe;border-color:#63e3fc;background:#183341}.edShapes [aria-pressed=true] i{background:#81effa}.edCard output{float:right;color:#81effa}.edCard .row{margin-top:15px}.edCard .row button{font-size:13px;padding:10px}.edPair[data-box=radius]{grid-template-columns:1fr}#mixPanel details.edCard{padding:10px}.edCard summary:focus-visible,.edCard button:focus-visible{outline:2px solid #7ff3ff}
+</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1455,6 +1456,79 @@ function openStudio(i){
 }
 const collections=['Archive','Petal · Cute','Form · Minimal','Apex · Gamer','Flux · Neon','Relay · Retro']
 const defaults=[null,['#d46688','#503649','#fff1ef','Nunito',700],['#efefef','#ffffff','#111315','Outfit',700],['#c7ff34','#ffffff','#0e141d','Barlow Condensed',700],['#54f6ec','#f6fcff','#100e24','Space Grotesk',700],['#ff9367','#fff4d7','#272544','Chakra Petch',700]]
+const edges=(()=>{
+const shapes=['Theme','Square','Soft','Pill','Bevel']
+function clean(v){
+ const o=v||{},c={shape:shapes.includes(o.shape)?o.shape:'Theme',border:['Solid','Double'].includes(o.border)?o.border:'Off',shadow:['On','Off'].includes(o.shadow)?o.shadow:'Theme',text:['On','Off'].includes(o.text)?o.text:'Theme'}
+ for(const [k,d] of Object.entries({line:'#ffffff',tone:'#020516',stroke:'#070916'}))c[k]=typeof o[k]==='string'&&/^#[\da-f]{6}$/i.test(o[k])?o[k]:d
+ for(const [k,[lo,hi,d]] of Object.entries({radius:[1,80,20],weight:[1,6,2],blur:[1,9,5],alpha:[5,100,55],dx:[-10,10,0],dy:[-10,10,5],width:[1,14,7]}))c[k]=Number.isFinite(+o[k])?Math.round(Math.max(lo,Math.min(hi,+o[k]))):d
+ return c
+}
+function path(c,w,h,x=0,y=0){
+ const r=Math.min(w/2,h/2,c.shape==='Pill'?h:c.shape==='Square'?0:c.radius),X=x+w,Y=y+h
+ return c.shape==='Bevel'?`M${x+r} ${y}H${X}V${Y-r}L${X-r} ${Y}H${x}V${y+r}Z`:`M${x+r} ${y}H${X-r}A${r} ${r} 0 0 1 ${X} ${y+r}V${Y-r}A${r} ${r} 0 0 1 ${X-r} ${Y}H${x+r}A${r} ${r} 0 0 1 ${x} ${Y-r}V${y+r}A${r} ${r} 0 0 1 ${x+r} ${y}Z`
+}
+function rim(c,d){
+ if(c.border==='Off')return ''
+ const line=(z,color)=>`<path d="${d}" fill="none" stroke="${color}" stroke-width="${z}" stroke-linejoin="round"/>`
+ return c.border==='Solid'?line(c.weight,c.line):line(c.weight+4,c.line)+line(Math.max(1,c.weight),'#111522')
+}
+function pad(c){return (c.shadow==='On'?3*c.blur+Math.max(Math.abs(c.dx),Math.abs(c.dy)):0)+(c.border==='Double'?5:c.border==='Solid'?3:0)}
+function wrap(c,s){
+ if(c.text!=='Theme')s=s.replace(/<text\b[^>]*>/g,t=>{
+ const css=`stroke:${c.stroke}!important;stroke-opacity:1!important;stroke-width:${c.text==='Off'?0:c.width/100}em!important;stroke-linejoin:round;paint-order:stroke fill;`
+ return t.includes(' style="')?t.replace(/ style="([^"]*)"/,(_,v)=>' style="'+v+';'+css+'"'):t.replace('<text ','<text style="'+css+'" ')})
+ return c.shadow==='On'?`<g style="filter:drop-shadow(${c.dx}px ${c.dy}px ${c.blur}px ${c.tone}${Math.round(c.alpha*255/100).toString(16).padStart(2,'0')})">${s}</g>`:s
+}
+function panel(where,c){
+ if(c.legacy||where!=='a'&&!c.pack)return '<small>Choose a current stream pack for edge controls.</small>'
+ const t=where==='a'?{}:typeFor(c),free=['prize','hearts','burst','wall'].includes(t.kind)||t.id==='giftAlert',fixed=free||['wheel','jar'].includes(t.kind)
+ const e=clean(c.edge)
+ const field=(key,title,lo,hi)=>`<label>${title}${hi?'<output>'+e[key]+'</output>':''}${Array.isArray(lo)?'<select data-k="'+key+'">'+lo.map(v=>'<option '+(v===e[key]?'selected':'')+'>'+v+'</option>').join('')+'</select>':'<input data-k="'+key+'" value="'+e[key]+'" '+(hi?'type="range" min="'+lo+'" max="'+hi+'"':'type="color"')+'>'}</label>`
+ const box=(k,s)=>`<div class="edPair" data-box="${k}">${s}</div>`
+ const show=['Theme','On','Off']
+ return `<details class="edCard" id="ed${where}" data-place="${where}" data-v="${esc(JSON.stringify(e))}" oninput="edges.edit(event,this)" onchange="edges.edit(event,this,true)"><summary>Shape &amp; depth</summary>
+ ${fixed?'<small>'+ (free?'Borderless artwork keeps its silhouette. Adjust the shadow and lettering below.':'The silhouette stays fixed. Outline follows the '+(t.kind==='wheel'?'wheel rim.':'glass vessel.'))+'</small>':`<div class="edShapes">${shapes.map((n,i)=>`<button type="button" data-mode="${n}" aria-pressed="${e.shape===n}" onclick="edges.set(this,this.dataset.mode)"><i></i>${n}</button>`).join('')}</div>${box('radius',field('radius','Corner size',1,80))}`}
+ ${free?'':field('border','Extra outline',['Off','Solid','Double'])+box('border',field('line','Colour')+field('weight','Weight',1,6))}
+ ${field('shadow','Shadow',show)}${box('shadow',field('tone','Colour')+field('alpha','Opacity %',5,100)+field('blur','Blur',1,9)+field('dx','Horizontal',-10,10)+field('dy','Vertical',-10,10))}
+ ${field('text','Text stroke',show)}${box('text',field('stroke','Colour')+field('width','Width %',1,14))}
+ <div class="row"><button type="button" onclick="edges.set(this,'reset')">Reset edges</button><button type="button" disabled data-undo onclick="edges.set(this,'undo')">Undo</button></div></details>`
+}
+function sync(d,e){
+ for(const b of d.querySelectorAll('[data-box]')){
+ const k=b.dataset.box
+ b.hidden=k==='radius'?!['Soft','Bevel'].includes(e.shape):k==='border'?e.border==='Off':e[k]!=='On'
+ }
+ for(const b of d.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',b.dataset.mode===e.shape)
+ for(const f of d.querySelectorAll('[data-k]')){
+ f.value=e[f.dataset.k];if(f.type==='range')f.previousElementSibling.textContent=f.value
+ }
+}
+function apply(d,e,live=false){
+ d.dataset.v=JSON.stringify(e);sync(d,e);d.querySelector('[data-undo]').disabled=!d.prev
+ if(d.dataset.place==='s')mixer.change('edge',e,live)
+ else if(d.dataset.place==='a')rx.edge(e)
+ else{widgetConfig.edge=e;gxSync()}
+}
+function set(b,v){
+ const d=b.closest('.edCard'),old=JSON.parse(d.dataset.v)
+ const e=v==='undo'?d.prev:v==='reset'?clean():{...old,shape:v}
+ d.prev=old;apply(d,e)
+}
+function edit(ev,d,end){
+ ev.stopPropagation()
+ const f=ev.target,k=f.dataset.k
+ if(!k)return
+ const old=JSON.parse(d.dataset.v)
+ if(d.key!==k)d.prev=old
+ d.key=end?'':k
+ apply(d,clean({...old,[k]:f.value}),!end)
+}
+document.addEventListener('toggle',e=>{const d=e.target;if(d.open&&d.matches('.edCard'))sync(d,JSON.parse(d.dataset.v))},true)
+return {panel,clean,set,edit,path,rim,wrap,pad}
+})()
+
+
 const rx=(()=>{
 const packs=collections.slice(1)
 const tones=defaults.slice(1).map(([p,ink,s,font],k)=>[p,s,['#f7bd89','#cad4da','#8f9daa','#ff66ce','#5ccbc1'][k],font,ink])
@@ -1465,7 +1539,7 @@ function clean(o={}){
  pick('style',packs,packs[1])
  if(o.style==='Apex · Gaming')c.style=packs[2]
  c.legacy=o.legacy===true||(!o.revision&&!!o.style&&!!o.primary)
- c.revision=3;c.banner=gxSafePic(o.banner)
+ c.edge=edges.clean(o.edge);c.revision=3;c.banner=gxSafePic(o.banner)
  const [p,s,a,f,ink]=tones[packs.indexOf(c.style)]
  for(let [k,d] of Object.entries({primary:p,secondary:s,accent:a==='#fff'?'#ffffff':a,ink}))c[k]=/^#[a-f0-9]{6}$/i.test(o[k])?o[k]:d
  pick('font',Object.keys(gxFonts),f);pick('weight',['500','700','900'],String(defaults[packs.indexOf(c.style)+1][4]))
@@ -1489,7 +1563,7 @@ function artwork(r,e,c,pic){
  const {primary:p,secondary:s,accent:a,ink,font,size,weight}=c,k=packs.indexOf(c.style)
  const C=k===0,M=k===1,G=k===2,N=k===3,R=k===4
  const logo=c.logo!=='Off'&&safeLogo(creator.identity?.logo),left=logo&&c.logo==='Left',right=logo&&!left
- const L=Math.min(c.logoSize,Math.max(75,c.size+53)),margin=G?65:C?54:38,top=R?48:G?8:0
+ const L=Math.min(c.logoSize,Math.max(75,c.size+53)),margin=c.edge.shape==='Pill'||c.edge.shape==='Soft'&&c.edge.radius>40?74:G?65:C?54:38,top=R?48:G?8:0
  const stamp=!logo&&!pic
  const x=margin+(left?L+18:0)+(pic?90:0),w=640-x-margin-(right?L+18:0)-(stamp?(C||N?148:G?133:151):0)
  const family=gxFonts[font],label=e.event==='Gift'?`${e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
@@ -1504,7 +1578,7 @@ function artwork(r,e,c,pic){
  if(lines[i]&&gxMeasure.measureText(t).width>w&&i<3)lines.push(word);else lines[i]=t
  }
  const h=[137,99,116,160,134][k]+size+(lines.length-1)*34,m=(h+top)/2
- const path=[
+ const ed=c.edge,pad=edges.pad(ed),custom=ed.shape!=='Theme',path=custom?edges.path(ed,624,h-16,8,8):[
  `M73 33H567C664 33 649 ${h-10} 566 ${h-10}H74C-9 ${h-10} -24 33 73 33Z`,
  `M7 7H633V${h-7}H7Z`,
  `M9 54L62 1H437L459 21H633V${h-48}L585 ${h}H9Z`,
@@ -1522,6 +1596,11 @@ function artwork(r,e,c,pic){
  if(R)body=`<path d="${path}" fill="${a}" transform="translate(13 12)"/>`+base+`<path stroke="${p}" stroke-width="6" d="${path}" fill="none"/><path fill="${p}" d="M4 4H622V49H4Z"/><path fill="${a}" d="M451 5H619V48H408Z"/><path stroke="${s}" stroke-width="10" d="M454 44L490 9M490 44L526 9M526 44L562 9"/>`+line(label.toUpperCase(),28,36,25,contrast(p),900,361,false,1)
  const center=C||N,xx=center?(stamp?320:x+w/2):x,y=[67,44,53,80,65][k]+size
  const image=(src,pos,z)=>`<image href="${esc(src)}" x="${pos}" y="${m+(C||N?21:G?12:0)-z/2}" width="${z}" height="${z}" preserveAspectRatio="xMidYMid meet"/>`
+ if(custom){
+ const chip=G||R
+ const trim=C?flower(143,40,.69)+flower(497,40,.69):N?tube('M83 41H130',p)+tube('M510 41H557',a):G?'<path fill="'+s+'" d="M517 16h11l-21 27h-11ZM536 16h11l-21 27h-11Z"/>':R?[0,1,2].map(i=>'<circle r="6" cx="'+(508+i*20)+'" cy="29" fill="'+s+'"/>').join(''):'<circle cx="144" cy="38" r="6" fill="'+a+'"/>'
+ body=base+'<g clip-path="url(#rxTrim)">'+(chip?`<path d="M0 0H640V49H0Z" fill="${p}"/><path d="M488 0H640V49H450Z" fill="${a}"/>`:N?tube(`M135 ${h-16}H466`,a):`<path d="M34 ${h-14}H606" stroke="${p}" stroke-width="4"/>`)+trim+line(label.toUpperCase(),320,chip?39:46,23,chip?contrast(p):C?ink:p,900,290,true,2)+'</g>'
+ }
  const paths={
  Follow:'M-9 1A13 13 0 1 0 -9 -25A13 13 0 1 0 -9 1ZM-32 26V21Q-32 8 -10 8Q12 8 12 21V26ZM14 -8H34M24 -18V2',
  Chat:'M-31 -22H31V15H0L-17 29V15H-31ZM-18 -8H18M-18 2H4',
@@ -1535,20 +1614,25 @@ function artwork(r,e,c,pic){
  G?`<path d="M-62 49L-31 -48H68L37 49Z" fill="${p}"/><path d="M-73 49L-42 -48H-55L-86 49Z" fill="${a}"/>${glyph(contrast(p),6)}`:
  N?`<circle r="45" fill="#0a0d1b" stroke="${a}" stroke-width="2"/>${glyph(p,5)}`:
  `<path d="M-60 -40H40L50 -30V40H-60Z" fill="${p}"/>${glyph(contrast(p),6)}<path d="M-77 -36V37M-88 -36V37" stroke="${a}" stroke-width="6"/>`
- if(stamp)body+=`<g transform="translate(${C?77:M?554:G?546:N?75:541} ${m+(C||N?21:G?7:0)}) scale(${C?.75:N?.8:G?.93:R?.94:1})"><g class="castMark">${crest}</g></g>`
+ if(stamp)body+=`<g transform="translate(${custom?(C||N?92:531):C?77:M?554:G?546:N?75:541} ${m+(C||N?21:G?7:0)}) scale(${(custom?.91:1)*(C?.75:N?.8:G?.93:R?.94:1)})"><g class="castMark">${crest}</g></g>`
 
  const head=tokens(c.head,e)
  body='<g class="castPanel">'+body+'</g><g class="castText">'
  const jewel=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r})"><path fill="${a}" d="M0 -17Q2 -2 14 0Q2 2 0 17Q-2 2 -14 0Q-2 -2 0 -17Z"/></g>`
- if(C)body+=jewel(88,55,.83)+jewel(557,59,.7)+`<path d="M116 ${h-18}H524" stroke="${p}" opacity=".55" stroke-dasharray="5 7" stroke-width="2"/>`
+ if(!custom){if(C)body+=jewel(88,55,.83)+jewel(557,59,.7)+`<path d="M116 ${h-18}H524" stroke="${p}" opacity=".55" stroke-dasharray="5 7" stroke-width="2"/>`
  if(M)body+=`<path stroke="${a}" opacity=".32" stroke-width="2" d="M${x} ${h-10}h${w}"/><path fill="${p}" d="M598 8h34v5h-34z"/>`
  if(G)body+=`<path fill="${a}" d="M454 3H480L461 21H435ZM485 3H497L478 21H466Z"/><path stroke="${p}" stroke-width="4" d="M58 ${h-4}H359L376 ${h-12}H416" fill="none"/>`
  if(N)body+=jewel(101,38,.85)+jewel(539,38,.85)+`<path d="M276 ${h-14}h8" stroke="#fff" stroke-linecap="round" stroke-width="4"/>`
  if(R)body+=`<path d="M14 ${h-23}H610" stroke="${a}" stroke-width="6" stroke-dasharray="6 4" opacity=".75"/><circle cx="589" cy="26" r="10" fill="${s}"/>`
+ }
+ const rim=edges.rim(ed,path)
+ if(custom)body+=rim
+ else body=body.replace(base,base+rim)
  body+=(logo?image(logo,left?margin:640-margin-L,L):'')+(pic?image(pic,x-90,76):'')
  body+=line(G?head.toUpperCase():head,xx,y,size,ink,weight,w-(G?14:0),center,N?2:0,G?'font-style="italic"':'')
  body+=lines.map((l,i)=>line(l,xx,y+35+i*34,28,ink,500,w,center)).join('')
- return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}" class="castAlert cast${k}"><defs><linearGradient id="alloy" x2="0" y2="1"><stop stop-color="${p}" stop-opacity=".22"/><stop offset=".5" stop-color="${p}" stop-opacity=".015"/><stop offset="1" stop-color="${a}" stop-opacity=".10"/></linearGradient><clipPath id="rxTrim"><path d="${path}"/></clipPath></defs>${body}</g></svg>`}
+ const W=640+pad*2,H=h+pad*2
+ return {h:H*640/W,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="castAlert cast${k}"><defs><linearGradient id="alloy" x2="0" y2="1"><stop stop-color="${p}" stop-opacity=".22"/><stop offset=".5" stop-color="${p}" stop-opacity=".015"/><stop offset="1" stop-color="${a}" stop-opacity=".10"/></linearGradient><clipPath id="rxTrim"><path d="${path}"/></clipPath></defs><g transform="translate(${pad} ${pad})">${edges.wrap(ed,body+'</g>')}</g></svg>`}
 }
 
 function oldArtwork(r,e,c,pic){
@@ -1652,7 +1736,7 @@ function panel(){
  <div class="rxPair">${sel('style','Stream pack',packs)}${sel('motion','Entrance',['Pack motion','Rise','Glide','Pop','Fade'])}</div>
  <div class="row"><button type="button" onclick="rx.brand()">Apply my identity</button><button type="button" onclick="rx.undo()" ${last?'':'disabled'}>Undo look</button></div>
  <small id="rxNote" role="status">${c.legacy?'Saved artwork · Choose a pack to update this alert.':'Colours and optional artwork from Brand Identity'}</small>
- <div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
+ ${edges.panel('a',c)}<div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
  <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns)}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${range('duration','Seconds',1,15)}${range('logoSize','Logo size',36,100)}${range('opacity','Texture %',0,75)}</div>
  <details id="rxBanner"><summary>Pattern &amp; custom banner</summary>${gxUpload('rxBannerPic',c.banner)}${range('patternSize','Scale',50,220)}${range('shiftX','Horizontal',0,100)}${range('shiftY','Vertical',0,100)}</details>
  <details id="rxPlace"><summary>Position &amp; export size</summary>
@@ -1723,7 +1807,7 @@ function toggle(n){
  $('rxCanvas').className=clear?'rxClear':''
  $('rxClear').setAttribute('aria-pressed',clear);if($('rxFormat'))$('rxFormat').textContent=(wide?'16:9':'9:16')+' ⇄';preview()
 }
-return {pickStyle,banner(pic){
+return {edge(e){form.edge=e;preview()},pickStyle,banner(pic){
  form.banner=pic;form.pattern=pic?'Upload':'None';if(!form.manual.includes('pattern'))form.manual.push('pattern')
  $('rx_pattern').value=form.pattern;$('rxBannerPicSample').innerHTML=gxExample('rxBannerPic',pic)
  $('rxBannerPicStatus').textContent=pic?'Image applied · Save the rule to keep it.':'Image removed.';preview()
@@ -2522,7 +2606,7 @@ function source(l){
  if(typeof e.logoOn==='boolean')c.logoOn=e.logoOn
  if(typeof e.label==='string')c.label=e.label.slice(0,48)
  for(let k of ['target','value'])if(Number.isInteger(e[k])&&e[k]>=0&&e[k]<=9999999)c[k]=e[k]
- if(gxFonts[e.font])c.font=e.font
+ if(e.edge)c.edge=edges.clean(e.edge);if(gxFonts[e.font])c.font=e.font
  return c
 }
 function quick(l){
@@ -2555,7 +2639,7 @@ function change(k,v,live=false){
  if(old)old.outerHTML=layer(l,sel)
  if($('mixUndo'))$('mixUndo').disabled=!history.length
  if($('qeNote'))$('qeNote').textContent=notice
- if(!live&&!['label','color','target','value'].includes(k))refresh()
+ if(!live&&!['label','color','target','value','edge'].includes(k))refresh()
  if(k==='color'&&$('qeBrand')){$('qeBrand').textContent='Use brand colour';$('qeBrand').onclick=()=>change('identity',true)}
 }
 let editKey=''
@@ -2619,7 +2703,7 @@ function panel(){
  return `<div class="mixTools">${clean?'':`<div class="mixToolbar"><select aria-label="Select layer" onchange="mixer.pick(+this.value)">${items.length?items.map((v,j)=>`<option value="${j}" ${j===sel?'selected':''}>${j+1} · ${esc(name(v))}${v.off?' (hidden)':''}</option>`).reverse().join(''):'<option>Empty scene</option>'}</select><button id="mixUndo" onclick="mixer.undo()" ${history.length?'':'disabled'}>Undo</button></div>
  ${l?`${quick(l)}<div class="mixFields">${['x','y','w'].map((f,j)=>`<label>${['X px','Y px','Width %'][j]}<input type="number" inputmode="numeric" id="mix${f}" min="0" max="${[W(),H(),96][j]}" value="${Math.round(l[f]*[W()/100,H()/100,1][j])}" onchange="mixer.field('${f}',this)"></label>`).join('')}</div>
  <input id="mixSize" aria-label="Layer width" type="range" min="12" max="96" value="${l.w}" oninput="mixer.size(this)" onchange="mixer.endSize()">
- <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div>${advanced()}`:''}
+ <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div>${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
  <details><summary>Alignment &amp; scene reset</summary>
  <div class="mixToolbar"><select id="mixAdd" aria-label="Add overlay"><optgroup label="Demo widgets">${widgetTypes.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</optgroup><optgroup label="My presets">${widgetPresets.map((p,j)=>p.pack?`<option value="${31+j}">${esc(p.name)}</option>`:'').join('')}</optgroup></select><button onclick="mixer.act('add')">Add</button></div>
  <div class="mixToolbar"><button onclick="mixer.toggle(this)" aria-pressed="${snap}">Snap ${snap?'on':'off'}</button><button onclick="mixer.act('center')">Centre</button><button onclick="if(confirm('Reset this scene? You can undo this change.'))mixer.act('reset')">Reset scene</button></div>
@@ -2864,10 +2948,12 @@ const titleInk=(x,y,t,z,w,align='start')=>unboxed(x,y,t,z,w,align)
 const cut=(w,z)=>G?`M19 0H${w}L${w-19} ${z}H0Z`:R?`M0 0H${w-10}L${w} 10V${z}H10L0 ${z-10}Z`:null
 function bed(x,y,w,z,quiet=false){
  const r=C?z/2:M?6:N?16:0,id=sid+'film'+ ++seq
- const shape=cut(w,z)?path(cut(w,z),paper):panel(0,0,w,z,paper,r)
+ const ed=c.edge,d=ed.shape==='Theme'?(cut(w,z)||edges.path({shape:'Soft',radius:r},w,z)):edges.path(ed,w,z)
+ const shape=path(d,paper)
+ defs+=`<linearGradient id="${id}sheen" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="${C?.23:M?.05:.14}"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`
  defs+=`<clipPath id="${id}">${shape}</clipPath>`
  const edge=quiet?'':C?line(`M${r} 3H${w-r}`,'white',3,.76):G?path(`M19 0H${w*.32}l-5 5H17Z`,a):N?tube(`M25 3H16Q3 3 3 16V${z-15}Q3 ${z-3} 16 ${z-3}H28`)+tube(`M${w-25} 3H${w-16}Q${w-3} 3 ${w-3} 16V${z-15}Q${w-3} ${z-3} ${w-16} ${z-3}H${w-25}`,detail):R?map(3,i=>panel(w-103+i*26,1,23,6,[a,b,ink][i])):panel(0,12,4,z-24,a,2)
- return group(x,y,1,`<g clip-path="url(#${id})" opacity="${M?.88:.96}">${shape}${panel(0,0,w,z,muted,0,M?.04:.14)}${gxTexture(c,w,z,id+'tex',a,b)}${edge}</g>`)
+ return group(x,y,1,`<g clip-path="url(#${id})" opacity="${M?.88:.96}">${shape}${panel(0,0,w,z,muted,0,M?.04:.14)}${gxTexture(c,w,z,id+'tex',a,b)}${path(d,'url(#'+id+'sheen)')}<path d="${d}" fill="none" stroke="white" stroke-width="3" opacity="${quiet?.09:.17}"/>${edge}</g>${edges.rim(ed,d)}`)
 }
 function medallion(x,y,i){
  const f=medal(i)
@@ -2894,10 +2980,10 @@ if(kind==='goal'||kind==='challenge'){
  const cap=G||R?label.toUpperCase():label
  out=bed(7,5,626,C?90:R?88:79)+logo
  if(C)out+=group(594,21,.4,petal)
- if(G)out+=path('M386 8H631L613 65H368Z',a)+map(2,i=>path(`M${359-i*14} 65l18 -57h-8l-18 57Z`,a))
+ if(G)out+=(c.edge.shape==='Theme'?path('M386 8H631L613 65H368Z',a):path('M386 14H596L582 64H368Z',a))+map(2,i=>path(`M${359-i*14} 65l18 -57h-8l-18 57Z`,a))
  if(R)out+=panel(382,15,225,49,'#100e20',4)+map(3,i=>panel(36+i*14,8,10,5,[a,b,ink][i]))
  if(N)out+=line('M378 19L366 56',detail,3)
- out+=T(x,54,cap,G?41:37,(G?308:345)-x)+T(C?561:G?594:590,55,v,G?45:39,C?206:197,'end',G?on:R?a:scoreInk)
+ out+=T(x,54,cap,G?41:37,(G?308:345)-x)+T(C?561:G?(c.edge.shape==='Theme'?594:573):590,55,v,G?45:39,C?206:197,'end',G?on:R?a:scoreInk)
  let trace=line(`M${start} 80H604`,'#060917',17,.95)+line(`M${start} 80H604`,'#ffffff',10,.21)
  if(heart){
  const d='M86 80H177L191 67L206 92L220 61L234 80H604'
@@ -2963,7 +3049,8 @@ if(kind==='goal'||kind==='challenge'){
  }
 }
 
-out=shadow(out)
+if(kind==='wheel')out+=edges.rim(c.edge,'M320 13A303 303 0 1 1 319.99 13Z')
+if(c.edge.shadow==='Theme')out=shadow(out)
 
 }
 return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>.4?'#080912':'#fff7ee'}" class="cutout collection cast${k}">${out}</g>`}
@@ -3032,6 +3119,7 @@ return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>
  if(!c.pack&&theme===3)body+=line('M-151 125Q0 228 151 125','#093961',7)+map(11,i=>oval(-142+i*28,146+47*Math.sin(i*Math.PI/10),8,16,[ruby,gold,mint][i%3]))+group(117,90,1,map(6,j=>group(0,0,1,line('M0 0V-49M-10 -39L0 -28L10 -39','white',6),j*60)))
  if(!c.pack&&theme===4)body+=mirror(line('M-197 226L0 300L-80 445M-104 137L0 300',edge,4,.65))+group(0,113,.77,crown)
  if(!c.pack&&theme===5)body+=group(0,116,.46,heart)
+ if(c.pack)body+=edges.rim(c.edge,vessel)
  out=group(320,0,1,body)+(c.pack?"":stars(320,248,206))+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,'white','middle',245)
  if(c.label!=='Fill the jar')out+=center(256,label,40,'white',290)
  }else if(t.kind==='goal'){
@@ -3224,7 +3312,8 @@ if(t.kind==='timer'&&theme!==0){
 
 }
 function widgetArt(c,d,serial,mini=false,tight=false){
- c=gxDesign(c)
+ c=gxDesign(c);c.edge=edges.clean(c.edge)
+ const pad=edges.pad(c.edge)
  const t=typeFor(c),brand=c.branded?creator.identity:null
  const accent=safeColour(brand&&c.brandAuto?brand.primary:c.color),second=brand?safeColour(brand.secondary):'#ffffff'
  const bg=brand?safeColour(brand.primary):'#10131f'
@@ -3351,13 +3440,13 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  capsule?`<path d="M30 44Q-4 ${H/2} 30 ${H-44}M${W-30} 44Q${W+4} ${H/2} ${W-30} ${H-44}" stroke="${accent}" stroke-width="12" fill="none"/>`:
  `<path d="M0 0H${W}V32L0 ${H*.68}Z" fill="#fff" opacity=".055"/><path d="M44 8H${W-36}" stroke="white" opacity=".6" stroke-width="3"/>`
  const frames=`<defs><clipPath id="${sid}Mask">${shape}</clipPath></defs><g clip-path="url(#${sid}Mask)"><g fill="${panel}" opacity="${c.skin==='Glass'?.87:.98}">${shape}</g>${gxTexture(c,W,H,sid+'Pattern',accent,second)}${rect(0,0,W,H,'#01020b',0,brand?.44:.23)}${deco}</g><g fill="none" stroke="${neon?accent:'#ffffff50'}" stroke-width="2">${shape}</g>`
- const vw=tight?W:c.vertical?1080:1920,vh=tight?H:c.vertical?1920:1080
- const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/W,(vh-80)/H)
- const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-W*scale-36:c.position==='Camera seam'?44:(vw-W*scale)/2
- const y=mini||tight?0:Math.max(32,Math.min(vh-H*scale-32,c.position==='Camera seam'?(H*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-H*scale:(vh-H*scale)/2))
- const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?W+' '+H:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x} ${y}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${content}</g></g></g></svg>`
+ const AW=W+2*pad,AH=H+2*pad,vw=tight?AW:c.vertical?1080:1920,vh=tight?AH:c.vertical?1920:1080
+ const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/AW,(vh-80)/AH)
+ const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
+ const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}</g></g></g></svg>`
  if(!mediaLayer)return svg
- const box=`left:${(x+(contentX+mediaLeft)*scale)*100/vw}%;top:${(y+(contentY+mediaTop)*scale)*100/vh}%;width:${mediaWidth*scale*100/vw}%;height:${mediaWidth*scale*100/vh}%;`
+ const box=`left:${(x+(pad+contentX+mediaLeft)*scale)*100/vw}%;top:${(y+(pad+contentY+mediaTop)*scale)*100/vh}%;width:${mediaWidth*scale*100/vw}%;height:${mediaWidth*scale*100/vh}%;`
  return `<div class="prizeStage ${free?'cutoutStage':''} ${c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':''}">${svg}${mediaLayer.replace('style="--tone:',`style="${box}--tone:`)}</div>`
 
 }
@@ -3627,7 +3716,7 @@ function drawEditor(){
  ${t.kind==='wheel'?'<small>Cycles through free activity prompts in order. No entries, bets or prizes.</small>':'<small>Transparent canvas · Patterns stay inside the artwork.</small>'}
  ${t.kind==='prize'&&c.floating?`<div oninput="widgetConfig[event.target.id]=event.target.checked;gxSync()">${gxToggle('showSender','Viewer name',c.showSender!==false)}${gxToggle('showAvatar','Sample portrait',!!c.showAvatar)}</div>`:''}
  ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
- ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}${packButtons(c)}
+ ${['gifts','challenge','giftAlert'].includes(t.id)?goalImageOptions(c):''}${packButtons(c)}${edges.panel("w",c)}
  <div class="widgetFields" oninput="readWidget(event)">
  ${inputBox('wLabel','Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Display name',c.person||'Nova','text','maxlength="28"'):''}
