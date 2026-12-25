@@ -828,6 +828,9 @@ const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'
 [data-ms="Fast"]{--glide:3.9s}[data-ms="Slow"]{--glide:7.3s}
 [data-idle=On]:not([data-mx=Off]) .gxDrift{animation:gxDrift var(--glide,5.6s) ease-in-out infinite}
 [data-idle=On][data-mx=Subtle] .gxDrift{animation-name:gxLiftGift}
+svg[data-demo]:not([data-glide=Off]) .cutout .gxDrift{animation:gxDrift var(--glide,5.6s) ease-in-out infinite!important}
+svg[data-demo=topStreak]:not([data-glide=Off]) .cutout .gxDrift{animation-delay:-1.6s!important}
+svg[data-demo][data-glide=Subtle] .cutout .gxDrift{animation-name:gxLiftGift!important}
 [data-mi=topStreak] .gxDrift{animation-delay:-1.55s!important}
 [data-idle=On]:not([data-mx=Off]) .gxTide{animation:gxSparkTrail var(--glide,5.6s) ease-in-out infinite}
 .cutoutStage [data-idle=On]:not([data-mx=Off])+.prizeBox:is(.flipAuto,.turn)>span{display:grid;animation:gxBackFace 8s infinite}
@@ -1484,7 +1487,25 @@ function openStudio(i){
  liveSection=i;render();window.scrollTo(0,0)
 }
 const collections=['Archive','Petal · Cute','Form · Minimal','Apex · Gamer','Flux · Neon','Relay · Retro']
-const defaults=[null,['#d46688','#503649','#fff1ef','Nunito',700],['#efefef','#ffffff','#111315','Outfit',700],['#c7ff34','#ffffff','#0e141d','Barlow Condensed',700],['#54f6ec','#f6fcff','#100e24','Space Grotesk',700],['#ff9367','#fff4d7','#272544','Chakra Petch',700]]
+function gxRail(k,w,h,p,s,a,id,ed,texture='',quiet=false){
+ const C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,f=n=>`url(#${id+n})`,cut=Math.min(19,h*.26),r=Math.min(29,h*.42)
+ const custom=ed.shape!=='Theme'
+ const d=custom?edges.path(ed,w,h):C?`M${r} 0H${w-r}Q${w} 0 ${w} ${r}V${h-r}Q${w} ${h} ${w-r} ${h}H${r}Q0 ${h} 0 ${h-r}V${r}Q0 0 ${r} 0Z`:M?`M10 0H${w}V${h-10}L${w-10} ${h}H0V10Z`:G?`M0 ${cut}L${cut} 0H${w*.56}l7 6H${w*.76}l8 -6H${w}L${w-12} ${h-cut}l-${cut} ${cut}H${w*.34}l-8 -5H22L0 ${h}Z`:N?`M0 16L16 0H${w*.34}l7 6H${w*.66}l7 -6H${w-16}L${w} 16V${h-16}l-16 16H${w*.69}l-6 -5H${w*.31}l-6 5H16L0 ${h-16}Z`:`M0 14H7V7H14V0H${w-14}v7h7v7h7V${h-14}h-7v7h-7v7H14v-7H7v-7H0Z`
+ const paint=(d,c,o=1)=>`<path d="${d}" fill="${c}" opacity="${o}"/>`,stroke=(d,c,t=2,o=1)=>`<path d="${d}" stroke="${c}" stroke-width="${t}" opacity="${o}" fill="none"/>`
+ const grad=(n,list,axis='')=>`<linearGradient id="${id+n}" ${axis}>${list.map(([c,o],i)=>`<stop offset="${i/(list.length-1)}" stop-color="${c}" stop-opacity="${o}"/>`).join('')}</linearGradient>`
+ const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+ const defs=`<defs><clipPath id="${id}mask">${paint(d,'white')}</clipPath>${grad('polish',[[p,1],['white',.94],[a,1],[p,1]])}${grad('fade',[[s,.96],[s,M?.76:.96],[s,.95]])}${grad('surface',C?[[a,.46],['white',.3],[p,.14]]:M?[[p,.1],[p,0],['black',.18]]:G?[[a,.24],['#040712',0],['black',.5]]:[[p,.2],[a,.04],[a,.23]],'x2="0" y2="1"')}${grad('beam',[[p,1],[p,.35],[a,.36],[a,1]])}</defs>`
+ const twin=art=>art+`<g transform="translate(${w} ${h}) rotate(180)">${art}</g>`
+ const lip=`M6 ${h*.68}V20L20 6H${w*.27}`,light=(d,col)=>stroke(d,col,16,.14)+stroke(d,col,8,.27)+stroke(d,col,4)+stroke(d,'white',1.45)
+ let art=''
+ if(C)art=stroke(d,'white',10,.8)+stroke(d,p,4,.86)+twin(stroke(`M13 ${h*.62}Q15 12 42 11H${w*.3}`,p,1.8,.66)+paint('M35 3Q62 -7 79 4Q50 15 35 3',p,.5)+paint('M22 10Q17 29 6 33Q7 18 22 10',p,.83)+paint('M30 12Q30 25 17 26Q19 15 30 12',a))+stroke(`M${w*.36} 6H${w*.68}`,'white',2,.88)
+ if(M)art=stroke(d,p,2,.54)+twin(stroke('M6 36V13L14 6H47',f('polish'),3)+paint('M1 11L12 0H22L1 19Z',p,.83)+paint('M19 10L22 13L19 16L16 13Z',p))+stroke(`M${w*.29} ${h-4}H${w*.71}`,p,1.5,.62)
+ if(G)art=stroke(d,a,3,.68)+paint(`M0 0H28L0 ${h*.75}ZM${w-12} 0h18v${h}h-42Z`,p)+paint(`M${w-23} 0h6l-24 ${h}h-6Z`,a)+paint(`M14 0H${w*.48}l-11 8H0ZM${w*.62} ${h}l9 -7H${w}v7Z`,p)+rep(5,i=>paint(`M${w*.59+i*10} 9h6l-4 5h-6Z`,a,.72))+stroke(`M0 ${h-6}H${w*.24}`,a,2,.84)
+ if(N)art=stroke(d,f('beam'),4)+twin(stroke(`M10 38V24L24 10H65`,a,1.8,.74)+stroke(`M${w*.41} 11h${w*.18}`,p,2,.65))+light(lip,p)+`<g transform="translate(${w} ${h}) rotate(180)">${light(lip,a)}</g>`+twin(rep(3,i=>paint(`M${w-14} ${21+i*7}h5v3h-5Z`,p)))
+ if(R)art=stroke(d,f('beam'),7)+twin(paint('M6 29H11V15H18V10H53V6H15V12H6Z','white')+rep(4,i=>paint(`M${32+10*i} 8h7v6h-7Z`,i%2?p:a)))+rep(Math.floor(h/6),i=>stroke(`M0 ${i*6}h${w}`,a,1,.095))+paint(`M${w*.42} 0h${w*.16}v8h-7v5h-${w*.16-14}v-5h-7Z`,p)
+ return defs+`<g clip-path="${f('mask')}">${paint(d,f('fade'),quiet?.85:1)}${paint(d,f('surface'))}${texture}<g opacity="${quiet?.58:1}">${art}</g></g>`+edges.rim(ed,d)
+}
+const defaults=[null,['#9860ce','#412656','#f7edff','Nunito',700],['#f1d39a','#fffdf8','#14131e','Outfit',700],['#ff3848','#ffffff','#101522','Barlow Condensed',700],['#3deaff','#ffffff','#1c103e','Space Grotesk',700],['#62f7f3','#fffaff','#241644','Chakra Petch',700]]
 const edges=(()=>{
 const shapes=['Theme','Square','Soft','Pill','Bevel']
 function clean(v){
@@ -1560,7 +1581,7 @@ return {panel,clean,set,edit,path,rim,wrap,pad}
 
 const rx=(()=>{
 const packs=collections.slice(1)
-const tones=defaults.slice(1).map(([p,ink,s,font],k)=>[p,s,['#f7bd89','#cad4da','#8f9daa','#ff66ce','#5ccbc1'][k],font,ink])
+const tones=defaults.slice(1).map(([p,ink,s,font],k)=>[p,s,['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff'][k],font,ink])
 let form,wide=false,clear=true,last,grab,runId
 const num=(x,a,b,d)=>Number.isFinite(+x)?Math.max(a,Math.min(b,+x)):d
 function clean(o={}){
@@ -1611,30 +1632,19 @@ function artwork(r,e,c,pic){
  if(lines[i]&&gxMeasure.measureText(t).width>w&&i<3)lines.push(word);else lines[i]=t
  }
  const h=[137,99,116,160,134][k]+size+(lines.length-1)*34,m=(h+top)/2
- const ed=c.edge,pad=edges.pad(ed),custom=ed.shape!=='Theme',path=custom?edges.path(ed,624,h-16,8,8):[
- `M18 89Q18 37 112 37H528Q622 37 622 89V${h-60}Q622 ${h-9} 528 ${h-9}H112Q18 ${h-9} 18 ${h-60}Z`,
- `M7 7H633V${h-7}H7Z`,
- `M26 44H458L491 9H632L576 ${h-8}H394L368 ${h-21}H7Z`,
- `M32 40H608L630 62V${h-38}L608 ${h-16}H32L10 ${h-38}V62Z`,
- `M10 39H611V${h-14}H10Z`][k]
+ const ed=c.edge,pad=edges.pad(ed),custom=ed.shape!=='Theme'
  const contrast=hex=>[.299,.587,.114].reduce((v,f,i)=>v+parseInt(hex.slice(1+i*2,3+i*2),16)*f,0)>144?'#0d1120':'#ffffff'
- const base=`<path d="${path}" fill="${s}" opacity="${M?.91:.99}"/><path d="${path}" fill="url(#alloy)"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true},640,h,'rxFabric',p,a)}</g>`
- const flower=(xx,yy,z)=>`<g transform="translate(${xx} ${yy}) scale(${z})">${[0,72,144,216,288].map(deg=>`<ellipse cy="-13" rx="11" ry="14" fill="${p}" transform="rotate(${deg})"/>`).join('')}<circle r="10" fill="${a}"/><circle cx="-3" cy="-4" r="3" fill="white"/></g>`
- const tube=(d,col)=>[18,10,5,1.5].map((n,i)=>`<path d="${d}" fill="none" stroke="${i===3?'#fff':col}" stroke-width="${n}" opacity="${[.11,.32,1,.95][i]}" stroke-linecap="round"/>`).join('')
- const float=M&&!custom&&ed.border==='Off'&&(!c.pattern||c.pattern==='None')
- let body=''
- if(C)body=`<path d="${path}" fill="${p}" transform="translate(0 6)"/>`+base+`<path d="M131 9Q320 1 509 9L488 33L507 54Q320 44 133 54L155 33Z" fill="${p}"/><path d="M100 ${h-20}H540" stroke="${p}" stroke-width="2" stroke-dasharray="2 7" opacity=".65"/>`+flower(113,43,1.24)+flower(534,43,1.24)+line(label,320,42,25,contrast(p),800,279,true)
- if(M)body=(float?'':base)+`<path stroke="${p}" d="M13 17V${h-17}" stroke-width="4"/><path stroke="${a}" d="M${x} 45H${x+90}" stroke-width="3"/>`+line(label.toUpperCase(),x,33,23,p,700,w-20,false,3)
- if(G)body=base+`<path d="M30 4H450L413 42H16Z" fill="${p}"/><path d="M440 42L477 4H499L462 42ZM472 42L509 4H520L484 42Z" fill="${a}"/><path d="M396 ${h-12}H575L626 26M14 86L24 51H61" stroke="${p}" stroke-width="6" fill="none"/>`+line(label.toUpperCase(),65,32,24,contrast(p),900,303,false,1.6,'font-style="italic"')
- if(N)body=base+`<path d="M149 40L172 6H468L491 40L465 62H175Z" fill="${s}" stroke="${p}" stroke-opacity=".42" stroke-width="2"/>`+tube(`M139 40H32L10 62V${h-38}L32 ${h-16}H177`,p)+tube(`M501 40H608L630 62V${h-38}L608 ${h-16}H463`,a)+tube('M193 60H447',p)+line(label.toUpperCase(),320,42,28,p,700,311,true,3)
- if(R)body=`<path d="${path}" fill="${a}" transform="translate(9 8)"/>`+base+'<g clip-path="url(#rxTrim)" opacity=".15">'+Array.from({length:14},(_,i)=>`<path d="M${265+i*34} 40l-48 ${h}M245 ${53+i*i*1.35}H630" stroke="${a}" fill="none" stroke-width="1.5"/>`).join('')+'</g>'+`<path fill="${p}" d="M10 6H437L402 47H10Z"/><path fill="${a}" d="M415 47L450 6H481L446 47ZM461 47L496 6H513L478 47Z"/><path d="M17 ${h-22}H395" stroke="${p}" stroke-width="3" stroke-dasharray="3 5"/>`+line(label.toUpperCase(),38,36,25,contrast(p),900,340,false,1)
- const center=C||N,xx=center?(stamp?320:x+w/2):x,y=[67,44,53,80,65][k]+size
+ const center=C||N,xx=center?(stamp?320:x+w/2):x,y=[67,49,53,80,65][k]+size
  const image=(src,pos,z)=>`<image href="${esc(src)}" x="${pos}" y="${m+(C||N?21:G?12:0)-z/2}" width="${z}" height="${z}" preserveAspectRatio="xMidYMid meet"/>`
- if(custom){
- const chip=G||R
- const trim=C?flower(143,40,.69)+flower(497,40,.69):N?tube('M83 41H130',p)+tube('M510 41H557',a):G?'<path fill="'+s+'" d="M517 16h11l-21 27h-11ZM536 16h11l-21 27h-11Z"/>':R?[0,1,2].map(i=>'<circle r="6" cx="'+(508+i*20)+'" cy="29" fill="'+s+'"/>').join(''):'<circle cx="144" cy="38" r="6" fill="'+a+'"/>'
- body=base+'<g clip-path="url(#rxTrim)">'+(chip?`<path d="M0 0H640V49H0Z" fill="${p}"/><path d="M488 0H640V49H450Z" fill="${a}"/>`:N?tube(`M135 ${h-16}H466`,a):`<path d="M34 ${h-14}H606" stroke="${p}" stroke-width="4"/>`)+trim+line(label.toUpperCase(),320,chip?39:46,23,chip?contrast(p):C?ink:p,900,290,true,2)+'</g>'
- }
+ const topInset=custom?8:C||N?28:G?29:10
+ let body='<g transform="translate(9 '+topInset+')">'+gxRail(k,622,h-topInset-10,p,s,a,'rxTrimKit'+k,ed,gxTexture({...c,branded:true},622,h-topInset-10,'rxFabric',p,a))+'</g>'
+ const mark=(path,fill,edge='none')=>`<path d="${path}" fill="${fill}" stroke="${edge}" stroke-width="2"/>`
+ if(C)body+=mark('M129 31Q135 6 174 6H466Q505 6 511 31Q505 54 466 54H174Q135 54 129 31',p,'white')+line(label.toUpperCase(),320,39,23,contrast(p),700,285,true,2)
+ if(M)body+=mark('M39 55H233L213 57H39Z',p)+line(label.toUpperCase(),x,45,24,p,700,w-24,false,3)
+ if(G)body+=mark('M36 5H404L361 46H12Z M377 46L420 5H440L397 46Z',p)+mark('M408 46L450 5H463L421 46Z',a)+line(label.toUpperCase(),65,35,25,contrast(p),900,274,false,1.6,'font-style="italic"')
+ if(N)body+=mark('M133 28L168 5H472L507 28L478 60H162Z',s,p)+mark('M146 39L167 60H318M322 60H475L494 39','none',a)+line(label.toUpperCase(),320,42,25,p,700,299,true,3)
+ if(R)body+=mark('M34 18H333V26H344V45H334V53H34Z',p)+line(label.toUpperCase(),51,44,24,contrast(p),900,264,false,2)
+
  const paths={
  Follow:'M-9 1A13 13 0 1 0 -9 -25A13 13 0 1 0 -9 1ZM-32 26V21Q-32 8 -10 8Q12 8 12 21V26ZM14 -8H34M24 -18V2',
  Chat:'M-31 -22H31V15H0L-17 29V15H-31ZM-18 -8H18M-18 2H4',
@@ -1652,20 +1662,14 @@ function artwork(r,e,c,pic){
 
  const head=tokens(c.head,e)
  body='<g class="castPanel">'+body+'</g><g class="castText">'
- const jewel=(x,y,r)=>`<g transform="translate(${x} ${y}) scale(${r})"><path fill="${a}" d="M0 -17Q2 -2 14 0Q2 2 0 17Q-2 2 -14 0Q-2 -2 0 -17Z"/></g>`
- if(!custom&&C&&stamp)body+=jewel(71,61,.72)+jewel(570,58,.66)+flower(580,h-40,.84)+flower(552,h-28,.46)
- if(!custom&&G&&stamp)body+=`<path d="M448 59L416 ${h-37}H428L461 59ZM471 59L438 ${h-37}H445L478 59Z" fill="${a}" opacity=".58"/>`
- if(!custom&&N)body+=jewel(144,40,.81)+jewel(496,40,.81)+tube('M246 '+(h-17)+'h148',a)
- const rim=edges.rim(ed,path)
- if(custom)body+=rim
- else body=body.replace(base,()=>base+rim)
+ if(C&&stamp)body+=[123,517].map(x=>'<g transform="translate('+x+' 30)">'+[0,72,144,216,288].map(rot=>mark('M0 0Q-16 -18 0 -22Q16 -18 0 0',a,'white').replace('<path','<path transform="rotate('+rot+')"')).join('')+'<circle r="5" fill="white"/></g>').join('')
  body+=(logo?image(logo,left?margin:640-margin-L,L):'')+(pic?picture(pic,e,xsrc=>image(xsrc,x-90,76)):'')
- if(float)body=body.replace('class="castPanel"','class="castPanel" stroke="#060813" stroke-width="4" paint-order="stroke fill"')+'<g stroke="#080a10" stroke-width="5" stroke-linejoin="round" paint-order="stroke fill">'
+
  body+=line(G?head.toUpperCase():head,xx,y,size,ink,weight,w-(G?14:0),center,N?2:0,G?'font-style="italic"':'')
  body+=lines.map((l,i)=>line(l,xx,y+35+i*34,28,ink,500,w,center)).join('')
- if(float)body+="</g>"
+
  const W=640+pad*2,H=h+pad*2
- return {h:H*640/W,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="castAlert cast${k}"><defs><linearGradient id="alloy" x2="0" y2="1"><stop stop-color="${p}" stop-opacity=".22"/><stop offset=".5" stop-color="${p}" stop-opacity=".015"/><stop offset="1" stop-color="${a}" stop-opacity=".10"/></linearGradient><clipPath id="rxTrim"><path d="${path}"/></clipPath></defs><g transform="translate(${pad} ${pad})">${edges.wrap(ed,body+'</g>')}</g></svg>`}
+ return {h:H*640/W,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="castAlert cast${k}"><g transform="translate(${pad} ${pad})">${edges.wrap(ed,body+'</g>')}</g></svg>`}
 }
 
 function oldArtwork(r,e,c,pic){
@@ -2164,6 +2168,37 @@ const giftIcons=(()=>{
  const row=refs.find(([k,n])=>k===String(id)||n===id)
  return row&&cache.get(row[0])
  }
+let automatic=true,started=false,loading=false,failed=false
+ try{automatic=localStorage.getItem(prizeKey)===null}catch{automatic=false}
+ const fresh=()=>automatic&&JSON.stringify(rehearsal)===JSON.stringify([samplePrize(0)])&&!prizeFiles.has('101')&&!prizeFiles.has('Aurora')
+ function syncIcons(){
+ if($('mixArea'))mixer.refreshGifts()
+ if($('widgetResults'))showMatches()
+ if($('pInfo')){
+ paintWidget()
+ const pick=document.querySelector('.packPicks')
+ if(pick)pick.outerHTML=packButtons(widgetConfig).split('</h3>')[1]
+ }
+ for(const btn of document.querySelectorAll('[data-duo=book],[data-duo=rule]'))btn.parentElement.outerHTML=show(btn.dataset.duo)
+ if($('qeSearch'))$('qeSearch').dispatchEvent(new Event('input'))
+ for(const el of document.querySelectorAll('[data-duo=prize],[data-duo=scene]'))el.parentElement.outerHTML=show(el.dataset.duo,previewPack||house)
+ }
+ async function preload(retry=false){
+ if(started&&!retry||loading||busy)return
+ started=loading=true
+ for(const btn of document.querySelectorAll('[data-duo=scene],[data-duo=prize]')){btn.textContent='Loading gift previews…';btn.nextElementSibling.textContent='Checking static icons from TikTok CDN · Local files take priority.'}
+ await prizeReady
+ const defaults=fresh(),rank=prizeRank(rehearsal)
+ const ids=defaults?['6369','7934']:[rank.gift?.id,rank.streak?.id].filter(Boolean)
+ const rows=refs.filter(([id,name])=>ids.includes(id)&&!prizeFiles.has(id)&&!prizeFiles.has(name))
+ await Promise.allSettled(rows.map(fetchOne))
+ if(defaults&&fresh()&&automatic){
+ if(!cache.has('6369')||!cache.has('7934'))await Promise.allSettled(refs.filter(([id])=>id==='11046'||id==='5655').map(fetchOne))
+ if(fresh())sample=choosePair()
+ }
+ loading=false;failed=defaults?fresh()&&!sample:rows.some(([id])=>!cache.has(id))
+ syncIcons()
+ }
  function show(place,k){
  const enabled=sample&&place!=='book'&&place!=='rule'
  let art=''
@@ -2175,14 +2210,14 @@ const giftIcons=(()=>{
  return '<div><div style="position:relative;aspect-ratio:'+dims[1]+'/'+dims[2]+'">'+html+'</div><small>'+e.gift+' · '+(i?'ongoing':'final')+'</small></div>'
  }).join('')+'</div>'
  }
- const note=enabled?'Demo only · '+cache.size+' of 8 icons loaded · Records unchanged.':cache.size?cache.size+' of 8 loaded · Local files take priority.':'8 sample icons · Loads from TikTok CDN on request.'
+ const note=loading?'Loading demo icons from TikTok CDN…':failed?'Image unavailable · GOATIX placeholder. Retry or use local media.':enabled?'Demo · Static icons with GOATIX motion · '+cache.size+' of 8 icons loaded · Records unchanged.':cache.size?cache.size+' of 8 loaded · Local files take priority.':'8 sample icons · Loads from TikTok CDN on request.'
  const strip=cache.size?'<div style="display:flex;gap:3px;justify-content:center">'+refs.filter(r=>cache.has(r[0])).map(([id,name])=>'<img style="width:10%;max-width:38px;object-fit:contain" alt="'+name+'" title="'+name+' #'+id+'" src="'+cache.get(id).url+'">').join('')+'</div>':''
- return '<div class="duoBlock"><button type="button" class="bookButton" data-duo="'+place+'" onclick="giftIcons.toggle(this)">'+(enabled?'Return to rehearsal':place==='rule'||place==='book'?'Load 8 gift icons':'Preview Lion + Heart Me')+'</button><small role="status">'+note+'</small>'+art+strip+'<details><summary>Icon sources</summary><small>Partial sample · Observed coins<br>'+refs.map(([id,name,,,,coins])=>name+' #'+id+' · '+coins.toLocaleString('en-US')).join('<br>')+'<br> Static TikTok images with GOATIX motion. The CDN sees your network address and site origin. Commercial rights unverified. <a href="https://overtok.live/tiktok-gifts/png" target="_blank" rel="noopener noreferrer">Overtok</a> · <a href="https://github.com/antiops/tiktok-trending-data/blob/main/live-gift-details.json" target="_blank" rel="noopener noreferrer">ID records</a></small></details></div>'
+ return '<div class="duoBlock"><button type="button" class="bookButton" data-duo="'+place+'" onclick="'+(failed&&place!=='book'&&place!=='rule'?'giftIcons.preload(true)':'giftIcons.toggle(this)')+'">'+(loading?'Loading…':failed&&place!=='book'&&place!=='rule'?'Retry gift images':enabled?'Return to rehearsal':place==='rule'||place==='book'?'Load 8 gift icons':'Show demo gifts')+'</button><small role="status">'+note+'</small>'+art+strip+'<details><summary>Icon sources</summary><small>Partial sample · Observed coins<br>'+refs.map(([id,name,,,,coins])=>name+' #'+id+' · '+coins.toLocaleString('en-US')).join('<br>')+'<br> Static TikTok images with GOATIX motion. The CDN sees your network address and site origin. Commercial rights unverified. <a href="https://overtok.live/tiktok-gifts/png" target="_blank" rel="noopener noreferrer">Overtok</a> · <a href="https://github.com/antiops/tiktok-trending-data/blob/main/live-gift-details.json" target="_blank" rel="noopener noreferrer">ID records</a></small></details></div>'
  }
  async function toggle(btn){
- if(busy)return
+ if(busy||loading)return
  const place=btn.dataset.duo,preview=place==='scene'||place==='prize',status=btn.nextElementSibling
- if(preview&&sample)sample=false
+ if(preview&&sample){automatic=false;sample=false}
  else{
  busy=true;btn.disabled=true;status.textContent='Checking 8 images…'
  await Promise.allSettled(refs.map(fetchOne))
@@ -2196,7 +2231,7 @@ const giftIcons=(()=>{
  if($('mixArea'))mixer.redraw()
  if($('pInfo')){paintWidget();btn.parentElement.outerHTML=show('prize')}
  }
- return {show,toggle,get,records:()=>sample?demo:rehearsal,exit(){sample=false}}
+ return {show,preload,toggle,get,records:()=>sample?demo:rehearsal,exit(){automatic=false;sample=false}}
 })()
 function winner(c){return prizeRank(giftIcons.records())[c.type==='topGift'?'gift':'streak']}
 function runPrize(action){
@@ -2985,7 +3020,7 @@ async function exportScene(single=false){
  download(`goatix-scene-${W()}x${H()}.html`,`<!doctype html><html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:;media-src data:"><title>GOATIX · Local snapshot</title><style>${fxStyle}body{margin:0;background:transparent;overflow:hidden}main{position:absolute;inset:0;margin:auto;aspect-ratio:${W()}/${H()};width:min(100vw,${W()/H()*100}vh)}svg{width:100%;height:100%;display:block}</style><main>${html}</main></html>`,'text/html')
  }catch{toast('Scene export failed. Check mapped files and storage.')}
 }
-return {replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
+return {refreshGifts(){for(const n of document.querySelectorAll("#mixFrame [data-mix]")){const i=+n.dataset.mix;if(items[i]&&widgetTypes[items[i].i].kind==="prize")n.outerHTML=layer(items[i],i)}},replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
 }
 const mixer=makeLayout()
 function shop(){
@@ -3055,7 +3090,7 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
 
  function packArt(){
 const k=c.pack-1,C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,kind=t.kind,id=t.id
-const a=accent,b=c.branded?second:['#f7bd89','#cad4da','#8f9daa','#ff66ce','#5ccbc1'][k],ink=safeColour(c.ink),paper=safeColour(c.panel)
+const a=accent,b=c.branded?second:['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff'][k],ink=safeColour(c.ink),paper=safeColour(c.panel)
 const detail=c.branded&&creator.identity?safeColour(creator.identity.accent):b
  const luminance=h=>{let rgb=h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(q=>q<.04?q/12.92:((q+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722}
  const contrast=(x,y)=>(Math.max(luminance(x),luminance(y))+.05)/(Math.min(luminance(x),luminance(y))+.05)
@@ -3066,7 +3101,7 @@ const T=(x,y,str,size,width,align='start',fill=ink,tag='')=>txt(x,y,str,size,fil
 const title=(x,y,str,width,align='start')=>T(x,y,C?str:String(str).toUpperCase(),M?25:26,width,align,ink,'style="letter-spacing:.018em;font-variant-numeric:tabular-nums"')
 const tube=(curve,col=a)=>line(curve,col,17,.10)+line(curve,col,9,.28)+line(curve,col,4)+line(curve,'#fff',1.3)
 let seq=0
-const petal=map(5,i=>group(0,0,1,oval(0,-20,15,21,a),72*i))+circle(0,0,12,'#fff4be')
+const petal=map(5,i=>group(0,0,1,path('M0 0Q-26 -24 -9 -39Q-3 -43 0 -35Q4 -43 10 -39Q24 -25 0 0',paint,'stroke="#fffaff" stroke-width="2"')+line('M0 -3V-24','white',2,.62),72*i))+circle(0,0,8,'#fff5b9')
 const bunny=mirror(oval(18,-28,12,29,'#fff')+oval(18,-30,6,20,'#ffd0db'))+oval(0,3,44,35,'#fff')+mirror(oval(15,2,3,5,'#543b4a')+oval(27,11,7,4,'#ffb3be')+line('M0 9q3 7 7 2','#543b4a',2))+group(29,-25,.39,petal)
 const heartLine='M0 34C-82 -14 -22 -56 0 -24C25 -56 79 -14 0 34Z'
 const motif=id==='likes'||kind==='hearts'?heartLine:id==='shares'?'M-40 -9L40 -32L6 35L-4 6Z M-4 6L40 -32':id==='follow'||kind==='counter'?'M-34 30Q-28 -6 4 2Q22 4 26 30Z M-6 -5a15 15 0 1 1 .01 0 M23 -19h17m-8 -9v18':'M-32 -15H32V31H-32ZM-36 -15V-27H36V-15M0 -27V31M0 -27Q-38 -53 -26 -28M0 -27Q38 -53 26 -28'
@@ -3075,7 +3110,7 @@ const portrait=(x,y,i,name)=>group(x,y,.78,(C?circle(0,0,40,'#ffdae5')+group(0,5
 const asset=(x,y,size,art)=>{
  box=[x-size/2,y-size/2,size]
  const f=activeMedia(c)
- if(f&&!mini)return '';return mini&&f?.blob.type.startsWith('image/')?`<image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.url}"/>`:`<g class="heroSample"><g class="gxDrift">${group(x,y,size/100,art)}</g></g>`
+ if(f&&!mini)return '';return mini&&f?.blob.type.startsWith('image/')?`<g class="gxDrift"><image x="${box[0]}" y="${box[1]}" width="${size}" height="${size}" href="${f.still||f.url}"/></g>`:`<g class="heroSample"><g class="gxDrift">${group(x,y,size/100,art)}</g></g>`
 }
 const value=d.value,count=value+' / '+d.target,ratio=value/Math.max(1,d.target)
 if(kind==='wheel'){
@@ -3102,23 +3137,8 @@ const badgeFace=C?petal:G?path('M-33 15L-9 -20H28L4 15ZM17 15L39 -19H54L33 15Z',
 const titleInk=(x,y,t,z,w,align='start')=>unboxed(x,y,t,z,w,align)
 const cut=(w,z)=>G?`M19 0H${w}L${w-19} ${z}H0Z`:R?`M0 0H${w-10}L${w} 10V${z}H10L0 ${z-10}Z`:null
 function bed(x,y,w,z,quiet=false){
- const r=C?z/2:M?6:N?16:0,id=sid+'film'+ ++seq
- const ed=c.edge,d=ed.shape==='Theme'?(cut(w,z)||edges.path({shape:'Soft',radius:r},w,z)):edges.path(ed,w,z)
- const shape=path(d,paper)
- if(airy&&kind!=='goal'&&kind!=='challenge'){
- const u=id+'fade'
- defs+=`<linearGradient id="${u}"><stop stop-color="${paper}" stop-opacity="${C?.95:.87}"/><stop offset=".72" stop-color="${paper}" stop-opacity="${C?.84:.69}"/><stop offset="1" stop-color="${paper}" stop-opacity="${M?.04:.4}"/></linearGradient>`
- const f='url(#'+u+')',j=z*.5
- return group(x,y,1,(C?panel(0,0,w,z,f,j)+circle(j,j,j-3,light,'opacity=".45"')+line('M'+j+' 3H'+(w-j),'white',3,.6):
- M?panel(0,0,w,z,f)+line('M4 9V'+(z-9),a,4)+line('M13 '+z+'H'+w,ink,1,.34):
- G?path('M0 22L22 0H'+w+'l-28 '+z+'H0Z',f)+path('M0 18L18 0H54L0 54Z',a)+path('M'+(w-13)+' 3h11l-21 '+(z-6)+'h-11Z',detail):
- N?panel(0,0,w,z,f,18)+tube('M33 3H19Q3 3 3 19V'+(z-18)+'Q3 '+(z-3)+' 18 '+(z-3)+'H37')+tube('M'+(w-45)+' '+(z-3)+'h27q15 0 15 -15',detail):
- panel(0,0,w,z,f)+map(3,i=>panel(2+i*6,0,5,z,[a,'#ffce81',detail][i]))+map(8,i=>line('M'+(w-86+i*9)+' 5v6',a,4,.74))))
- }
- defs+=`<linearGradient id="${id}sheen" x2="0" y2="1"><stop stop-color="#fff" stop-opacity="${C?.23:M?.05:.14}"/><stop offset=".42" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/></linearGradient>`
- defs+=`<clipPath id="${id}">${shape}</clipPath>`
- const edge=quiet?'':C?line(`M${r} 3H${w-r}`,'white',3,.76):G?path(`M19 0H${w*.32}l-5 5H17Z`,a):N?tube(`M25 3H16Q3 3 3 16V${z-15}Q3 ${z-3} 16 ${z-3}H28`)+tube(`M${w-25} 3H${w-16}Q${w-3} 3 ${w-3} 16V${z-15}Q${w-3} ${z-3} ${w-16} ${z-3}H${w-25}`,detail):R?map(3,i=>panel(w-103+i*26,1,23,6,[a,b,ink][i])):panel(0,12,4,z-24,a,2)
- return group(x,y,1,`<g clip-path="url(#${id})" opacity="${M?.88:.96}">${shape}${panel(0,0,w,z,muted,0,M?.04:.14)}${gxTexture(c,w,z,id+'tex',a,b)}${path(d,'url(#'+id+'sheen)')}<path d="${d}" fill="none" stroke="white" stroke-width="3" opacity="${quiet?.09:.17}"/>${edge}</g>${edges.rim(ed,d)}`)
+ const uid=sid+'rail'+ ++seq
+ return group(x,y,1,gxRail(k,w,z,a,paper,detail,uid,c.edge,gxTexture(c,w,z,uid+'tex',a,b),quiet))
 }
 function medallion(x,y,i){
  const f=medal(i)
@@ -3144,24 +3164,18 @@ if(kind==='goal'||kind==='challenge'){
  const logo=gift?asset(52,50,84,badge):heart?group(48,47,.76,`<g class="heartBeat">${badge}</g>`):M&&!share?'':group(48,40,.58,badge)
  const cap=G||R?label.toUpperCase():label
  if(airy){
- const x0=gift||heart?99:M&&!share?20:84
- const tail=611,at=x0+(tail-x0)*r
- const track='M'+x0+' 78H'+tail
- const fill='M'+x0+' 78H'+at
- out=logo+unboxed(x0,51,cap,G?48:43,(R?331:G?349:365)-x0)+unboxed(610,51,v,44,G?204:224,'end',scoreInk)
- if(G)out+=path('M376 12h10l-17 40h-10ZM392 12h6l-17 40h-6Z',a)
- if(R)out+=map(3,i=>panel(347+i*10,18,7,28,[a,'#ffe595',b][i]))
- if(!heart||G||R)out+=line(track,'#080b14',M?15:23,.89)+line(track,'#d3e7ff',M?8:14,.28)
- let progress=G||R||share||kind==='challenge'
- if(progress){
- const n=share?5:kind==='challenge'?Math.min(12,Math.max(1,d.target)):G?26:18,z=(tail-x0)/n
- defs+=`<clipPath id="${sid}progress">${panel(x0-1,59,(tail-x0)*r+(r?1:0),37,'white')}</clipPath>`
- const lanes=f=>map(n,i=>group(x0+i*z,78,1,path('M0 8l'+(G?6:0)+' -16h'+(z-4)+'l'+(G?-6:0)+' 16Z',f?(R&&i>12?b:a):'#151b27')))
- out+=lanes(false)+'<g clip-path="url(#'+sid+'progress)"><g class="liquidIn">'+lanes(true)+'</g></g>'
- }else if(heart){
- const pulse='M99 78H224L238 64L252 94L268 58L281 78H611'
- out+=path(pulse,'none','stroke="#08101e" stroke-width="15" stroke-linejoin="round"')+line(pulse,'#717888',7)+path(pulse,'none',`stroke="${a}" data-beat="" stroke-width="8" pathLength="100" stroke-dasharray="${100*r} 100"`)
- }else if(r)out+='<g class="liquidIn">'+(N?tube(fill)+tube('M'+at+' 71v14',detail):C?line(fill,a,15)+line('M'+x0+' 74H'+at,'#ffd9cf',4)+group(at,78,.5,petal):line(fill,a,9)+circle(at,78,13,paper)+circle(at,78,9,a))+'</g>'
+ const x0=gift||heart?99:M&&!share?38:94,tail=602,at=x0+(tail-x0)*r
+ const pulse=heart&&!G&&!R,track=pulse?'M99 78H224L238 64L252 94L268 58L281 78H602':'M'+x0+' 78H602'
+ const n=share?5:kind==='challenge'?Math.min(12,Math.max(1,d.target)):G?24:R?21:1,z=(tail-x0)/n
+ const lanes=f=>map(n,i=>group(x0+i*z,78,1,path('M0 7l'+(G?7:0)+' -14h'+Math.max(1,z-4)+'l'+(G?-7:0)+' 14Z',f?(R&&i>=14?b:a):'#394052')))
+ defs+='<clipPath id="'+sid+'progress">'+panel(x0-2,56,(tail-x0)*r+2,45,'white')+'</clipPath>'
+ const lit=n>1?lanes(true):N?tube(track):line(track,a,M?6:C?13:8)+line(track,'white',2,.4)
+ out=bed(7,4,626,94)+logo+T(x0,51,cap,G?47:42,(G?343:R?338:366)-x0)+T(G?578:595,51,v,G?46:42,G?178:202,'end',scoreInk)
+ if(G)out+=path('M362 19h9l-13 34h-9ZM376 19h6l-13 34h-6Z',a)
+ if(R)out+=map(3,i=>panel(345+i*9,23,5,20,[a,b,ink][i]))
+ out+=n>1?lanes(false):line(track,M?'#958879':C?'#c9b5dc':'#575378',M?5:10,.72)
+ if(r)out+='<g clip-path="url(#'+sid+'progress)"><g class="liquidIn">'+lit+'</g></g>'
+ if(!pulse&&r)out+=C?group(at,78,.42,petal):M?group(at,78,1,path('M0 -10L10 0L0 10L-10 0Z',a,'stroke="#13121b" stroke-width="2"')):N?tube('M'+at+' 71v14',detail):''
  }else{
  out=bed(7,5,626,C?90:R?88:79)+logo
  if(C)out+=group(594,21,.4,petal)
@@ -3183,21 +3197,13 @@ if(kind==='goal'||kind==='challenge'){
 }else if(kind==='feed'||kind==='rank'){
  const rank=kind==='rank'
  h=295
- out=(rank&&activeMedia(c)?giftImage(activeMedia(c),13,0,66):group(46,32,.79,rank&&M?crown:badgeFace))+titleInk(102,49,G||R?label.toUpperCase():label,47,rank&&airy&&(G||R)?355:503)
- if(rank&&airy){
- if(N)out+=tube('M19 78V253Q19 280 46 280',detail)
- if(G&&String(label).length<14)out+=path('M510 11H606L565 47H469Z',a)+map(3,i=>path('M'+(511+i*24)+' 16l-29 26h14l29 -26Z',paper))
- if(R&&String(label).length<13)out+=map(3,i=>panel(527+i*28,16,22,29,[a,'#ffe09c',detail][i]))
- }
+ out=bed(10,2,G?483:R?516:N?538:558,58)+(rank&&activeMedia(c)?giftImage(activeMedia(c),24,2,57):group(59,31,.59,rank?crown:badgeFace))+T(106,47,G||R?label.toUpperCase():label,43,G?332:384)
  out+=(rank?d.board:d.feed).slice(0,3).map(([user,v],i)=>{
  const y=67+i*75,offset=rank?(G?i*17:M?0:C?i*10:0):i%2*28
  if(rank&&airy){
- const f=medal(i),j=offset+(N?74:49)
- const dx=offset+(N?22:0)
- const ribbon=G?path('M2 66L25 1H574L522 66Z',paper,'opacity=".6"'):C?group(j,32,.82,petal):N?circle(j,32,28,paper,`stroke="${i?a:b}" stroke-width="4"`):R?map(3,k=>panel(310+k*64,59,58,3,[a,b,detail][k],0,.6)):''
- return '<g data-jump="'+((d.order?.indexOf(user)??i)-i)+'">'+group(0,y,1,(i===0?line('M28 0H606',a,3,.86):line('M104 0H607',ink,1.5,.34))+ribbon+
- (N?'':G?path('M'+(j-32)+' 59l17 -52h58l-17 52Z',f):R?panel(j-29,8,64,51,f,4):circle(j,32,28,f)+circle(j,32,23,'none','stroke="#7c451b" stroke-opacity=".45" stroke-width="2"'))+
- T(j+(G?6:0),46,i+1,39,41,'middle',N?ink:'#151421')+unboxed(104+dx,50,user,i?49:52,326-dx)+unboxed(607,50,tightNumber(v),49,157,'end',i?ink:a))+'</g>'
+ const j=offset+61,col=medal(i)
+ const seal=C?group(0,0,.74,petal)+circle(0,0,19,col):G?path('M-15 -23H34L15 23H-34Z',col):N?path('M0 -26L23 -13V13L0 26L-23 13V-13Z',paper,'stroke="'+col+'" stroke-width="4"'):R?path('M-22 -15H-15V-22H15V-15H22V15H15V22H-15V15H-22Z',col):path('M-18 -24H18V10L0 25L-18 10Z',col)
+ return '<g data-jump="'+((d.order?.indexOf(user)??i)-i)+'">'+bed(10+offset,y,619-offset,66,!!i)+group(j,y+33,1,seal+T(0,M?8:12,i+1,M?30:35,33,'middle',N?ink:'#191324'))+T(j+46,y+49,user,i?44:48,315-offset)+T(G?569:581,y+49,tightNumber(v),46,142,'end',i?ink:scoreInk)+'</g>'
  }
  let row=bed(10+offset,y,619-offset,66,i!==0)
  if(rank)row+=medallion(56+offset,y+33,i)+T(103+offset,y+46,user,i?41:45,310-offset)+T(587,y+46,tightNumber(v),44,152,'end',scoreInk)+(i?'':hair(112,y+64,145))
@@ -3214,8 +3220,9 @@ if(kind==='goal'||kind==='challenge'){
  const fire=path('M0 43C-34 42 -39 13 -23 -14Q-24 -1 -15 1Q4 -20 -6 -47Q24 -30 17 -3Q25 -5 27 -16C48 18 28 44 0 43',grad('heat','#ff5859 #ff7410 #ffe27e'))+path('M-5 41Q-25 33 -12 9L-8 18Q5 6 6 -12Q34 31 -5 41',cream)+line('M-24 6Q-29 19 -21 28','#ffd78a',3)
  const sun=map(10,i=>group(0,0,1,path('M0 -44L11 -27L0 -14L-11 -27Z',i%2?gold:metal),i*36))+circle(0,0,30,metal)+circle(0,0,24,paper)+group(0,0,.49,crown)
  const symbol=run?(G?fire:R?group(0,0,.98,fire)+mirror(path('M22 39L44 13L42 31Z',gold)):group(0,0,.29,flower)):C?group(0,0,.3,fox):G?cup:R?sun:gem
- const orbit=C?map(4,i=>group(0,0,1,group(0,-168,.36,petal),i*90+46)):M?'':G?mirror(path('M-126 97L-190 44V15L-126 81ZM-135 53L-190 4V-9L-135 38Z',a)):N?tube('M-145 83A167 167 0 0 1 -50 -159')+tube('M145 -83A167 167 0 0 1 50 159',detail):map(5,i=>panel(-166,18+i*19,332,11,i<3?b:a,3,.66))
- out=unboxed(320,77,label.toUpperCase(),77,563,'middle')+group(320,279,1,orbit+'<g class="gxTide">'+group(159,-83,1.28,shine)+group(-166,68,.85,shine)+'</g>')+asset(320,280,374,symbol)
+ const orbit=mirror(C?line('M116 -145Q275 0 119 145',a,4)+group(173,63,.85,petal)+group(154,99,.42,petal):M?path('M134 127H184V77L174 111Z M134 -127H184V-77L174 -111Z',a)+line('M184 -85V85',a,2,.68):G?path('M142 113L214 20V-12L142 81ZM157 56L214 -18V-32L157 41Z',a)+path('M156 -60L214 -134V-151L156 -77Z',b):N?tube('M145 122L197 70V-70L145 -122',detail)+tube('M170 44V-44',a):map(5,i=>panel(178+Math.floor(2-Math.abs(i-2))*17,-97+i*44,17,32,i%2?b:a)))
+ const plaque=group(40,6,1,gxRail(k,560,79,a,paper,detail,sid+'heading',{shape:'Theme',border:'Off'}))+T(320,68,label.toUpperCase(),65,472,'middle')
+ out=plaque+group(320,279,1,orbit+'<g class="gxTide">'+group(159,-83,1.28,shine)+group(-166,68,.85,shine)+'</g>')+asset(320,280,374,symbol)
  if(w&&!run&&w.count>1)out+=unboxed(550,277,'×'+w.count,50,126,'middle',scoreInk);if(c.showAvatar&&w)out+=portrait(508,403,0,w.sender)
  if(c.pFlip&&w&&!activeMedia(c))out+=`<g class="sampleFlip">${group(320,285,3,avatar(w.seq%3))}</g>`
  h=465
@@ -3224,7 +3231,7 @@ if(kind==='goal'||kind==='challenge'){
 }else if(kind==='timer'){
  h=115
  const clock=String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0')
- out=(airy?hair(122,94,456):bed(8,8,624,98))+group(71,56,1,circle(0,0,34,'none',`stroke="${ink}" stroke-opacity=".26" stroke-width="6"`)+`<circle r="34" pathLength="100" data-ring="" stroke="${a}" stroke-width="7" fill="none" transform="rotate(-90)"/>`+line('M0 -20V0L13 8',airy&&C?'#fff':ink,5))+(airy?unboxed:T)(127,71,label,37,168)+(airy?unboxed:T)(587,82,clock,76,268,'end',scoreInk,'data-timer=""')
+ out=bed(8,8,624,98)+group(71,56,1,circle(0,0,34,'none',`stroke="${ink}" stroke-opacity=".26" stroke-width="6"`)+`<circle r="34" pathLength="100" data-ring="" stroke="${a}" stroke-width="7" fill="none" transform="rotate(-90)"/>`+line('M0 -20V0L13 8',ink,5))+T(127,71,label,37,168)+T(G?565:587,82,clock,76,268,'end',scoreInk,'data-timer=""')
 }else if(kind==='stats'||kind==='duel'){
  h=160;out=group(48,31,.65,badgeFace)+titleInk(97,46,label,42,506)
  if(kind==='stats')out+=map(3,i=>bed(9+i*210,59,201,96,i>0)+T(110+i*210,108,tightNumber(d.stats[i]),47,149,'middle',scoreInk)+T(110+i*210,139,['Viewers','Likes','Follows'][i],26,148,'middle'))
@@ -3233,7 +3240,7 @@ if(kind==='goal'||kind==='challenge'){
  out+=bed(10,59,301,73)+bed(326,59,301,73)+T(39,108,c.a,35,157)+T(278,110,tightNumber(value),44,76,'end',scoreInk)+T(359,110,tightNumber(d.target),44,76,'start',scoreInk)+T(592,108,c.b,35,145,'end')+panel(32,137,572,13,b,6)+panel(32,137,bar,13,a,6)+group(32+bar,143,.6,shine)
  }
 }else if(['hearts','burst','wall'].includes(kind)){
- out+=hair(30,270,65)+titleInk(120,285,label+(kind==='wall'?'':'  '+value),42,463)
+ out+=bed(16,234,605,71)+hair(36,270,55)+T(120,285,label+(kind==='wall'?'':'  '+value),42,463)
  h=308
 }else if(kind==='wheel'){
  out+=group(320,316,1,map(24,i=>group(0,0,1,circle(0,-283,i%3?3:6,i%3?detail:a),i*15))+circle(0,0,303,'none',`stroke="${a}" opacity=".45" stroke-width="3"`))
@@ -3242,17 +3249,17 @@ if(kind==='goal'||kind==='challenge'){
  const heading=id==='last'?d.what:kind==='level'||id==='spot'?d.person+' · '+label:label
  h=89
  if(kind==='counter'||kind==='level'){
- out=airy?group(58,45,.81,emblem(id))+unboxed(115,57,heading,40,257)+hair(118,72,139)+unboxed(606,65,message,66,204,'end',scoreInk):bed(17,6,606,76)+group(75,44,.78,emblem(id))+T(133,58,heading,36,268)+T(579,64,message,56,164,'end',scoreInk)
+ out=bed(17,6,606,76)+group(75,44,.78,emblem(id))+T(133,58,heading,36,268)+T(G?565:579,64,message,56,164,'end',scoreInk)
  }else if(id==='spot'||kind==='banner'){
  h=147;out=group(54,34,.72,id==='spot'?path('M-30 22V-10L-8 -28L-15 -3H-4V22ZM7 22V-10L29 -28L22 -3H33V22Z',a):badgeFace)+titleInk(110,49,heading,43,493)+bed(11,63,615,75)+T(49,115,message,45,538)
  }else if(kind==='alert'){
- out=airy?group(50,45,.71,C?petal:emblem(id))+unboxed(103,56,G?heading.toUpperCase():heading,36,238)+hair(104,71,96)+unboxed(610,61,message,57,243,'end',scoreInk):bed(8,6,624,76)+group(65,43,.69,C?petal:emblem(id))+T(112,56,G?heading.toUpperCase():heading,33,213)+line('M340 25V63',a,3)+T(586,61,message,49,221,'end',scoreInk)
+ out=bed(8,6,624,76)+group(65,43,.69,C?petal:emblem(id))+T(112,56,G?heading.toUpperCase():heading,33,213)+line('M340 25V63',a,3)+T(G?565:586,61,message,49,221,'end',scoreInk)
  }else{
- out=airy?(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):group(59,45,.74,emblem(id)))+unboxed(105,55,heading,35,191)+hair(318,41,33)+unboxed(607,61,message,46,234,'end',scoreInk):bed(11,7,618,74)+(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):group(61,43,.62,emblem(id)))+T(105,55,heading,32,196)+T(586,59,message,43,262,'end',scoreInk)
+ out=bed(11,7,618,74)+(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):group(61,43,.62,emblem(id)))+T(105,55,heading,32,196)+T(G?565:586,59,message,43,262,'end',scoreInk)
  }
 }
 
-if(kind==='wheel')out+=group(320,316,1,circle(0,0,298,'none',`stroke="${foil}" stroke-width="7"`)+map(8,i=>group(0,0,1,path('M0 -279L-8 -263H8Z',gold),i*45))+circle(0,0,36,foil)+circle(0,0,28,paper)+group(0,0,.44,badgeFace))+edges.rim(c.edge,'M320 13A303 303 0 1 1 319.99 13Z')
+if(kind==='wheel')out+=group(320,316,1,map(C?12:R?32:16,i=>group(0,0,1,C?group(0,-294,.38,petal):M?path('M0 -284L6 -298L0 -309L-6 -298Z',a):G?path('M-35 -285L-15 -306H28L7 -285Z',a):N?tube('M-25 -297H25',i%2?a:detail):panel(-12,-307,24,18,i%2?b:a),360*i/(C?12:R?32:16)))+circle(0,0,298,'none',`stroke="${foil}" stroke-width="2"`)+map(8,i=>group(0,0,1,path('M0 -279L-8 -263H8Z',gold),i*45))+circle(0,0,36,foil)+circle(0,0,28,paper)+group(0,0,.44,badgeFace))+edges.rim(c.edge,'M320 13A303 303 0 1 1 319.99 13Z')
 if(c.edge.shadow==='Theme')out=shadow(out)
 
 }
@@ -3330,7 +3337,7 @@ return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>
  path(vessel,'none',`stroke="${ref}" opacity=".33" stroke-width="26"`)+'</g>'+
  oval(0,74,r-4,17,'#030815',.66)+`<ellipse cy="75" rx="${r-6}" ry="18" stroke="${ref}" fill="none" stroke-width="6"/>`+line('M-74 96Q0 108 80 96','#fff',4,.86)+group(-r+24,93,.8,shine)+group(109,401,.7,shine)+edges.rim(c.edge,vessel)
  }
- out=group(320,0,1,body)+(c.pack?"":stars(320,248,206))+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,c.pack?safeColour(c.ink):'white','middle',245)
+ out=group(320,0,1,body)+(c.pack?group(139,484,1,gxRail(c.pack-1,362,80,accent,safeColour(c.panel),c.branded?second:["","#f5b8df","#e2c19a","#f1f5ff","#fc52dc","#aa65ff"][c.pack],sid+"bowl",{shape:"Theme",border:"Off"})):stars(320,248,206)+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`)+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,c.pack?safeColour(c.ink):'white','middle',245)
  if(c.label!=='Fill the jar')out+=center(256,label,40,'white',290)
  }else if(t.kind==='goal'){
  h=174
@@ -3654,7 +3661,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/AW,(vh-80)/AH)
  const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
  const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
- const svg=`<svg ${mini?"":mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
+ const svg=`<svg ${mini?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}"><g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
  if(mx.props(c).intensity==='Off'||matchMedia('(prefers-reduced-motion:reduce)').matches)mediaLayer=mediaLayer.replace('autoplay ','')
  const f=activeMedia(c)
@@ -3912,6 +3919,7 @@ function filterWidgets(group){
 }
 function showMatches(){
  if(!$('widgetResults'))return
+ giftIcons.preload()
  const saved=widgetGroup==='Saved'
  const pool=saved?widgetPresets.map(p=>p.pack?packBrand.apply(gxDesign(p),true):p):[10,0,8,9,20,2,28,29,7,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![10,0,8,9,20,2,28,29,7,3,30,1,6].includes(i))].map(i=>initialWidget(widgetTypes[i]))
  const matches=pool.map((c,i)=>({c,i,t:typeFor(c)})).filter(({c,t})=>(saved||widgetGroup==='All'||widgetGroup===t.group)&&[t.name,t.event,t.group,t.kind,c.name,c.label,c.skin,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'timer countdown':''].join(' ').toLowerCase().includes(widgetTerm.trim().toLowerCase()))
@@ -3924,6 +3932,7 @@ function showMatches(){
 }
 function openWidget(idx,preset=-1){
  const t=widgetTypes[idx]
+ if(t.kind==='prize')giftIcons.preload()
  widgetConfig=preset<0?initialWidget(t):gxDesign(widgetPresets[preset])
  const migrated=!widgetConfig.pack
  if(migrated){
