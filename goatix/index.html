@@ -257,7 +257,7 @@ html.sampleOnly,html.sampleOnly body{background:transparent!important;margin:0;p
 #app:has(#streamShop) .studioHead{display:none}
 #mixPanel .mixToolbar:has(#mixUndo){margin-top:3px}
 #mixFrame:not(.gxWide){width:min(100%,27svh)}
-}@media(max-width:820px){#mixFrame{scroll-margin-top:0}#mixPanel .mixFields input{font-size:16px}#mixPanel{scroll-margin-top:6px}#mixArea .mixToolbar{display:grid;grid-template-columns:1.35fr 1fr 1fr}#mixArea .mixToolbar:has(button:only-child){grid-template-columns:1fr}#mixArea .mixToolbar:not(:has(#qeAdd)){grid-template-columns:1fr 1fr}#mixArea .mixToolbar button{width:100%}}#gRoot .gPet:hover{background:radial-gradient(ellipse,#41d9ff21,transparent 70%)}#gRoot .gStill{opacity:1}#app:has(#streamShop) .studioHead{display:none}#streamShop>.spread{align-items:center}#streamShop>.spread h2{margin:0}#streamShop>.spread button{font-size:13px;background:none;border:1px solid #454c61;color:#ebf8ff;min-height:42px;padding:6px 10px}#mixPanel .mixToolbar:has(#mixUndo){position:sticky;top:75px;background:#0c0e13;z-index:2;padding:4px 0}#streamShop>.spread small{font-size:12px}@media(max-width:425px){#streamShop>.spread small{display:none}#streamShop>.spread h2{font-size:17px}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+}@media(max-width:820px){#mixFrame{scroll-margin-top:0}#mixPanel .mixFields input{font-size:16px}#mixPanel{scroll-margin-top:6px}#mixArea .mixToolbar{display:grid;grid-template-columns:1.35fr 1fr 1fr}#mixArea .mixToolbar:has(button:only-child){grid-template-columns:1fr}#mixArea .mixToolbar:not(:has(#qeAdd)){grid-template-columns:1fr 1fr}#mixArea .mixToolbar button{width:100%}}#gRoot .gPet:hover{background:radial-gradient(ellipse,#41d9ff21,transparent 70%)}#gRoot .gStill{opacity:1}#app:has(#streamShop) .studioHead{display:none}#streamShop>.spread{align-items:center}#streamShop>.spread h2{margin:0}#streamShop>.spread button{font-size:13px;background:none;border:1px solid #454c61;color:#ebf8ff;min-height:42px;padding:6px 10px}#mixPanel .mixToolbar:has(#mixUndo){position:sticky;top:75px;background:#0c0e13;z-index:2;padding:4px 0}#streamShop>.spread small{font-size:12px}@media(max-width:425px){#streamShop>.spread small{display:none}#streamShop>.spread h2{font-size:17px}}#gTool:empty{display:none}#gTool{padding:6px 12px 0;text-align:center}#gRoot #gTool button,#gRoot .gJump,#companion .gJump{background:#10252e;border:1px solid #22505d;color:#9dedff;font-size:13px;min-height:40px;border-radius:21px}#gRoot .gJump{margin-right:6px}#gTool button{max-width:100%;white-space:normal}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle">GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -3117,8 +3117,8 @@ const creator={
  snapshot(){return {identity:this.identity,approvedPreferences:this.prefs,conversation:this.data.history}},
  commit(change){
  const next={...this.data,...change}
- if(!next.retain&&Object.keys(change).join()==='history'){this.data=next;return true}
- try{localStorage.setItem(this.key,JSON.stringify({...next,history:next.retain?next.history:[]}))}
+ if(!next.retain&&Object.keys(change).every(k=>['history','cursor'].includes(k))){this.data=next;return true}
+ try{localStorage.setItem(this.key,JSON.stringify({...next,cursor:next.retain?next.cursor:null,history:next.retain?next.history:[]}))}
  catch{showProblem('Browser storage is full or unavailable. Export your data or try a smaller logo. Nothing was saved.');return false}
  this.data=next;return true
  },
@@ -3129,7 +3129,7 @@ const creator={
 }
 try{
  const saved=JSON.parse(localStorage.getItem(creator.key))
- if(saved)creator.data={identity:saved.identity,retain:saved.retain===true,history:saved.retain&&Array.isArray(saved.history)?saved.history.slice(-20):[]}
+ if(saved)creator.data={identity:saved.identity,cursor:saved.retain===true?saved.cursor:null,retain:saved.retain===true,history:saved.retain&&Array.isArray(saved.history)?saved.history.slice(-20):[]}
 }catch{}
 function showProblem(msg){
  const target=$('companion').open?$('helperStatus'):$('brandStatus')
@@ -3160,14 +3160,14 @@ const liveHelp=[
 const contextTitle=()=>page===pages[0]?'Home':page===pages[1]?'Live Studio · '+['Actions & Events','Text to Speech','Overlay Studio','Test & Control','Live Dashboard'][liveSection]:page
 const prompts=()=>page===pages[1]?liveHelp[liveSection]:topics[pages.indexOf(page)]
 function privateText(t){return /(?:https?:\/\/|www\.|@|(?:password|secret|token|api[ _-]?key|stream[ _-]?key)\s*[:=]|[a-z0-9_-]{36,})/i.test(t)}
-function replyTo(q){
- const p=prompts(),profile=creator.identity,style=creator.prefs.slice(-2).join(' · ')
+function replyTo(q,k=gHere()){
+ const p=gFAQ(k),profile=creator.identity,style=creator.prefs.slice(-2).join(' · ')
  const needle=q.toLowerCase()
  const rank=s=>s.toLowerCase().split(/\W+/).filter(w=>w.length>3&&needle.includes(w)).length
  let answer=q===p[2]||q!==p[0]&&rank(p[2]+' '+p[3])>rank(p[0]+' '+p[1])?p[3]:p[1]
  if(/remember|preference|my style/i.test(q))answer=creator.prefs.length?'Approved preferences — '+creator.prefs.join(' · '):'No preferences approved. Open Memory to add a style or tone.'
- else if(/brand|identity|logo|colou?r/i.test(q)&&![3,11].includes(pages.indexOf(page)))answer=topics[0][3]
- else if(/idea|post|suggest|poll|short/i.test(q)&&[0,2,5,7,10].includes(pages.indexOf(page)))answer='Try “'+(profile?.community||'Chat')+', pick the next challenge.” Cut from the vote to the winning attempt, then ask what to try next.'
+ else if(/brand|identity|logo|colou?r/i.test(q)&&![3,11].includes(gTools.indexOf(k)))answer=topics[0][3]
+ else if(/idea|post|suggest|poll|short/i.test(q)&&[0,2,5,7,10].includes(gTools.indexOf(k)))answer='Try “'+(profile?.community||'Chat')+', pick the next challenge.” Cut from the vote to the winning attempt, then ask what to try next.'
  if(style&&!/remember|preference|my style/i.test(q))answer+=' Your brief — '+style
  if(profile&&/logo|brand|identity|colou?r/i.test(q))answer+=' Saved palette for '+profile.name+' — '+[profile.primary,profile.secondary,profile.accent].join(' / ')
  return answer
@@ -3307,28 +3307,65 @@ function mountGoat(root){
 }
 let gStop=()=>{},gActive=creator.data.history.at(-1)?.thread||'original',gFrom='',gBusy=false
 const gStarters=['Build an overlay','Compare stream stats','Edit a highlight','Plan my week','Use my brand']
+const gTools=['home','live','editing','design','coach','plan','business','','migration','settings','community','brand']
+const gStudio=['actions','speech','overlays','control','dashboard']
+const gNames=['Actions & Events','Text to Speech','Overlay Studio','Test & Control','Live Dashboard']
+const gValid=k=>gStudio.includes(k)||gTools.includes(k)?k:''
+const gLabel=k=>gStudio.includes(k)?'Live Studio · '+gNames[gStudio.indexOf(k)]:pages[gTools.indexOf(k)]||'Creator AI'
+const gHere=()=>page===pages[7]?gFrom:page===pages[1]?gStudio[liveSection]:gTools[pages.indexOf(page)]
+const gFAQ=k=>gStudio.includes(k)?liveHelp[gStudio.indexOf(k)]:topics[gTools.indexOf(k)]||topics[7]
+function gAttach(tool){
+ gFrom=gValid(tool)
+ const cursor={thread:gActive,tool:gFrom}
+ const history=creator.data.history.map(m=>(m.thread||'original')===gActive?{...m,context:gFrom}:m)
+ if(!creator.commit({cursor,history}))showProblem('Context could not be saved.')
+}
+function gClearTool(){gAttach('');gPaint()}
+function gJump(k){
+ const i=gStudio.indexOf(k)
+ if(i<0)return
+ go(pages[1]);openStudio(i)
+}
+function gLink(k){
+ const i=gStudio.indexOf(k)
+ return i<0?'':'<button class="gJump" onclick="gJump(gStudio['+i+'])">Open '+esc(gNames[i])+' ↗</button>'
+}
 const gProvider={
- answer({question:q,context}){
- if([prompts()[0],prompts()[2]].includes(q))return replyTo(q)
- if(/overlay|stream pack/i.test(q))return 'In Live Studio, open Overlay Studio and choose Add overlay. Search for a goal, tap it, then drag it into place. Use Apply my identity to all to see your colours.'
- if(/brand|logo|identity|colou?r/i.test(q))return 'Save your colours and optional logo in Brand Identity. In Overlay Studio, choose Apply my identity to all.'+(creator.identity?' Your saved primary is '+creator.identity.primary+'.':'')
- if(/stats|performance|stream coach|viewers|watch time/i.test(q))return 'I can’t see live stats. In Stream Coach, enter sample reports. '+topics[4][1]
- if(/edit|highlight|clip/i.test(q))return topics[2][1]+' '+topics[2][3]
- if(/plan|week|calendar/i.test(q))return topics[5][3]
- if(/gift|follow|alert/i.test(q))return 'In Actions & Events, choose a starter for a follow or gift, save it and tap Test. Check the result before running a practice session.'
- if(/preference|remember|my style|suggest|post|idea|short|poll/i.test(q))return replyTo(q)
- return 'I only have local guides for now. Try “Build an overlay”, “Compare stream stats” or “Plan my week”. For help with '+context+', use the suggested questions on that page.'
+ answer({question:q,context:k}){
+ const p=gFAQ(k),result=(a,target=k)=>({a,target:gStudio.includes(target)?target:''})
+ const speech=/\b(tts|voice|speech|text[ -]to[ -]speech|read aloud|speak)\b/i.test(q)
+ const gift=/\bgifts?\b/i.test(q),issue=/test|rehears|fail|broke|trouble|didn|doesn|not work|won.t|simulate|isn.t|missing/i.test(q)
+ if(/\bobs\b|browser[ -]source/i.test(q))return result('In Overlay Studio choose Export scene. In OBS add a Browser source, enable Local file and choose the exported HTML. Set 1080 × 1920 for portrait or 1920 × 1080 for landscape. This is a transparent snapshot with sample values. It receives no live events and GOATIX does not control OBS.','overlays')
+ if(/skipp|cooldown|filtered|not triggered|didn.t trigger/i.test(q)&&!speech)return result('In Actions & Events, check the saved response is on and the event, viewer role and conditions match. Check the cooldown, then test with a fresh event ID. Review the simulator result for the reason it skipped.','actions')
+ if(gift&&(issue||/alert|trigger|action/i.test(q)))return result('In Actions & Events, select Thank a gifter or your saved gift alert. Check the gift ID, minimum value and viewer rules, then save and press Test. Read the simulator result. A local overlay export cannot receive live gifts.','actions')
+ if(speech||k==='speech'&&/silent|hear|sound|setup|set up|test|start|work|enable/i.test(q))return result('In Text to Speech, turn TTS on, choose a Device voice, set volume and speed, then save voice settings. Under Try a message, select an eligible viewer and press Test voice. If silent, check the chat prefix, filters and cooldown. This uses a local device voice and synthetic chat.','speech')
+ if(q===p[0]||q===p[2])return result(replyTo(q,k),k==='control'&&q===p[2]?'actions':k)
+ if(/\b(overlay|overlays|stream pack)\b/i.test(q)&&issue)return result('Are you testing a gift or follow alert, or checking an exported Browser source? Try “Test a gift alert” or “Use this in OBS”.','')
+ if(/overlay|stream pack/i.test(q))return result('In Overlay Studio, choose Add overlay. Search for a goal, tap it and drag it into place. Use Apply my identity to all to see your colours.','overlays')
+ if(/brand|logo|identity|colou?r/i.test(q))return result('Save your colours and optional logo in Brand Identity. In Overlay Studio, choose Apply my identity to all.'+(creator.identity?' Your saved primary is '+creator.identity.primary+'.':''),'overlays')
+ if(/stats|performance|stream coach|viewers|watch time/i.test(q))return result('I can’t see live stats. In Stream Coach, enter sample reports. '+topics[4][1],'')
+ if(/edit|highlight|clip/i.test(q))return result(topics[2][1]+' '+topics[2][3],'')
+ if(/plan|week|calendar/i.test(q))return result(topics[5][3],'')
+ if(gift||/follow|alert/i.test(q))return result('In Actions & Events, choose a starter for a follow or gift, save it and tap Test. Check the result before running a practice session.','actions')
+ if(/preference|remember|my style|suggest|post|idea|short|poll/i.test(q))return result(replyTo(q,k),'')
+ if(!k&&/test|this|help|work|how|why/i.test(q))return result('Which task do you mean? Try “Test a gift alert”, “Set up TTS” or “Use this in OBS”.','')
+ if(/test|this|\bit\b|help|work|how|why/i.test(q))return result('Which task do you mean? Try “'+p[0]+'” or “'+p[2]+'”.','')
+ return result('I only have local guides for now. Try “Build an overlay”, “Compare stream stats” or “Plan my week”.','')
  }}
+if(creator.data.cursor&&/^[a-z0-9]+$/.test(creator.data.cursor.thread)){gActive=creator.data.cursor.thread;gFrom=gValid(creator.data.cursor.tool)}
 const gItems=()=>creator.data.history.map((m,i)=>({...m,i})).filter(m=>(m.thread||'original')===gActive)
 function gNew(){gActive=Date.now().toString(36);gFrom='';gChoose(gActive)}
-function gChoose(id){gActive=id;$('gBox').value='';$('gRoot').classList.remove('listing');gPaint();gFit()}
+function gChoose(id){gActive=id;gAttach(gItems().at(-1)?.context);$('gBox').value='';$('gRoot').classList.remove('listing');gPaint();gFit()}
 function gCopy(i,a,b){if(!navigator.clipboard)return toast("Select the message to copy it.");const m=creator.data.history[i];navigator.clipboard?.writeText(a?m.a:m.q).then(()=>b.textContent='Copied').catch(()=>toast('Select the message to copy it.'))}
 function gDelete(i){if(confirm('Delete this question and its reply?'))deleteExchange(i)}
 function gDrop(){if(confirm('Delete this conversation from this browser?')&&creator.commit({history:creator.data.history.filter(m=>(m.thread||'original')!==gActive)}))gNew()}
 function gMemory(){showHelper();$('memoryPanel').open=true;$('memoryPanel').scrollIntoView()}
-function gFull(){gFrom=contextTitle();go(pages[7])}
+function gFull(){gAttach(gHere());go(pages[7])}
 function gPaint(){
  if(!$('gRoot'))return
+ $('gTool').innerHTML=gFrom?'<button onclick="gClearTool()" aria-label="Clear context for '+esc(gLabel(gFrom))+'">'+esc(gLabel(gFrom))+' &nbsp; ×</button>':''
+ const faq=gFAQ(gFrom)
+ $('gChips').innerHTML=gFrom?[0,2].map(i=>'<button onclick="askHelper(gFAQ(gFrom)['+i+'])">'+esc(faq[i])+'</button>').join(''):gStarters.map((x,i)=>'<button onclick="askHelper(gStarters['+i+'])">'+symbol([3,4,2,5,11][i])+esc(x)+'</button>').join('')
  const rows=gItems(),all=creator.data.history,ids=[...new Set([...all].reverse().map(m=>m.thread||'original'))]
  const stamp=t=>t?new Date(t).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'}):'Earlier'
  $('gList').innerHTML=ids.map(id=>{const m=all.find(m=>(m.thread||'original')===id);return '<button data-id="'+esc(id)+'" onclick="gChoose(this.dataset.id)" aria-pressed="'+(id===gActive)+'">'+esc(m.q)+'</button>'}).join('')||'<p>Your conversations will appear here.</p>'
@@ -3336,7 +3373,7 @@ function gPaint(){
  $('gRoot').classList.toggle('talking',!!rows.length)
  $('gTitle').textContent=rows[0]?.q||'New chat'
  $('gDelete').hidden=!rows.length
- $('gLog').innerHTML=rows.map(({q,a,i,time,place},j)=>(!j||stamp(rows[j-1].time)!==stamp(time)?'<div class="gDate">'+stamp(time)+'</div>':'')+`<div class="gUser"><div>${esc(q)}</div><button onclick="gCopy(${i},0,this)">Copy question</button></div><article><b>GIX</b> · ${esc(place)} ${time?new Date(time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}<p>${esc(a)}</p><button onclick="gCopy(${i},1,this)">Copy reply</button><button onclick="gDelete(${i})">Delete exchange</button></article>`).join('')
+ $('gLog').innerHTML=rows.map(({q,a,i,time,place},j)=>(!j||stamp(rows[j-1].time)!==stamp(time)?'<div class="gDate">'+stamp(time)+'</div>':'')+`<div class="gUser"><div>${esc(q)}</div><button onclick="gCopy(${i},0,this)">Copy question</button></div><article><b>GIX</b> · ${esc(place)} ${time?new Date(time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):''}<p>${esc(a)}</p>${gLink(all[i].target)}<button onclick="gCopy(${i},1,this)">Copy reply</button><button onclick="gDelete(${i})">Delete exchange</button></article>`).join('')
  $('gFlow').scrollTop=$('gFlow').scrollHeight
 }
 function gFit(){let b=$('gBox');if(!b)return;b.style.height='auto';b.style.height=Math.min(110,b.scrollHeight)+'px';$('gSend').disabled=!b.value.trim()}
@@ -3353,18 +3390,18 @@ function gStart(){
 }
 function ai(){return `<section id="gRoot"><div id="gSide"><button onclick="gNew()">＋ New chat</button><h3>Conversations</h3><div id="gList"></div><small id="gKeep"></small><button onclick="gMemory()">Memory &amp; privacy</button><button class="gPause">Pause motion</button></div>
 <div id="gMain"><div id="gHead"><button class="gHistory" onclick="$('gRoot').classList.toggle('listing')">Chats</button><strong>GIX</strong><span id="gTitle"></span><button id="gDelete" onclick="gDrop()">Delete chat</button><button onclick="gMemory()">Memory</button><button aria-label="New chat" onclick="gNew()">＋</button></div>
-<div id="gFlow"><div id="gWelcome"><button class="gPet" title="Tap to wave" aria-label="Make GIX wave"><canvas width="360" height="360"></canvas></button><h1>Hi, I’m <em>GIX.</em></h1><p>What are we creating today?</p><div id="gChips">${gStarters.map((x,i)=>`<button onclick="askHelper(gStarters[${i}])">${symbol([3,4,2,5,11][i])}${x}</button>`).join('')}</div></div><div id="gLog" role="log"></div></div>
-<div id="gFoot"><form onsubmit="event.preventDefault();askHelper($('gBox').value)"><textarea rows="1" id="gBox" aria-label="Message GIX" oninput="gFit()" placeholder="Ask GIX about your stream…" maxlength="240"></textarea><button aria-label="Send message" id="gSend">↑</button></form><small>Demo • AI model not connected</small></div></div></section>`}
+<div id="gTool"></div><div id="gFlow"><div id="gWelcome"><button class="gPet" title="Tap to wave" aria-label="Make GIX wave"><canvas width="360" height="360"></canvas></button><h1>Hi, I’m <em>GIX.</em></h1><p>What are we creating today?</p><div id="gChips">${gStarters.map((x,i)=>`<button onclick="askHelper(gStarters[${i}])">${symbol([3,4,2,5,11][i])}${x}</button>`).join('')}</div></div><div id="gLog" role="log"></div></div>
+<div id="gFoot"><form onsubmit="event.preventDefault();askHelper($('gBox').value)"><textarea rows="1" id="gBox" aria-label="Message GIX" oninput="gFit()" placeholder="Ask GIX about your stream…" maxlength="240"></textarea><button aria-label="Send message" id="gSend" onpointerdown="event.preventDefault()" onpointerup="if(event.pointerType==='touch'&&document.elementFromPoint(event.clientX,event.clientY)===this)this.form.requestSubmit()">↑</button></form><small>Demo • AI model not connected</small></div></div></section>`}
 function paintThread(){
- $('threadLog').innerHTML=gItems().map(({place,q,a,i})=>`<article><small>${esc(place)}</small><b>${esc(q)}</b><p>${esc(a)}</p><button onclick="gDelete(${i})">Delete exchange</button></article>`).join('')
+ $('threadLog').innerHTML=gItems().map(({place,q,a,i})=>`<article><small>${esc(place)}</small><b>${esc(q)}</b><p>${esc(a)}</p>${gLink(creator.data.history[i].target)}<button onclick="gDelete(${i})">Delete exchange</button></article>`).join('')
  $('threadLog').scrollTop=$('threadLog').scrollHeight;gPaint()
 }
 function askHelper(q){
  q=q.trim()
  if(!q||gBusy)return
  if(q.length>240||privateText(q))return showProblem('Use a short question without private details, keys or links.')
- const place=contextTitle()
- const item={q,place,thread:gActive,time:Date.now(),a:gProvider.answer({question:q,context:place})}
+ const context=gHere(),place=gLabel(context);if(context!==gFrom)gAttach(context)
+ const item={q,place,context,thread:gActive,time:Date.now(),...gProvider.answer({question:q,context})}
  if(!creator.commit({history:[...creator.data.history,item].slice(-20)}))return
  gBusy=true;setTimeout(()=>gBusy=false,240)
  $('questionBox').value='';$('helperStatus').textContent=''
@@ -3379,7 +3416,7 @@ function keepHistory(yes){
  else $('helperStatus').textContent=yes?'Last 20 exchanges saved locally.':'Stored history removed. Current chat lasts until reload.'
 }
 function clearHistory(){
- if(confirm('Clear all assistant exchanges in this browser?')&&creator.commit({history:[]})){paintThread();$('helperStatus').textContent='Chat cleared.'}
+ if(confirm('Clear all assistant exchanges in this browser?')&&creator.commit({history:[],cursor:null})){gFrom="";paintThread();$('helperStatus').textContent='Chat cleared.'}
 }
 let prefIndex=-1
 function clearEdit(){prefIndex=-1;$('memoryValue').value='';$('approvalButton').textContent='Approve preference'}
@@ -3402,7 +3439,7 @@ function forgetOne(i){
 }
 function forgetAssistant(){
  if(!confirm('Forget all approved preferences and chat history? Saved Brand Identity and editing feedback stay separate.'))return
- if(creator.commit({history:[],retain:false})&&creator.preferences([])){showHelper();$('helperStatus').textContent='Preferences and history cleared.'}
+ if(creator.commit({history:[],cursor:null,retain:false})&&creator.preferences([])){gFrom="";showHelper();$('helperStatus').textContent='Preferences and history cleared.'}
 }
 function approveFeedback(i){
  showHelper();$('memoryPanel').open=true
