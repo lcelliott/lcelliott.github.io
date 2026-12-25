@@ -666,6 +666,15 @@ body:has(#boot[open]) .layout{visibility:hidden}body:has(#boot[open].leaving) .l
 @media(max-width:385px){#cutLab .ceTools>*{flex-basis:100%!important}}
 @media(max-width:990px){#cutLab .ceSuggest button{padding-inline:7px}#cutLab #ceFormat{font-size:16px}}
 @media(prefers-reduced-motion:no-preference){html:not(.calmStudio) .ceHead .gFace{animation:mascotLook 5s steps(23) infinite alternate}}
+</style><style>#rxStage{padding-bottom:8px;min-width:0}#rxCanvas{width:min(100%,32svh);margin:12px auto;border-radius:12px;isolation:isolate}#rxCanvas.rxWide{width:100%;aspect-ratio:16/9;background-size:cover;background-position:center 74%}#rxCanvas.rxClear{background:repeating-conic-gradient(#161d2b 0 25%,#243043 0 50%) center/24px 24px}#rxStage button{padding:9px 12px;font-size:13px;min-height:42px}#rxStage .row{gap:6px}#rxTools{justify-content:center;margin-bottom:8px}#rxStage small{text-align:center;display:block}#rxMode{font-size:14px}#rxCanvas .rxOut{cursor:move;touch-action:none;user-select:none}#rxCanvas .rxOut *{pointer-events:none}
+.rxStart{margin:10px 0 16px}.rxGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start;gap:18px}.rxGrid>*{min-width:0}.rxPair,.rxColors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px}.rxColors{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.rxColors label{font-size:12px}.rxColors input[type=color]{padding:4px;height:44px;width:100%}#rxDesign{border-top:1px solid #fff2;margin:18px 0;padding-top:10px}#rxDesign output{color:#80ebf5}#rxDesign input[type=range]{padding:0;width:100%;accent-color:#68eaf8}#rxDesign .row{margin:12px 0}#rxDesign select{min-width:0;width:100%}#visualRules,#lab,#ruleShelf,#rxStage{scroll-margin-top:84px}#visualRules .lab{margin:0}#visualRules .compose{margin:0}#rxTools[hidden],#rxDesign[hidden],#rxStage:not(#visualRules #rxStage) #rxTools{display:none!important}
+@media(min-width:901px){.rxGrid #lab{position:sticky;top:12px}.rxGrid #composer{max-height:95svh;overflow:auto;scrollbar-width:thin;scrollbar-color:#445061 transparent}.rxGrid #composer form{padding-bottom:30px}}
+@media(max-width:900px){.rxGrid{grid-template-columns:100%}#rxCanvas:not(.rxWide){width:min(100%,29svh)}#rxStage .spread{justify-content:center;gap:4px}#rxStage button{font-size:12px;padding:8px}#visualRules .card{padding:13px}#rxMode{display:block;text-align:center}#rxStage .spread{flex-wrap:wrap}.rxStart{gap:6px}.rxStart button{padding:8px;font-size:13px}#visualRules .pick{grid-template-columns:repeat(2,minmax(0,1fr))}#visualRules .pick label{font-size:13px}#visualRules .rxColors label{font-size:11px}}
+#rxMini,#rxStage:not(#visualRules #rxStage) #rxHelp{display:none}#rxHelp{font-size:11px;margin-top:6px}#rxCanvas .rxOut svg{height:100%;max-height:none}#rxStage #rxCanvas .rxOut{overflow:visible}
+@media(max-width:900px){#rxDesign #rxMini{display:block;background:#101520;position:sticky;top:76px;z-index:4;padding:6px;width:100%;border-color:#455063}#rxMini svg{display:block;width:100%;max-height:96px}#rxStage .row{flex-wrap:wrap}#rxStage .spread{margin-bottom:2px}#visualRules .lab{padding-top:10px}.rxPair{gap:6px}#rxStage #rxMode{font-size:13px}}
+#visualRules #rxMini svg{height:auto!important;width:100%!important;max-width:100%!important;flex:1;stroke:none;fill:initial}#rxMini svg text{letter-spacing:inherit}#rxStage .spread{margin:0 0 10px;gap:8px}#rxStage .row{flex-wrap:wrap}#rxStage button[aria-pressed=true]{border-color:#4df3ee;color:#74f7ff}#rxStage #rxHint{font-size:12px}#rxDesign{scroll-margin-top:90px}#rxMode{display:flex;align-items:center;gap:7px}#rxMode:before{content:'';display:inline-block;width:7px;height:7px;background:#6ef7ff;border-radius:50%}#rxStage .rxJump{background:transparent;color:#74f7ff;border:0}#rxStage:not(#visualRules #rxStage) .rxJump{display:none}
+#visualRules #composer .rxFooter{display:flex;gap:10px;align-items:center;flex-wrap:wrap}#visualRules #composer .rxFooter button{flex:1}
+#visualRules .lab #traces{max-height:135px}
 </style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
@@ -1235,7 +1244,7 @@ function deskPage(){
  <small id="explain" role="status"></small><details><summary>Action log</summary><div id="traces"></div></details></section>
  <details class="card"><summary>Soundboard · 3 pads</summary><p>Local MP3 or WAV · 5 MiB each · 10s preview. Reattach after reload.</p>
  ${[0,1,2].map(i=>`<label>Pad ${i+1}<input type="file" accept="audio/mpeg,audio/wav,.wav" onchange="desk.pad(${i},this.files[0]);this.value=''"></label><button data-pad onclick="desk.pad(${i})"></button>`).join('')}<button onclick="desk.stopPad()">Stop sound</button></details></div>
- <div><section class="lxScreen"><div id="lxPulse"><span>✦</span><div><small>EVENT SPOTLIGHT</small><strong>Ready for a test</strong></div></div><div class="eyebrow">Preview · Main</div><div id="display">Your overlay preview</div><div class="eyebrow">Side</div><div id="lxSide">Second channel</div><div class="spread"><small id="goalLabel"></small><small id="clockLabel"></small></div></section>
+ <div><section class="lxScreen"><div id="lxPulse"><span>✦</span><div><small>EVENT SPOTLIGHT</small><strong>Ready for a test</strong></div></div>${rx.stage()}<div id="display" hidden></div><div id="lxSide" hidden></div><div class="spread"><small id="goalLabel"></small><small id="clockLabel"></small></div></section>
  <section class="card"><h2 id="lxTitle">Gift collection</h2><div id="lxCollection"></div><small>Sample gifts only. Link your authorised media in Top Gift by ID.</small>
  <details><summary>Customise session overlays</summary>${inputBox('lxHeadline','Collection heading','Gift collection','text','maxlength="32"')}${inputBox('lxAccent','Highlight colour','#52e9fa','color')}${numberBox('lxTarget','Reactions to fill hype bar',5,1,100)}<button onclick="desk.style()">Apply locally</button></details><h3>Hype train</h3><div id="lxTrain"></div><div class="lxRail"><i id="lxFill"></i></div><small><span id="lxTargetLabel">5</span> reactions fill the bar. Resets after 30 seconds of silence.</small></section>
  <section class="card"><div class="spread"><h2>Free chat quiz</h2><button data-run onclick="desk.round()">Next round</button></div><h3 id="lxQuestion"></h3><small>Send !answer 12 in Chat for the first question. Five points per alias per round. No purchase or prize.</small><div id="lxRanks"></div></section></div></div>
@@ -1265,7 +1274,7 @@ try{
  }
 }catch{}
 function storeActions(){
- try{localStorage.setItem(configKey,JSON.stringify({rules,speech:voiceSettings}));return true}
+ try{localStorage.setItem(configKey,JSON.stringify({version:2,rules,speech:voiceSettings}));return true}
  catch{toast('Storage full or unavailable. Changes last only in this tab.');return false}
 }
 function selectBox(id,title,values,value){
@@ -1306,12 +1315,195 @@ return `<div class="firstRun"><div class="eyebrow">START HERE · SIMULATOR READY
 function openStudio(i){
  liveSection=i;render();window.scrollTo(0,0)
 }
-function rulesPage(){editing=-1;
- return `<div class="workbench"><div>
- <div id="composer">${starterPanel()}</div>
- <div id="ruleShelf">${shelf()}</div>
- <small>Rules stay in this browser, separate from backups and imported drafts. The original single alerts are in Test &amp; Control.</small>
- </div><div id="lab">${lab()}</div></div>`
+const rx=(()=>{
+const packs=['Petal · Cute','Form · Minimal','Apex · Gaming','Flux · Neon','Relay · Retro']
+const tones=[['#ffaccb','#532742','#ffe3a6','Trebuchet'],['#72f6ef','#151924','#fff','Helvetica'],['#c4ff44','#171f2c','#fff','Impact'],['#53f5ff','#1b1039','#ff589d','Avenir'],['#ffa972','#312947','#ff7288','Courier']]
+let form,wide=false,clear=false,last,grab,runId
+const num=(x,a,b,d)=>Number.isFinite(+x)?Math.max(a,Math.min(b,+x)):d
+function clean(o={}){
+ o=o||{};const c={},pick=(k,list,d)=>c[k]=list.includes(o[k])?o[k]:d
+ pick('style',packs,packs[1])
+ const [p,s,a,f]=tones[packs.indexOf(c.style)]
+ for(let [k,d] of Object.entries({primary:p,secondary:s,accent:a==='#fff'?'#ffffff':a,ink:'#ffffff'}))c[k]=/^#[a-f0-9]{6}$/i.test(o[k])?o[k]:d
+ pick('font',Object.keys(gxFonts),f);pick('weight',['500','700','900'],'700')
+ pick('logo',['Off','Left','Right'],'Off');pick('pattern',gxPatterns.slice(0,-1),'None')
+ pick('motion',['Rise','Glide','Pop','Fade'],'Rise')
+ for(let [k,v] of Object.entries({size:[30,58,45],width:[32,100,86],x:[0,100,50],y:[0,100,34],duration:[1,15,4]}))c[k]=num(o[k],...v)
+ c.branded=o.branded===true; c.head=typeof o.head==='string'?o.head.slice(0,64):'{viewer}'
+ c.manual=Array.isArray(o.manual)?o.manual.filter(x=>Object.hasOwn(c,x)):[]
+ return c
+}
+function init(r){
+ form=clean(r.look||{style:packs[house-1]});last=null;runId=r.id||uid()
+}
+function sample(r){return {id:uid(),event:r.event,user:'Nova',gift:r.gift||'Aurora',coins:Math.max(1,Math.ceil((r.minCoin||0)/Math.max(1,r.amount))),viewer:r.role==='Everyone'?'Guest':r.role,amount:r.event==='Gift'?r.amount:1,text:r.event==='Chat'?r.word+' Hello studio':''}}
+function tokens(t,e){
+ const fields={viewer:e.user||'Guest',event:e.event,gift:e.event==='Gift'?e.gift:'',count:e.amount,coins:(e.amount||1)*(e.coins||0),message:e.text}
+ return t.replace(/\{(viewer|gift|coins|count|event|message)\}/g,(_,k)=>fields[k]??'')
+}
+function artwork(r,e,c,pic){
+ const {primary:p,secondary:s,accent:a,ink,font,size,weight}=c,k=packs.indexOf(c.style)
+ const logo=c.logo!=='Off'&&safeLogo(creator.identity?.logo),left=logo&&c.logo==='Left',right=logo&&!left
+ const x=46+(left?94:0)+(pic?94:0),w=640-x-46-(right?94:0)
+ const line=(t,y,z,color,bold=weight,spacing=0)=>{
+ const family=gxFonts[font];gxMeasure.font=bold+' '+z+'px '+family
+ const len=gxMeasure.measureText(t).width+t.length*spacing
+ return `<text x="${x}" y="${y}" fill="${color}" font-family="${family}" font-size="${z}" font-weight="${bold}" letter-spacing="${spacing}" ${len>w?'textLength="'+w+'" lengthAdjust="spacingAndGlyphs"':''}>${esc(t)}</text>`}
+ let msg=tokens(r.message,e),lines=[''];gxMeasure.font='500 28px '+gxFonts[font]
+ for(const word of msg.split(/\s+/)){
+ let j=lines.length-1,t=(lines[j]+' '+word).trim()
+ if(lines[j]&&gxMeasure.measureText(t).width>w&&j<3)lines.push(word)
+ else lines[j]=t
+ }
+ const h=111+size+34*(lines.length-1),m=h/2
+ const path=[`M52 4H588Q636 4 636 52V${h-52}Q636 ${h-4} 588 ${h-4}H52Q4 ${h-4} 4 ${h-52}V52Q4 4 52 4Z`,`M5 5H635V${h-5}H5Z`,`M4 34L34 4H636V${h-34}L606 ${h-4}H4Z`,`M36 8H604Q632 8 632 36V${h-36}Q632 ${h-8} 604 ${h-8}H36Q8 ${h-8} 8 ${h-36}V36Q8 8 36 8Z`,`M8 8H630V${h-8}H8Z`][k]
+ const detail=[
+ `<path d="M18 ${m}q0 -20 13 -20t0 20q13 0 13 12t-13 0q0 18 -13 10t0 -22" fill="${p}"/><circle cx="28" cy="${m}" r="6" fill="${a}"/>`,
+ `<path stroke="${p}" stroke-width="10" d="M10 5V${h-5}"/><path stroke="${a}" stroke-width="4" d="M625 10h-54"/>`,
+ `<path fill="${p}" d="M4 34L34 4H180L164 14H42L20 40V${h-4}H4Z"/><path stroke="${a}" stroke-width="9" d="M560 ${h-12}l18 -20m1 20l18 -20m1 20l18 -20"/>`,
+ `<path d="${path}" fill="none" stroke="${p}" stroke-width="12" opacity=".24"/><path d="M460 ${h-8}h108" stroke-linecap="round" stroke="${a}" stroke-width="7"/>`,
+ `<path stroke="${p}" stroke-width="10" d="M18 18V${h-18}"/><path stroke="${a}" stroke-width="4" d="M31 14V${h-14}M598 14h24v24"/>`][k]
+ const label=e.event==='Gift'?`${e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
+ const image=(src,pos)=>`<image href="${esc(src)}" x="${pos}" y="${m-40}" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>`
+ return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}"><defs><clipPath id="rxTrim"><path d="${path}"/></clipPath><linearGradient id="wash"><stop stop-color="${s}"/><stop offset="1" stop-color="#080b14"/></linearGradient></defs><path d="${path}" fill="url(#wash)" fill-opacity=".96" stroke="${p}" stroke-width="${[5,0,2,4,6][k]}"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true,opacity:27},640,h,'rxFabric',p,a)}<path d="${path}" fill="#020414" opacity=".34"/></g>${detail}${logo?image(logo,left?44:514):''}${pic?image(pic,x-94):''}<g stroke="#0008" stroke-width="2" paint-order="stroke">${line(label.toUpperCase(),44,24,p,'900',2)}${line(tokens(c.head,e),53+size,size,ink)}${lines.map((l,i)=>line(l,87+size+i*34,29,ink,'500')).join('')}</g></svg>`}
+}
+const css=`.rxOut{position:absolute;line-height:0;transform:translate(-50%,-50%)}.rxOut svg,.rxOut video,.rxOut img{width:100%;height:auto;display:block;max-width:none}.rxOut video,.rxOut img{height:100%;object-fit:contain}.rxPlay{animation:rxCycle var(--time) both}@keyframes rxCycle{0%{opacity:0;transform:var(--enter)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8%)}}@media(prefers-reduced-motion:reduce){.rxPlay{animation:rxStill var(--time) both}}@keyframes rxStill{0%,99%{opacity:1}100%{opacity:0}}`
+function output(r,e,play,pic,media=false){
+ const c=clean(r.look),ratio=wide?16/9:9/16
+ const {svg,h}=media?{svg:pic,h:480}:artwork(r,e,c,pic)
+ const w=Math.min(c.width*(wide?.56:1),98*640/h/ratio),height=w*h/640*ratio
+ const x=num(c.x,w/2,100-w/2,50),y=num(c.y,height/2,100-height/2,34)
+ return `<div class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none'})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
+}
+function stage(){return `<style>${css}</style><div id="rxStage"><div class="spread"><b id="rxMode">Stream preview</b><div class="row"><button id="rxFormat" onclick="rx.toggle(0)">${wide?'16:9':'9:16'} ⇄</button><button id="rxClear" aria-pressed="${clear}" onclick="rx.toggle(1)">Transparent</button></div></div><div id="rxCanvas" aria-label="Simulated stream output" class="portraitDemo ${wide?'rxWide':''} ${clear?'rxClear':''}" onpointerdown="rx.down(event)" onpointermove="rx.move(event)" onpointercancel="rx.up()" onlostpointercapture="rx.up()"></div>
+ <div id="rxTools" class="row"><button class="primary" onclick="rx.test()">▶ Test event</button><button onclick="rx.preview()">Still</button><button onclick="rx.out()">Export HTML</button></div>
+ <button id="rxJump" type="button" class="rxJump" onclick="document.getElementById('rxDesign').scrollIntoView({block:'start'})">Edit appearance ↓</button><small id="rxHint"  role="status">Local simulation · No live connection</small><small id="rxHelp">Export plays the sample alert once on a transparent background. Audio and other actions stay here.</small></div>`}
+function paint(r,e,play=false){
+ const f=e.event==='Gift'&&prizeFiles.get(e.gift),pic=f&&f.blob.type.startsWith('image/')?f.url:''
+ if(!play&&$('rxMini'))$('rxMini').innerHTML='<svg viewBox="0 0 640 '+artwork(r,e,r.look,pic).h+'">'+artwork(r,e,r.look,pic).svg.split('>').slice(1).join('>').replaceAll('rxTrim','miniTrim').replaceAll('rxFabric','miniFabric').replaceAll('wash','miniWash')
+ $('rxCanvas').innerHTML=output(r,e,play,pic)
+ $('rxMode').textContent=play?(r.channel||'Main')+' · '+e.event:'Stream preview'
+ $('rxHint').textContent=play?'Simulated · '+(e.user||'Guest')+' · '+r.look.duration+'s':'Drag the alert to move it · Demo footage'+(e.event==='Gift'&&!pic?' · No matching still attached':'')
+}
+function preview(){
+ if(!$('rxCanvas')||playingFx||!$('rxTitle'))return
+ const r=draftRule(),has=r.acts.includes(0)
+ $('rxDesign').hidden=$('rxJump').hidden=!has
+ $('rxTools').lastElementChild.disabled=!has
+ $('rxTools').firstElementChild.textContent='▶ Test '+r.event.toLowerCase()
+ if(has)paint(r,sample(r))
+ else{
+ $('rxCanvas').innerHTML=''
+ $('rxHint').textContent=r.acts.includes(6)?'Test to play your matched gift file. Attach it in Top Gift.':'No alert selected · Check the queue for audio and control actions.'
+ }
+}
+function stop(){
+ if(!$('rxCanvas'))return
+ $('rxCanvas').innerHTML='';$('rxMode').textContent='Stream preview'
+ $('rxHint').textContent='Ready · Local simulator'
+}
+function test(){
+ if(!$('rxTitle'))return
+ const r=draftRule(),f=$('asset').files[0]
+ if(!$('rxTitle').form.reportValidity())return
+ if(!r.acts.length||r.event==='Chat'&&!r.word||r.acts.includes(0)&&!r.message||r.acts.includes(6)&&r.event!=='Gift')return toast('Check your actions, message and event first.')
+ if(r.acts.includes(1)&&f)return toast('Save this sound first, then press Test.')
+ if(rules[editing]?.on===false)return toast('Turn on this rule before testing.')
+ r.id=runId;r.on=true
+ simulate(sample(r),runId,r)
+}
+async function out(){
+ const r=draftRule(),e=sample(r),f=e.event==='Gift'&&prizeFiles.get(e.gift)
+ let pic=''
+ if(f&&f.blob.type.startsWith('image/')){
+ if(!confirm('Embed your local gift image in this HTML file?'))return
+ pic=await new Promise((ok,fail)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=fail;rd.readAsDataURL(f.blob)})
+ }
+ const dims=wide?'1920x1080':'1080x1920'
+ download('GOATIX-alert-'+dims+'.html',`<!doctype html><meta charset="utf-8"><title>GOATIX · Local sample alert · ${dims}</title><style>body{margin:0;background:transparent}main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:${wide?'16/9':'9/16'};width:min(100vw,${wide?'177.77778':'56.25'}vh)}${css}</style><main>${output(r,e,true,pic)}</main>`,'text/html')
+ toast('Sample alert only · Replays on opening · No live feed or audio')
+}
+function panel(){
+ let c=form
+ const sel=(k,t,l)=>'<div>'+selectBox('rx_'+k,t,l,c[k])+'</div>',range=(k,t,a,b)=>`<div><label for="rx_${k}">${t} <output id="ro${k}">${c[k]}</output></label><input id="rx_${k}" type="range" min="${a}" max="${b}" value="${c[k]}"></div>`
+ return `<div class="eyebrow">03 · On screen</div><button id="rxMini" type="button" aria-label="Return to stream preview" onclick="document.getElementById('rxStage').scrollIntoView({block:'center'})"></button>
+ ${inputBox('rx_head','Headline',c.head,'text','maxlength="64"')}
+ <small>Use {viewer}, {event}, {gift}, {count}, {coins} or {message} in either line.</small>
+ <div class="rxPair">${sel('style','Stream pack',packs)}${sel('motion','Entrance',['Rise','Glide','Pop','Fade'])}</div>
+ <div class="row"><button type="button" onclick="rx.brand()">Apply my identity</button><button type="button" onclick="rx.undo()" ${last?'':'disabled'}>Undo look</button></div>
+ <small id="rxNote" role="status">Colours and optional artwork from Brand Identity</small>
+ <div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
+ <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns.slice(0,-1))}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${range('duration','Seconds',1,15)}${range('width','Width',32,100)}${range('x','Across',0,100)}${range('y','Down',0,100)}</div>
+ <details><summary>Brand multiple alerts</summary><small>Manual colour, logo and pattern choices stay in place. Reset the look first to replace them.</small>
+ ${rules.map((r,i)=>r.acts.includes(0)&&i!==editing?`<label><input type="checkbox" class="rxBatch" value="${i}"> ${esc(r.title||r.event)}</label>`:'').join('')}
+ <button type="button" onclick="rx.brand(true)">Brand draft + selected saved alerts</button></details>
+ <button type="button" onclick="rx.reset()">Reset look to pack</button>`
+}
+function refresh(msg){
+ $('rxDesign').innerHTML=panel();$('rxNote').textContent=msg;summarize()
+}
+function brand(batch=false){
+ const b=creator.identity
+ if(!b)return setupMissing(()=>brand(batch))
+ const apply=c=>{
+ const d={primary:b.primary,secondary:b.secondary,accent:b.accent}
+ if(safeLogo(b.logo)&&c.logo==='Off')d.logo='Left'
+ if(gxSafePic(b.banner))d.pattern='Brand'
+ for(const [k,v] of Object.entries(d))if(!c.manual.includes(k))c[k]=v
+ c.branded=true;return clean(c)}
+ const selected=batch?[...document.querySelectorAll('.rxBatch:checked')]:[]
+ if(selected.length){
+ if(!confirm('Update '+selected.length+' saved alerts now? The open draft still needs Save.'))return
+ const old=rules.slice()
+ selected.forEach(el=>{const i=+el.value;rules[i]={...rules[i],look:apply(clean(rules[i].look))}})
+ if(!storeActions()){rules=old;return}
+ }
+ last=structuredClone(form);form=apply({...form})
+ refresh('Identity applied · Manual choices kept · Save this draft to keep it.'+(selected.length?' Updated '+selected.length+' saved.':''))
+ $('rxStage').scrollIntoView({block:'center'});toast('Identity applied · Manual choices kept')
+}
+function input(el){
+ if(!el.id.startsWith('rx_'))return
+ const k=el.id.slice(3)
+ if(k==='style'){
+ const d=clean({style:el.value})
+ for(const name of ['primary','secondary','accent','font'])if(!form.manual.includes(name)&&(!form.branded||name==="font"))form[name]=d[name]
+ form.style=el.value;refresh('Pack changed · Custom choices kept');return
+ }
+ if(!form.manual.includes(k))form.manual.push(k)
+ form=clean({...form,[k]:el.value})
+ if($('ro'+k))$('ro'+k).textContent=form[k]
+ if(k==='logo'&&form.logo!=='Off'&&!safeLogo(creator.identity?.logo)||k==='pattern'&&form.pattern==='Brand'&&!gxSafePic(creator.identity?.banner))$('rxNote').textContent='Add this artwork in Brand Identity first.'
+}
+function down(e){
+ if(!e.target.closest('.rxOut')||!$('rxTitle')||playingFx)return
+ const b=$('rxCanvas').getBoundingClientRect(),a=$('rxCanvas').firstChild.getBoundingClientRect()
+ grab={b,id:e.pointerId,dx:e.clientX-a.x-a.width/2,dy:e.clientY-a.y-a.height/2}
+ $('rxCanvas').setPointerCapture(e.pointerId)
+}
+function move(e){
+ if(!grab||grab.id!==e.pointerId||playingFx)return
+ const {b,dx,dy}=grab
+ for(const [k,val] of [['x',(e.clientX-b.x-dx)/b.width],['y',(e.clientY-b.y-dy)/b.height]]){
+ form[k]=Math.round(num(val*100,0,100,50));$('rx_'+k).value=$('ro'+k).textContent=form[k]}
+ preview()
+}
+function toggle(n){
+ if(playingFx)return toast('Stop the queue before switching view.')
+ if(n)clear=!clear;else wide=!wide
+ $('rxCanvas').className='portraitDemo '+(wide?'rxWide ':'')+(clear?'rxClear':'')
+ $('rxClear').setAttribute('aria-pressed',clear);$('rxFormat').textContent=(wide?'16:9':'9:16')+' ⇄';preview()
+}
+return {normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion});refresh('Pack defaults restored')},css,media(r,el){
+ const box=$('rxCanvas');box.innerHTML=output({...r,look:{...clean(r.look),duration:3.5}},null,false,'',true);box.firstChild.firstChild.append(el)
+}}
+})()
+
+
+function rulesPage(){editing=-1
+ for(const r of rules){r.look=rx.normalize(r.look);if(!r.title)r.title=r.event+' response'}
+return `<div id="visualRules"><style>${rx.css}</style><div class="rxStart row"><b>Start with</b>${[2,1,4,0,3].map((t,i)=>`<button onclick="composeRule(-1,${t})">${['Follow','Gift','Like','Chat','Countdown'][i]}</button>`).join('')}<button onclick="composeRule()">＋ Custom</button><button onclick="document.getElementById('ruleShelf').scrollIntoView()">Saved · ${rules.length}</button></div>
+<div class="rxGrid"><div id="lab">${lab()}</div><div id="composer"></div></div><div id="ruleShelf">${shelf()}</div><small>Saved in this browser only · Separate from imported drafts</small></div>`
 }
 function starterPanel(){
  return `<div class="card starters"><h2>Choose a starter</h2><p>When a viewer follows → show a welcome alert. Choose a starter, change the message and save. Then press Test.</p>
@@ -1319,11 +1511,11 @@ function starterPanel(){
  <button class="primary" onclick="composeRule()">＋ Create a rule</button></div>`
 }
 function shelf(){
- return `<div class="spread ruleTitle"><h2>My rules · ${rules.length}</h2><button onclick="document.getElementById('customEvent').open=true;document.getElementById('lab').scrollIntoView()">Test preview ↓</button></div>`+(rules.length?rules.map((r,i)=>`<article class="card savedRule"><div class="spread"><b>${esc(r.event)} → ${r.acts.length} action${r.acts.length===1?'':'s'}</b><button aria-label="${r.on?'On':'Off'}" aria-pressed="${!!r.on}" onclick="manage(${i},0)">${r.on?'On':'Off'}</button></div>
+ return `<div class="spread ruleTitle"><h2>My rules · ${rules.length}</h2><button onclick="document.getElementById('customEvent').open=true;document.getElementById('lab').scrollIntoView()">Test preview ↓</button></div>`+(rules.length?rules.map((r,i)=>`<article class="card savedRule"><div class="spread"><b>${esc(r.title||r.event)} · ${esc(r.event)} → ${r.acts.length} action${r.acts.length===1?'':'s'}</b><button aria-label="${r.on?'On':'Off'}" aria-pressed="${!!r.on}" onclick="manage(${i},0)">${r.on?'On':'Off'}</button></div>
  <p>${esc(describeRule(r))}</p>${r.acts.includes(1)&&!attachments.has(r.id)?'<small class="warn">Edit to reattach your sound.</small>':''}
  <div class="row"><button onclick="tryOne(${i})">Test</button><button onclick="composeRule(${i})">Edit</button><button onclick="manage(${i},1)">Duplicate</button><button onclick="manage(${i},2)">Delete</button></div></article>`).join(''):'<p class="muted">No automatic responses yet. Choose a starter above to create one.</p>')
 }
-function refreshShelf(){ $('ruleShelf').innerHTML=shelf() }
+function refreshShelf(){document.querySelector('.rxStart button:last-child').textContent='Saved · '+rules.length; $('ruleShelf').innerHTML=shelf() }
 function manage(i,op){
  const r=rules[i]
  if(op===2&&!confirm('Delete this rule?'))return
@@ -1332,42 +1524,49 @@ function manage(i,op){
  if(op===0)r.on=!r.on
  if(op===1)rules.splice(i+1,0,{...r,id:uid(),on:false})
  if(op===2){releaseFile(r.id);rules.splice(i,1);lastRun.delete(r.id)}
- if(editing>=0&&op!==0)closeComposer()
+ if(op!==0){
+ if(editing===i&&op===2)closeComposer()
+ else if($('rxTitle')){
+ if(i<editing)editing+=op===1?1:-1
+ $('rxDesign').innerHTML=rx.panel();summarize()
+ }
+ }
  refreshShelf();storeActions()
 }
 function releaseFile(id){
  if(attachments.has(id))URL.revokeObjectURL(attachments.get(id))
  attachments.delete(id)
 }
-function closeComposer(){editing=-1;$('composer').innerHTML=starterPanel()}
-function composeRule(i=-1,template=-1){
+function closeComposer(){editing=-1;rx.stop();$('composer').innerHTML=starterPanel();$('rxTools').hidden=true}
+function composeRule(i=-1,template=-1,quiet=false){
  editing=i
  const r={...baseRule,...(rules[i]||examples[template])}
- $('composer').innerHTML=`<form class="card compose" oninput="summarize()" onchange="summarize()" onsubmit="event.preventDefault();saveRule()">
+ rx.init(r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" onsubmit="event.preventDefault();saveRule()">
  <div class="spread"><h2>${i<0?'New rule':'Edit rule'}</h2><button type="button" onclick="closeComposer()">Cancel</button></div>
+ ${inputBox('rxTitle','Rule name',r.title||r.event+' response','text','maxlength="50" required')}
  <div class="eyebrow">01 · WHEN</div>${selectBox('when','What happens?',kinds,r.event)}
  <div id="wordArea">${inputBox('keyword','Chat contains this text',r.word,'text','maxlength="32" placeholder="!start"')}</div>
- <div class="eyebrow">02 · THEN</div><small>Choose one or more actions. They run from top to bottom.</small>
+  <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button></div><div class="eyebrow">02 · THEN</div><small>Choose one or more actions. They run from top to bottom.</small>
  <div class="pick">${effects.map((x,a)=>`<label><input type="checkbox" id="effect${a}" ${r.acts.includes(a)?'checked':''}>${x}</label>`).join('')}</div>
  <div id="textArea">${inputBox('response','Alert text',r.message,'text','maxlength="100"')}</div>
- <div id="fileArea">${inputBox('asset','Your MP3 or WAV · up to 10 MB','','file','accept=".mp3,.wav"')}<small>${attachments.has(r.id)?'Attached. Choose a file to replace it.':'Local files must be reattached after reload.'}</small></div>
+ <div id="rxDesign">${rx.panel()}</div><div id="fileArea">${inputBox('asset','Your MP3 or WAV · up to 10 MB','','file','accept=".mp3,.wav"')}<small>${attachments.has(r.id)?'Attached. Choose a file to replace it.':'Local files must be reattached after reload.'}</small></div>
  <small id="voiceHint">Uses Voice settings. Chat rules read the filtered test message. Other events read the alert text.</small>
  <div id="pointArea">${numberBox('rPoints','Local points',r.points||1,1,100)}</div><small id="rMedia">Gift only · Attach an authorised file in Top Gift with the same key. No official media is fetched.</small>
  <div id="timerArea">${numberBox('seconds','Timer length in seconds',r.seconds,1,600)}</div>
  <details><summary>Optional limits &amp; permissions</summary>
  ${selectBox('audience','Eligible viewers',roles,r.role)}
- <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button></div>
+
  ${numberBox('rPersonal','Seconds per viewer',r.personal||0,0,3600)}
  ${selectBox('rChannel','Alert and media channel',['Main','Side'],r.channel||'Main')}
- ${selectBox('rDelivery','Centre delivery',['Sequential','Review'],r.delivery||'Sequential')}
- <small>Review holds steps for approval in Centre. The rule test runs directly in one preview.</small>
+ ${selectBox('rDelivery','Dashboard delivery',['Sequential','Review'],r.delivery||'Sequential')}
+ <small>Review holds steps for approval in Live Dashboard. The rule test runs directly in one preview.</small>
  ${numberBox('cool','Seconds between matches',r.cool,0,3600)}
  <small>All rules also have a one-second safety limit.</small></details>
- <div id="sentence" class="note"></div><p id="ruleError" class="warn" role="alert"></p><button class="primary">Save rule</button></form>`
- summarize();$('composer').scrollIntoView({block:'start'})
+ <div id="sentence" class="note"></div><p id="ruleError" class="warn" role="alert"></p><div class="rxFooter"><button type="button" onclick="rx.test()">Test event ↑</button><button class="primary">Save rule</button></div></form>`
+ summarize();if(!quiet)$('visualRules').scrollIntoView({block:'start'})
 }
 function draftRule(){
- return {gift:v('rGift'),minCoin:+v('rCoin'),personal:+v('rPersonal'),channel:v('rChannel'),delivery:v('rDelivery'),points:+v('rPoints'),event:v('when'),word:v('keyword'),message:v('response'),acts:effects.map((_,i)=>i).filter(i=>$('effect'+i).checked),role:v('audience'),amount:+v('amount'),cool:+v('cool'),seconds:+v('seconds')}
+ return {look:rx.get(),title:v('rxTitle'),gift:v('rGift'),minCoin:+v('rCoin'),personal:+v('rPersonal'),channel:v('rChannel'),delivery:v('rDelivery'),points:+v('rPoints'),event:v('when'),word:v('keyword'),message:v('response'),acts:effects.map((_,i)=>i).filter(i=>$('effect'+i).checked),role:v('audience'),amount:+v('amount'),cool:+v('cool'),seconds:+v('seconds')}
 }
 function summarize(){
  const r=draftRule(), has=a=>r.acts.includes(a)
@@ -1376,7 +1575,7 @@ function summarize(){
  $(id).hidden=!visible
  $(id).querySelectorAll('input').forEach(x=>x.disabled=!visible)
  }
- $('sentence').textContent=describeRule(r)
+ $('sentence').textContent=describeRule(r);rx.preview()
 }
 function saveRule(){
  const r=draftRule(),old=rules[editing],f=$('asset').files[0]
@@ -1399,18 +1598,17 @@ function saveRule(){
  if(old)rules[editing]=r
  else rules.unshift(r)
  if(storeActions())toast('Rule saved. Choose Test to try it.')
- closeComposer();refreshShelf();$('ruleShelf').scrollIntoView({block:'start'})
+ refreshShelf();composeRule(old?editing:0,-1,true);$('ruleShelf').scrollIntoView({block:'start'})
 }
 
 const viewers=['Guest',...roles.slice(1)]
 function lab(){
- return `<section class="card lab"><div class="spread"><h2>Test preview</h2><small>Simulated events</small></div>
- <div class="stage sampleStage"><div id="display" role="status">Your overlay preview</div></div>
+ return `<section class="card lab">${rx.stage()}<div id="display" role="status" hidden></div>
  <div class="spread stats"><small id="goalLabel">Goal · ${sandboxGoal}/10</small><small id="clockLabel">Timer · Off</small></div>
  <div id="explain" role="status">${historyLines.length?esc(historyLines[0]):'Test one saved response or send a custom event to check them all.'}</div>
  <details id="customEvent"><summary>Send a custom event</summary>
  <form onsubmit="event.preventDefault();sendSynthetic()">${selectBox('eventType','Event',kinds,'Gift')}${selectBox('viewer','Viewer type',viewers,'Guest')}
- <div id="countField">${numberBox('giftCount','Gifts in this combo',1,1,999)}</div>
+ ${inputBox('rxUser','Sample viewer','Nova','text','maxlength="32"')}<div id="countField">${inputBox('rxGift','Gift ID or name','Aurora','text','maxlength="28"')}${numberBox('rxCoin','Coins each',1,0,9999999)}${numberBox('giftCount','Gifts in this combo',1,1,999)}</div>
  <div id="chatField" hidden>${inputBox('chatText','Synthetic message','','text','maxlength="250" placeholder="!start"')}</div>
  <button class="primary">Send event</button></form></details>
  <div class="row"><button onclick="repeatSynthetic()">Replay same ID</button><button onclick="cancelEffects(true)">Stop queue</button></div>
@@ -1425,11 +1623,11 @@ function chooseEvent(){
 }
 function tryOne(i){
  const r=rules[i]
- simulate({id:uid(),event:r.event,user:'Guest',gift:r.gift||'Aurora',coins:Math.ceil((r.minCoin||0)/Math.max(1,r.amount)),viewer:r.role==='Everyone'?'Guest':r.role,amount:r.amount,text:r.event==='Chat'?r.word+' Hello studio':''},r.id)
+ simulate(rx.sample(r),r.id)
 }
 function sendSynthetic(){
  if(v('eventType')==='Chat'&&!v('chatText'))return reportFx('Enter a test chat message.')
- simulate({id:uid(),event:v('eventType'),viewer:v('viewer'),amount:+v('giftCount'),text:v('chatText')})
+ simulate({id:uid(),event:v('eventType'),user:v('rxUser')||'Guest',gift:v('rxGift'),coins:+v('rxCoin'),viewer:v('viewer'),amount:+v('giftCount'),text:v('chatText')})
 }
 function repeatSynthetic(){
  if(lastSynthetic)simulate(lastSynthetic)
@@ -1461,14 +1659,14 @@ function matchReason(r,e){
  const wait=Math.ceil(((lastRun.get(r.id)||0)+Math.max(1,r.cool)*1000-Date.now())/1000)
  return wait>0?'cooldown · '+wait+'s left':''
 }
-function simulate(e,id){
+function simulate(e,id,draft){
  $('lab').scrollIntoView({block:'start'})
  if(seenEvents.has(e.id))return reportFx('Duplicate ignored · '+e.event+' · '+e.id.slice(-5))
  seenEvents.add(e.id);lastSynthetic=e
  if(seenEvents.size>300)seenEvents.delete(seenEvents.values().next().value)
- if(!rules.length)return reportFx('Save a rule before testing.')
- const skipped=[],accepted=[]
- rules.forEach((r,i)=>{
+ if(!draft&&!rules.length)return reportFx('Save a rule before testing.')
+ const skipped=[],accepted=[];
+ (draft?[draft]:rules).forEach((r,i)=>{
  if(id&&r.id!==id)return
  const reason=matchReason(r,e)
  if(reason){skipped.push('#'+(i+1)+' '+reason);return}
@@ -1476,11 +1674,11 @@ function simulate(e,id){
  stampRule(r,e);accepted.push('#'+(i+1))
  r.acts.forEach(a=>pendingFx.push({r,a,e,n:i+1}))
  })
- reportFx(e.event+' · '+(accepted.length?'Matched '+accepted.join(', '):'No match')+(skipped.length?' · Skipped '+skipped.join(', '):''))
+ if(!playingFx)rx.stop();reportFx(e.event+' · '+(accepted.length?'Matched '+accepted.join(', '):'No match')+(skipped.length?' · Skipped '+skipped.join(', '):''))
  runQueue()
  if(accepted.length&&$('lab')&&!$('nextPractice'))$('lab').insertAdjacentHTML('beforeend','<button id="nextPractice" class="primary" onclick="openStudio(4)">Next · Run a practice session</button>')
 }
-function cancelEffects(notify=false){
+function cancelEffects(notify=false){rx.stop();
  fxEpoch++;clearTimeout(fxTimer)
  if(playingFx?.audio)playingFx.audio.pause()
  if($('lxSide')){$('lxSide').classList.remove('on');$('lxSide').textContent='Second channel'}
@@ -1495,19 +1693,20 @@ function runQueue(){
  if(playingFx||!pendingFx.length)return countQueue()
  const item=playingFx=pendingFx.shift(),{r,a,e,n}=item
  const token=++fxEpoch
- countQueue()
+ countQueue();rx.stop()
  function finish(msg){
  if(token!==fxEpoch||playingFx!==item)return
- clearTimeout(fxTimer);playingFx=null
+ clearTimeout(fxTimer);rx.stop();playingFx=null
  reportFx('#'+n+' · '+effects[a]+' · '+msg)
  runQueue()
  }
  const display=(r.channel==='Side'&&$('lxSide'))||$('display')
  if(!display)return cancelEffects()
  if(a===0){
- display.textContent=r.message;display.classList.add('on')
- reportFx('#'+n+' · Showing alert')
- fxTimer=setTimeout(()=>{display.classList.remove('on');display.textContent=display.id==='lxSide'?'Second channel':'Your overlay preview';finish('shown')},2200)
+ const look=rx.normalize(r.look)
+ rx.paint({...r,look},e,true)
+ reportFx('#'+n+' · Showing alert · '+(r.channel||'Main'))
+ fxTimer=setTimeout(()=>finish('shown'),Math.max(1,Math.min(15,+look.duration||4))*1000)
  }else if(a===1){
  if(!attachments.has(r.id))return finish('skipped · reattach sound in Edit')
  const player=item.audio=new Audio(attachments.get(r.id))
@@ -1515,7 +1714,7 @@ function runQueue(){
  fxTimer=setTimeout(()=>{player.pause();finish('stopped at 10s limit')},10000)
  player.play().catch(()=>finish('blocked or unreadable sound'))
  }else if(a===2){
- voiceTest(e.event==='Chat'?e.text:r.message,e.viewer,e.event==='Chat',finish,e.level||0)
+ voiceTest(e.event==='Chat'?e.text:rx.tokens(r.message,e),e.viewer,e.event==='Chat',finish,e.level||0)
  }else{
  if(a===5){
  if(!$('lxRoot'))return finish('preview · '+(r.points||1)+' pts in Centre')
@@ -1526,7 +1725,7 @@ function runQueue(){
  if(!f)return finish('No authorised file for this key')
  const video=f.blob.type.startsWith('video/'),el=document.createElement(video?'video':'img')
  const done=msg=>{if(token!==fxEpoch)return;display.replaceChildren('Ready');display.classList.remove('on');finish(msg)}
- display.classList.add('on');display.replaceChildren(el);el.onerror=()=>done('Media unavailable')
+ rx.media(r,el);el.onerror=()=>done('Media unavailable')
  if(video){el.muted=true;el.playsInline=true;item.audio=el;el.onended=()=>done('Played');fxTimer=setTimeout(()=>{el.pause();done('Queue preview limited to 30s')},30000)}
  else fxTimer=setTimeout(()=>done('Shown'),3500)
  el.src=f.url;if(video)el.play().catch(()=>done('Playback blocked'));return
@@ -4092,7 +4291,7 @@ function gResume(){
  app.replaceChildren(...old.nodes);if(page===pages[2])cutLab.init()
  if($('widgetCanvas')&&widgetData?.end)runWidgetClock(widgetData,widgetConfig)
  navigation()
- if($('lxRoot'))desk.resumeView()
+ if($('rxTitle'))rx.preview();if($('lxRoot'))desk.resumeView()
  window.scrollTo(0,old.y)
  document.querySelector('.helpButton').focus({preventScroll:true})
 }
@@ -4470,5 +4669,5 @@ function symbol(i){
  const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if(page===pages[2])cutLab.init();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{render();enter()}
+function render(){cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();if($("visualRules"))composeRule(rules.length?0:-1,2,true);if(page===pages[2])cutLab.init();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{render();enter()}
 </script></body></html>
