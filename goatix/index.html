@@ -803,8 +803,11 @@ function replayGix(){
 function enter(replay=false){
  const boot=$('boot')
  let seen=false
- try{seen=sessionStorage.getItem('gx-open')==='salute-3';sessionStorage.setItem('gx-open','salute-3')}catch{}
+ try{seen=sessionStorage.getItem('gx-open')==='salute-3'}catch{}
+ function welcomed(){try{sessionStorage.setItem('gx-open','salute-3')}catch{}}
  if((seen&&!replay)||motion.matches||document.documentElement.classList.contains('calmStudio')||!boot.showModal||document.hidden){boot.remove();return}
+ // Allow one cache-warm retry when a cold download missed the reveal.
+ if(!replay)try{sessionStorage.setItem('gx-open',sessionStorage.getItem('gx-open')==='retry-3'?'salute-3':'retry-3')}catch{}
  let timer,reveal,movieURL,armStart
  function leave(){
   clearTimeout(armStart);if(movieURL)URL.revokeObjectURL(movieURL)
@@ -815,8 +818,8 @@ function enter(replay=false){
   boot.remove()
   app.focus({preventScroll:true})
  }
- $('skip').onclick=leave
- boot.oncancel=e=>{e.preventDefault();leave()}
+ $('skip').onclick=()=>{welcomed();leave()}
+ boot.oncancel=e=>{e.preventDefault();welcomed();leave()}
  boot.onanimationend=e=>{if(e.animationName==='welcomeOut')leave()}
  timer=setTimeout(leave,3450)
  motion.addEventListener('change',leave)
@@ -839,6 +842,7 @@ function enter(replay=false){
   if(movie?.type==='image/webp'){
    movieURL=URL.createObjectURL(movie)
    const still=rig.src
+   rig.onload=()=>{if(rig.currentSrc===movieURL)welcomed()}
    rig.onerror=()=>{rig.onerror=null;rig.src=still}
    armStart=setTimeout(()=>{if(boot.open)rig.src=movieURL},390)
   }
