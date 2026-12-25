@@ -846,7 +846,7 @@ const typeLoad=Promise.allSettled(['Nunito','Outfit','Barlow','SpaceGX','Chakra'
 .prizeStage.cutoutStage [data-mi=topStreak]+.prizeBox.gxDrift{animation-delay:-1.6s}
 [data-idle=On]:not([data-mx=Off]):is([data-mk=counter],[data-mk=latest],[data-mk=level],[data-mk=alert]) .gxAmbient .shine{animation:gxSparkTrail var(--glide,5.6s) ease-in-out infinite}
 }
-@media(prefers-reduced-motion:reduce){.cutoutStage .prizeBox .gxMotionImage{display:none}.cutoutStage .prizeBox .gxPoster{display:block}}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+@media(prefers-reduced-motion:reduce){.cutoutStage .prizeBox .gxMotionImage{display:none}.cutoutStage .prizeBox .gxPoster{display:block}}</style><style>.duoBlock{margin:8px 0 12px;min-width:0;display:grid;gap:5px}.duoBlock button{font-size:13px;width:100%;min-height:44px;white-space:normal}.duoBlock summary{font-size:12px;color:#98afc7;cursor:pointer}.duoBlock small{font-size:12px;line-height:1.4;display:block}.duoBlock a{color:#53e8ff}.iconPair{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:6px;max-width:465px;width:100%;margin:auto;padding:10px 0;background:radial-gradient(ellipse at 80% 50%,#30182b,transparent 63%),linear-gradient(130deg,#122b3f,#090d18 55%);border-radius:16px}.iconPair svg{width:100%;height:100%;display:block}.iconPair small{margin-top:5px}.iconPair .prizeStage{inset:0;position:absolute}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1588,7 +1588,7 @@ function tokens(t,e){
  return t.replace(/\{(viewer|gift|coins|count|event|message)\}/g,(_,k)=>fields[k]??'')
 }
 function picture(pic,e,image){
- const f=prizeFiles.get(e.gift)
+ const f=giftLookup(e.gift)
  return f?.still?image(f.still).replace('<image ','<image class="gxPoster" ')+image(pic).replace('<image ','<image class="gxMotionImage" '):image(pic)
 }
 function artwork(r,e,c,pic){
@@ -1694,7 +1694,7 @@ function oldArtwork(r,e,c,pic){
  const image=(src,pos)=>`<image href="${esc(src)}" x="${pos}" y="${m-40}" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>`
  return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}"><defs><clipPath id="rxTrim"><path d="${path}"/></clipPath><linearGradient id="wash"><stop stop-color="${s}"/><stop offset="1" stop-color="#080b14"/></linearGradient></defs><path d="${path}" fill="url(#wash)" fill-opacity=".96" stroke="${p}" stroke-width="${[5,0,2,4,6][k]}"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true,opacity:27},640,h,'rxFabric',p,a)}<path d="${path}" fill="#020414" opacity=".34"/></g>${detail}${logo?image(logo,left?44:514):''}${pic?picture(pic,e,xsrc=>image(xsrc,x-94)):''}<g stroke="#0008" stroke-width="2" paint-order="stroke">${line(label.toUpperCase(),44,24,p,'900',2)}${line(tokens(c.head,e),53+size,size,ink)}${lines.map((l,i)=>line(l,87+size+i*34,29,ink,'500')).join('')}</g></svg>`}
 }
-const css=`.rxOut{position:absolute;line-height:0;transform:translate(-50%,-50%)}.rxOut svg,.rxOut video,.rxOut img{width:100%;height:auto;display:block;max-width:none}.rxOut video,.rxOut img{height:100%;object-fit:contain}.rxPlay{animation:rxCycle var(--time) both}@keyframes rxCycle{0%{opacity:0;transform:var(--enter)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8%)}}@media(prefers-reduced-motion:reduce){.rxPlay{animation:rxStill var(--time) both}}@keyframes rxStill{0%,99%{opacity:1}100%{opacity:0}}`
+const css=`.gxPoster{display:none}[data-mx=Off] .gxPoster{display:inline}[data-mx=Off] .gxMotionImage{display:none}@media(prefers-reduced-motion:reduce){.gxPoster{display:inline}.gxMotionImage{display:none}}.rxOut{position:absolute;line-height:0;transform:translate(-50%,-50%)}.rxOut svg,.rxOut video,.rxOut img{width:100%;height:auto;display:block;max-width:none}.rxOut video,.rxOut img{height:100%;object-fit:contain}.rxPlay{animation:rxCycle var(--time) both}@keyframes rxCycle{0%{opacity:0;transform:var(--enter)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8%)}}@media(prefers-reduced-motion:reduce){.rxPlay{animation:rxStill var(--time) both}}@keyframes rxStill{0%,99%{opacity:1}100%{opacity:0}}`
 function output(r,e,play,pic,media=false){
  const c=clean(r.look),ratio=wide?16/9:9/16
  const {svg,h}=media?{svg:pic,h:480}:artwork(r,e,c,pic)
@@ -1708,7 +1708,7 @@ function stage(){return `<style>${css}</style><div id="rxStage"><div class="spre
  <button id="rxJump" type="button" class="rxJump" onclick="document.getElementById('rxDesign').scrollIntoView({block:'start'})">Edit appearance ↓</button><small id="rxHint"  role="status">Local simulation · No live connection</small><small id="rxHelp">Export plays the sample alert once on a transparent background. Audio and other actions stay here.</small></div>`}
 function paint(r,e,play=false){
  if($('rxMap')&&!play)map(r,e)
- const f=e.event==='Gift'&&prizeFiles.get(e.gift),pic=f&&f.blob.type.startsWith('image/')?f.url:''
+ const f=e.event==='Gift'&&giftLookup(e.gift),pic=f&&f.blob.type.startsWith('image/')?f.url:''
  if(!play&&$('rxMini'))$('rxMini').innerHTML=artwork(r,e,r.look,pic).svg.replaceAll('alloy','miniAlloy').replaceAll('rxTrim','miniTrim').replaceAll('rxFabric','miniFabric').replaceAll('wash','miniWash')
  $('rxCanvas').innerHTML=output(r,e,play,pic)
  $('rxMode').textContent=play?(r.channel||'Main')+' · '+e.event:'Alert preview'
@@ -1743,10 +1743,10 @@ function test(){
  simulate(sample(r),runId,r)
 }
 async function out(){
- const r=draftRule(),e=sample(r),f=e.event==='Gift'&&prizeFiles.get(e.gift)
+ const r=draftRule(),e=sample(r),f=e.event==='Gift'&&giftLookup(e.gift)
  let pic=''
  if(f&&f.blob.type.startsWith('image/')){
- if(!confirm('Embed your local gift image in this HTML file?'))return
+ if(!confirm('Embed this gift image? Only export images you may share. Commercial rights to TikTok icons are unverified.'))return
  pic=await new Promise((ok,fail)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=fail;rd.readAsDataURL(f.blob)})
  }
  const dims=wide?'1920x1080':'1080x1920'
@@ -1896,12 +1896,12 @@ function composeRule(i=-1,template=-1,quiet=false){
  ${inputBox('rxTitle','Rule name',r.title||r.event+' response','text','maxlength="50" required')}
  <div class="eyebrow">01 · WHEN</div>${selectBox('when','What happens?',kinds,r.event)}
  <div id="wordArea">${inputBox('keyword','Chat contains this text',r.word,'text','maxlength="32" placeholder="!start"')}</div>
-  <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button></div><div class="eyebrow">02 · THEN</div><small>Choose one or more actions. They run from top to bottom.</small>
+  <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button>${giftIcons.show('rule')}</div><div class="eyebrow">02 · THEN</div><small>Choose one or more actions. They run from top to bottom.</small>
  <div class="pick">${effects.map((x,a)=>`<label><input type="checkbox" id="effect${a}" ${r.acts.includes(a)?'checked':''}>${x}</label>`).join('')}</div>
  <div id="textArea">${inputBox('response','Alert text',r.message,'text','maxlength="100"')}</div>
  <div id="rxDesign">${rx.panel()}</div><div id="fileArea">${inputBox('asset','Your MP3 or WAV · up to 10 MB','','file','accept=".mp3,.wav"')}<small>${attachments.has(r.id)?'Attached. Choose a file to replace it.':'Local files must be reattached after reload.'}</small></div>
  <small id="voiceHint">Uses Voice settings. Chat rules read the filtered test message. Other events read the alert text.</small>
- <div id="pointArea">${numberBox('rPoints','Local points',r.points||1,1,100)}</div><small id="rMedia">Gift only · Attach an authorised file in Top Gift with the same key. No official media is fetched.</small>
+ <div id="pointArea">${numberBox('rPoints','Local points',r.points||1,1,100)}</div><small id="rMedia">Gift only · Attach an authorised file in Top Gift with the same key. Only manually loaded images are used.</small>
  <div id="timerArea">${numberBox('seconds','Timer length in seconds',r.seconds,1,600)}</div>
  <details><summary>Optional limits &amp; permissions</summary>
  ${selectBox('audience','Eligible viewers',roles,r.role)}
@@ -2071,7 +2071,7 @@ function runQueue(){
  desk.award(e,r.points||1);return finish('+'+(r.points||1)+' pts')
  }
  if(a===6){
- const f=prizeFiles.get(e.gift)
+ const f=giftLookup(e.gift)
  if(!f)return finish('No authorised file for this key')
  const video=f.blob.type.startsWith('video/'),el=document.createElement(video?'video':'img')
  const done=msg=>{if(token!==fxEpoch)return;display.replaceChildren('Ready');display.classList.remove('on');finish(msg)}
@@ -2129,8 +2129,71 @@ function currentCombo(rank,sender,id,seq,now){
 }
 let rehearsal=[samplePrize(0)]
 try{const a=JSON.parse(localStorage.getItem(prizeKey));if(Array.isArray(a)&&a.length<=200)rehearsal=a}catch{}
-function winner(c){return prizeRank(rehearsal)[c.type==='topGift'?'gift':'streak']}
+// Static image references only. Cross-checked against Overtok and antiops live-gift-details.
+const giftIcons=(()=>{
+ const refs=[
+ ['5655','Rose','eba3a9bb85c33e017f3648eaf88d7189~tplv-obj','6a93376be38ca1f34569ea6c6910a3dda10b26de6ff610927b43091b6b244cce',195],
+ ['7934','Heart Me','d56945782445b0b8c8658ed44f894c7b~tplv-resize:258:258','658b7a0a55d894e71503eb1da14767db4b2748d8e2412e0aede1f437191d7c29',258]]
+ const cache=new Map()
+ let sample=false,busy=false
+ const demo=refs.map(([id,gift],i)=>({id,gift,seq:i+1,combo:'icons'+i,coins:1,sender:i?'Mika':'Luna',count:i?12:5,end:!i}))
+ async function fetchOne([id,name,path,digest,size]){
+ if(cache.has(id))return
+ const timeout=new AbortController(),timer=setTimeout(()=>timeout.abort(),24000)
+ try{
+ const res=await fetch('https://p16-webcast.tiktokcdn.com/img/maliva/webcast-va/'+path+'.webp',{credentials:'omit',redirect:'error',referrerPolicy:'no-referrer',signal:timeout.signal,cache:'default'})
+ if(!res.ok||res.headers.get('content-type')?.split(';')[0]!=='image/webp'||+res.headers.get('content-length')>65536)throw Error()
+ const reader=res.body.getReader(),parts=[]
+ let n=0
+ for(;;){const part=await reader.read();if(part.done)break;n+=part.value.length;if(n>65536){timeout.abort();throw Error()}parts.push(part.value)}
+ const blob=new Blob(parts,{type:'image/webp'})
+ const sum=await crypto.subtle.digest('SHA-256',await blob.arrayBuffer())
+ if([...new Uint8Array(sum)].map(x=>x.toString(16).padStart(2,'0')).join('')!==digest)throw Error()
+ const url=URL.createObjectURL(blob),pic=new Image()
+ try{pic.src=url;await pic.decode();if(pic.naturalWidth!==size||pic.naturalHeight!==size)throw Error()}catch{URL.revokeObjectURL(url);throw Error()}
+ cache.set(id,{url,blob,publicIcon:true})
+ }finally{clearTimeout(timer)}
+ }
+ function get(id){
+ const row=refs.find(([k,n])=>k===String(id)||n===id)
+ return row&&cache.get(row[0])
+ }
+ function show(place,k){
+ const enabled=sample&&place!=='book'&&place!=='rule'
+ let art=''
+ if(enabled&&place==='scene'){
+ art='<div class="iconPair">'+demo.map((e,i)=>{
+ const c=dress(initialWidget(widgetTypes[i+28],true),k||house,true)
+ const html=widgetArt(c,widgetModel(c),'pair'+i,false,true)
+ const dims=html.match(/viewBox="0 0 ([0-9.]+) ([0-9.]+)"/)
+ return '<div><div style="position:relative;aspect-ratio:'+dims[1]+'/'+dims[2]+'">'+html+'</div><small>'+e.gift+' · '+(i?'ongoing':'final')+'</small></div>'
+ }).join('')+'</div>'
+ }
+ const note=enabled?'Demo records only · Your rehearsal is unchanged.':cache.size===2?'Two icons ready in this tab · Local files take priority.':'Two static icons · Loads from TikTok CDN on request.'
+ return '<div class="duoBlock"><button type="button" class="bookButton" data-duo="'+place+'" onclick="giftIcons.toggle(this)">'+(enabled?'Return to rehearsal':place==='rule'||place==='book'?'Load Rose + Heart Me icons':'Preview Rose + Heart Me')+'</button><small role="status">'+note+'</small>'+art+'<details><summary>Icon sources</summary><small>Rose #5655 and Heart Me #7934 · 1 coin each, observed. Static TikTok images with GOATIX motion. Only these two icons are linked. The CDN sees your network address and site origin. Commercial rights unverified. <a href="https://overtok.live/tiktok-gifts/png" target="_blank" rel="noopener noreferrer">Overtok</a> · <a href="https://github.com/antiops/tiktok-trending-data/blob/main/live-gift-details.json" target="_blank" rel="noopener noreferrer">ID records</a></small></details></div>'
+ }
+ async function toggle(btn){
+ if(busy)return
+ const place=btn.dataset.duo,preview=place==='scene'||place==='prize',status=btn.nextElementSibling
+ if(preview&&sample)sample=false
+ else{
+ busy=true;btn.disabled=true;status.textContent='Checking the two images…'
+ await Promise.allSettled(refs.map(fetchOne))
+ busy=false;btn.disabled=false
+ if(!btn.isConnected)return
+ if(cache.size!==2){status.textContent='Unavailable or changed: '+refs.filter(r=>!cache.has(r[0])).map(r=>r[1]).join(', ')+'. Retry or attach your own image.';return}
+ if(preview)sample=true
+ }
+ if(place==='book'){giftBook.find();status.textContent='Icons ready. Search Rose or Heart Me.';return}
+ if(place==='rule'){rx.preview();status.textContent='Ready · Select gift ID 5655 or 7934.';return}
+ if($('mixArea'))mixer.redraw()
+ if($('pInfo')){paintWidget();btn.parentElement.outerHTML=show('prize')}
+ }
+ return {show,toggle,get,records:()=>sample?demo:rehearsal,exit(){sample=false}}
+})()
+function winner(c){return prizeRank(giftIcons.records())[c.type==='topGift'?'gift':'streak']}
 function runPrize(action){
+ giftIcons.exit();const toggle=document.querySelector('[data-duo=prize]');if(toggle)toggle.parentElement.outerHTML=giftIcons.show('prize');paintWidget()
  const r=prizeRank(rehearsal),seq=r.last+1
  let next=[],note='Stream reset · Both records cleared. Media kept.'
  if(action!=='reset'){
@@ -2155,12 +2218,12 @@ function runPrize(action){
 }
 function prizeInfo(){
  if(!$('pInfo'))return
- const r=prizeRank(rehearsal),lead=[...r.totals].sort((a,b)=>b[1]-a[1])[0],w=winner(widgetConfig)
- $('pInfo').textContent='Event '+r.last+' · Top gifter across completed combos: '+(lead?lead[0]+' · '+lead[1]+' coins':'—')+(w?' · '+w.gift+' #'+w.id+' ×'+w.count+' · '+(giftLookup(w.id,w.gift)?'Local media':'Missing media · GOATIX sample only'):'')
+ const r=prizeRank(giftIcons.records()),lead=[...r.totals].sort((a,b)=>b[1]-a[1])[0],w=winner(widgetConfig)
+ $('pInfo').textContent='Event '+r.last+' · Top gifter across completed combos: '+(lead?lead[0]+' · '+lead[1]+' coins':'—')+(w?' · '+w.gift+' #'+w.id+' ×'+w.count+' · '+(giftLookup(w.id,w.gift)?.publicIcon?'TikTok icon · Static':giftLookup(w.id,w.gift)?'Local media':'Missing media · GOATIX sample only'):'')
 }
 function prizeControls(c){
  return `<div class="prizeTools">
- <button class="bookButton" onclick="giftBook.open('prize')">Choose test gift &amp; media</button><p id="pInfo"></p><small>${c.type==='topGift'?'Top Gift ranks one completed combo by coins per gift × final count. Singles count as one.':'Top Streak ranks the longest uninterrupted combo by one sender of one gift, including progress.'} First to tie keeps the lead. Both cards share this local simulation. Reset each stream.</small>
+ ${giftIcons.show('prize')}<button class="bookButton" onclick="giftBook.open('prize')">Choose test gift &amp; media</button><p id="pInfo"></p><small>${c.type==='topGift'?'Top Gift ranks one completed combo by coins per gift × final count. Singles count as one.':'Top Streak ranks the longest uninterrupted combo by one sender of one gift, including progress.'} First to tie keeps the lead. Both cards share this local simulation. Reset each stream.</small>
  <div class="row"><button onclick="paintWidget()">Replay media</button><button onclick="runPrize('repeat')">Repeat event</button><button onclick="runPrize('old')">Old event</button></div>
  <details><summary>Gift media &amp; custom events</summary>
  <small>Match by ID, or use the gift name as the key. Samples use Aurora 101, Comet 202 and Prism 303. Upload only your own authorised, silent media. No TikTok connection.</small>
@@ -2215,7 +2278,8 @@ function giftImage(f,x,y,z){
 }
 function giftLookup(id,name){
  if(id&&prizeFiles.has(String(id)))return prizeFiles.get(String(id))
- if(name&&!/^\d+$/.test(name))return prizeFiles.get(name)
+ if(name&&!/^\d+$/.test(name)&&prizeFiles.has(name))return prizeFiles.get(name)
+ return giftIcons.get(id)
 }
 function giftReference(raw){
  const frame=JSON.parse(raw),d=frame.data||frame
@@ -2809,7 +2873,7 @@ function layer(l,j,output=false){
 }
 function stage(i){
  loadScene(i)
- return `<div id="mixArea">${packBrand.draw()}<div class="mixToolbar">${clean?"":`<button id="qeAdd" onclick="mixer.browse()">＋ Add overlay</button>`}<button aria-pressed="${wide}" onclick="mixer.format()">${wide?'16:9':'9:16'} ⇄</button><button onclick="mixer.mode()">${clean?'Edit':'Preview'}</button></div><div class="portraitDemo ${wide?'gxWide':''}" id="mixFrame">${items.map((l,j)=>layer(l,j)).join('')}<i id="mixV"></i><i id="mixH"></i></div><small>Demo · ${W()} × ${H()} · ${clean?'Preview only':'Drag a layer to move it'}</small></div>`
+ return `<div id="mixArea">${packBrand.draw()}<div class="mixToolbar">${clean?"":`<button id="qeAdd" onclick="mixer.browse()">＋ Add overlay</button>`}<button aria-pressed="${wide}" onclick="mixer.format()">${wide?'16:9':'9:16'} ⇄</button><button onclick="mixer.mode()">${clean?'Edit':'Preview'}</button></div><div class="portraitDemo ${wide?'gxWide':''}" id="mixFrame">${items.map((l,j)=>layer(l,j)).join('')}<i id="mixV"></i><i id="mixH"></i></div><small>Demo · ${W()} × ${H()} · ${clean?'Preview only':'Drag a layer to move it'}</small>${clean?'':giftIcons.show('scene',i)}</div>`
 }
 function panel(){
  const l=current()
@@ -3699,7 +3763,7 @@ function createGiftLibrary(){
  let el=$('giftLibrary')
  if(!el){el=document.createElement('dialog');el.id='giftLibrary';el.setAttribute('aria-labelledby','bookHead');document.body.appendChild(el)}
  el.innerHTML=`<div class="spread"><h2 id="bookHead">Gift library</h2><button onclick="document.getElementById('giftLibrary').close()">Close</button></div>
- <small>Partial • Observed coins, not current availability. No official art or live sync. Local media stays linked by gift ID.</small>
+ <small>Partial • Observed coins, not current availability. No live sync. Local media stays linked by gift ID.</small>${giftIcons.show('book')}
  <details><summary>Sources &amp; update catalogue</summary>
  <p>87 observations from <a href="https://tik.tools" target="_blank" rel="noopener">TikTools</a>, 19 Dec 2026 · <a href="https://github.com/tiktool/tiktok-gift-list/blob/main/data/gifts.json" target="_blank" rel="noopener">data</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Kept IDs, names and coin counts. Removed estimates and added local price bands. Region and animation unknown unless supplied. Check availability on <a href="https://www.tiktok.com/" target="_blank" rel="noopener">TikTok</a>.</p>
  <p>Import an authorised CSV or JSON array up to 3 MiB. Required fields are id, name, coins, source and date (YYYY-MM-DD). Optional region and animation (true, false or unknown). Use a source label, no URLs, credentials or assets. One observation per ID. Updates replace matching IDs only.</p>
@@ -3720,7 +3784,7 @@ function createGiftLibrary(){
  const start=20*pageIndex
  $('bookCount').textContent=`${results.length} of ${pool.length} unique IDs · Page ${pageIndex+1}`
  $('bookPrev').disabled=!pageIndex;$('bookNext').disabled=start+20>=results.length
- $('bookRows').innerHTML=results.slice(start,start+20).map((x,i)=>`<article><div><b>${esc(info(x))}</b><small>${esc(x.region)} · ${esc(x.source)} · ${x.date} · ${tier(x.coins)} · Animation ${x.animation}${prizeFiles.has(x.id)?' · Local file':''}</small></div><button onclick="giftBook.use(${start+i})">${dest==='browse'?'Map media':dest==='prize'?'Fill test':'Select'}</button></article>`).join('')||'<p>No matching IDs.</p>'
+ $('bookRows').innerHTML=results.slice(start,start+20).map((x,i)=>`<article><div>${giftIcons.get(x.id)&&!prizeFiles.has(x.id)?'<img width="40" height="40" style="float:left;margin-right:8px" alt="" src="'+giftIcons.get(x.id).url+'">':''}<b>${esc(info(x))}</b><small>${esc(x.region)} · ${esc(x.source)} · ${x.date} · ${tier(x.coins)} · Animation ${x.animation}${prizeFiles.has(x.id)?' · Local file':''}</small></div><button onclick="giftBook.use(${start+i})">${dest==='browse'?'Map media':dest==='prize'?'Fill test':'Select'}</button></article>`).join('')||'<p>No matching IDs.</p>'
  $('giftLibrary').scrollTop=0
  }
  function use(i){
@@ -3770,7 +3834,7 @@ const giftBook=createGiftLibrary()
  const id=c.giftId
  if(!id)return '<small>Original GOATIX artwork. Choose a gift to use your authorised image.</small>'
  const has=activeMedia(c)?.blob.type.startsWith('image/')
- return `<details class="pngPanel"><summary>${has?'Local image':activeMedia(c)?'Local clip':'Missing image · GOATIX sample'} · #${esc(id)}</summary><small>Use only artwork you can share. This file replaces the local media for the same ID across widgets. Your file is embedded only with consent.</small>
+ return `<details class="pngPanel"><summary>${activeMedia(c)?.publicIcon?'Static TikTok icon':has?'Local image':activeMedia(c)?'Local clip':'Missing image · GOATIX sample'} · #${esc(id)}</summary><small>Use only artwork you can share. This file replaces the local media for the same ID across widgets. Your file is embedded only with consent.</small>
  <label>PNG, JPEG, animated WebP or GIF up to 8 MiB<input type="file" accept="image/png,image/jpeg,image/gif,image/webp" onchange="goalPNG(this)"></label>
  <label>Public HTTPS image URL<input id="ownLink" type="url" autocomplete="off" placeholder="https://example.org/your-file.png"></label>
  <button type="button" onclick="pullPNG()">Load authorised image</button>
@@ -5021,7 +5085,7 @@ function exportScreen(){
 function designApply(){state.design={title:v('dt'),subtitle:v('ds'),colour:v('dc')};save();render()}function download(name,data,type){
  if(type==='text/html'&&typeof data==='string'&&data.includes('<style>')){
  if(!data.includes('Content-Security-Policy'))data=data.replace('<title>',`<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:"><title>`)
- if(data.includes('gxMotionImage')&&data.includes('rxOut'))data=data.replace('</style>','.gxPoster{display:none}[data-mx=Off] .gxPoster{display:inline}[data-mx=Off] .gxMotionImage{display:none}@media(prefers-reduced-motion:reduce){.gxPoster{display:inline}.gxMotionImage{display:none}}</style>');data=mx.offline(data);data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
+ data=mx.offline(data);data=data.replace("default-src 'none';","default-src 'none';font-src data:;")
  const kit=$('typeKit').textContent.replace(/@font-face\{font-family:([^;]+);[^}]*\}/g,(face,name)=>data.includes('font-family="'+name+',')?face:'')
  data=data.replace('</style>',()=>'</style><style>'+kit+'</style>')
  }
