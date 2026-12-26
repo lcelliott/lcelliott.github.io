@@ -864,14 +864,7 @@ svg[data-demo][data-glide=Subtle] .cutout .gxDrift{animation-name:gxLiftGift!imp
 .gxArrival div{background:none}
 .gxArrival video{position:absolute;display:block;opacity:0;inset:-16.6667%;width:133.3333%;height:133.3333%;max-width:none;object-fit:contain;border-radius:50%}
 </style><style>
-#flyby{visibility:hidden}
-#flyby.airborne{visibility:visible;animation:glideIn 1.62s linear both}
-@keyframes glideIn{
- 0%{transform:translate3d(-18%,8%,0) rotate(-16deg) scale(.27);animation-timing-function:cubic-bezier(.38,0,.67,.54)}
- 38%{transform:translate3d(-9%,-4%,0) rotate(-8deg) scale(.61);animation-timing-function:cubic-bezier(.29,.53,.53,1)}
- 73%{transform:translate3d(.65%,-1.5%,0) rotate(2deg) scale(1.037);animation-timing-function:ease-in-out}
- 100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
-}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+#flyby{visibility:hidden}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1004,9 +997,9 @@ function replayGix(){
 function enter(replay=false){
  const boot=$('boot'),img=$('flyby')
  let seen=false,timer,end
- try{seen=sessionStorage.getItem('gx-open')==='arrival-7'}catch{}
+ try{seen=sessionStorage.getItem('gx-open')==='arrival-8'}catch{}
  if((seen&&!replay)||motion.matches||document.documentElement.classList.contains('calmStudio')||!boot.showModal||document.hidden){boot.remove();return}
- try{sessionStorage.setItem('gx-open','arrival-7')}catch{}
+ try{sessionStorage.setItem('gx-open','arrival-8')}catch{}
  function leave(){
   clearTimeout(timer);clearTimeout(end)
   motion.removeEventListener('change',leave);document.removeEventListener('visibilitychange',leave)
@@ -1017,12 +1010,17 @@ function enter(replay=false){
  motion.addEventListener('change',leave);document.addEventListener('visibilitychange',leave)
  boot.showModal()
  const finish=()=>{boot.classList.add('leaving');end=setTimeout(leave,250)}
- timer=setTimeout(finish,2700)
- const begin=()=>{
+ timer=setTimeout(finish,3000)
+ const animated=new Image()
+ animated.alt=img.alt
+ animated.onload=()=>{
   if(!boot.open||boot.classList.contains('leaving'))return
-  img.classList.add('airborne');clearTimeout(timer);timer=setTimeout(finish,1820)
+  img.replaceWith(animated)
+  clearTimeout(timer);timer=setTimeout(finish,2820)
  }
- if(img.decode)img.decode().then(begin,begin);else begin()
+ animated.onerror=()=>{img.style.visibility='visible'}
+ animated.src='./gix-pilot.webp'
+
 }
 $('sheet').onclose=()=>document.body.classList.remove('locked')
 $('sheet').onclick=e=>{if(e.target===$('sheet')&&e.clientY<$('sheet').getBoundingClientRect().top)$('sheet').close()}
