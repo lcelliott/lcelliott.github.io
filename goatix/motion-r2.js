@@ -173,11 +173,11 @@ const mx=(()=>{
  const arc=(r,y,ratio=1)=>group(320,y,`<g transform="scale(1 ${ratio})">`+ray('M-'+r+' 0a'+r+' '+r+' 0 1 1 '+r*2+' 0a'+r+' '+r+' 0 1 1 -'+r*2+' 0',Math.PI*2*r,.35,a,6)+'</g>')
  let s=''
  if(q==='goal'||q==='challenge'){
-  const start=id==='follow'?(k===2?21:84):id==='shares'?84:100
+  const start=id==='follow'&&k===2?35:98
   const end=Math.max(start+34,Math.min(603,start+(603-start)*d.value/Math.max(1,d.target)))
-  const line=id==='likes'&&![3,5].includes(k)?'M99 78H224L238 64L252 94L268 58L281 78H609':'M'+start+' 78H609'
+  const line=id==='likes'&&![3,5].includes(k)?'M98 78H210L225 66L239 90L255 61L270 78H603':'M'+start+' 78H609'
   s=ray(line,609-start+(line.includes('L')?53:0),.08,k===4?ice:a,6)
-  if(vivid)s+=k===1?gem(end,77,.82,.44):k===3?panel(366,61,60,3):k===4?gem(end,78,.82,.45):k===5?panel(344,56,38,3):''
+  if(vivid)s+=k===1?gem(end,77,.82,.44):k===3?panel(371,57,92,3):k===4?gem(end,78,.82,.45):k===5?panel(381,57,54,3):''
  }else if(q==='jar'){
   const r=[0,141,114,103,145,126][k]
   s=arc(r,75,25/r)+group(320,0,'<path d="M-82 142Q-36 199 78 167L94 181Q-5 221 -87 167Z" fill="white" opacity=".21"/><path d="M-72 142Q-26 185 76 163" fill="none" stroke="white" stroke-width="4" opacity=".53"/>','prism')
@@ -186,12 +186,12 @@ const mx=(()=>{
  }else if(q==='prize'||id==='giftAlert'){
   const petal='<path fill="'+a+'" d="M0 0Q-24 -26 -8 -32Q0 -34 0 -24Q12 -40 17 -24Q20 -15 0 0"/><path d="M0 0V-18" stroke="#ffd8df" stroke-width="3"/>'
   s=gem(147,194,1.6,.5)+gem(475,379,1.2)
-  if(vivid)s+=group(320,276,group(199,0,k===1?'<g class="spark">'+petal+'</g>':gem(0,0,1.15,.32))+group(-199,0,gem(0,0,.8)),'spoke')
-  if(k===4||k===5)s+=arc(187,277)
+  if(vivid)s+=group(320,276,'<g transform="scale(1 .78)">'+group(0,0,group(199,0,k===1?'<g class="spark">'+petal+'</g>':gem(0,0,1.15,.32))+group(-199,0,gem(0,0,.8)),'spoke')+'</g>')
+  if(k===4||k===5)s+=arc(187,277,.84)
  }else if(q==='wheel')s=arc(291,316)+arc(46,316)
  else if(q==='rank'||q==='feed'){
-  s=ray('M29 66H606',577,.28,a,4)
-  if(vivid)s+=k===1?gem(75,80,.72):k===4?ray('M19 85V250Q19 280 44 280',208,.2,ice,6):k===3?panel(120,131,303):k===5?panel(295,199,195):gem(69,19,.77)
+  s=ray('M27 61H'+(q==='rank'?271:153),q==='rank'?244:126,.28,a,4)
+  if(vivid)s+=k===1?gem(75,80,.72):k===4?ray('M19 85V250Q19 280 44 280',208,.2,ice,6):k===3?panel(120,135,303):k===5?panel(295,207,195):gem(69,19,.77)
  }else if(q==='timer')s=group(71,56,ray('M-42 0a42 42 0 1 1 84 0a42 42 0 1 1 -84 0',264,.29,a,4))+panel(122,94,456)
  else if(q==='duel')s=panel(36,143,562,6)
  else if(q==='stats')s=[0,1,2].map(i=>ray('M'+(i*210+44)+' 149h131',131,i*.23,a,4)).join('')
@@ -212,7 +212,7 @@ const mx=(()=>{
  if(!c.pack||props(c).intensity==='Off'||!['goal','challenge','prize','jar','alert','level','counter','wheel'].includes(t.kind))return ''
  const goal=['goal','challenge'].includes(t.kind),full=goal&&d.value>=d.target
  const n=props(c).intensity==='Subtle'?2:full?12:6,k=c.pack
- const start=t.id==='follow'?(k===2?20:84):t.id==='shares'?84:99,x=goal?Math.min(590,start+(611-start)*d.value/Math.max(1,d.target)):w/2,y=goal?77:t.kind==='jar'?115:t.kind==='prize'||t.id==='giftAlert'?277:h*.5
+ const start=t.id==='follow'&&k===2?35:98,x=goal?Math.min(590,start+(611-start)*d.value/Math.max(1,d.target)):w/2,y=goal?77:t.kind==='jar'?115:t.kind==='prize'||t.id==='giftAlert'?277:h*.5
  const shape=['','M0 7C-24 -6 -3 -17 0 -5C9 -18 19 -4 0 7','M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10','M-13 6L1 -6H13L-1 6Z','M0 -13L2 -2L9 0L2 2L0 13L-2 2L-9 0L-2 -2Z','M-6 -6H6V6H-6Z'][k]
  return (['jar','prize'].includes(t.kind)?'<g data-rim="" opacity="0" transform="translate('+(t.kind==='jar'?206:481)+' '+(t.kind==='jar'?93:184)+')"><path d="M0 -30Q2 -3 25 0Q2 2 0 30Q-2 2 -25 0Q-2 -3 0 -30" fill="white"/></g>':'')+Array.from({length:n},(_,i)=>{
  const side=goal&&x>528?-1:i%2?1:-1,wide=w*.27,offset=goal?0:side*wide,dx=side*Math.min(80,19+9*i),dy=-Math.min(y-12,26+(i*19)%71)

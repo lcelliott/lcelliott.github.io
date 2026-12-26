@@ -883,7 +883,7 @@ svg[data-demo][data-glide=Subtle] .cutout .gxDrift{animation-name:gxLiftGift!imp
 <button id="skip" autofocus>Skip <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="m3 3 5 5-5 5M8 3l5 5-5 5"/></svg></button>
 </dialog>
 <dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices" aria-label="All studio tools"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav" aria-label="Studio navigation"></nav><div class="asidebottom">Local preview · Demo data</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><span class="tag">Local preview</span><button aria-label="Ask GIX" class="helpButton" onclick="gFull()"><span class="gFace" aria-hidden="true"></span>Ask GIX</button></div><div id="app" tabindex="-1"><div class="hero"><h1>GOATIX Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
-<script src="motion-r2.js?v=2.1"></script><script>
+<script src="motion-r2.js?v=2.2"></script><script>
 'use strict';
 const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
@@ -1484,19 +1484,39 @@ const collections=['Archive','Petal · Cute','Form · Minimal','Apex · Gamer','
 function gxRail(k,w,h,p,s,a,id,ed,texture='',quiet=false){
  const C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,f=n=>`url(#${id+n})`,cut=Math.min(19,h*.26),r=Math.min(29,h*.42)
  const custom=ed.shape!=='Theme'
- const d=custom?edges.path(ed,w,h):C?`M${r} 0H${w-r}Q${w} 0 ${w} ${r}V${h-r}Q${w} ${h} ${w-r} ${h}H${r}Q0 ${h} 0 ${h-r}V${r}Q0 0 ${r} 0Z`:M?`M10 0H${w}V${h-10}L${w-10} ${h}H0V10Z`:G?`M0 ${cut}L${cut} 0H${w*.56}l7 6H${w*.76}l8 -6H${w}L${w-12} ${h-cut}l-${cut} ${cut}H${w*.34}l-8 -5H22L0 ${h}Z`:N?`M0 16L16 0H${w*.34}l7 6H${w*.66}l7 -6H${w-16}L${w} 16V${h-16}l-16 16H${w*.69}l-6 -5H${w*.31}l-6 5H16L0 ${h-16}Z`:`M0 14H7V7H14V0H${w-14}v7h7v7h7V${h-14}h-7v7h-7v7H14v-7H7v-7H0Z`
+ const q=Math.min(22,h*.28),u=Math.min(h/2,52)
+ const d=custom?edges.path(ed,w,h):C?'M'+u+' 0H'+(w-q)+'Q'+w+' 0 '+w+' '+q+'V'+(h-u)+'q0 '+u+' -'+u+' '+u+'H'+q+'Q0 '+h+' 0 '+(h-q)+'V'+u+'Q0 0 '+u+' 0Z':
+ M?'M0 0H'+w+'V'+h+'H0Z':
+ G?'M0 '+h+'L'+q+' 0H'+(w-82)+'l10 8h72l-'+q+' '+(h-8)+'H75l-9 -6H0Z':
+ N?'M0 20L20 0H'+(w-47)+'L'+w+' 33V'+(h-17)+'L'+(w-17)+' '+h+'H38L0 '+(h-29)+'Z':
+ 'M0 16h8V8h8V0H'+(w-29)+'v8h20v9h9V'+(h-17)+'h-8v9h-9v8H25v-8H9v-9H0Z'
  const paint=(d,c,o=1)=>`<path d="${d}" fill="${c}" opacity="${o}"/>`,stroke=(d,c,t=2,o=1)=>`<path d="${d}" stroke="${c}" stroke-width="${t}" opacity="${o}" fill="none"/>`
  const grad=(n,list,axis='')=>`<linearGradient id="${id+n}" ${axis}>${list.map(([c,o],i)=>`<stop offset="${i/(list.length-1)}" stop-color="${c}" stop-opacity="${o}"/>`).join('')}</linearGradient>`
  const rep=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
- const defs=`<defs><clipPath id="${id}mask">${paint(d,'white')}</clipPath>${grad('polish',[[p,1],['white',.94],[a,1],[p,1]])}${grad('fade',[[s,.96],[s,M?.76:.96],[s,.95]])}${grad('surface',C?[[a,.46],['white',.3],[p,.14]]:M?[[p,.1],[p,0],['black',.18]]:G?[[a,.24],['#040712',0],['black',.5]]:[[p,.2],[a,.04],[a,.23]],'x2="0" y2="1"')}${grad('beam',[[p,1],[p,.35],[a,.36],[a,1]])}</defs>`
- const twin=art=>art+`<g transform="translate(${w} ${h}) rotate(180)">${art}</g>`
- const lip=`M6 ${h*.68}V20L20 6H${w*.27}`,light=(d,col)=>stroke(d,col,16,.14)+stroke(d,col,8,.27)+stroke(d,col,4)+stroke(d,'white',1.45)
- let art=''
- if(C)art=stroke(d,'white',10,.8)+stroke(d,p,4,.86)+twin(stroke(`M13 ${h*.62}Q15 12 42 11H${w*.3}`,p,1.8,.66)+paint('M35 3Q62 -7 79 4Q50 15 35 3',p,.5)+paint('M22 10Q17 29 6 33Q7 18 22 10',p,.83)+paint('M30 12Q30 25 17 26Q19 15 30 12',a))+stroke(`M${w*.36} 6H${w*.68}`,'white',2,.88)
- if(M)art=stroke(d,p,2,.54)+twin(stroke('M6 36V13L14 6H47',f('polish'),3)+paint('M1 11L12 0H22L1 19Z',p,.83)+paint('M19 10L22 13L19 16L16 13Z',p))+stroke(`M${w*.29} ${h-4}H${w*.71}`,p,1.5,.62)
- if(G)art=stroke(d,a,3,.68)+paint(`M0 0H28L0 ${h*.75}ZM${w-12} 0h18v${h}h-42Z`,p)+paint(`M${w-23} 0h6l-24 ${h}h-6Z`,a)+paint(`M14 0H${w*.48}l-11 8H0ZM${w*.62} ${h}l9 -7H${w}v7Z`,p)+rep(5,i=>paint(`M${w*.59+i*10} 9h6l-4 5h-6Z`,a,.72))+stroke(`M0 ${h-6}H${w*.24}`,a,2,.84)
- if(N)art=stroke(d,f('beam'),4)+twin(stroke(`M10 38V24L24 10H65`,a,1.8,.74)+stroke(`M${w*.41} 11h${w*.18}`,p,2,.65))+light(lip,p)+`<g transform="translate(${w} ${h}) rotate(180)">${light(lip,a)}</g>`+twin(rep(3,i=>paint(`M${w-14} ${21+i*7}h5v3h-5Z`,p)))
- if(R)art=stroke(d,f('beam'),7)+twin(paint('M6 29H11V15H18V10H53V6H15V12H6Z','white')+rep(4,i=>paint(`M${32+10*i} 8h7v6h-7Z`,i%2?p:a)))+rep(Math.floor(h/6),i=>stroke(`M0 ${i*6}h${w}`,a,1,.095))+paint(`M${w*.42} 0h${w*.16}v8h-7v5h-${w*.16-14}v-5h-7Z`,p)
+
+ const defs='<defs><clipPath id="'+id+'mask">'+paint(d,'white')+'</clipPath>'+
+ grad('fade',[[s,1],[s,M?.78:.97],[s,M?.58:.95],[s,M?.83:1]])+
+ grad('veil',[[p,C?.26:N?.22:.10],[s,0],[s,0],[a,N?.24:.12]])+
+ grad('surface',[['white',C?.68:.12],['white',.012],['black',.06]],'x2="0" y2="1"')+
+ grad('jewel',[[p,1],['white',.91],[a,.95],[p,1]])+'</defs>'
+ const twin=x=>x+'<g transform="translate('+w+' '+h+') rotate(180)">'+x+'</g>'
+ const flare=(d,c)=>stroke(d,c,15,.09)+stroke(d,c,7,.23)+stroke(d,c,3.6)+stroke(d,'white',1)
+ const leaf='M0 0Q-16 -6 -7 -23Q7 -18 0 0'
+ let art=paint(d,f('veil'))
+ if(C)art+=stroke(d,'white',5,.94)+twin('<g transform="translate(21 '+(h-11)+') rotate(32)">'+paint(leaf,p,.64)+paint('M0 0Q3 -17 15 -18Q19 -7 0 0',a,.94)+stroke('M0 0Q22 3 45 -16',p,1.5,.68)+'</g>')+stroke('M46 5H'+(w-30),'white',2,.92)
+ if(M)art+=paint('M0 0H6V'+h+'H0Z',p)+stroke('M13 1H'+(w*.72),p,1.5,.7)+paint('M'+(w-20)+' '+(h/2)+'l6 -8l6 8l-6 8Z',p)+stroke('M'+(w-14)+' 0v'+(h*.23)+'m0 '+(h*.54)+'V'+h,p,1.4,.75)
+ if(G)art+=paint('M0 0H73L41 '+h+'H0Z',p,.23)+paint('M0 0H24L5 '+h+'H0ZM'+w+' 0h-18l-24 '+h+'h54Z',p)+stroke('M32 2H'+(w-92),a,3,.6)+rep(3,i=>stroke('M'+(w-15-i*7)+' 16l-6 14',i?a:p,5))+paint('M73 '+h+'l22 -6H'+(w-35)+'v6Z',p,.86)
+ if(N)art+=stroke(d,f('jewel'),3,.56)+flare('M0 '+(h-25)+'V20L20 2H'+w*.40,p)+flare('M'+(w-1)+' 34V'+(h-18)+'l-17 16H'+w*.61,a)+stroke('M9 36V24L25 9H58M'+(w-67)+' '+(h-9)+'h45l12 -11',p,2,.8)
+ if(R)art+=stroke(d,p,5,.83)+stroke('M18 7H'+(w*.42),a,4)+rep(3,i=>paint('M'+(w-47+10*i)+' '+(h-10)+'h7v4h-7Z',[p,a,'white'][i]))+rep(Math.floor(h/6),i=>stroke('M0 '+(i*6)+'H'+w,'black',1.5,.22))+paint('M0 26h7v10h7v11H0Z',a)
+
+
+
+
+
+
+
+
+
  return defs+`<g clip-path="${f('mask')}">${paint(d,f('fade'),quiet?.85:1)}${paint(d,f('surface'))}${texture}<g opacity="${quiet?.58:1}">${art}</g></g>`+edges.rim(ed,d)
 }
 const defaults=[null,['#9860ce','#412656','#f7edff','Nunito',700],['#f1d39a','#fffdf8','#14131e','Outfit',700],['#ff3848','#ffffff','#101522','Barlow Condensed',700],['#3deaff','#ffffff','#1c103e','Space Grotesk',700],['#62f7f3','#fffaff','#241644','Chakra Petch',700]]
@@ -1613,10 +1633,15 @@ function artwork(r,e,c,pic){
  const logo=c.logo!=='Off'&&safeLogo(creator.identity?.logo),left=logo&&c.logo==='Left',right=logo&&!left
  const L=Math.min(c.logoSize,Math.max(75,c.size+53)),margin=c.edge.shape==='Pill'||c.edge.shape==='Soft'&&c.edge.radius>40?74:G?65:C?54:38,top=R?48:G?8:0
  const stamp=!logo&&!pic
- const x=margin+(left?L+18:0)+(pic?90:0),w=640-x-margin-(right?L+18:0)-(stamp?(C||N?148:G?201:151):0)
+ const x=margin+(left?L+18:0)+(pic?90:0),w=640-x-margin-(right?L+18:0)-(stamp?(C?182:N?188:G?187:155):0)
  const family=gxFonts[font],label=e.event==='Gift'?`${giftBook.byID(e.gift)?.name||e.gift} ×${e.amount} · ${e.coins*e.amount} coins`:e.event==='Follow'?'New follower':e.event
  function line(t,xx,y,z,col,bold,max,mid=false,gap=0,extra=''){
  gxMeasure.font=bold+' '+z+'px '+family
+ if(gxMeasure.measureText(t).width+gap*t.length>max*1.4){
+  const chars=Array.from(t);extra+=' aria-label="'+esc(t).replaceAll('"','&quot;')+'"'
+  while(chars.length>3&&gxMeasure.measureText(chars.join('')+'…').width+gap*chars.length>max*1.18)chars.pop()
+  t=chars.join('').trimEnd()+'…'
+ }
  const len=gxMeasure.measureText(t).width+gap*t.length
  return `<text x="${xx}" y="${y}" text-anchor="${mid?'middle':'start'}" font-family="${family}" font-size="${z}" font-weight="${bold}" letter-spacing="${gap}" fill="${col}" ${len>max?'textLength="'+max+'" lengthAdjust="spacingAndGlyphs"':''} ${extra}>${esc(t)}</text>`
  }
@@ -1625,19 +1650,26 @@ function artwork(r,e,c,pic){
  const i=lines.length-1,t=(lines[i]+' '+word).trim()
  if(lines[i]&&gxMeasure.measureText(t).width>w&&i<3)lines.push(word);else lines[i]=t
  }
- const h=[137,99,116,160,134][k]+size+(lines.length-1)*34,m=(h+top)/2
+ const h=[131,118,121,137,135][k]+size+(lines.length-1)*34,m=(h+top)/2
  const ed=c.edge,pad=edges.pad(ed),custom=ed.shape!=='Theme'
  const contrast=hex=>[.299,.587,.114].reduce((v,f,i)=>v+parseInt(hex.slice(1+i*2,3+i*2),16)*f,0)>144?'#0d1120':'#ffffff'
- const center=C||N,xx=center?(stamp?320:x+w/2):x,y=[67,49,53,80,65][k]+size
+ const center=C||N,xx=center?(stamp?320:x+w/2):x,y=[66,57,57,69,64][k]+size
  const image=(src,pos,z)=>`<image href="${esc(src)}" x="${pos}" y="${m+(C||N?21:G?12:0)-z/2}" width="${z}" height="${z}" preserveAspectRatio="xMidYMid meet"/>`
- const topInset=custom?8:C||N?28:G?29:10
+ const topInset=custom?8:C?29:N?25:G?26:R?18:10
  let body='<g transform="translate(9 '+topInset+')">'+gxRail(k,622,h-topInset-10,p,s,a,'rxTrimKit'+k,ed,gxTexture({...c,branded:true},622,h-topInset-10,'rxFabric',p,a))+'</g>'
  const mark=(path,fill,edge='none')=>`<path d="${path}" fill="${fill}" stroke="${edge}" stroke-width="2"/>`
- if(C)body+=mark('M129 31Q135 6 174 6H466Q505 6 511 31Q505 54 466 54H174Q135 54 129 31',p,'white')+line(label.toUpperCase(),320,39,23,contrast(p),700,285,true,2)
- if(M)body+=mark('M39 55H233L213 57H39Z',p)+line(label.toUpperCase(),x,45,24,p,700,w-24,false,3)
- if(G)body+=mark('M36 5H404L361 46H12Z M377 46L420 5H440L397 46Z',p)+mark('M408 46L450 5H463L421 46Z',a)+line(label.toUpperCase(),65,35,25,contrast(p),900,274,false,1.6,'font-style="italic"')
- if(N)body+=mark('M133 28L168 5H472L507 28L478 60H162Z',s,p)+mark('M146 39L167 60H318M322 60H475L494 39','none',a)+line(label.toUpperCase(),320,42,25,p,700,299,true,3)
- if(R)body+=mark('M34 18H333V26H344V45H334V53H34Z',p)+line(label.toUpperCase(),51,44,24,contrast(p),900,264,false,2)
+
+ const trail=(d,color,weight=2,opacity=1)=>'<path d="'+d+'" stroke="'+color+'" stroke-width="'+weight+'" fill="none" opacity="'+opacity+'"/>'
+ if(C)body+=mark('M131 32C190 29 164 6 212 6H428C476 6 450 29 509 32Q482 54 425 54H215Q158 54 131 32Z',p,'white')+line(label.toUpperCase(),320,39,24,contrast(p),700,269,true,1.6)+trail('M175 '+(h-28)+'q145 11 290 0',p,2,.45)
+ if(M)body+=trail('M'+x+' 56h'+Math.min(190,w),p,1.8)+line(label.toUpperCase(),x,46,24,p,700,w-17,false,2.8)
+ if(G)body+=mark('M42 6H397L372 45H21Z M389 45L414 6H439L414 45Z',p)+mark('M425 45L450 6H460L435 45Z',a)+line(label.toUpperCase(),68,35,26,contrast(p),900,284,false,1.1,'font-style="italic"')+trail('M466 12H530L573 43H605',a,3)
+ if(N)body+=mark('M109 26H144L166 6H474L496 26H531L501 39H472L454 54H186L168 39H139Z',s,p)+trail('M108 26H144L166 6H275M365 54H454L472 39H501L531 26',a,4)+line(label.toUpperCase(),320,39,25,p,700,285,true,2.1)+trail('M222 '+(h-22)+'h196',p,2,.7)
+ if(R)body+=mark('M32 6H324V14H337V26H348V41H337V51H32Z',p)+mark('M355 19H367V40H355ZM376 19H388V40H376Z',a)+line(label.toUpperCase(),53,39,24,contrast(p),900,258,false,1.4)
+
+
+
+
+
 
  const paths={
  Follow:'M-9 1A13 13 0 1 0 -9 -25A13 13 0 1 0 -9 1ZM-32 26V21Q-32 8 -10 8Q12 8 12 21V26ZM14 -8H34M24 -18V2',
@@ -1652,11 +1684,15 @@ function artwork(r,e,c,pic){
  G?`<path d="M-62 49L-31 -48H68L37 49Z" fill="${p}"/><path d="M-73 49L-42 -48H-55L-86 49Z" fill="${a}"/>${glyph(contrast(p),6)}`:
  N?`<circle r="45" fill="#0a0d1b" stroke="${a}" stroke-width="2"/>${glyph(p,5)}`:
  `<path d="M-60 -40H40L50 -30V40H-60Z" fill="${p}"/>${glyph(contrast(p),6)}<path d="M-77 -36V37M-88 -36V37" stroke="${a}" stroke-width="6"/>`
- if(stamp)body+=`<g transform="translate(${custom?(C||N?92:531):C?88:M?554:G?519:N?75:538} ${m+(C||N?21:G?7:0)}) scale(${(custom?.91:1)*(C?.75:N?.8:G?.77:R?.85:1)})"><g class="castMark">${crest}</g></g>`
+ if(stamp)body+=`<g transform="translate(${custom?(C||N?92:G?495:515):C?86:M?537:G?495:N?79:524} ${m+(C||N?21:G?7:0)}) scale(${(custom?.91:1)*(C?.81:N?.87:G?.79:R?.79:.93)})"><g class="castMark">${crest}</g></g>`
+ if(stamp&&N&&size>44)body+=trail('M134 '+(m-11)+'v64l-19 19',p,2,.62)+trail('M506 '+(m-11)+'v64l19 19',a,2,.67)
+ if(stamp&&G&&size>44)body+=trail('M408 '+(m+47)+'l27 -85',a,3)
+ if(stamp&&R)body+=Array.from({length:5},(_,i)=>mark('M'+(444+i*24)+' '+(h-31)+'h15v7h-15Z',i%2?p:a)).join('')
+
 
  const head=tokens(c.head,e)
  body='<g class="castPanel">'+body+'</g><g class="castText">'
- if(C&&stamp)body+=[123,517].map(x=>'<g transform="translate('+x+' 30)">'+[0,72,144,216,288].map(rot=>mark('M0 0Q-16 -18 0 -22Q16 -18 0 0',a,'white').replace('<path','<path transform="rotate('+rot+')"')).join('')+'<circle r="5" fill="white"/></g>').join('')
+ if(C&&stamp)body+=[135,505].map(x=>'<g transform="translate('+x+' 30)">'+[0,72,144,216,288].map(rot=>mark('M0 0Q-16 -18 0 -22Q16 -18 0 0',a,'white').replace('<path','<path transform="rotate('+rot+')"')).join('')+'<circle r="5" fill="white"/></g>').join('')
  body+=(logo?image(logo,left?margin:640-margin-L,L):'')+(pic?picture(pic,e,xsrc=>image(xsrc,x-90,76)):'')
 
  body+=line(G?head.toUpperCase():head,xx,y,size,ink,weight,w-(G?14:0),center,N?2:0,G?'font-style="italic"':'')
@@ -2612,8 +2648,13 @@ function gxText(c,font,safe,x,y,str,size,fill,align,width,weight,extra){
  const icon=['♥','✦','★','↑','☻','♦','◷','↗','“'].includes(String(str))
  const face=icon?'Arial, sans-serif':font
  const bold=icon?700:gxBound(c.weight,400,900,700)
- const text=String(str),max=Math.max(1,Math.min(width,align==='start'?615-x:align==='end'?x-25:width))
+ let text=String(str);const max=Math.max(1,Math.min(width,align==='start'?615-x:align==='end'?x-25:width))
  gxMeasure.font=bold+' 100px '+face
+ if(c.pack&&!icon&&!/^[0-9.,]+[KMBT]?$/.test(text)&&/[a-zA-Z]|[^\x00-\x7f]/.test(text)&&gxMeasure.measureText(text).width*size>max*137){
+  const chars=Array.from(text);extra+=' aria-label="'+safe(text).replaceAll('"','&quot;')+'"'
+  while(chars.length>3&&gxMeasure.measureText(chars.join('')+'…').width*size>max*115)chars.pop()
+  text=chars.join('').trimEnd()+'…'
+ }
  const measure=gxMeasure.measureText(text).width/100
  let point=Math.min(size*(icon?1:gxBound(c.textScale,80,110,100)/100),max/Math.max(.1,measure*1.05))
  const squeeze=c.pack&&point<size*.78
@@ -3176,7 +3217,7 @@ const a=accent,b=c.branded?second:['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac7
 const detail=c.branded&&creator.identity?safeColour(creator.identity.accent):b
  const luminance=h=>{let rgb=h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(q=>q<.04?q/12.92:((q+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722}
  const contrast=(x,y)=>(Math.max(luminance(x),luminance(y))+.05)/(Math.min(luminance(x),luminance(y))+.05)
- const scoreInk=contrast(a,paper)>3.4?a:ink
+ const scoreInk=contrast(a,paper)>4.3?a:ink
  const paint=grad('wash',a+' '+a+' '+b,'h'),light=grad('shine','#ffffff '+a+' '+b,'r')
 const panel=(x,y,w,z,f=paper,rad=0,o=1)=>`<rect x="${x}" y="${y}" width="${w}" height="${z}" rx="${rad}" fill="${f}" opacity="${o}"/>`
 const T=(x,y,str,size,width,align='start',fill=ink,tag='')=>txt(x,y,str,size,fill,align,width,700,(G?'font-style="italic" ':'')+tag)
@@ -3187,7 +3228,8 @@ const petal=map(5,i=>group(0,0,1,path('M0 0Q-26 -24 -9 -39Q-3 -43 0 -35Q4 -43 10
 const bunny=mirror(oval(18,-28,12,29,'#fff')+oval(18,-30,6,20,'#ffd0db'))+oval(0,3,44,35,'#fff')+mirror(oval(15,2,3,5,'#543b4a')+oval(27,11,7,4,'#ffb3be')+line('M0 9q3 7 7 2','#543b4a',2))+group(29,-25,.39,petal)
 const heartLine='M0 34C-82 -14 -22 -56 0 -24C25 -56 79 -14 0 34Z'
 const motif=id==='likes'||kind==='hearts'?heartLine:id==='shares'?'M-40 -9L40 -32L6 35L-4 6Z M-4 6L40 -32':id==='follow'||kind==='counter'?'M-34 30Q-28 -6 4 2Q22 4 26 30Z M-6 -5a15 15 0 1 1 .01 0 M23 -19h17m-8 -9v18':'M-32 -15H32V31H-32ZM-36 -15V-27H36V-15M0 -27V31M0 -27Q-38 -53 -26 -28M0 -27Q38 -53 26 -28'
-const badge=C&&id==='follow'?petal:N?tube(motif):path(motif,'none',`stroke="${a}" stroke-width="${M?4:6}" stroke-linejoin="round" stroke-linecap="round"`)
+const pixelHeart='M-40 -23H-30V-34H-10V-23H10V-34H30V-23H40V-2H30V8H20V18H10V28H0V38H-10V28H-20V18H-30V8H-40Z'
+const badge=R&&id==='likes'?path(pixelHeart,a)+panel(-28,-23,11,10,ink):C&&id==='follow'?petal:N?tube(motif):path(motif,'none',`stroke="${a}" stroke-width="${M?4:6}" stroke-linejoin="round" stroke-linecap="round"`)
 const portrait=(x,y,i,name)=>group(x,y,.78,(C?circle(0,0,40,'#ffdae5')+group(0,5,.74,bunny):G?path('M-39 -22L-25 -36H39V22L25 36H-39Z',a):circle(0,0,36,N?paper:a,`stroke="${a}" stroke-width="4"`))+(!C?T(0,13,String(name).slice(0,1).toUpperCase(),37,54,'middle',N?ink:luminance(a)>.18?'#10131c':'#ffffff'):''))
 const asset=(x,y,size,art)=>{
  box=[x-size/2,y-size/2,size]
@@ -3198,11 +3240,11 @@ const value=d.value,count=value+' / '+d.target,ratio=value/Math.max(1,d.target)
 if(kind==='wheel'){
  h=632
  const labels=(c.wedges||'').split(',')
- out=group(320,316,1,circle(0,0,290,paper,`stroke="${a}" stroke-width="7"`)+`<g transform="rotate(${-45*(d.n%8)})"><g class="spinChoice">`+map(8,i=>group(0,0,1,path('M0 0L-104 -251A272 272 0 0 1 104 -251Z',i%2?paper:C?'#ffdae2':G?'#273340':N?'#211d47':R?'#3b3456':'#25272a',`stroke="${a}" stroke-width="${M?1:4}"`)+group(0,-166,1,T(0,10,labels[i],30,176,'middle'),-90),45*i))+'</g></g>'+circle(0,0,50,a)+circle(0,0,46,'none',`stroke="${detail}" stroke-width="3"`)+(C?group(0,2,.8,bunny):G?path('M-29 15L0 -23L29 15L0 -2Z',paper):N?circle(0,0,41,paper):R?map(3,i=>panel(-31,-19+i*15,62,7,paper)):circle(0,0,14,paper))+path('M-30 -306H30L0 -246Z',a))
+ out=group(320,316,1,circle(0,0,290,paper,`stroke="${a}" stroke-width="7"`)+`<g transform="rotate(${-45*(d.n%8)})"><g class="spinChoice">`+map(8,i=>group(0,0,1,path('M0 0L-104 -251A272 272 0 0 1 104 -251Z',i%2?paper:C?'#ffdae2':G?'#273340':N?'#211d47':R?'#3b3456':'#25272a',`stroke="${a}" stroke-width="${M?1:4}"`)+group(0,-166,1,T(0,10,labels[i],33,184,'middle'),-90),45*i))+'</g></g>'+circle(0,0,50,a)+circle(0,0,46,'none',`stroke="${detail}" stroke-width="3"`)+(C?group(0,0,1,petal):G?path('M-29 15L0 -23L29 15L0 -2Z',paper):N?circle(0,0,41,paper)+tube('M-24 9L-12 -12L0 9L12 -12L24 9'):R?path('M-23 -9H-9V-23H9V-9H23V9H9V23H-9V9H-23Z',paper):circle(0,0,14,paper))+path('M-30 -306H30L0 -246Z',a))
 }else if(['wall','burst','hearts'].includes(kind)){
  h=336
- if(kind==='burst'&&activeMedia(c))defs+='<g id="'+sid+'burst">'+giftImage(activeMedia(c),-48,-48,96)+'</g>';const symbol=kind==='hearts'?heartLine:kind==='burst'?'M0 -43Q6 -8 38 0Q6 7 0 43Q-5 8 -38 0Q-6 -8 0 -43Z':'M0 -41L37 -19V19L0 41L-37 19V-19Z'
- out=map(7,i=>group(68+i*84,kind==='burst'?59+Math.abs(i-3)*36+7*Math.sin(i+d.n):kind==='hearts'?126-57*Math.sin(i*1.23+d.n*.5):122+23*Math.cos(i*3.14+d.n),i===3?1.08:.55+i%3*.08,`<g class="gemFloat" style="animation-delay:-${i*.29}s">${kind==='burst'&&activeMedia(c)?'<use href="#'+sid+'burst"/>':kind==='wall'&&C?bunny:(N?tube(symbol,i%2?a:b):path(symbol,i%2?a:paint,`stroke="${paper}" stroke-width="4"`))+(kind==='wall'?mirror(oval(13,-7,4,8,paper))+line(i%2?'M-14 9Q0 27 14 9':'M-12 12H12',paper,5):kind==='hearts'&&!N?line('M-31 -10Q-28 -24 -17 -24','#fff',4,.7):kind==='burst'?group(32,-30,.5,shine):'')}</g>`))
+ if(kind==='burst'&&activeMedia(c))defs+='<g id="'+sid+'burst">'+giftImage(activeMedia(c),-48,-48,96)+'</g>';const symbol=kind==='hearts'?(R?pixelHeart:heartLine):kind==='burst'?'M0 -43Q6 -8 38 0Q6 7 0 43Q-5 8 -38 0Q-6 -8 0 -43Z':'M0 -41L37 -19V19L0 41L-37 19V-19Z'
+ out=map(7,i=>group(68+i*84,kind==='burst'?59+Math.abs(i-3)*36+7*Math.sin(i+d.n):kind==='hearts'?126-57*Math.sin(i*1.23+d.n*.5):122+23*Math.cos(i*3.14+d.n),i===3?1.08:.55+i%3*.08,`<g class="gemFloat" style="animation-delay:-${i*.29}s">${kind==='burst'&&activeMedia(c)?'<use href="#'+sid+'burst"/>':kind==='wall'&&C?bunny:kind==='wall'&&R?path('M-40 -13H-31V-26H-16V-35H16V-26H31V-13H40V23H31V34H19V23H8V34H-8V23H-19V34H-31V23H-40Z',i%2?a:b)+mirror(panel(7,-9,12,16,paper)):(N?tube(symbol,i%2?a:b):path(symbol,i%2?a:paint,`stroke="${paper}" stroke-width="4"`))+(kind==='wall'?mirror(oval(13,-7,4,8,N?a:paper))+line(i%2?'M-14 9Q0 27 14 9':'M-12 12H12',N?a:paper,5):kind==='hearts'&&!N?line('M-31 -10Q-28 -24 -17 -24','#fff',4,.7):kind==='burst'?group(32,-30,.5,shine):'')}</g>`))
 }
 {
 const airy=c.edge.shape==='Theme'&&c.edge.border==='Off'&&(!c.pattern||c.pattern==='None')&&!c.panelOverride
@@ -3237,61 +3279,117 @@ const pathIcon={
 const emblem=(name)=>{const d=pathIcon[name]||'M-20 -14A13 13 0 1 0 6 -14A13 13 0 1 0 -20 -14M-35 27Q-30 -8 14 10L19 27ZM16 -10H39M27 -21V1'
 return N?tube(d):path(d,'none',`stroke="${C&&airy?a:scoreInk}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"`)}
 const tightNumber=n=>typeof n==='number'&&n>=10000?new Intl.NumberFormat('en',{notation:'compact',maximumFractionDigits:1}).format(n):n
+
+ // A freestanding sign, timing stripe or sewn crest for each pack.
+ const emblemAt=(x,y,img)=>group(x,y,1,
+ C?circle(0,0,34,'white','opacity=".82"')+group(-24,-20,.32,petal)+group(0,0,.61,img):
+ M?group(0,0,.57,img):
+ G?path('M-38 31L-14 -31H40L17 31Z',a)+group(0,0,.56,img.replaceAll(a,on)):
+ N?path('M-32 15V-15L0 -32L32 -15V15L0 32Z',paper,'stroke="'+b+'" stroke-width="2.3"')+group(0,0,.58,img):
+ panel(-29,-28,58,56,paper)+path('M-33 -11V-30H-14M33 11V30H14', 'none','stroke="'+b+'" stroke-width="5"')+group(0,0,.59,img))
+ const chip=(x,y,w,h)=>group(x,y,1,C?panel(0,0,w,h,'white',h/2,.71):M?line('M0 4V'+(h-4),a,2,.7):
+ G?path('M17 0H'+w+'l-18 '+h+'H0Z',a):N?path('M12 0H'+w+'V'+(h-12)+'l-12 12H0V12Z','#08091b','stroke="'+b+'" stroke-width="2"'):
+ path('M8 0H'+(w-8)+'v7h8v'+(h-14)+'h-8v7H8v-7H0V7H8Z',a))
+ const chipInk=G||R?on:C&&luminance(ink)>.45?'#281d36':N&&luminance(scoreInk)<.21?'#ffffff':scoreInk
+
 if(kind==='goal'||kind==='challenge'){
  h=103
  const gift=id==='gifts'||kind==='challenge',heart=id==='likes',share=id==='shares'
  const v=tightNumber(value)+' / '+tightNumber(d.target),r=Math.min(1,Math.max(0,ratio))
- const x=gift?105:heart?91:share?84:M?37:C?96:84
- const start=gift?102:heart?86:28,w=604-start,end=start+w*r
- const logo=gift?asset(52,50,84,badge):heart?group(48,47,.76,`<g class="heartBeat">${badge}</g>`):M&&!share?'':group(48,40,.58,badge)
+
+ const x0=M&&!gift&&!share&&!heart?35:98,tail=G?587:603,at=x0+(tail-x0)*r
+ const tracks=share?5:kind==='challenge'?Math.min(12,Math.max(1,d.target)):G?18:R?26:1,z=(tail-x0)/tracks
+ const pulse=heart&&(M||N||C),pathway=pulse?'M98 78H210L225 66L239 90L255 61L270 78H603':'M'+x0+' 78H'+tail
+ const icon=gift?asset(55,49,76,badge):x0===35?'':emblemAt(56,48,heart?'<g class="heartBeat">'+badge+'</g>':badge)
  const cap=G||R?label.toUpperCase():label
- if(airy){
- const x0=gift||heart?99:M&&!share?38:94,tail=602,at=x0+(tail-x0)*r
- const pulse=heart&&!G&&!R,track=pulse?'M99 78H224L238 64L252 94L268 58L281 78H602':'M'+x0+' 78H602'
- const n=share?5:kind==='challenge'?Math.min(12,Math.max(1,d.target)):G?24:R?21:1,z=(tail-x0)/n
- const lanes=f=>map(n,i=>group(x0+i*z,78,1,path('M0 7l'+(G?7:0)+' -14h'+Math.max(1,z-4)+'l'+(G?-7:0)+' 14Z',f?(R&&i>=14?b:a):'#394052')))
- defs+='<clipPath id="'+sid+'progress">'+panel(x0-2,56,(tail-x0)*r+2,45,'white')+'</clipPath>'
- const lit=n>1?lanes(true):N?tube(track):line(track,a,M?6:C?13:8)+line(track,'white',2,.4)
- out=bed(7,4,626,94)+logo+T(x0,51,cap,G?47:42,(G?343:R?338:366)-x0)+T(G?578:595,51,v,G?46:42,G?178:202,'end',scoreInk)
- if(G)out+=path('M362 19h9l-13 34h-9ZM376 19h6l-13 34h-6Z',a)
- if(R)out+=map(3,i=>panel(345+i*9,23,5,20,[a,b,ink][i]))
- out+=n>1?lanes(false):line(track,M?'#958879':C?'#c9b5dc':'#575378',M?5:10,.72)
- if(r)out+='<g clip-path="url(#'+sid+'progress)"><g class="liquidIn">'+lit+'</g></g>'
- if(!pulse&&r)out+=C?group(at,78,.42,petal):M?group(at,78,1,path('M0 -10L10 0L0 10L-10 0Z',a,'stroke="#13121b" stroke-width="2"')):N?tube('M'+at+' 71v14',detail):''
- }else{
- out=bed(7,5,626,C?90:R?88:79)+logo
- if(C)out+=group(594,21,.4,petal)
- if(G)out+=(c.edge.shape==='Theme'?path('M386 8H631L613 65H368Z',a):path('M386 14H596L582 64H368Z',a))+map(2,i=>path(`M${359-i*14} 65l18 -57h-8l-18 57Z`,a))
- if(R)out+=panel(382,15,225,49,'#100e20',4)+map(3,i=>panel(36+i*14,8,10,5,[a,b,ink][i]))
- if(N)out+=line('M378 19L366 56',detail,3)
- out+=T(x,54,cap,G?41:37,(G?308:345)-x)+T(C?561:G?(c.edge.shape==='Theme'?594:573):590,55,v,G?45:39,C?206:197,'end',G?on:R?a:scoreInk)
- let trace=line(`M${start} 80H604`,'#060917',17,.95)+line(`M${start} 80H604`,'#ffffff',10,.21)
- if(heart){
- const d='M86 80H177L191 67L206 92L220 61L234 80H604'
- trace=path(d,'none','stroke="#090a12" stroke-linejoin="round" stroke-width="13"')+path(d,'none',`stroke="${a}" stroke-width="7" stroke-linejoin="round" pathLength="100" stroke-dasharray="${r*100} 100"`)
- }else if(kind==='challenge'||share){
- const n=share?5:Math.min(10,Math.max(1,d.target))
- trace=map(n,i=>panel(start+i*w/n,73,w/n-6,14,dark,5)+panel(start+i*w/n,74,(w/n-6)*Math.max(0,Math.min(r*n-i,1)),12,i%2?a:swatch,4))
- }else if(G||R)trace+=map(G?30:20,i=>group(start+i*w/(G?30:20),80,1,path(`M0 7l${G?6:0} -14h${w/(G?30:20)-4}l${G?-6:0} 14Z`,i<(G?30:20)*r?R&&i>14?b:a:'none')))
- else trace+=(r?(N?tube(`M${start} 80H${end}`):panel(start,74,w*r,12,gloss,6)):'')+(C?group(end,80,.43,petal):circle(end,80,9,a)+circle(end,80,4,'#fff'))
- out+=`<g class="liquidIn">${trace}</g>`
- }
+ const lane=lit=>map(tracks,i=>group(x0+i*z,78,1,G?path('M-3 8L5 -8H'+(z-3)+'L'+(z-11)+' 8Z',lit?a:'#434959'):panel(0,-6,z-(R?4:6),12,lit?(R&&i>=20?b:a):C?'#cec3de':'#414659',C?6:R?0:2)))
+ const flat=airy&&M
+ const base=airy&&C?panel(46,9,578,52,paper,26,.98)+line('M98 77H602',paper,23)+circle(54,47,41,paper):
+ airy&&N?path('M17 40L41 16H344L358 6H592L616 28V57H79L62 75Z',paper,'opacity=".95"')+tube('M67 55L88 8H252',a)+tube('M421 6H598L617 25',b)+line('M98 78H603','#100c2b',15):
+ airy&&G?path('M17 58L38 6H368L348 58Z',paper)+path('M371 6H620L596 58H351Z',a)+path('M87 90L96 65H606L596 90Z','#111623')+line('M99 8H289',a,4)+line('M627 7L607 58',paper,6):
+ flat?'':bed(7,4,626,94)
+ out=base+icon
+ if(!flat&&!(airy&&G))out+=chip(G?357:376,13,G?240:222,44)
+ out+=(flat?unboxed:T)(x0,49,cap,G?46:R?36:40,(G?340:369)-x0)
+ out+=(flat?unboxed:T)(flat?604:G?571:486,49,v,G?45:40,G?174:197,flat||G?'end':'middle',flat?a:chipInk)
+ if(G)out+=line('M349 56L366 13',b,5)+line('M340 56L357 13',a,4)
+ if(flat)out+=line(pathway,'#050712',12,.82)
+ out+=tracks>1?lane(false):line(pathway,C?'#ccbadc':M?'#95949a':'#433f67',C?13:M?5:9,.88)
+ defs+='<clipPath id="'+sid+'progress">'+panel(x0-5,56,(tail-x0)*r+5,44,'white')+'</clipPath>'
+ const shineLine=tracks>1?lane(true):N?tube(pathway):line(pathway,a,M?6:14)+line(pathway,'#fff',1.8,.59)
+ if(r)out+='<g clip-path="url(#'+sid+'progress)"><g class="liquidIn" style="transform-origin:'+x0+'px 78px">'+shineLine+'</g></g>'
+ if(!pulse&&r)out+=C?group(at,78,.44,petal):M?group(at,78,1,path('M0 -10L10 0L0 10L-10 0Z',a,'stroke="#13121b" stroke-width="2"')):N?tube('M'+at+' 71v14',detail):R?panel(at-3,69,6,18,ink):line('M'+at+' 69l-9 18',ink,4)
+ if(M&&!pulse&&tracks===1)out+=map(3,i=>line('M'+(x0+(tail-x0)*(i+1)/4)+' 72v12','#15161e',3))
 }else if(kind==='feed'||kind==='rank'){
- const rank=kind==='rank'
  h=295
- out=bed(10,2,G?483:R?516:N?538:558,58)+(rank&&activeMedia(c)?giftImage(activeMedia(c),24,2,57):group(59,31,.59,rank?crown:badgeFace))+T(106,47,G||R?label.toUpperCase():label,43,G?332:384)
- out+=(rank?d.board:d.feed).slice(0,3).map(([user,v],i)=>{
- const y=67+i*75,offset=rank?(G?i*17:M?0:C?i*10:0):i%2*28
- if(rank&&airy){
- const j=offset+61,col=medal(i)
- const seal=C?group(0,0,.74,petal)+circle(0,0,19,col):G?path('M-15 -23H34L15 23H-34Z',col):N?path('M0 -26L23 -13V13L0 26L-23 13V-13Z',paper,'stroke="'+col+'" stroke-width="4"'):R?path('M-22 -15H-15V-22H15V-15H22V15H15V22H-15V15H-22Z',col):path('M-18 -24H18V10L0 25L-18 10Z',col)
- return '<g data-jump="'+((d.order?.indexOf(user)??i)-i)+'">'+bed(10+offset,y,619-offset,66,!!i)+group(j,y+33,1,seal+T(0,M?8:12,i+1,M?30:35,33,'middle',N?ink:'#191324'))+T(j+46,y+49,user,i?44:48,315-offset)+T(G?569:581,y+49,tightNumber(v),46,142,'end',i?ink:scoreInk)+'</g>'
- }
- let row=bed(10+offset,y,619-offset,66,i!==0)
- if(rank)row+=medallion(56+offset,y+33,i)+T(103+offset,y+46,user,i?41:45,310-offset)+T(587,y+46,tightNumber(v),44,152,'end',scoreInk)+(i?'':hair(112,y+64,145))
- else row+=circle(41+offset,y+33,7,i%2?detail:a)+T(61+offset,y+46,user,38,154)+panel(226+offset,y+14,2,39,a)+T(243+offset,y+45,v,35,335-offset)
+ const rank=kind==='rank',rows=(rank?d.board:d.feed).slice(0,3)
+ const fade=sid+'ribbon'
+ defs+='<linearGradient id="'+fade+'"><stop stop-color="'+paper+'" stop-opacity=".99"/><stop offset=".74" stop-color="'+paper+'" stop-opacity=".84"/><stop offset="1" stop-color="'+paper+'" stop-opacity=".61"/></linearGradient>'
+ out=(rank&&activeMedia(c)?giftImage(activeMedia(c),23,2,55):group(54,32,.61,rank?crown:badgeFace))+titleInk(103,46,G||R?label.toUpperCase():label,46,474)+hair(27,61,rank?244:126)
+ if(!rows.length)out+=unboxed(35,129,rank?'No scores yet':'No messages yet',37,540)
+ out+=rows.map(([user,v],i)=>{
+ const y=73+73*i,offset=G?(2-i)*16:C&&!rank?i%2*27:0,j=57+offset
+ const col=medal(i),first=!i&&rank
+ let row=!airy||first||C?bed(10+offset,y,617-offset,62,!first):
+ group(13+offset,y,1,path(M?'M0 0H610V62H0Z':G?'M20 0H611L591 62H0Z':N?'M0 12L12 0H603V50L591 62H0Z':'M8 0H597V8H605V54H597V62H8V54H0V8H8Z','url(#'+fade+')')+
+ (N?tube('M0 45V12L12 1H48',i%2?a:b):R?panel(7,14,7,34,i%2?a:b):G?line('M21 4L3 59',a,5):line('M0 0H600',a,1.5,.6)))
+ if(rank){
+ const seal=C?group(0,0,.72,petal)+circle(0,0,20,col):M?line('M24 -15V15',a,1.7):G?path('M-16 -23H38L20 23H-32Z',col):N?path('M0 -25L23 -12V12L0 25L-23 12V-12Z',paper,'stroke="'+col+'" stroke-width="3"'):panel(-22,-22,44,44,col)
+ row+=group(j,y+31,1,seal+T(0,12,i+1,35,32,'middle',N||M?ink:'#181320'))+T(j+46,y+46,user,first?45:40,299-offset)+T(G?562:576,y+46,tightNumber(v),44,148,'end',G&&first?ink:scoreInk)
+ }else row+=T(j-12,y+44,user,35,155,'start',scoreInk)+line('M'+(j+156)+' '+(y+16)+'v30',a,2)+T(j+176,y+44,v,35,326-offset)
  return '<g data-jump="'+(rank?(d.order?.indexOf(user)??i)-i:-1)+'">'+row+'</g>'
  }).join('')
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 }else if(kind==='prize'||id==='giftAlert'){
  const w=kind==='prize'?winner(c):null,run=id==='topStreak',who=w?(c.showSender===false?'':w.sender):kind==='prize'?'':d.person
@@ -3303,26 +3401,28 @@ if(kind==='goal'||kind==='challenge'){
  const sun=map(10,i=>group(0,0,1,path('M0 -44L11 -27L0 -14L-11 -27Z',i%2?gold:metal),i*36))+circle(0,0,30,metal)+circle(0,0,24,paper)+group(0,0,.49,crown)
  const symbol=run?(G?fire:R?group(0,0,.98,fire)+mirror(path('M22 39L44 13L42 31Z',gold)):group(0,0,.29,flower)):C?group(0,0,.3,fox):G?cup:R?sun:gem
  const orbit=mirror(C?line('M116 -145Q275 0 119 145',a,4)+group(173,63,.85,petal)+group(154,99,.42,petal):M?path('M134 127H184V77L174 111Z M134 -127H184V-77L174 -111Z',a)+line('M184 -85V85',a,2,.68):G?path('M142 113L214 20V-12L142 81ZM157 56L214 -18V-32L157 41Z',a)+path('M156 -60L214 -134V-151L156 -77Z',b):N?tube('M145 122L197 70V-70L145 -122',detail)+tube('M170 44V-44',a):map(5,i=>panel(178+Math.floor(2-Math.abs(i-2))*17,-97+i*44,17,32,i%2?b:a)))
- const plaque=group(40,6,1,gxRail(k,560,79,a,paper,detail,sid+'heading',{shape:'Theme',border:'Off'}))+T(320,68,label.toUpperCase(),65,472,'middle')
+
+ const plaque=airy?unboxed(320,63,label.toUpperCase(),id==='giftAlert'?40:67,456,'middle')+group(320,38,1,mirror(G?path('M232 25L248 -21H268L251 25ZM262 25L279 -21H287L271 25Z',a):N?tube('M232 -16H258L276 1L259 18H231'):R?map(3,i=>panel(236+i*16,-16+i*8,12,32-i*7,[a,b,a][i])):C?group(262,0,.72,petal):path('M245 0L293 -4L277 1L293 5Z',a))):bed(40,6,560,79)+T(320,68,label.toUpperCase(),id==='giftAlert'?40:65,461,'middle')
+
  out=plaque+group(320,279,1,orbit+'<g class="gxTide">'+group(159,-83,1.28,shine)+group(-166,68,.85,shine)+'</g>')+asset(320,280,374,symbol)
  if(w&&!run&&w.count>1)out+=unboxed(550,277,'×'+w.count,50,126,'middle',scoreInk);if(c.showAvatar&&w)out+=portrait(508,403,0,w.sender)
  if(c.pFlip&&w&&!activeMedia(c))out+=`<g class="sampleFlip">${group(320,285,3,avatar(w.seq%3))}</g>`
  h=465
- if(who){h+=91;out+=unboxed(320,h-18,who,88,592,'middle')}
- if(score){h+=87;out+=unboxed(320,h-18,score,91,573,'middle',c.branded||c.color!==defaults[c.pack][0]?scoreInk:'#ffdb68')}
+ if(who){h+=91;out+=unboxed(320,h-26,who,77,581,'middle')}
+ if(score){h+=87;out+=unboxed(320,h-27,score,80,562,'middle',c.branded||c.color!==defaults[c.pack][0]?scoreInk:'#ffdb68')}
 }else if(kind==='timer'){
  h=115
  const clock=String(Math.floor(value/60)).padStart(2,'0')+':'+String(value%60).padStart(2,'0')
- out=bed(8,8,624,98)+group(71,56,1,circle(0,0,34,'none',`stroke="${ink}" stroke-opacity=".26" stroke-width="6"`)+`<circle r="34" pathLength="100" data-ring="" stroke="${a}" stroke-width="7" fill="none" transform="rotate(-90)"/>`+line('M0 -20V0L13 8',ink,5))+T(127,71,label,37,168)+T(G?565:587,82,clock,76,268,'end',scoreInk,'data-timer=""')
+ out=bed(8,8,624,98)+group(71,56,1,circle(0,0,34,'none',`stroke="${ink}" stroke-opacity=".26" stroke-width="6"`)+`<circle r="34" pathLength="100" data-ring="" stroke="${a}" stroke-width="7" fill="none" transform="rotate(-90)"/>`+map(12,i=>group(0,0,1,line('M0 -25v'+(i%3?2:5),ink,2.3,.78),i*30))+line('M0 -15V0L13 8',ink,5)+circle(0,0,4,a))+T(119,70,label,37,164)+chip(298,18,289,77)+T(442,78,clock,67,237,'middle',chipInk,'data-timer=""')
 }else if(kind==='stats'||kind==='duel'){
  h=160;out=group(48,31,.65,badgeFace)+titleInk(97,46,label,42,506)
- if(kind==='stats')out+=map(3,i=>bed(9+i*210,59,201,96,i>0)+T(110+i*210,108,tightNumber(d.stats[i]),47,149,'middle',scoreInk)+T(110+i*210,139,['Viewers','Likes','Follows'][i],26,148,'middle'))
+ if(kind==='stats')out+=bed(9,57,621,98)+map(3,i=>(i?line('M'+(16+202*i)+' 78v57',a,2,.6):'')+T(118+i*202,106,tightNumber(d.stats[i]),49,154,'middle',scoreInk)+T(118+i*202,138,['Viewers','Likes','Follows'][i],27,148,'middle'))
  else{
  const bar=572*value/Math.max(1,value+d.target)
- out+=bed(10,59,301,73)+bed(326,59,301,73)+T(39,108,c.a,35,157)+T(278,110,tightNumber(value),44,76,'end',scoreInk)+T(359,110,tightNumber(d.target),44,76,'start',scoreInk)+T(592,108,c.b,35,145,'end')+panel(32,137,572,13,b,6)+panel(32,137,bar,13,a,6)+group(32+bar,143,.6,shine)
+ out+=bed(10,59,618,73)+line(G?'M332 71l-24 48':'M320 71v48',detail,4)+T(49,108,c.a,35,130)+T(278,110,tightNumber(value),39,91,'end',scoreInk)+T(359,110,tightNumber(d.target),39,91,'start',scoreInk)+T(G?568:584,108,c.b,35,125,'end')+line('M32 144H604',paper,19)+line('M32 144H604',b,12)+(bar?line('M32 144h'+bar,a,12):'')+(id==='poll'?map(9,i=>line('M'+(89.2+57.2*i)+' 139v10',paper,2,.68)):group(32+bar,143,.55,shine))
  }
 }else if(['hearts','burst','wall'].includes(kind)){
- out+=bed(16,234,605,71)+hair(36,270,55)+T(120,285,label+(kind==='wall'?'':'  '+value),42,463)
+ out+=(airy?unboxed(320,279,label+(kind==='wall'?'':'  '+tightNumber(value)),49,517,'middle')+hair(242,297,156):bed(16,234,605,71)+hair(36,270,55)+T(120,281,label+(kind==='wall'?'':'  '+tightNumber(value)),42,452))
  h=308
 }else if(kind==='wheel'){
  out+=group(320,316,1,map(24,i=>group(0,0,1,circle(0,-283,i%3?3:6,i%3?detail:a),i*15))+circle(0,0,303,'none',`stroke="${a}" opacity=".45" stroke-width="3"`))
@@ -3331,13 +3431,13 @@ if(kind==='goal'||kind==='challenge'){
  const heading=id==='last'?d.what:kind==='level'||id==='spot'?d.person+' · '+label:label
  h=89
  if(kind==='counter'||kind==='level'){
- out=bed(17,6,606,76)+group(75,44,.78,emblem(id))+T(133,58,heading,36,268)+T(G?565:579,64,message,56,164,'end',scoreInk)
+ out=bed(17,6,606,76)+emblemAt(71,44,emblem(id))+chip(394,13,177,62)+T(133,58,heading,34,244)+T(482,60,message,48,136,'middle',chipInk)
  }else if(id==='spot'||kind==='banner'){
- h=147;out=group(54,34,.72,id==='spot'?path('M-30 22V-10L-8 -28L-15 -3H-4V22ZM7 22V-10L29 -28L22 -3H33V22Z',a):badgeFace)+titleInk(110,49,heading,43,493)+bed(11,63,615,75)+T(49,115,message,45,538)
+ h=147;out=group(54,34,.72,id==='spot'?path('M-30 22V-10L-8 -28L-15 -3H-4V22ZM7 22V-10L29 -28L22 -3H33V22Z',a):badgeFace)+titleInk(110,49,heading,43,493)+(id==='spot'&&airy?bed(11,63,615,75)+path('M88 63L68 51V64Z',a):bed(11,63,615,75))+T(51,115,message,45,510)
  }else if(kind==='alert'){
- out=bed(8,6,624,76)+group(65,43,.69,C?petal:emblem(id))+T(112,56,G?heading.toUpperCase():heading,33,213)+line('M340 25V63',a,3)+T(G?565:586,61,message,49,221,'end',scoreInk)
+ out=bed(8,6,624,76)+emblemAt(62,44,C?petal:emblem(id))+T(112,56,G?heading.toUpperCase():heading,33,213)+(G?line('M323 65l18 -42',a,4):R?map(3,i=>panel(332,31+i*11,6,6,a)):C?group(340,43,.28,petal):N?tube('M336 30V58'):circle(335,44,4,a))+T(G?557:576,59,message,46,221,'end',scoreInk)
  }else{
- out=bed(11,7,618,74)+(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):group(61,43,.62,emblem(id)))+T(105,55,heading,32,196)+T(G?565:586,59,message,43,262,'end',scoreInk)
+ out=bed(11,7,618,74)+(id==='lastGift'&&activeMedia(c)?giftImage(activeMedia(c),22,8,72):emblemAt(59,44,emblem(id)))+T(105,55,G?heading.toUpperCase():heading,32,196)+line(G?'M323 20l-17 46':'M316 24v38',a,3)+T(G?557:576,59,message,43,262,'end',scoreInk)
  }
 }
 
@@ -3418,6 +3518,14 @@ return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>
  mirror(path('M-184 166Q-118 84 -156 213L-169 352Q-201 305 -184 166','#ffffff','opacity=".28"')+line('M-165 199L-170 265','#fff',5,.8)+line('M-166 360Q-155 402 -86 413',ref,9))+
  path(vessel,'none',`stroke="${ref}" opacity=".33" stroke-width="26"`)+'</g>'+
  oval(0,74,r-4,17,'#030815',.66)+`<ellipse cy="75" rx="${r-6}" ry="18" stroke="${ref}" fill="none" stroke-width="6"/>`+line('M-74 96Q0 108 80 96','#fff',4,.86)+group(-r+24,93,.8,shine)+group(109,401,.7,shine)+edges.rim(c.edge,vessel)
+ const collar=mirror(c.pack===1?path('M-87 112Q-74 195 -7 141Q-50 155 -87 112',edge):
+ c.pack===2?line('M-115 99Q-62 132 0 131',edge,4)+line('M-110 114Q-66 141 0 141',edge,2):
+ c.pack===3?path('M-195 239L-113 157H-68L-157 242ZM-173 256L-69 157H-51L-164 264Z',ref)+path('M-170 315L-148 348H-101L-93 363H-156Z',tint):
+ c.pack===4?line('M-171 254V177L-133 129',tint,15,.31)+line('M-171 254V177L-133 129','#ecffff',4):
+ map(5,i=>panel15(-181+11*i,219-i*15)))
+ function panel15(x,y){return path('M'+x+' '+y+'h14v16h-14Z',edge)}
+ body+=collar+oval(-r*.42,55,r*.28,3,'white',.78)+oval(r*.52,91,r*.16,2,'white',.72)
+
  }
  out=group(320,0,1,body)+(c.pack?group(139,484,1,gxRail(c.pack-1,362,80,accent,safeColour(c.panel),c.branded?second:["","#f5b8df","#e2c19a","#f1f5ff","#fc52dc","#aa65ff"][c.pack],sid+"bowl",{shape:"Theme",border:"Off"})):stars(320,248,206)+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`)+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,c.pack?safeColour(c.ink):'white','middle',245)
  if(c.label!=='Fill the jar')out+=center(256,label,40,'white',290)
