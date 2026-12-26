@@ -1,13 +1,5 @@
 <!doctype html>
 <html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="preload" as="image" href="goatix.png?v=f0dfc7b2"><script>
- // Preload one muted hardware-friendly clip only on first entry.
- const welcomeMedia=(()=>{
-  try{
-   if(sessionStorage.getItem('gx-open')==='arrival-6'||localStorage.getItem('gx-studio-still')==='1'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-   const v=document.createElement('video')
-   v.muted=true;v.playsInline=true;v.preload='auto';v.src='./gix-arrive.mp4';return v
-  }catch{}
- })()
  </script><meta name="theme-color" content="#050506"><link rel="icon" href="goatix.png?v=f0dfc7b2"><link rel="apple-touch-icon" href="goatix.png?v=f0dfc7b2"><link rel="manifest" href="studio.webmanifest?v=gx2"><title>GOATIX • Creator Studio</title><style>
 *{box-sizing:border-box}body{margin:0;background:#070b15;color:#edf4ff;font:14px/1.5 system-ui,sans-serif;color-scheme:dark}button,input,select,textarea{font:inherit;color:inherit;background:#101e33;border:1px solid #2a4365;border-radius:8px;padding:10px}button{cursor:pointer}button:hover{border-color:#6db7ff}button.primary{background:#1262dc;border-color:#479aff;font-weight:700}input,textarea,select{width:100%;background:#090f1d}textarea{min-height:85px}label{display:block;color:#a0b4d2;font-size:12px;margin:10px 0 5px}.layout{display:grid;grid-template-columns:215px minmax(0,1fr);min-height:100vh}aside{background:#0b1322;border-right:1px solid #253650;padding:24px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px}.brand{display:flex;align-items:center;gap:10px;padding:0 7px;font-size:24px;font-weight:900;letter-spacing:2px}.mark{font-style:italic;color:#d4e8ff;letter-spacing:-4px;font-size:31px;text-shadow:0 0 20px #167cff;padding-right:5px}.brand span:last-child{background:linear-gradient(#fff,#9baec8);background-clip:text;color:transparent}nav{display:grid;gap:6px}nav button{text-align:left;background:transparent;border-color:transparent;color:#a5b8d4}nav button.active{background:#122d53;border-color:#31598f;color:#fff;box-shadow:inset 3px 0 #4da2ff}.asidebottom{margin-top:auto;color:#8ca4c6;font-size:11px;padding:10px}main{padding:25px;max-width:1500px;width:100%;margin:auto}.top,.spread,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.top,.spread{justify-content:space-between}.top{margin-bottom:20px}.tag{border:1px solid #385d8a;color:#a9cfff;border-radius:20px;padding:5px 10px;font-size:11px}.muted,small{color:#97abc8}.hero{border:1px solid #315e98;border-radius:15px;padding:24px;background:radial-gradient(ellipse at 100% 0,#163b83,transparent 70%),#101a2a;margin-bottom:16px}.hero h1{font-size:clamp(26px,4vw,40px);letter-spacing:-1px;margin:4px 0}.hero p{color:#b5c6e1;margin:0 0 15px}h1,h2,h3,p{margin:0}h2{font-size:17px;margin-bottom:12px}h3{font-size:14px}.eyebrow{font-size:11px;color:#70b8ff;letter-spacing:2px;font-weight:800}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}.four{grid-template-columns:repeat(4,minmax(0,1fr))}.card{background:#101a2a;border:1px solid #263d5b;border-radius:12px;padding:17px;min-width:0}.metric{font-size:28px;font-weight:800;margin:4px 0}.blue{color:#6db6ff}.green{color:#6fe1ba}.listitem{padding:11px 0;border-bottom:1px solid #253650;display:flex;gap:10px;align-items:center;justify-content:space-between}.listitem:last-child{border-bottom:0}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.stage{aspect-ratio:16/9;background:radial-gradient(ellipse,#1b4a89,#070709 72%);border:1px solid #325a8b;border-radius:10px;display:grid;place-items:center;text-align:center;font-size:clamp(18px,3vw,35px);font-weight:900;letter-spacing:2px;overflow:hidden}.stage small{font-size:11px;letter-spacing:3px}.note{padding:12px;border:1px solid #3b5880;border-radius:8px;background:#14243e;color:#b6cbe8;margin:10px 0;font-size:12px}.chart{width:100%;height:180px}.log{max-height:250px;overflow:auto}.bar{height:7px;background:#25364c;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#4c9aff}.empty{color:#91a6c5;padding:12px 0}.toast{position:fixed;bottom:18px;right:18px;background:#173c66;border:1px solid #5d9ee7;border-radius:9px;padding:13px;z-index:10;display:none;max-width:90vw}video{width:100%;max-height:340px;background:#060a12;border-radius:8px}.check{width:auto}footer{color:#8ca3c4;font-size:11px;padding:20px 0;text-align:center}a{color:#80beff}@media(max-width:820px){.layout{grid-template-columns:1fr}aside{position:static;height:auto;padding:12px;gap:9px}nav{display:flex;overflow:auto}nav button{white-space:nowrap}.asidebottom{display:none}main{padding:14px}.four{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{font-size:21px}}@media(max-width:560px){.grid:not(.four){grid-template-columns:1fr}.hero{padding:16px}.card{padding:13px}.top{margin-bottom:12px}}
 body{background:radial-gradient(ellipse at 75% 0,#0d1931,transparent 55%),#05070d;color:#edf2ff;font:14px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-wrap:anywhere}
@@ -872,11 +864,14 @@ svg[data-demo][data-glide=Subtle] .cutout .gxDrift{animation-name:gxLiftGift!imp
 .gxArrival div{background:none}
 .gxArrival video{position:absolute;display:block;opacity:0;inset:-16.6667%;width:133.3333%;height:133.3333%;max-width:none;object-fit:contain;border-radius:50%}
 </style><style>
-.gxArrival div.inFlight #flyby{visibility:hidden}
-.gxArrival div{animation:bootArrival .84s cubic-bezier(.17,.73,.23,1) both}
-@keyframes bootArrival{from{transform:translate(-3%,-3%) rotate(-7deg) scale(.68)}to{transform:none}}
-@media(prefers-reduced-motion:reduce){.gxArrival div{animation:none}}
-</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+#flyby{visibility:hidden}
+#flyby.airborne{visibility:visible;animation:glideIn 1.62s linear both}
+@keyframes glideIn{
+ 0%{transform:translate3d(-18%,8%,0) rotate(-16deg) scale(.27);animation-timing-function:cubic-bezier(.38,0,.67,.54)}
+ 38%{transform:translate3d(-9%,-4%,0) rotate(-8deg) scale(.61);animation-timing-function:cubic-bezier(.29,.53,.53,1)}
+ 73%{transform:translate3d(.65%,-1.5%,0) rotate(2deg) scale(1.037);animation-timing-function:ease-in-out}
+ 100%{transform:translate3d(0,0,0) rotate(0deg) scale(1)}
+}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span>GIX</h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -1006,88 +1001,28 @@ function replayGix(){
  document.body.append(welcomeTemplate.cloneNode(true))
  enter(true)
 }
-// The HD image owns the stage until real decoded frames advance.
-// Keep an independent startup, frame-stall and absolute deadline.
-function playFlight(v,settle) {
- let active=true, frame=0, timer=0, last=-1, first=-1
- const start=performance.now(), supportsFrames=typeof v.requestVideoFrameCallback==='function'
- let advanced=start, visible=false
- const watch=(target,name,fn)=>{target.addEventListener(name,fn); clean.push(()=>target.removeEventListener(name,fn))}
- const clean=[]
- function stop(){
-  if(!active)return
-  active=false
-  clearInterval(timer)
-  if(frame&&supportsFrames)v.cancelVideoFrameCallback(frame)
-  clean.forEach(fn=>fn())
-  v.style.opacity='0'
-  v.parentElement?.classList.remove('inFlight')
-  v.pause()
- }
- function finish(){if(active){stop();settle()}}
- function progress(time){
-  if(!active||!Number.isFinite(time)||time<=last+.003||v.readyState<2||!v.videoWidth)return
-  last=time
-  if(first<0)first=time
-  if(time-first<.024)return
-  advanced=performance.now()
-  if(!visible){
-   visible=true
-   v.style.opacity='1'
-   v.parentElement?.classList.add('inFlight')
-  }
- }
- function sample(now,info){
-  if(!active)return
-  progress(info.mediaTime)
-  if(active)frame=v.requestVideoFrameCallback(sample)
- }
- function check(){
-  if(!active)return
-  const now=performance.now()
-  if(!supportsFrames&&!v.paused)progress(v.currentTime)
-  if(document.hidden||v.error||v.ended||now-start>3500||now-advanced>(visible?410:1100))finish()
- }
- v.defaultMuted=true;v.muted=true;v.playsInline=true
- v.setAttribute('webkit-playsinline','')
- v.preload='auto'
- for(const name of ['ended','error','abort','emptied'])watch(v,name,finish)
- for(const name of ['waiting','stalled','pause','timeupdate'])watch(v,name,check)
- watch(document,'visibilitychange',finish)
- watch(window,'pagehide',finish)
- watch(window,'pageshow',e=>{if(e.persisted)finish()})
- watch(window,'orientationchange',finish)
- timer=window.setInterval(check,90)
- try{
-  if(supportsFrames)frame=v.requestVideoFrameCallback(sample)
-  v.play()?.catch(finish)
- }catch{finish()}
- return stop
-}
 function enter(replay=false){
  const boot=$('boot'),img=$('flyby')
- let seen=false,timer,end,stopClip=()=>{}
- try{seen=sessionStorage.getItem('gx-open')==='arrival-6'}catch{}
+ let seen=false,timer,end
+ try{seen=sessionStorage.getItem('gx-open')==='arrival-7'}catch{}
  if((seen&&!replay)||motion.matches||document.documentElement.classList.contains('calmStudio')||!boot.showModal||document.hidden){boot.remove();return}
- try{sessionStorage.setItem('gx-open','arrival-6')}catch{}
+ try{sessionStorage.setItem('gx-open','arrival-7')}catch{}
  function leave(){
   clearTimeout(timer);clearTimeout(end)
   motion.removeEventListener('change',leave);document.removeEventListener('visibilitychange',leave)
-  stopClip()
+
   boot.close();boot.remove();app.focus({preventScroll:true})
  }
  $('skip').onclick=leave;boot.oncancel=e=>{e.preventDefault();leave()}
  motion.addEventListener('change',leave);document.addEventListener('visibilitychange',leave)
  boot.showModal()
  const finish=()=>{boot.classList.add('leaving');end=setTimeout(leave,250)}
- timer=setTimeout(finish,1500)
- const v=(!replay&&welcomeMedia)||document.createElement('video')
- v.muted=true;v.playsInline=true;v.setAttribute('aria-hidden','true')
- if(!v.src)v.src='./gix-arrive.mp4'
- img.after(v)
- const onMotion=()=>{if(boot.open&&!boot.classList.contains('leaving')){clearTimeout(timer);timer=setTimeout(finish,2010)}}
- v.addEventListener('playing',onMotion,{once:true})
- stopClip=playFlight(v,()=>{v.removeEventListener('playing',onMotion);v.remove()})
+ timer=setTimeout(finish,2700)
+ const begin=()=>{
+  if(!boot.open||boot.classList.contains('leaving'))return
+  img.classList.add('airborne');clearTimeout(timer);timer=setTimeout(finish,1820)
+ }
+ if(img.decode)img.decode().then(begin,begin);else begin()
 }
 $('sheet').onclose=()=>document.body.classList.remove('locked')
 $('sheet').onclick=e=>{if(e.target===$('sheet')&&e.clientY<$('sheet').getBoundingClientRect().top)$('sheet').close()}
