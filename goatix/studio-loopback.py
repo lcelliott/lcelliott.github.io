@@ -2,14 +2,20 @@
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Lock
-import json, re, secrets, time, mimetypes
+import json, re, secrets, time
 base = Path(__file__).resolve().parent
 host = '127.0.0.1:18753'
 origin = 'http://' + host
 desk = secrets.token_urlsafe(32)
 slots = {}
 lock = Lock()
-assets = {'index.html','studio14.css','orbit14.js','motion-r2.js','unbounded.woff2','goatix.png','gix24.svg','goatix24.svg','gix-camera.webp','race24.webp','stand.webp','gix-pilot.webp','pulse14.svg','layers14.svg','trim14.svg','gates13.webp','studio.webmanifest','hello.webp','idle.webp','pocket.webp'}
+assets = {'index.html','studio-loopback.txt','studio-objects.js','studio-illustrations.js','studio-workspace.js','studio-workspace.css','studio-shell.js','studio-shell.css','studio14.css','orbit14.js','motion-r2.js','unbounded.woff2','goatix.png','gix24.svg','goatix24.svg','gix-camera.webp','race24.webp','stand.webp','gix-pilot.webp','pulse14.svg','layers14.svg','trim14.svg','gates13.webp','studio.webmanifest','hello.webp','idle.webp','pocket.webp'}
+
+# Keep nosniff effective even on Windows with stale registry MIME mappings.
+types = {'.js':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8',
+         '.html':'text/html; charset=utf-8','.txt':'text/plain; charset=utf-8',
+         '.svg':'image/svg+xml','.woff2':'font/woff2','.webp':'image/webp',
+         '.png':'image/png','.webmanifest':'application/manifest+json'}
 
 class Handler(BaseHTTPRequestHandler):
     def log_message(self,*args): pass
@@ -31,7 +37,7 @@ class Handler(BaseHTTPRequestHandler):
         path=base/name
         if self.headers.get('Host')!=host or name not in assets or path.is_symlink() or not path.is_file():
             return self.reply(404,{})
-        self.reply(200,path.read_bytes(),mimetypes.guess_type(name)[0] or 'application/octet-stream')
+        self.reply(200,path.read_bytes(),types.get(path.suffix,'application/octet-stream'))
     def do_POST(self):
         if self.headers.get('Host')!=host or self.headers.get('Origin')!=origin or self.headers.get('Content-Type')!='application/json':
             return self.reply(403,{})

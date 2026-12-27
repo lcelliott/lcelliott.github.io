@@ -1,8 +1,19 @@
-GOATIX • Local alert rehearsal
-Use an isolated test profile and made-up data only. No live account required.
-1. Download the GOATIX folder from the official lcelliott/lcelliott.github.io repository (Code > Download ZIP). Extract it. Use the matching studio-loopback.py in goatix/ with index.html. Python 3.10+ requires no additional packages.
-2. From that folder run py studio-loopback.py on Windows or python3 studio-loopback.py on macOS/Linux. Keep the terminal private. Open the printed owner link in a fresh browser. Reloading requires the original link to restore owner controls. Never share, record or paste this owner link into OBS.
-3. In Actions & Events, create a rule with Show alert. Choose Pair local output beside its screen, paste the copied read-only link in a different browser profile on this computer (portrait 1080 × 1920) and press Test in Studio. Blank is expected between cues. Pairing again invalidates the old link. Use the separate Copy link only for normal same-profile tabs.
-4. Close the receiver and press Ctrl+C in the terminal to revoke all links. Never port-forward. Links contain temporary access in their fragments. Treat them as private. Browser history and clipboard may retain links. The server stores only the current alert in memory for its duration. No network sharing or hosted sync. The local copy uses separate browser storage and cannot access existing hosted rules.
-Limits: only the visual rule alert is forwarded, without separate local gift files, audio, OBS scene control or persistent widgets. Local tests use simulated data. The receiver polls and shows the most recent active cue, with no offline replay. Embedded browser compatibility requires testing on your own device.
+GOATIX • Local rehearsal
+Use a separate profile and fictional data. No live account is required.
+
+Choose an output
+• Copy link in the hosted Studio is for tabs in the same browser profile. For an overlay, an individual layer or a scene, optionally follow edits while that editor stays open. The last explicit copy is restored on reopening. Copy again after changing uploaded media.
+• Export HTML for a self-contained visual, including supported timers and motion. It does not listen for platform events.
+• The optional companion can send a visual rule alert or the Now playing title between browser profiles on the same computer. No real stream or OBS connection is required.
+
+Set up the companion
+1. Use a matching copy of the whole goatix folder from the official lcelliott/lcelliott.github.io repository, including index.html, the studio scripts, styles, fonts and artwork. An old launcher script alone will not serve a newer Studio. Use Python 3.10 or later. No additional packages are required.
+2. In that folder run py studio-loopback.py on Windows or python3 studio-loopback.py on macOS/Linux. Keep the terminal private. Open the printed owner link in a fresh browser. Reuse the original link to restore owner controls after reloading. Never share, record or paste this owner link into OBS. The local copy uses separate browser storage and cannot read hosted rules.
+3. In Actions & Events, make a Show alert rule. Under Browser screens, open Manage for its screen and choose Pair local output. Open the copied read-only link in a separate browser profile on this computer at 1080 × 1920. Press Test beside the rule. Expect transparency between alerts.
+4. In Song Requests, choose Copy local Now playing source. Open that separate link in another browser profile. Add a fictional title, move it from review to approved, then choose Mark on air. Skip clears the title. Keep Studio active. No audio or playback control is sent.
+5. Pairing again revokes the old link for that output. Stop the server with Ctrl+C to revoke all links. Close the source tabs. Never port-forward. Temporary access is in the link fragment. Keep the links private. Browser history and clipboard may retain them.
+
+Limits
+Each receiver polls only the latest short-lived visual. The server keeps its state in memory. No replay, uploaded local gift files, audio, scene control, remote devices or other persistent widgets. Actual embedded-browser support requires a separate test in the intended broadcast software.
+
 Optional monitor: choose one desktop tool and its displayed port. Only connect to your own authorised session. The connection does not authenticate the application, so verify the port first. One read-only socket per page. No credentials, message storage, speech, accounting or rule execution from the socket. Hosted BetterTok gift accounting is demonstrated with synthetic frames only. IDs are retained in memory for the most recent 2048 events. A disconnect may miss events.
