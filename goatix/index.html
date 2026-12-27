@@ -230,7 +230,24 @@ html.sampleOnly,html.sampleOnly body{background:transparent!important;margin:0;p
 #mixPanel .mixToolbar button{min-width:60px;min-height:44px;font-size:13px;padding:6px}
 #mixPanel summary{line-height:44px;padding:0 6px;font-size:14px;color:#cad3e4}
 #mixPanel .mixFields{margin-top:4px}
-#mixSide .packRow button{min-height:44px}
+#app .pickWidget .thumb svg[role=img],.packPicks button svg[role=img],#qeTiles button svg[role=img]{stroke:none;stroke-width:1;fill:black;stroke-linecap:butt;stroke-linejoin:miter;letter-spacing:normal}
+#mixFrame [data-mix],#rxCanvas .rxOut,.packPicks,.pickWidget .thumb,.gxProofArt{letter-spacing:normal;text-transform:none;font-style:normal}
+#browse29{scroll-margin-top:85px}
+#alertGrid29:empty{display:none}
+#alertGrid29:not(:empty){margin-bottom:14px}
+#alertGrid29 .thumb svg{width:100%;height:auto;max-height:100%;stroke:none;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;fill:black;letter-spacing:normal}
+#alertGrid29 article,#widgetResults article{content-visibility:auto;contain-intrinsic-size:auto 190px}
+#gxProof{margin:auto;width:min(860px,96vw);max-height:92dvh;background:#11141d;color:white;border:1px solid #343946;border-radius:18px;padding:16px;overflow:auto}
+#gxProof::backdrop{background:#03050be0}
+#gxProof .gxProofArt{display:grid;align-items:center;min-height:170px;padding:18px 0;background:radial-gradient(ellipse at 22% 8%,#20242f,transparent 78%),#10121a;line-height:0}
+#gxProof .gxProofArt>svg,#gxProof .gxProofArt>.prizeStage{width:100%;height:auto;max-height:66dvh;display:block}
+#gxProof .prizeStage svg{width:100%;height:100%}
+#gxProof h2{font-size:18px;margin:0}
+#gxProof button{min-height:44px}
+#streamShop>.packRow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:10px 0 16px;gap:5px}
+#streamShop>.packRow button{min-width:0;min-height:44px;padding:5px 1px;font-size:clamp(11px,3vw,14px);line-height:1.16}
+#streamShop>.packRow button[aria-pressed=true]{box-shadow:inset 0 -2px #57eeff}
+@media(max-width:600px){#streamShop>.packRow button:first-child{font-size:0}#streamShop>.packRow button:first-child:after{content:'Cute';font-size:clamp(11px,3vw,14px)}}
 .qeRow{display:flex;align-items:end;gap:10px;margin:7px 0}
 .qeRow label{flex:1;min-width:0;color:#acb7c7;font-size:13px;margin:0}
 .qeRow label+label{flex:0 0 29%}
@@ -1704,7 +1721,7 @@ function studioKit(v,p,s,a,ink){
 let otherPick=1
 try{const n=localStorage.getItem('gx-other-v1');if(n!==null)otherPick=cuteID(+n)}catch{}
 function otherOptions(v,action,label='Other style'){
- return '<label class="petal25">'+label+'<select aria-label="'+label+'" onchange="'+action+'">'+otherNames.map((name,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
+ return '<label class="petal25">'+label+'<select aria-label="'+label+'" onchange="'+action+'">'+[1,2,3,4,0,5].map(i=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+otherNames[i]+'</option>').join('')+'</select></label>'
 }
 function otPreset(v){widgetConfig=dress(widgetConfig,v===5?5:4);widgetConfig.other=cuteID(v);drawEditor();gxSync()}
 let gamePick=1
@@ -1974,7 +1991,7 @@ function artwork(r,e,c,pic){
  body+=lines.map((l,i)=>line(l,xx,y+35+i*34,28,ink,500,w,center)).join('')
 
  const W=640+pad*2,H=h+pad*2
- return {h:H*640/W,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="castAlert cast${k}"><g transform="translate(${pad} ${pad})">${edges.wrap(ed,body+'</g>')}</g></svg>`}
+ return {innerHeight:h,inside:body+'</g>',h:H*640/W,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" class="castAlert cast${k}"><g transform="translate(${pad} ${pad})">${edges.wrap(ed,body+'</g>')}</g></svg>`}
 }
 
 function oldArtwork(r,e,c,pic){
@@ -2015,7 +2032,7 @@ function output(r,e,play,pic,media=false){
 }
 function stage(){return `<style>${css}</style><div id="rxStage"><div class="spread"><b id="rxMode">Alert preview</b><div class="row"><button id="rxClear" aria-pressed="${clear}" onclick="rx.toggle(1)">Checkerboard</button></div></div><div id="rxCanvas" aria-label="Sample action output" class="${clear?'rxClear':''}"></div>
  <div id="rxLooks">${collections.slice(1,5).map((name,i)=>`<button onclick="rx.pickStyle(${i})" aria-label="${name}"><span>${name.split(' · ')[0]}</span>${name.split(' · ')[1]||''}</button>`).join('')}</div>
- <div id="rxCute"></div><div id="rxTools"  class="row"><button class="primary" onclick="rx.test()">▶ Test event</button><button onclick="rx.preview()">Still</button><button onclick="rx.out()">Export HTML</button></div>
+ <div id="rxCute"></div><div id="rxTools"  class="row"><button class="primary" onclick="rx.test()">▶ Test event</button><button onclick="rx.preview()">Still</button><button onclick="rx.zoom()">Close-up</button><button onclick="rx.out()">Export HTML</button></div>
  <button id="rxJump" type="button" class="rxJump" onclick="document.getElementById('rxDesign').scrollIntoView({block:'start'})">Edit appearance ↓</button><small id="rxHint"  role="status">Local simulation · No live connection</small><small id="rxHelp">Export plays the sample alert once on a transparent background. Audio and other actions stay here.</small></div>`}
 function paint(r,e,play=false){
  if($('rxMap')&&!play)map(r,e)
@@ -2152,7 +2169,22 @@ function toggle(n){
  $('rxCanvas').className=clear?'rxClear':''
  $('rxClear').setAttribute('aria-pressed',clear);if($('rxFormat'))$('rxFormat').textContent=(wide?'16:9':'9:16')+' ⇄';preview()
 }
-return {output,other(n){if(playingFx)return;const before=structuredClone(form),dest=n===5?packs[4]:packs[3];if(form.style!==dest){const d=clean({style:dest});for(const key of ['primary','secondary','accent','font','ink','weight'])if(!form.manual.includes(key)&&(!form.branded||['font','weight'].includes(key)))form[key]=d[key]};last=before;form.style=dest;form.other=cuteID(n);form.legacy=false;refresh('Other style updated');preview()},gamer(n){if(playingFx)return;last=structuredClone(form);form.gamer=cuteID(n);form.legacy=false;refresh('Gamer style updated');preview()},minimal(n){if(playingFx)return;last=structuredClone(form);form.minimal=cuteID(n);form.legacy=false;refresh('Minimal style updated');preview()},cute(n){if(playingFx)return;last=structuredClone(form);form.cute=cuteID(n);form.legacy=false;refresh('Cute style updated');preview()},edge(e){form.edge=e;preview()},pickStyle,banner(pic){
+function followPlate(c,d,primary,secondary,uid){
+ const opts=clean({...c,style:packs[c.pack-1],revision:3,head:'{viewer}',size:51,logo:'Off',weight:String(c.weight),
+  primary,secondary:c.branded&&!c.panelOverride?secondary:c.panel,accent:c.branded?creator.identity?.accent:undefined})
+ const plate=artwork({message:c.label||''},{event:'Follow',user:d.person},opts,'')
+ // Each SVG has its own paint servers, including scenes with duplicate followers.
+ const body=plate.inside.replace(/(id="|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+uid+'_'+id)
+ return {h:plate.innerHeight,content:'<g class="castAlert cast'+(c.pack-1)+'">'+body+'</g>'}
+}
+return {output,followPlate,styleKey:i=>packs[i-1],starterArt(i,look){
+ const r={...baseRule,...examples[i]}
+ return artwork(r,sample(r),clean(look),'').svg.replace(/(id="|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+'demo'+i+'_'+id)
+},zoom(){const r=draftRule();if(!r.acts.includes(0))return toast('Choose Show alert first.')
+ const e=sample(r),pic=e.event==='Gift'&&giftLookup(e.gift)?.url||''
+ const svg=artwork(r,e,clean(form),pic&&giftLookup(e.gift).blob.type.startsWith('image/')?pic:'').svg
+ proof29('Alert preview',svg.replace(/(id="|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+'proof_'+id))
+},other(n){if(playingFx)return;const before=structuredClone(form),dest=n===5?packs[4]:packs[3];if(form.style!==dest){const d=clean({style:dest});for(const key of ['primary','secondary','accent','font','ink','weight'])if(!form.manual.includes(key)&&(!form.branded||['font','weight'].includes(key)))form[key]=d[key]};last=before;form.style=dest;form.other=cuteID(n);form.legacy=false;refresh('Other style updated');preview()},gamer(n){if(playingFx)return;last=structuredClone(form);form.gamer=cuteID(n);form.legacy=false;refresh('Gamer style updated');preview()},minimal(n){if(playingFx)return;last=structuredClone(form);form.minimal=cuteID(n);form.legacy=false;refresh('Minimal style updated');preview()},cute(n){if(playingFx)return;last=structuredClone(form);form.cute=cuteID(n);form.legacy=false;refresh('Cute style updated');preview()},edge(e){form.edge=e;preview()},pickStyle,banner(pic){
  form.banner=pic;form.pattern=pic?'Upload':'None';if(!form.manual.includes('pattern'))form.manual.push('pattern')
  $('rx_pattern').value=form.pattern;$('rxBannerPicSample').innerHTML=gxExample('rxBannerPic',pic)
  $('rxBannerPicStatus').textContent=pic?'Image applied · Save the rule to keep it.':'Image removed.';preview()
@@ -2200,10 +2232,10 @@ function releaseFile(id){
  attachments.delete(id)
 }
 function closeComposer(){editing=-1;rx.stop();$('rxCute').innerHTML='';$('composer').innerHTML=starterPanel();$('rxLooks').hidden=$('rxJump').hidden=$('rxTools').hidden=true}
-function composeRule(i=-1,template=-1,quiet=false){
+function composeRule(i=-1,template=-1,quiet=false,look=null){
  editing=i
  const r={...baseRule,...(rules[i]||examples[template])}
- rx.init(r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" onsubmit="event.preventDefault();saveRule()">
+ if(look&&i<0)r.look=look;rx.init(r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" onsubmit="event.preventDefault();saveRule()">
  <div class="spread"><h2>${i<0?'New rule':'Edit rule'}</h2><button type="button" onclick="closeComposer()">Cancel</button></div>
  ${inputBox('rxTitle','Rule name',r.title||r.event+' response','text','maxlength="50" required')}
  <div class="eyebrow">01 · WHEN</div>${selectBox('when','What happens?',kinds,r.event)}
@@ -2861,7 +2893,7 @@ const widgetTypes=[
  ['last','Latest event','Activity','Any','latest','Latest activity',0,1],
  ['lastFollow','Latest follower','Activity','Follow','latest','New follower',0,1],
  ['lastGift','Latest gifter','Activity','Gift','latest','Latest star',0,1],
- ['welcome','Follow alert','Alerts','Follow','alert','Welcome aboard',0,1],
+ ['welcome','Follow alert','Alerts','Follow','alert','Welcome to the crew!',0,1],
  ['entrance','Viewer entrance','Alerts','Join','alert','Just arrived',0,1],
  ['level','Level up','Alerts','Level','level','New level',7,1],
  ['challenge','Gift challenge','Interactive','Gift','challenge','Unlock a Q&A',3,5],
@@ -3086,6 +3118,8 @@ const demoNames=['Nova','Echo','Sol','Juno','Ray']
 
 let house=2,undoHouse=null,previewPack
 try{const v=JSON.parse(localStorage.getItem('gx-house-v1'));if(defaults[v?.now]){house=v.now;undoHouse=defaults[v.prev]?v.prev:null}}catch{}
+// A saved Flux gallery predating Other has no substyle. Keep it on Flux.
+try{if(house===4&&localStorage.getItem('gx-other-v1')===null)otherPick=0}catch{}
 function dress(original,i,first=false){
  const c={...original}
  if(!i)return c
@@ -3229,7 +3263,7 @@ function quick(l){
  <div class="qeRow"><label>Style<select id="qeStyle" onchange="mixer.change('style',+this.value)">${collections.slice(1,5).map((n,i)=>'<option value="'+(i+1)+'" '+(Math.min(c.pack,4)===i+1?'selected':'')+'>'+n+'</option>').join('')}</select></label>
  ${input('color','Colour',safeColour(c.branded&&c.brandAuto&&creator.identity?creator.identity.primary:(c.pack===4?toneOther(c):c.pack===3?suit(c).color:c.pack===2?mineral(c).color:c.pack===1?sweetPalette(c).color:c.color)),'type="color"')}</div>
  ${c.pack>=4?otherOptions(c.pack===5?5:cuteID(c.other),"mixer.otherLayer(+this.value)",'Layer style'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),"mixer.change('gamer',+this.value)",'Layer style'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),"mixer.change('minimal',+this.value)",'Layer style'):''}${c.pack===1?cuteOptions(cuteID(c.cute),"mixer.change('cute',+this.value)",'Layer style'):''}
- <div class="mixToolbar"><button id="qeBrand"  aria-pressed="${!!(c.branded&&creator.identity)}" onclick="mixer.change('identity',${!c.branded||!!l.edit?.color})">${l.edit?.color?'Use brand colour':c.branded?'Remove identity':'Apply identity'}</button><button id="qeLogo" aria-pressed="${!!(c.branded&&creator.identity?.logo&&c.logoOn!==false)}" onclick="mixer.change('logoOn',${!c.branded||c.logoOn===false})">${c.branded&&creator.identity?.logo&&c.logoOn!==false?'Hide logo':'Show logo'}</button></div></div>`
+ <div class="mixToolbar"><button onclick="mixer.zoom()">Close-up</button>${l.ref?'':'<button onclick="mixer.restoreArt()">Style defaults</button>'}<button id="qeBrand"   aria-pressed="${!!(c.branded&&creator.identity)}" onclick="mixer.change('identity',${!c.branded||!!l.edit?.color})">${l.edit?.color?'Use brand colour':c.branded?'Remove identity':'Apply identity'}</button><button id="qeLogo" aria-pressed="${!!(c.branded&&creator.identity?.logo&&c.logoOn!==false)}" onclick="mixer.change('logoOn',${!c.branded||c.logoOn===false})">${c.branded&&creator.identity?.logo&&c.logoOn!==false?'Hide logo':'Show logo'}</button></div></div>`
 }
 function change(k,v,live=false){
  const l=current()
@@ -3339,7 +3373,7 @@ function panel(){
  <small>Up to 12 layers. Presets stay linked. Layouts save separately for each pack and aspect ratio.</small></details>`}
  <div class="mixToolbar"><button onclick="mixer.exportScene()">Export transparent scene</button></div><small>Local HTML snapshot · Sample values, no live events. Timers are frozen.</small><small id="qeNote" role="status">${notice}</small></div>`
 }
-function refresh(){if($('mixPanel'))$('mixPanel').innerHTML=panel()}
+function refresh(){if($('mixPanel')){$('mixPanel').innerHTML=panel();refreshBrowse29()}}
 function redraw(){drag=null; $('mixArea').outerHTML=stage(pack);refresh() }
 function pick(j){editKey="";
  sel=j
@@ -3440,10 +3474,15 @@ async function exportScene(single=false){
  download(`goatix-scene-${W()}x${H()}.html`,`<!doctype html><html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';img-src data:;media-src data:"><title>GOATIX · Local snapshot</title><style>${fxStyle}body{margin:0;background:transparent;overflow:hidden}main{position:absolute;inset:0;margin:auto;aspect-ratio:${W()}/${H()};width:min(100vw,${W()/H()*100}vh)}svg{width:100%;height:100%;display:block}</style><main>${html}</main></html>`,'text/html')
  }catch{toast('Scene export failed. Check mapped files and storage.')}
 }
-return {other(n){
+return {zoom(){const l=current();if(l&&source(l))proof29(name(l),widgetArt(source(l),previews.get(l)||widgetModel(source(l)),'proof29',false,true))},
+ restoreArt(){const l=current();if(!l||l.ref)return;const before=state()
+ const e=l.edit={...l.edit,identity:false}
+ for(const k of ['color','font','edge','logoOn'])delete e[k]
+ fit(l,getRatio(art(l,sel)));commit(before);redraw()
+ },other(n){
  if(n===5||pack===5||!n||!otherPick){
  if(n!==5)otherPick=cuteID(n)
- previewPack=n===5?5:4;$('streamShop').innerHTML=shop();if(n===5||!n)return
+ previewPack=n===5?5:4;$('streamShop').innerHTML=shop();refreshBrowse29();if(n===5||!n)return
  }
  const before=state();otherPick=cuteID(n)
  for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===4))l.edit={...l.edit,other:otherPick}
@@ -3451,9 +3490,17 @@ return {other(n){
  },otherLayer(n){const l=current();if(!l)return;const before=state();l.edit={...l.edit,style:n===5?5:4,other:cuteID(n)};fit(l,getRatio(art(l,sel)));commit(before);redraw()},gamer(n){const before=state();gamePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===3))l.edit={...l.edit,gamer:gamePick};commit(before);redraw()},minimal(n){const before=state();miniPick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===2))l.edit={...l.edit,minimal:miniPick};commit(before);redraw()},cute(n){const before=state();cutePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===1))l.edit={...l.edit,cute:cutePick};commit(before);redraw()},refreshGifts(){for(const n of document.querySelectorAll("#mixFrame [data-mix]")){const i=+n.dataset.mix;if(items[i]&&widgetTypes[items[i].i].kind==="prize")n.outerHTML=layer(items[i],i)}},replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
 }
 const mixer=makeLayout()
+function proof29(title,markup){
+ const d=document.createElement('dialog')
+ d.id='gxProof';d.setAttribute('aria-labelledby','proofName')
+ d.innerHTML='<div class="spread"><h2 id="proofName">'+esc(title)+'</h2><button type="button" autofocus>Close</button></div><div class="gxProofArt">'+markup+'</div>'
+ d.querySelector('button').onclick=()=>d.close()
+ d.onclose=()=>d.remove()
+ document.body.append(d);d.showModal()
+}
 function shop(){
  const i=previewPack||house||1
- return `<div class="spread"><h2>Stream packs</h2><small>Scene · ${collections[i]}</small><button onclick="mixer.exportScene()">Export scene ↗</button></div><div class="shopInner">${mixer.stage(i)}<div id="mixSide"><div class="packRow">${collections.slice(1,5).map((name,j)=>`<button aria-pressed="${Math.min(i,4)===j+1}" onclick="previewPack=${j+1};$('streamShop').innerHTML=shop()">${name}</button>`).join('')}</div><div id="mixPanel">${mixer.panel()}</div><p>Fictional camera and game still · Applying a pack changes gallery defaults only.</p><div class="row"><button class="primary" onclick="chooseHouse(${i})">Set ${collections[i].split(' ')[0]} as gallery default</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}</div></div></div>`
+ return `<div class="spread"><h2>Stream packs</h2><small>Scene · ${collections[i]}</small><div class="row"><button onclick="document.getElementById('browse29').scrollIntoView()">Browse all 36</button><button onclick="mixer.exportScene()">Export scene ↗</button></div></div><div class="packRow" role="group" aria-label="Stream pack family">${collections.slice(1,5).map((name,j)=>`<button aria-label="${name}" aria-pressed="${Math.min(i,4)===j+1}" onclick="if(${j}===3&&${i}===5){$('mixPanel').querySelector('select')?.focus();return}previewPack=${j+1};$('streamShop').innerHTML=shop();refreshBrowse29()">${name}</button>`).join('')}</div><div class="shopInner">${mixer.stage(i)}<div id="mixSide"><div id="mixPanel">${mixer.panel()}</div><p>Fictional camera and game still · Applying a pack changes gallery defaults only.</p><div class="row"><button class="primary" onclick="chooseHouse(${i})">Set ${collections[i].split(' ')[0]} as gallery default</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}</div></div></div>`
 }
 function packButtons(c){
  return `<h3>Stream packs</h3><div class="skinPicker packPicks">${collections.slice(1,5).map((n,j)=>`<button aria-pressed="${Math.min(c.pack,4)===j+1}" onclick="useCollection(${j+1})">${widgetArt(dress(c,j+1),widgetData,'pk'+j,true)}<strong>${n}</strong></button>`).join('')}</div>${c.pack>=4?otherOptions(c.pack===5?5:cuteID(c.other),'otPreset(+this.value)'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),'gaPreset(+this.value)'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),'mnPreset(+this.value)'):''}${c.pack===1?cuteOptions(cuteID(c.cute),'cutePreset(+this.value)'):''}`
@@ -3521,6 +3568,7 @@ const k=c.pack-1,C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,kind=t.kind,id=t.id
 const a=accent,b=c.branded?second:N&&cuteID(c.other)?horizon[c.other]:G&&cuteID(c.gamer)?tracer[c.gamer]:['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff'][k],ink=safeColour(c.ink),paper=safeColour(c.panel)
 const ov=N?cuteID(c.other):0,gv=G?cuteID(c.gamer):0,mv=ov?ov+8:gv?gv+4:M?cuteID(c.minimal):0,mk=ov?studioKit(ov,a,paper,c.branded?creator.identity?.accent||b:horizon[ov],ink):gv?arena(gv,a,paper,c.branded?creator.identity?.accent||b:tracer[gv],ink):mv&&minimalKit(mv,a,paper,c.branded?creator.identity?.accent||b:['','#a1aaba','#6f8197','#a51d34','#7a7d86'][mv],ink)
 const cv=C?cuteID(c.cute):0,ck=cv&&candyKit(cv,a,b)
+ if(id==='welcome'&&(cv||mv))return rx.followPlate(c,d,a,b,sid)
  const detail=c.branded&&creator.identity?safeColour(creator.identity.accent):b
  const luminance=h=>{let rgb=h.slice(1).match(/../g).map(v=>parseInt(v,16)/255).map(q=>q<.04?q/12.92:((q+.055)/1.055)**2.4);return rgb[0]*.2126+rgb[1]*.7152+rgb[2]*.0722}
  const contrast=(x,y)=>(Math.max(luminance(x),luminance(y))+.05)/(Math.min(luminance(x),luminance(y))+.05)
@@ -4173,7 +4221,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  const scale=mini||tight?1:Math.min(vw*gxBound(c.size,25,90,58)/100/AW,(vh-80)/AH)
  const x=mini||tight?0:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
  const y=mini||tight?0:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
- const svg=`<svg ${mini&&!mediaLayer?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}">${c.pack===2&&cuteID(c.minimal)?minimalCss:c.pack===3&&cuteID(c.gamer)?gamerCSS:c.pack===4&&cuteID(c.other)?otherCSS:""}<g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
+ const svg=`<svg ${mini&&!mediaLayer?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" aria-label="${safe(t.name)}" font-family="${font}">${c.pack===2&&cuteID(c.minimal)?minimalCss:c.pack===3&&cuteID(c.gamer)?gamerCSS:c.pack===4&&cuteID(c.other)?otherCSS:""}<g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini||(t.id==="welcome"&&content.includes("castAlert"))?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
  if(mx.props(c).idle==='Off'||mx.props(c).intensity==='Off'||matchMedia('(prefers-reduced-motion:reduce)').matches)mediaLayer=mediaLayer.replace('autoplay ','')
  const f=activeMedia(c)
@@ -4423,13 +4471,40 @@ function activeMedia(c){
  const f=giftLookup(c.giftId,c.giftName)
  return f&&(f.blob.type.startsWith('image/')||t.id==='giftAlert')?f:null
 }
+const alertTiles29=[[2,'Follow'],[1,'Gift'],[4,'Like'],[0,'Chat'],[3,'Countdown']]
+function selectedPack29(){
+ const i=previewPack||house||2,key=['','cute','minimal','gamer','other'][i]
+ const v=document.querySelector('#mixPanel .mixTools > .petal25 select')?.value
+ return {i,key,v:cuteID(+(v??[0,cutePick,miniPick,gamePick,otherPick,0][i]))}
+}
+function browseWidget29(t){
+ const {i,key,v}=selectedPack29()
+ const c=dress(initialWidget(t,true),i,true)
+ if(key)c[key]=v
+ c.vertical=true;c.size=streamSize(t);c.position='Camera seam'
+ return packBrand.apply(c)
+}
+function starter29(){
+ const {i,key,v}=selectedPack29()
+ return {style:rx.styleKey(i),revision:3,...(key?{[key]:v}:{})}
+}
+function editSample29(i){
+ const look=starter29()
+ quickStudio(0);composeRule(-1,i,true,look)
+ $('rxStage').scrollIntoView({block:'center'})
+}
+function refreshBrowse29(){
+ if(!$('widgetResults'))return
+ const {i,v}=selectedPack29(),key=i+':'+v
+ if($('widgetResults').dataset.pack!==key)showMatches()
+}
 function overlayPage(){
  return `<section id="widgetHub"><section id="streamShop">${shop()}</section>
- <div class="spread hubHeader"><div><h2>Preset workshop</h2><p>Design a standalone widget. Save it, then choose Add overlay → My presets.</p></div><button class="bookButton" onclick="giftBook.open()">Gift library</button><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
+ <div id="browse29" class="spread hubHeader"><div><h2>Overlays &amp; alerts</h2><p>Choose an alert to edit its rule or a widget to customise and save as a preset.</p></div><button class="bookButton" onclick="giftBook.open()">Gift library</button><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
  <div class="finder"><input type="search" id="widgetSearch" aria-label="Search overlays" placeholder="Search goals, gifts, timers…" value="${esc(widgetTerm)}" oninput="widgetTerm=this.value;showMatches()">
  <select id="widgetFilter" aria-label="Category" onchange="widgetGroup=this.value;showMatches()">${['All',...new Set(widgetTypes.map(t=>t.group)),'Saved'].map(g=>`<option value="${g}" ${g===widgetGroup?'selected':''}>${g==='All'?'All types':g}</option>`).join('')}</select></div>
  <div class="spread counts"><small id="resultCount" role="status"></small><small>Sample data · No live connection</small></div>
- <div id="widgetResults" class="widgetGrid"></div></section>
+ <div id="alertGrid29" class="widgetGrid"></div><div id="widgetResults" class="widgetGrid"></div></section>
  <section id="quickGallery"><h2>Quick previews</h2>${galleryPage()}</section>`
 }
 function filterWidgets(group){
@@ -4439,19 +4514,23 @@ function showMatches(){
  if(!$('widgetResults'))return
  giftIcons.preload()
  const saved=widgetGroup==='Saved'
- const pool=saved?widgetPresets.map(p=>p.pack?packBrand.apply(gxDesign(p),true):p):[10,0,8,9,20,2,28,29,7,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![10,0,8,9,20,2,28,29,7,3,30,1,6].includes(i))].map(i=>initialWidget(widgetTypes[i]))
+ const pool=saved?widgetPresets.map(p=>p.pack?packBrand.apply(gxDesign(p),true):p):[10,0,8,9,20,2,28,29,7,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![10,0,8,9,20,2,28,29,7,3,30,1,6].includes(i))].map(i=>browseWidget29(widgetTypes[i]))
  const matches=pool.map((c,i)=>({c,i,t:typeFor(c)})).filter(({c,t})=>(saved||widgetGroup==='All'||widgetGroup===t.group)&&[t.name,t.event,t.group,t.kind,c.name,c.label,c.skin,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'timer countdown':''].join(' ').toLowerCase().includes(widgetTerm.trim().toLowerCase()))
- $('resultCount').textContent=matches.length+(saved?' presets':' widgets')
+ const options=['All','Alerts'].includes(widgetGroup)?alertTiles29.filter(([i,name])=>(name+' alert '+examples[i].title).toLowerCase().includes(widgetTerm.trim().toLowerCase())):[]
+ const choice=selectedPack29()
+ $('widgetResults').dataset.pack=choice.i+':'+choice.v
+ $('alertGrid29').innerHTML=options.map(([i,name])=>`<article class="widgetTile"><button class="pickWidget" onclick="editSample29(${i})"><span class="thumb">${rx.starterArt(i,starter29())}</span><span class="tileText"><b>${name} alert</b><small>Edit rule ↗</small></span></button></article>`).join('')
+ $('resultCount').textContent=matches.length+(saved?' presets':' widgets')+(options.length?' · '+options.length+' alert rules':'')
  $('presetLink').textContent='My presets · '+widgetPresets.length
  $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):t.kind==='jar'?'jarCard':''}">
  <button class="pickWidget" onclick="openWidget(${t.i},${saved?i:-1})"><span class="thumb tone${t.i%5}">${widgetArt(c,widgetModel(c),i,true)}</span>
  <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${t.kind==='prize'?giftIcons.medium(winner(c))+' · ':''}${esc(c.pack?collections[c.pack]:"Earlier preset · opens as a copy")}</small></span></button>
- ${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`
+ ${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||(options.length?'':`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`)
 }
 function openWidget(idx,preset=-1){
  const t=widgetTypes[idx]
  if(t.kind==='prize')giftIcons.preload()
- widgetConfig=preset<0?initialWidget(t):gxDesign(widgetPresets[preset])
+ widgetConfig=preset<0?browseWidget29(t):gxDesign(widgetPresets[preset])
  const migrated=!widgetConfig.pack
  if(migrated){
  const original=widgetConfig
@@ -5685,5 +5764,12 @@ function symbol(i){
  const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){if(page===pages[1]&&!typesReady){typeLoad.then(()=>{if(page===pages[1])render()});return}cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();window.dispatchEvent(new Event('gxpage'));if($("visualRules"))composeRule(rules.length?0:-1,2,true);if(page===pages[2])cutLab.init();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{render();enter()}
+function render(){if(page===pages[1]&&!typesReady){typeLoad.then(()=>{if(page===pages[1])render()});return}cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();window.dispatchEvent(new Event('gxpage'));if($("visualRules"))composeRule(rules.length?0:-1,2,true);if(page===pages[2])cutLab.init();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{
+ // Same-origin review link. Preview only, never change the saved gallery or scene.
+ if(new URLSearchParams(location.search).get('packs')==='other'){
+  page=pages[1];liveSection=2;previewPack=4;otherPick=otherPick||1
+  history.replaceState({...history.state,gx:page},'')
+ }
+ render();enter()
+}
 </script></body></html>
