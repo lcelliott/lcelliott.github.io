@@ -45,7 +45,7 @@ chatDock|Chat monitor|Activity|Any|dock|Studio monitor|0|1|A timestamped vertica
 giftFeed|Gift feed|Activity|Gift|feed|Recent gifts|0|1|Only completed gift events appear here.|live feed
 songQueue|Request queue|Tools|Next|requests|Up next|0|1|Displays approved Song Requests only. Sample metadata is optional. No music plays.|songs playlist
 giftTrio|Gift trio|Gift records|Gift|trio|Gift trio|0|3|Three separate collection goals. Choose the gifts and set a target per gift.|gift challenge bar campaigns
-giftLoop|Gift gallery|Gift records|Gift|gallery|In the collection|0|3|Rotate through the selected gifts and show progress on each.|gift cycler carousel challenge
+giftLoop|Custom gift rotation|Gift records|Gift|gallery|In the collection|0|3|Rotate through the selected gifts and show progress on each.|gift cycler carousel challenge
 firework|Gift firework|Effects|Gift|firework|A gift from|3|1|An original burst around the selected icon. Static gift art only.|gift fireworks
 spotShow|Spotlight alert|Alerts|Any|spotShow|Centre stage|1|1|A large transparent event reveal. Pick a trigger and replay it. The centre stays clear between cues in armed mode.|full screen alerts fullscreen
 actionStrip|Action carousel|Tools|Next|actions|Try in chat|0|1|Rotate through your enabled command names, or type short custom prompts.|interaction slider
@@ -62,7 +62,10 @@ profile|Creator card|Tools|Next|profile|Find me here|0|1|Show an alias and a sho
 playerCard|Player card|Tools|Next|player|Party open|0|1|Display a player alias and game name. No account connection.|roblox card gamer
 subAlert|Subscriber alert|Alerts|Subscribe|latest|New subscriber|0|1|Preview a subscription notice, or use an Actions rule for event routing.|subscribe alert
 shareAlert|Share alert|Alerts|Share|latest|Shared by|0|1|Preview an individual share. Use Actions to route a transient alert to a screen.|share alert
-giftCinema|Full-screen Gift Animation|Alerts|Gift|giftCinema|Gift received|1|1|Play an original GOATIX effect or silent local media on a completed gift. Choose a gift, a minimum total, or both. Use a screen rule to queue the animation.|full screen gifts animation animated gifts cinema reaction alert effect celebration full-screen`.split('\n').map(line=>{
+giftCinema|Full-screen Gift Animation|Alerts|Gift|giftCinema|Gift received|1|1|Play an original GOATIX effect or silent local media on a completed gift. Choose a gift, a minimum total, or both. Use a screen rule to queue the animation.|full screen gifts animation animated gifts cinema reaction alert effect celebration full-screen
+giftGallery|Gift Gallery|Gift records|Gift|album|Missing gifts|0|1|Try three sample gifts as cards or a ticker. Your own gallery requires viewer permission.|missing gallery cards carousel album ticker collection progress grey greyed grayscale monochrome gifts unlock
+followEquals|FOLLOW =|Activity|Follow|legend|FOLLOW|0|1|Write a follow prompt and rehearse its reaction.|follow followers follower = equals prompt event label CTA follow=
+likeEquals|LIKES =|Activity|Like|legend|LIKES|0|1|Write a like prompt and rehearse its reaction.|likes taps like = equals prompt event label CTA likes=`.split('\n').map(line=>{
  const [id,name,group,event,kind,label,start,end,help,tags]=line.split('|')
  return {id,name,group,event,kind,label,value:+start,target:+end,help,tags}
 })
@@ -98,6 +101,7 @@ function fields(c){
  const sel=(key,label,values,init=values[0])=>list.push({key,label,values,init})
  const num=(key,label,init,min=1,max=999999)=>list.push({key,label,init,min,max})
  const str=(key,label,init,max=24)=>list.push({key,label,init,cap:max})
+ if(gxGallery.ids.has(id)){gxGallery.fields(c,sel,num,str);return list}
  if(id==='downGoal')sel('metric','Count down',['Follow','Like','Share','Subscribe','Viewers','Coins'])
  if(t.kind==='goal'||id==='challenge'){
   sel('shape','Progress display',['Bar','Dial','Number','Steps','Tower'])
@@ -164,7 +168,7 @@ function pref(c){
  return out
 }
 function applyDefaults(c,t){
- if(['heartGoal','firework','giftCount','giftTrio','giftLoop','coinsGoal','giftFeed','spotShow','giftCinema'].includes(t.id)){
+ if(['giftGallery','heartGoal','firework','giftCount','giftTrio','giftLoop','coinsGoal','giftFeed','spotShow','giftCinema'].includes(t.id)){
   c.giftId='';c.giftName=''
  }
  if(['spotShow','snow','ice','giftCinema'].includes(t.id))c.position='Centre'
@@ -172,6 +176,7 @@ function applyDefaults(c,t){
 }
 const frame=id=>['snow','spotShow','ice','giftCinema'].includes(id)
 function size(t){
+ if(gxGallery.ids.has(t.id))return t.id==='giftGallery'?76:72
  if(frame(t.id))return 100
  if(['spotShow','snow','ice','cameraSkin'].includes(t.id))return 90
  if(['pulse','roll','pet'].includes(t.kind))return 38
@@ -206,6 +211,7 @@ function seed(c,d){
  const metric=f.metric||t.event
  d.focus=f.startWith?Math.max(0,(id==='lastCycle'?events:id==='statLoop'?metrics:boardLabels).indexOf(f.startWith)):0;d.wave=1;d.open=true;d.stamp=0;d.note=''
  broadcast71.init(c,d,f)
+ if(gxGallery.ids.has(id))gxGallery.seed(c,d)
  d.person=f.alias||d.person
  if(id==='subRank')d.value=f.level
  if(id==='pointCard')d.value=f.points
@@ -334,6 +340,7 @@ function reconcile(c,d){
 }
 function play(c,d,e,side=0,op=''){
  const t=typeFor(c),id=t.id,k=t.kind,f=pref(c)
+ if(gxGallery.play(c,d,e,op))return true
  const goal=k==='goal'&&!['milestone','campaign','train'].includes(id)||id==='challenge'
  const activity=['feed','rank'].includes(k)&&!['collection','pointsBoard','likesBoard'].includes(id)
  if(!extra.has(id)&&!goal&&!activity)return false
@@ -532,7 +539,7 @@ const legacyHints={
  follow:'Count new followers towards a target.',likes:'Count the likes in each sample, not just the number of events.',shares:'Celebrate a share target.',gifts:'Count completed gift units. Choose a specific gift in the library.',timer:'Start, pause or adjust your countdown. Extensions are capped per session.',ranks:'Rank by gift count and animate new positions.',battle:'Practise both scores here. Stream Lab accepts !team a and !team b.',chat:'A short, readable list of chat messages.',hearts:'Send a stream of hearts on likes.',jar:'Drop gifts into a transparent jar. Set its capacity.',count:'Set your starting follower total.',watch:'Set the starting audience reading.',stats:'Show viewers, likes and activity together.',last:'Display the newest interaction.',lastFollow:'Recognise the newest follower.',lastGift:'Display your latest supporter.',welcome:'A follower thank-you. Use Actions for automatic cues.',entrance:'A welcome when a viewer joins.',level:'Show a sample gifter level increase.',challenge:'Track one gift challenge.',poll:'Two choices. Practise a vote here or use Stream Lab for one vote per alias.',wall:'React to chat with animated emblems.',burst:'Use the gift library to replace the star with a matching icon.',news:'Alternate two messages on cue.',social:'Display your social handles one at a time.',ticker:'Mix events or filter by audience and event type.',spot:'Bring a single message on screen.',topGift:'Highest single gift value. Counts are shown separately.',topStreak:'Best consecutive gift count. Rose is the sample. No native gift video is bundled.',wheel:'Rotate through eight free activity prompts.',train:'Build a 30-second chain of activity.',milestone:'Show successive follower targets.',collection:'See the most collected gifts, ranked by units.',likesBoard:'Rank by total likes.',pointsBoard:'Compare points in this local rehearsal.',fanBadge:'Greet a fan and display their fan club level.',playing:'Uses the title marked on air. No audio or service is connected.',guess:'Practise !guess in Stream Lab.',disc:'Try !drop in Stream Lab. Points are for practice only.',draw:'Use !join in Stream Lab. Free draws with no prizes.',campaign:'Count a set of gifts over a campaign.',giftAlert:'Welcome a gift on screen. Use Actions for automatic cues.'
 }
 const help=t=>t.help||legacyHints[t.id]||''
-const labels={giftCinema:'Test gift animation',tapRun:'Send taps',place:'Add points',league:'Add progress',boardCycle:'Next table',roomScore:'Point A',prediction:'Vote A',summit:'Take lead',pitch:'Try a vote',survival:'Eliminate one',roll:'Roll',compass:'Try answer',cipher:'Try word',missing:'Try letter',scramble:'Try answer',relayWord:'Add word',odd:'Try a pick',raid:'Send likes',queue:'Join queue',pointCard:'Show points',giftLoop:'Next gift',giftTrio:'Add gift',songQueue:'Refresh queue',snow:'Stir flakes',ice:'Freeze',cameraSkin:'Run lights',pet:'Recharge',keys:'Tap pad',actionStrip:'Next prompt',spotShow:'Play alert',statLoop:'Next stat',lastCycle:'Next event',randomRank:'Reveal rank',firework:'Launch',downGoal:'Add progress',customGoal:'Add step'}
+const labels={giftGallery:'Unlock next gift',followEquals:'Test follow',likeEquals:'Test like',giftCinema:'Test gift animation',tapRun:'Send taps',place:'Add points',league:'Add progress',boardCycle:'Next table',roomScore:'Point A',prediction:'Vote A',summit:'Take lead',pitch:'Try a vote',survival:'Eliminate one',roll:'Roll',compass:'Try answer',cipher:'Try word',missing:'Try letter',scramble:'Try answer',relayWord:'Add word',odd:'Try a pick',raid:'Send likes',queue:'Join queue',pointCard:'Show points',giftLoop:'Next gift',giftTrio:'Add gift',songQueue:'Refresh queue',snow:'Stir flakes',ice:'Freeze',cameraSkin:'Run lights',pet:'Recharge',keys:'Tap pad',actionStrip:'Next prompt',spotShow:'Play alert',statLoop:'Next stat',lastCycle:'Next event',randomRank:'Reveal rank',firework:'Launch',downGoal:'Add progress',customGoal:'Add step'}
 const typed={summit:'!claim',pitch:'!pick 1',survival:'!in',roll:'!roll',compass:'Answer',cipher:'Five letters',missing:'A letter',scramble:'Answer',relayWord:'Next word',odd:'1–4',queue:'!join',pointCard:'!points',prediction:'!vote b'}
 const extras={
  pitch:[['close','End voting']],roomScore:[['b+','Point B'],['close','Final'],['again','Rematch']],
@@ -544,6 +551,7 @@ const extras={
 const padLabels=f=>f.keys==='Arrows'?['↑','←','↓','→']:f.keys==='Pad'?['X','Y','A','B']:['W','A','S','D']
 function testBar(c){
  const f=pref(c),id=c.type
+ if(id==='giftGallery')return gxGallery.testBar(c)
  let options=[...broadcast71.tryButtons(c),...(extras[id]||[])]
  if(id==='roomScore'&&f.teams!=='1 v 1')options.splice(1,0,['c+','Point C'],['d+','Point D'])
  const bar=options.map(([key,title])=>`<button type="button" data-atlas="${key}" onclick="atlas60.operate('${key}')">${title}</button>`).join('')
@@ -559,6 +567,7 @@ function options(c){
   const key='data-setting="'+x.key+'" onchange="atlas60.edit(this)"',val=f[x.key]
   return '<label>'+x.label+(x.values?'<select '+key+'>'+x.values.map(v=>'<option '+(v===val?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input '+(x.key==='additional'?'':'required ')+key+(x.cap?' maxlength="'+x.cap+'"':' type="number" min="'+x.min+'" max="'+x.max+'"')+' value="'+esc(String(val))+'">')+'</label>'
  }
+ if(gxGallery.ids.has(c.type))return '<div class="opts60">'+fs.map(field).join('')+'</div><small>'+gxGallery.note(c)+'</small>'
  return broadcast71.optionPanel(c,f,fs,field)||`<div class="opts60">${fs.map(field).join('')}</div>`
 }
 let watch,sendTimer
@@ -623,7 +632,7 @@ function operate(op,i=0){
   paintWidget(true);note();return
  }
  if(op.endsWith('+'))i='abcd'.indexOf(op[0])
- play(c,d,null,i,op);paintWidget();note()
+ play(c,d,null,i,op);if(c.type!=='giftGallery'||!String(op).startsWith('sample')||!d.album?.suppress)paintWidget();note()
 }
 function preset(s){
  const field=$('wValue')
@@ -657,6 +666,7 @@ function edit(el){
   if(c.type==='statLoop'&&(arr.length!==6||arr.some(x=>!/^\d{1,6}$/.test(x)))||!arr.length||c.type==='survival'&&unique(arr).length<2){el.value=old;return toast(c.type==='statLoop'?'Use six numbers, separated by commas.':'Check your list. At least two names for knockout.')}
  }
  c.studio60={...c.studio60,...f};widgetDirty=true
+ if(gxGallery.ids.has(c.type)){paintWidget(false);return}
  if(name==='viewerFace'&&typeFor(c).kind==='prize')c.showAvatar=f.viewerFace==='On'
  const layoutChanged=name===broadcast71.keyFor(c)
  if(c.type==='giftCinema'&&name==='ratio'){changeFormat(f.ratio==='9:16');return}

@@ -5,7 +5,7 @@
 const sources71=(()=>{
 'use strict'
 const blank='<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><style>html,body{margin:0;overflow:hidden;background:transparent}</style><body></body></html>'
-const waiting=new Set(('place league count watch stats statLoop giftCount commentCount shareCount likeCount battle actionStrip hearts wall burst giftTrio giftLoop firework giftCinema jar train raid').split(' '))
+const waiting=new Set(('place league count watch stats statLoop giftCount commentCount shareCount likeCount battle actionStrip hearts wall burst giftTrio giftLoop firework giftCinema giftGallery jar train raid').split(' '))
 const needs=id=>waiting.has(id)||broadcast71.profileLayer({type:id})
 const graphics=doc=>Array.from(String(doc).matchAll(/\bdata-graphic=["'](\w+)["']/g),a=>a[1])
 function armed(doc){
@@ -22,7 +22,7 @@ function armed(doc){
 }
 const practice=()=>new URLSearchParams(location.search).get('practice')==='1'
 const safeOutput=data=>armed(data).doc
-const sampleLabel=id=>id==='topGift'?'Test Lion':id==='topStreak'?'Test Rose ×12':id==='ranks'?'Test gift ranking':id==='giftCinema'?'Test gift animation':'Show rehearsal'
+const sampleLabel=id=>id==='giftGallery'?'Unlock next sample':id==='topGift'?'Test Lion':id==='topStreak'?'Test Rose ×12':id==='ranks'?'Test gift ranking':id==='giftCinema'?'Test gift animation':'Show rehearsal'
 function intro(ids){
  return ids.length?'Event layers start transparent. This profile has no connected TikTok feed. The copied link never shows a practice event. Other scene layers keep their positions.':'Copies a transparent snapshot in this browser profile.'
 }
@@ -118,8 +118,10 @@ function start(id,ids,original,slot){
  if(liveSample)$('changeRoom71').onclick=()=>{reset();ready=false;demo.fresh();note.textContent='New room · open the test screen to begin.'}
  const f=t?atlas60.pref(t):{},seconds=t?.type==='giftCinema'?f.duration71:0,queue=[]
  let last='',version=0,timer,ack,busy=false,ready=false,pulse,lastAt=0,closed=false
+ let album=t?.type==='giftGallery'?widgetModel(t):null
  function reset(){
   version++;lastAt=0;last='';busy=false;queue.length=0;repeat.disabled=true;clearTimeout(ack);clearTimeout(timer)
+  if(album)album=widgetModel(t)
   post('reset');demo.reset(closed);note.textContent='Rehearsal cleared.'
  }
  function cleanup(){
@@ -133,10 +135,17 @@ function start(id,ids,original,slot){
   if(busy||closed||!queue.length)return
   const key=queue.shift(),epoch=version;busy=true
   try{
-   const doc=liveSample?await embedded(testFrame(t,sampleEvent(t,key))):original
+   if(album){
+    if(album.album.rows.every(row=>row.done)){
+     busy=false;note.textContent='All sample gifts collected. Reset to play again.';return
+    }
+    gxGallery.play(t,album,null,'')
+   }
+   const doc=album?prepare60(render60(t,album)):liveSample?await embedded(testFrame(t,sampleEvent(t,key))):original
    if(epoch!==version||closed)return
    if(doc.length>24000000)throw Error('Use a smaller test file.')
    last=key;repeat.disabled=false;post('sample',{id:key,doc,seconds});if(!seconds&&liveSample)demo.remember({id:key,doc})
+   if(album)demo.remember({id:key,doc:prepare60(render60(t,{...album,n:0,album:{...album.album,at:0,unlock:''}}))})
    clearTimeout(ack)
    ack=setTimeout(()=>{ready=false;note.textContent='No response. Open the test screen first.'},2000)
    timer=setTimeout(()=>{busy=false;next()},seconds*1000)
@@ -262,7 +271,7 @@ function roomDemo(controller,id,selected){
    amount:1,minCoin:selected.type==='giftCinema'?atlas60.pref(selected).minimum71:3,
    cool:selected.type==='giftCinema'?atlas60.pref(selected).cooldown71:0,
    effect71:selected.type==='giftCinema'?atlas60.pref(selected):{composition:'Supernova',duration71:3},
-   look:{style:rx.styleKey(selected.pack||3),revision:3,cute:selected.cute,minimal:selected.minimal,gamer:selected.gamer,other:selected.other}
+   look:{style:rx.styleKey(selected.pack||3),revision:3,world:selected.world,cute:selected.cute,minimal:selected.minimal,gamer:selected.gamer,other:selected.other}
   }
   const epoch=version
   run.disabled=true
@@ -398,7 +407,7 @@ function graphic(r,e){
  const t=widgetTypes.find(v=>v.id==='giftCinema')
  const source=widgetPresets.find(w=>s.saved&&w.id===s.saved&&w.type==='giftCinema')
  const style=rx.packIndex(look)
- const c=source?{...source}:dress({...initialWidget(t,true),cute:look.cute,gamer:look.gamer,minimal:look.minimal,other:look.other},style,true)
+ const c=source?{...source}:dress({...initialWidget(t,true),world:look.world,cute:look.cute,gamer:look.gamer,minimal:look.minimal,other:look.other},style,true)
  c.studio60={...c.studio60,...s,minimum71:0,cooldown71:0}
  c.vertical=s.ratio==='9:16';c.size=100;c.position='Centre';c.floating=true
  const meta=metadata(idOf(e))

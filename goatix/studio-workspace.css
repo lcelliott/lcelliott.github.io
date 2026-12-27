@@ -504,3 +504,29 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
 #app #mixArea{container-type:inline-size}
 @container(max-width:380px){#app #mixArea .saveBar71 button{padding:4px 6px;font-size:12px;gap:4px}#app #mixArea .saveBar71 .glyph60{display:none}}
 @container(max-width:297px){#app #mixArea .saveBar71{grid-template-columns:minmax(0,1fr) auto}#app #mixArea .saveBar71 #copyStudio71{grid-column:1/-1}}
+.family60 button[data-family="6"]{--sw1:#32f4ec;--sw2:#e6e5ff}
+.family60 button[data-family="6"] i{width:16px;height:17px;background:linear-gradient(140deg,#dbfafe,#52e1ff 50%,#9465fe 50%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);transform:none}
+.family60 button[data-family="6"] i:before,.family60 button[data-family="6"] i:after{display:none}
+#app #widgetHub #streamShop .packRow,#app #rxLooks{grid-template-columns:repeat(5,minmax(0,1fr))}
+#app #rxLooks>button{min-width:0}
+#app #customWidget .packPicks{grid-template-columns:repeat(auto-fit,minmax(min(90px,100%),1fr))}
+#app .family60 button{min-width:0}
+#app #pickStyle60 .looks60[data-series="6"]{grid-template-columns:repeat(5,minmax(0,1fr))}
+#app .packTray60 summary b{font-variant-numeric:tabular-nums}
+@media(max-width:1230px){#app .family60 button{padding:7px 8px;gap:6px}#app #pickStyle60 .looks60[data-series="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:900px){#app #styleRail60 .family60 button{padding:7px 4px;gap:3px}#app #pickStyle60 .looks60[data-series="6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){#app #styleRail60 .family60 button,#app #streamShop .packRow button,#app #rxLooks button{min-height:42px;padding:6px 3px;font-size:12px}#app #styleRail60 .family60 button[data-family="6"]{flex:.7}#app #rxLooks{gap:3px}#app #rxLooks>button span{font-size:11px;letter-spacing:0}#app #rxLooks button{letter-spacing:0;overflow-wrap:normal}}
+
+/* Full-width proof of the selected layer. This view never changes the placement. */
+#app #widgetHub .stagePanel.inspect114{display:block}
+#app #widgetHub .stagePanel.inspect114 #widgetCanvas{width:min(100%,calc(42svh * var(--lens114,1)));height:auto;min-height:0;max-width:100%;max-height:none;aspect-ratio:var(--lens114,1);margin:4px auto 12px;position:relative;top:auto;border-radius:10px}
+#app #widgetHub .stagePanel.inspect114 .testLine{display:flex;gap:6px;flex-wrap:wrap}
+#app #widgetHub .stagePanel.inspect114 .testLine button{width:auto;flex:1 1 116px}
+#app #widgetHub .stagePanel.inspect114 #detailZoom{background:#163945;border-color:#76e4f6;color:#eee}
+#app #widgetHub .albumTry .row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+#app #widgetHub .albumTry .row button{grid-column:span 3;min-width:0}
+#app #widgetHub .albumTry .row button[data-gx-sample]{grid-column:span 2;color:#f4f7ff;background:#142131}
+#app #widgetHub .albumTry .row button[data-gx-sample]:hover{background:#19344b}
+#app #widgetHub .albumTry small{margin-top:9px;display:block;line-height:1.45}
+#app #widgetHub .stagePanel .testLine button:focus-visible,#photoLayer summary:focus-visible,#tags110 button:focus-visible{outline:2px solid #95eeff;outline-offset:2px}
+@media(max-width:480px){#app #widgetHub .stagePanel.inspect114 .testLine button{flex-basis:92px;min-height:42px}}

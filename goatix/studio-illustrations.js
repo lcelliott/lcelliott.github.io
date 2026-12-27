@@ -42,6 +42,7 @@ const css=`
 }
 `
 function draw(c,d,t,u){
+ if(gxGallery.ids.has(t.id))return gxGallery.draw(c,d,t,u)
  const {sid,tightNumber,T,unboxed,group,map,path,circle,oval,panel,line,mirror,shine,a,b,ink,paper,scoreInk,detail,bed,badgeFace,on,paint,gold,foil,cv,mv,gv,ov,C,M,G,N,R,mini,grad,luminance,contrast,emblemAt,hair}=u
  const k=t.kind,id=t.id,f=atlas60.pref(c),p=mx.props(c),run=p.idle==='On'&&p.intensity!=='Off'&&c.motion!=='None'&&!mini
  const fire=p.intensity!=='Off'&&c.motion!=='None'&&!mini&&d.n,pace={Fast:.8,Slow:1.35}[p.pace]||(+p.pace>0&&+p.pace<4?+p.pace:1)

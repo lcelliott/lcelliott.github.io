@@ -19,11 +19,11 @@ const studio60=(()=>{
    menus:'M4 6h16M4 12h16M4 18h16',timeline:'M4 5h16v6H4zM4 14h5v5H4zM12 14h8v5h-8zM14 4v8',air:'M6 6q-6 6 0 12M18 6q6 6 0 12M9 9q-3 3 0 6M15 9q3 3 0 6M13 12a1 1 0 1 1-2 0 1 1 0 1 1 2 0'
  }
  const icon=name=>`<svg class="glyph60" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="${glyph[name]||glyph.grid}"/></svg>`
- const families=['','Cute','Minimal','Gamer','Other','Other'],ks=['','cute','minimal','gamer','other','']
- const titles=()=>[[],confection,minimalNames,gamerNames,otherNames,otherNames]
+ const families=['','Cute','Minimal','Gamer','Other','Other','3D'],ks=['','cute','minimal','gamer','other','','world']
+ const titles=()=>[[],confection,minimalNames,gamerNames,otherNames,otherNames,gxWorld.names]
  const chosenName=({i,v})=>titles()[i][i===5?5:v]||families[i]
- const base=v=>[0,cutePick,miniPick,gamePick,otherPick,5][v]??1
- const variants=[1,2,3,4],familiesAs=(family)=>family===4?[1,2,3,4,0,5]:[1,2,3,4,0]
+ const base=v=>[0,cutePick,miniPick,gamePick,otherPick,5,worldPick][v]??1
+ const variants=[1,2,3,4,6],familiesAs=(family)=>family===6?[0,1,2,3,4]:family===4?[1,2,3,4,0,5]:[1,2,3,4,0]
  const types=()=>[...new Set(widgetTypes.map(t=>bucket(t)))]
  const bucket=t=>({count:'Counters',watch:'Counters',stats:'Counters',likesBoard:'Rankings',pointsBoard:'Rankings',ranks:'Rankings',poll:'Games',wheel:'Games',guess:'Games',disc:'Games',draw:'Games',battle:'Rankings',challenge:'Gift records',timer:'Tools',fanBadge:'Recognition',level:'Recognition',entrance:'Recognition'})[t.id]||t.group
  const filterOrder=['All','Goals','Alerts','Gift records','Rankings','Activity','Games','Counters','Tools','Recognition','Effects','Starred','Saved']
@@ -41,7 +41,7 @@ const studio60=(()=>{
   else{el.setAttribute('aria-pressed',String(set));el.setAttribute('title',set?'Unstar':'Star');el.classList.remove('clicked60');requestAnimationFrame(()=>el.classList.add('clicked60'));tabs()}
  }
  function familySelect(){
-  const {i,v}=selectedPack29(),family=Math.min(4,i)
+  const {i,v}=selectedPack29(),family=familyKey(i)
   return `<div class="family60" role="group" aria-label="Style family">${variants.map(j=>`<button data-family="${j}" aria-pressed="${family===j}" onclick="studio60.pick(${j})"><i></i>${families[j]}</button>`).join('')}</div><label class="variation60">Style<select id="variation60" aria-label="Preview style" onchange="studio60.pick(${family},+this.value)">${familiesAs(family).map(j=>`<option value="${j}" ${(i===5?5:v)===j?'selected':''}>${titles()[family][j]}</option>`).join('')}</select></label>`
  }
  function chooseCurrent(){
@@ -50,7 +50,7 @@ const studio60=(()=>{
  }
  function pick(f,v,convert=false){
   const prev=selectedPack29(),card=document.activeElement?.id,active=document.activeElement?.dataset?.family
-  if(v==null)v=memo[f]??(f===Math.min(prev.i,4)?(prev.i===5?5:prev.v):base(f))
+  if(v==null)v=memo[f]??(f===familyKey(prev.i)?(prev.i===5?5:prev.v):base(f))
   if(!familiesAs(f).includes(v))v=1
   const i=v===5?5:f;memo[f]=v
   trial={i,key:ks[i],v:cuteID(v)}
@@ -61,7 +61,7 @@ const studio60=(()=>{
    if($('streamShop'))$('streamShop').innerHTML=shop()
   }
   if(convert){
-   if(i<5){
+   if(i!==5){
     const which=ks[i];mixer[which](trial.v)
    }
    trial=null
@@ -76,7 +76,7 @@ const studio60=(()=>{
  }
  function syncScene(){
   if(work30==='edit'){
-   const c=selectedPack29();trial=null;memo[Math.min(4,c.i)]=c.i===5?5:c.v
+   const c=selectedPack29();trial=null;memo[familyKey(c.i)]=c.i===5?5:c.v
   }
  }
  function tabs(){
@@ -121,7 +121,7 @@ const studio60=(()=>{
   const all=el.querySelectorAll('[data-thumb]'),pending=new Set(),recent=new Set()
   let batch,stopped=false
   const appear=n=>{
-   if(!n.dataset.ready){n.innerHTML=paint(+n.dataset.thumb);n.dataset.ready='1'}
+   if(!n.dataset.ready){n.innerHTML=gxWorld.tile(paint(+n.dataset.thumb));n.dataset.ready='1'}
    n.classList.remove('rest60')
   }
   if(!window.IntersectionObserver){for(const n of all)appear(n);return}
@@ -158,7 +158,7 @@ const studio60=(()=>{
    refresh(){
     for(const n of all)if(n.dataset.ready){
      if(recent.has(n)){n.replaceChildren();delete n.dataset.ready;continue}
-     n.innerHTML=paint(+n.dataset.thumb)
+     n.innerHTML=gxWorld.tile(paint(+n.dataset.thumb))
     }
    }
   }
@@ -186,7 +186,7 @@ const studio60=(()=>{
   const list=saved?widgetPresets.map((p,j)=>({t:typeFor(p),j,p})):widgetTypes.map(t=>({t,j:-1}))
   for(const {t,j,p} of list){
    if(!t||!(saved||all||(faves?stars.has(t.id):bucket(t)===widgetGroup)))continue
-   const terms=[aliases54(t),t.name,t.event,t.group,bucket(t),t.kind,t.label,t.help,p?.name,p?.label,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'subathon timer countdown':''].join(' ')
+   const terms=[aliases54(t),t.name,t.event,t.group,bucket(t),t.id==="giftLoop"?"rotation":t.kind,t.label,t.help,p?.name,p?.label,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'subathon timer countdown':''].join(' ')
    matches.push({t,j,p,key:t.id,terms:terms.toLowerCase(),rank:featured.includes(t.id)?featured.indexOf(t.id):100+filterOrder.indexOf(bucket(t)),name:p?.name||t.name})
   }
   const alerts=all||widgetGroup==='Alerts'||faves?alertTiles29.filter(([i])=>!faves||stars.has('a'+i)): []
@@ -239,9 +239,9 @@ const studio60=(()=>{
  function styleBoard(){
   const panel=$('styleBoard60')
   if(!panel||work30!=='style')return
-  const current=trial||selectedPack29(),i=Math.min(current.i,4)
+  const current=trial||selectedPack29(),i=familyKey(current.i)
   if(!panel.childElementCount){
-   panel.innerHTML=`<div id="pickStyle60">${variants.map(n=>`<div><h3>${families[n]}</h3><div class="looks60">${variants.map(v=>makeCard(n,v)).join('')}</div></div>`).join('')}<details><summary>Original looks</summary><div class="row">${[1,2,3,4,5].map(n=>`<button onclick="studio60.showStyle(${Math.min(n,4)},${n===5?5:0})">${esc(titles()[n][n===5?5:0])}</button>`).join('')}</div></details></div>
+   panel.innerHTML=`<div id="pickStyle60">${variants.map(n=>`<div><h3>${n===6?"3D Collection":families[n]}</h3><div class="looks60" data-series="${n}">${(n===6?[0,1,2,3,4]:[1,2,3,4]).map(v=>makeCard(n,v)).join('')}</div></div>`).join('')}<details><summary>Original looks</summary><div class="row">${[1,2,3,4,5].map(n=>`<button onclick="studio60.showStyle(${Math.min(n,4)},${n===5?5:0})">${esc(titles()[n][n===5?5:0])}</button>`).join('')}</div></details></div>
    <aside id="sample60"></aside>`
    observer=tiles($('pickStyle60'),i=>makeArt(Math.floor(i/10),i%10))
   }
@@ -253,7 +253,7 @@ const studio60=(()=>{
   const style=v===5?5:i,name=titles()[i][v],tag='s'+i+'v'+v
   slot.dataset.family=i;slot.dataset.look=v
   for(const n of document.querySelectorAll('#pickStyle60 .samplePack60'))n.setAttribute('aria-pressed',String(+n.dataset.family===i&&+n.dataset.look===v))
-  slot.innerHTML=`<div class="spread"><h3>${esc(name)}</h3><small>${families[i]}</small></div>
+  slot.innerHTML=`<div class="spread"><h3>${esc(name)}</h3><small>${i===6?"3D Collection":families[i]}</small></div>
    <div class="portraitDemo" role="img" aria-label="Demo scene with ${esc(name)} overlays">${[[29,27,1,10],[0,66,18,31],[3,48,3,60],[17,62,19,44]].map(([n,width,x,y])=>{
      const t=widgetTypes[n],c=dress(initialWidget(t,true),style,true)
      if(style!==5)c[ks[style]]=v
@@ -346,7 +346,7 @@ const studio60=(()=>{
    const head=packs.previousElementSibling,select=packs.nextElementSibling
    const tray=document.createElement('details');tray.className='packTray60';tray.id='pickTray60'
    const c=widgetConfig,i=c.pack
-   const v=i===5?5:c[ks[i]]||0
+   const v=i===5?5:cuteID(c[ks[i]])
    tray.innerHTML=`<summary>Style <b>${esc(i?families[i]+' / '+titles()[i][v]:'Archive')}</b></summary>`
    if(head?.tagName==='H3')head.remove()
    packs.before(tray);tray.append(packs)

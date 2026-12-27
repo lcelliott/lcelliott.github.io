@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB"><head><meta charset="utf-8"><meta name="goatix-release" content="League crests, promotion progress, new on-stream layouts and locally saved rule sounds."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="preload" as="image" href="goatix.png?v=f0dfc7b2"><script>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="goatix-release" content="Five 3D overlay styles, Gift Gallery previews, follow and like prompts, and photos or GIFs in alerts."><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><link rel="preload" as="image" href="goatix.png?v=f0dfc7b2"><script>
  if(['overlay','screen'].some(k=>new URLSearchParams(location.search).has(k)))document.documentElement.setAttribute('data-source71','')
  </script><style>html[data-source71],html[data-source71] body,html[data-source71] body>iframe{background:transparent!important;color-scheme:normal!important}
  html[data-source71] body>:not(iframe):not(#source31),html[data-source71]::before,html[data-source71]::after,html[data-source71] body::before,html[data-source71] body::after{display:none!important}</style><meta name="theme-color" content="#050506"><link rel="icon" href="goatix.png?v=f0dfc7b2"><link rel="apple-touch-icon" href="goatix.png?v=f0dfc7b2"><link rel="manifest" href="studio.webmanifest?v=gx2"><title>GOATIX • Creator Studio</title><style>
@@ -1052,7 +1052,7 @@ html body #app .hub14 .pilot14{background:var(--assistant50) center/contain no-r
 @media(max-width:600px){#app .route53{margin:5px 0 14px}#app .route53 small{font-size:11px;max-width:32%}#dock button{font-size:11px}#app .lane14 .num53{margin-right:4px;font-size:10px}}
 @media(prefers-reduced-motion:reduce){#sheet{animation:none}}
 </style><dialog id="pop35" aria-labelledby="popTitle35"></dialog><dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices" aria-label="All studio tools"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav" aria-label="Studio navigation"></nav><div class="asidebottom">Local preview · Demo data</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><button class="find35" aria-keyshortcuts="Control+k Meta+k" onclick="search35()" aria-label="Search studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg><span>Search studio</span><kbd>Ctrl K</kbd></button><div id="acct35"></div><button aria-label="Ask GIX" class="helpButton" onclick="gFull()"><span class="gFace" aria-hidden="true"></span><span class="gxPair24">Ask <img class="gxWord24" alt="GIX" src="gix24.svg"></span></button></div><div id="app" tabindex="-1"><div class="hero"><h1><img class="gxWord24" alt="GOATIX" src="goatix24.svg"> Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Local preview · Use sample data only. Platform and AI services are offline.</footer></main></div><div id="toast" class="toast" role="status"></div>
-<script src="motion-r2.js?v=2.2"></script><script src="studio-broadcast.js?v=71"></script><script src="studio-event-sources.js?v=71"></script><script src="studio-connector.js?v=93"></script><link rel="stylesheet" href="studio-connector.css?v=93"><script src="studio-objects.js?v=71"></script><script src="studio-illustrations.js?v=71"></script><script src="studio-workspace.js?v=71"></script><script src="studio-shell.js?v=60"></script><link rel="stylesheet" href="studio-workspace.css?v=71"><link rel="stylesheet" href="studio-shell.css?v=60"><script>
+<script src="motion-r2.js?v=2.2"></script><script src="studio-hardware.js?v=101"></script><script src="studio-worlds.js?v=101"></script><script src="studio-broadcast.js?v=71"></script><script src="studio-event-sources.js?v=101"></script><script src="studio-connector.js?v=119"></script><link rel="stylesheet" href="studio-connector.css?v=93"><script src="studio-alert-media.js?v=110"></script><script src="studio-gallery.js?v=105"></script><script src="studio-objects.js?v=105"></script><script src="studio-illustrations.js?v=101"></script><script src="studio-workspace.js?v=101"></script><script src="studio-shell.js?v=125"></script><link rel="stylesheet" href="studio-workspace.css?v=101"><link rel="stylesheet" href="studio-shell.css?v=60"><script>
 'use strict';
 const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity','Song Requests','Stream Lab','Sound Alerts','Chatbot'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
@@ -2525,7 +2525,13 @@ function cuteOptions(v,action,label='Cute style'){
  return '<label class="petal25">'+label+'<select aria-label="'+label+'" onchange="'+action+'">'+confection.map((name,i)=>'<option value="'+i+'" '+(i===v?'selected':'')+'>'+name+'</option>').join('')+'</select></label>'
 }
 function cutePreset(v){widgetConfig.cute=cuteID(v);drawEditor();gxSync()}
-const collections=['Archive','Petal · Cute','Minimal','Gamer','Other','Other']
+const collections=['Archive','Petal · Cute','Minimal','Gamer','Other','Other','3D Collection']
+const familyKey=x=>x===5?4:x
+const activePacks=[1,2,3,4,6]
+let worldPick=0
+try{worldPick=cuteID(Number(localStorage.getItem('gx-world-v1')))}catch{}
+function worldPreset(v){widgetConfig.world=cuteID(v);drawEditor();gxSync()}
+
 function gxRail(k,w,h,p,s,a,id,ed,texture='',quiet=false){
  const C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,f=n=>`url(#${id+n})`,cut=Math.min(19,h*.26),r=Math.min(29,h*.42)
  const custom=ed.shape!=='Theme'
@@ -2564,7 +2570,7 @@ function gxRail(k,w,h,p,s,a,id,ed,texture='',quiet=false){
 
  return defs+`<g clip-path="${f('mask')}">${paint(d,f('fade'),quiet?.85:1)}${paint(d,f('surface'))}${texture}<g opacity="${quiet?.58:1}">${art}</g></g>`+edges.rim(ed,d)
 }
-const defaults=[null,['#9860ce','#412656','#f7edff','Nunito',700],['#f1d39a','#fffdf8','#14131e','Outfit',700],['#ff3848','#ffffff','#101522','Barlow Condensed',700],['#3deaff','#ffffff','#1c103e','Space Grotesk',700],['#62f7f3','#fffaff','#241644','Chakra Petch',700]]
+const defaults=[null,['#9860ce','#412656','#f7edff','Nunito',700],['#f1d39a','#fffdf8','#14131e','Outfit',700],['#ff3848','#ffffff','#101522','Barlow Condensed',700],['#3deaff','#ffffff','#1c103e','Space Grotesk',700],['#62f7f3','#fffaff','#241644','Chakra Petch',700],gxWorld.base]
 const edges=(()=>{
 const shapes=['Theme','Square','Soft','Pill','Bevel']
 function clean(v){
@@ -2640,12 +2646,12 @@ return {panel,clean,set,edit,path,rim,wrap,pad}
 
 const rx=(()=>{
 const packs=collections.slice(1);packs[1]='Form · Minimal';packs[2]='Apex · Gamer';packs[3]='Flux · Neon';packs[4]='Relay · Retro'
-const tones=defaults.slice(1).map(([p,ink,s,font],k)=>[p,s,['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff'][k],font,ink])
+const tones=defaults.slice(1).map(([p,ink,s,font],k)=>[p,s,['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff',gxWorld.accent[0]][k],font,ink])
 let form,wide=false,clear=true,last,grab,runId
 const num=(x,a,b,d)=>Number.isFinite(+x)?Math.max(a,Math.min(b,+x)):d
 function clean(o={}){
  o=o||{};const c={},pick=(k,list,d)=>c[k]=list.includes(o[k])?o[k]:d
- pick('style',packs,packs[1]); c.cute=cuteID(o.cute);c.minimal=cuteID(o.minimal);c.gamer=cuteID(o.gamer);c.other=cuteID(o.other)
+ pick('style',packs,packs[1]); c.cute=cuteID(o.cute);c.minimal=cuteID(o.minimal);c.gamer=cuteID(o.gamer);c.other=cuteID(o.other);c.world=cuteID(o.world)
  if(o.style==='Apex · Gaming')c.style=packs[2]
  c.legacy=o.legacy===true||(!o.revision&&!!o.style&&!!o.primary)
  Object.assign(c,mx.props(o));c.edge=edges.clean(o.edge);c.revision=3;c.banner=gxSafePic(o.banner)
@@ -2657,11 +2663,12 @@ function clean(o={}){
  pick('motion',['Pack motion','Rise','Glide','Pop','Fade'],'Pack motion')
  for(let [k,v] of Object.entries({logoSize:[36,100,76],patternSize:[50,220,100],opacity:[0,75,21],shiftX:[0,100,50],shiftY:[0,100,50],size:[30,58,51],width:[32,100,86],x:[0,100,50],y:[0,100,34],duration:[1,15,4]}))c[k]=num(o[k],...v)
  c.branded=o.branded===true; c.head=typeof o.head==='string'?o.head.slice(0,64):'{viewer}'
+ gxPictures.preferences(c,pick,num,o)
  c.manual=Array.isArray(o.manual)?o.manual.filter(x=>Object.hasOwn(c,x)):[]
  return c
 }
 function init(r){
- form=clean(r.look||{style:packs[house-1],other:otherPick,gamer:gamePick,minimal:miniPick,cute:cutePick});last=null;runId=r.id||uid()
+ form=clean(r.look||{style:packs[house-1],world:worldPick,other:otherPick,gamer:gamePick,minimal:miniPick,cute:cutePick});last=null;runId=r.id||uid()
 }
 function sample(r){
  const gift=r.event==='Gift',amount=gift?Math.max(1,r.amount||1):1,minimum=Math.max(1,Math.ceil((r.minCoin||0)/amount))
@@ -2679,6 +2686,7 @@ function picture(pic,e,image){
  return f?.still?image(f.still).replace('<image ','<image class="gxPoster" ')+image(pic).replace('<image ','<image class="gxMotionImage" '):image(pic)
 }
 function artwork(r,e,c,pic){
+ if(c.style===packs[5])return gxWorld.alert(r,e,c,pic,tokens)
  if(c.legacy)return oldArtwork(r,e,c,pic)
  const v=c.style===packs[0]?cuteID(c.cute):0
  const ov=c.style===packs[3]?cuteID(c.other):0;if(ov)c=toneOther(c);const gv=c.style===packs[2]?cuteID(c.gamer):0;if(gv)c=suit(c);const mv=ov?8+ov:gv?gv+4:c.style===packs[1]?cuteID(c.minimal):0;if(mv&&!gv&&!ov)c=mineral(c);if(v)c=sweetPalette(c)
@@ -2706,7 +2714,7 @@ function artwork(r,e,c,pic){
  const lines=[''];gxMeasure.font='500 28px '+family
  for(const word of tokens(r.message,e).split(/\s+/)){
  const i=lines.length-1,t=(lines[i]+' '+word).trim()
- if(lines[i]&&gxMeasure.measureText(t).width>w&&i<3)lines.push(word);else lines[i]=t
+ if(lines[i]&&gxMeasure.measureText(t).width>gxPictures.wrap(c,w)&&i<3)lines.push(word);else lines[i]=t
  }
  const h=[131,118,121,137,135][k]+size+(lines.length-1)*34,m=(h+top)/2
  const ed=c.edge,pad=edges.pad(ed),custom=ed.shape!=='Theme'
@@ -2803,7 +2811,7 @@ function oldArtwork(r,e,c,pic){
  let msg=tokens(r.message,e),lines=[''];gxMeasure.font='500 28px '+gxFonts[font]
  for(const word of msg.split(/\s+/)){
  let j=lines.length-1,t=(lines[j]+' '+word).trim()
- if(lines[j]&&gxMeasure.measureText(t).width>w&&j<3)lines.push(word)
+ if(lines[j]&&gxMeasure.measureText(t).width>gxPictures.wrap(c,w)&&j<3)lines.push(word)
  else lines[j]=t
  }
  const h=111+size+34*(lines.length-1),m=h/2
@@ -2818,34 +2826,34 @@ function oldArtwork(r,e,c,pic){
  const image=(src,pos)=>`<image href="${esc(src)}" x="${pos}" y="${m-40}" width="80" height="80" preserveAspectRatio="xMidYMid meet"/>`
  return {h,svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 ${h}" width="640" height="${h}"><defs><clipPath id="rxTrim"><path d="${path}"/></clipPath><linearGradient id="wash"><stop stop-color="${s}"/><stop offset="1" stop-color="#080b14"/></linearGradient></defs><path d="${path}" fill="url(#wash)" fill-opacity=".96" stroke="${p}" stroke-width="${[5,0,2,4,6][k]}"/><g clip-path="url(#rxTrim)">${gxTexture({...c,branded:true,opacity:27},640,h,'rxFabric',p,a)}<path d="${path}" fill="#020414" opacity=".34"/></g>${detail}${logo?image(logo,left?44:514):''}${pic?picture(pic,e,xsrc=>image(xsrc,x-94)):''}<g stroke="#0008" stroke-width="2" paint-order="stroke">${line(label.toUpperCase(),44,24,p,'900',2)}${line(tokens(c.head,e),53+size,size,ink)}${lines.map((l,i)=>line(l,87+size+i*34,29,ink,'500')).join('')}</g></svg>`}
 }
-const css=`.gxPoster{display:none}[data-mx=Off] .gxPoster{display:inline}[data-mx=Off] .gxMotionImage{display:none}@media(prefers-reduced-motion:reduce){.gxPoster{display:inline}.gxMotionImage{display:none}}.rxOut{position:absolute;line-height:0;transform:translate(-50%,-50%)}.rxOut svg,.rxOut video,.rxOut img{width:100%;height:auto;display:block;max-width:none}.rxOut video,.rxOut img{height:100%;object-fit:contain}.rxPlay{animation:rxCycle var(--time) both}@keyframes rxCycle{0%{opacity:0;transform:var(--enter)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8%)}}@media(prefers-reduced-motion:reduce){.rxPlay{animation:rxStill var(--time) both}}@keyframes rxStill{0%,99%{opacity:1}100%{opacity:0}}`
+const css=gxWorld.css+gxPictures.css+`.gxPoster{display:none}[data-mx=Off] .gxPoster{display:inline}[data-mx=Off] .gxMotionImage{display:none}@media(prefers-reduced-motion:reduce){.gxPoster{display:inline}.gxMotionImage{display:none}}.rxOut{position:absolute;line-height:0;transform:translate(-50%,-50%)}.rxOut svg,.rxOut video,.rxOut img{width:100%;height:auto;display:block;max-width:none}.rxOut video,.rxOut img{height:100%;object-fit:contain}.rxPlay{animation:rxCycle var(--time) both}@keyframes rxCycle{0%{opacity:0;transform:var(--enter)}10%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8%)}}@media(prefers-reduced-motion:reduce){.rxPlay{animation:rxStill var(--time) both}}@keyframes rxStill{0%,99%{opacity:1}100%{opacity:0}}`
 function output(r,e,play,pic,media=false){
  const c=clean(r.look),ratio=wide?16/9:9/16
- const {svg,h}=media?{svg:pic,h:480}:artwork(r,e,c,pic)
+ const {svg,h}=media?{svg:pic,h:480}:gxPictures.join(r,c,artwork(r,e,c,pic),play)
  const w=Math.min(c.width*(wide?.56:1),98*640/h/ratio),height=w*h/640*ratio
  const x=num(c.x,w/2,100-w/2,50),y=num(c.y,height/2,100-height/2,34)
- return `<div ${mx.data({...c,pack:packs.indexOf(c.style)+1},{id:"alert",kind:"cast"},{})} class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none','Pack motion':[['scale(.6) translateY(18%) rotate(-4deg)','translateY(12%) scale(.94)','translateY(23%) rotate(-3deg)','scaleY(.12)','translateX(-15%) scale(.93)'][cuteID(c.cute)],['translateY(8%)','scaleY(.35)','translateX(-18%) skewX(-5deg)','translateY(13%) scale(.96)','translate(10%,-9%)'][cuteID(c.minimal)],['translateX(-28%) skewX(-9deg)','translateY(-15%) scale(.9)','translateX(18%) skewX(-8deg)','translate(-12%,8%)','scaleX(.68)'][cuteID(c.gamer)],['scale(1.08)','scaleY(.45) translateY(8%)','translateY(18%) rotate(-2deg)','scaleX(.65)','translateX(19%) skewX(-6deg)'][cuteID(c.other)],'scaleY(.06)'][packs.indexOf(c.style)]})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
+ return `<div ${mx.data({...c,pack:c.style===packs[5]?2:packs.indexOf(c.style)+1},{id:"alert",kind:"cast"},{})} class="rxOut" style="width:${w}%;height:${height}%;left:${x}%;top:${y}%;--time:${c.duration}s;--enter:${({Rise:'translateY(30%)',Glide:'translateX(-22%)',Pop:'scale(.72)',Fade:'none','Pack motion':[['scale(.6) translateY(18%) rotate(-4deg)','translateY(12%) scale(.94)','translateY(23%) rotate(-3deg)','scaleY(.12)','translateX(-15%) scale(.93)'][cuteID(c.cute)],['translateY(8%)','scaleY(.35)','translateX(-18%) skewX(-5deg)','translateY(13%) scale(.96)','translate(10%,-9%)'][cuteID(c.minimal)],['translateX(-28%) skewX(-9deg)','translateY(-15%) scale(.9)','translateX(18%) skewX(-8deg)','translate(-12%,8%)','scaleX(.68)'][cuteID(c.gamer)],['scale(1.08)','scaleY(.45) translateY(8%)','translateY(18%) rotate(-2deg)','scaleX(.65)','translateX(19%) skewX(-6deg)'][cuteID(c.other)],'scaleY(.06)','none'][packs.indexOf(c.style)]})[c.motion]}"><div style="height:100%" class="${play?'rxPlay':''}">${svg}</div></div>`
 }
 function stage(){return `<style>${css}</style><div id="rxStage"><div class="spread"><b id="rxMode">Alert preview</b><div class="row"><button id="rxClear" aria-pressed="${clear}" onclick="rx.toggle(1)">Checkerboard</button></div></div><div id="rxCanvas" aria-label="Sample action output" class="${clear?'rxClear':''}"></div>
- <div id="rxLooks">${collections.slice(1,5).map((name,i)=>`<button onclick="rx.pickStyle(${i})" aria-label="${name}"><span>${name.split(' · ')[0]}</span>${name.split(' · ')[1]||''}</button>`).join('')}</div>
+ <div id="rxLooks">${activePacks.map(n=>collections[n]).map((name,i)=>`<button onclick="rx.pickStyle(${activePacks[i]-1})" aria-label="${name}"><span>${i===4?'3D':name.split(' · ')[0]}</span>${name.split(' · ')[1]||''}</button>`).join('')}</div>
  <div id="rxCute"></div><div id="rxTools"  class="row"><button class="primary" onclick="rx.test()">▶ Test event</button><button onclick="rx.preview()">Still</button><button onclick="rx.zoom()">Close-up</button><button onclick="rx.out()">Export HTML</button></div>
  <button id="rxJump" type="button" class="rxJump" onclick="document.getElementById('rxDesign').scrollIntoView({block:'start'})">Edit appearance ↓</button><small id="rxHint"  role="status">Local simulation · No live connection</small><small id="rxHelp">Export plays the sample alert once on a transparent background. Audio and other actions stay here.</small></div>`}
 function paint(r,e,play=false){
  if($('rxMap')&&!play)map(r,e)
  const f=e.event==='Gift'&&giftLookup(e.gift),pic=f&&f.blob.type.startsWith('image/')?f.url:''
- if(!play&&$('rxMini'))$('rxMini').innerHTML=artwork(r,e,r.look,pic).svg.replaceAll('alloy','miniAlloy').replaceAll('rxTrim','miniTrim').replaceAll('rxFabric','miniFabric').replaceAll('wash','miniWash')
+ if(!play&&$('rxMini'))$('rxMini').innerHTML=gxPictures.join(r,r.look,artwork(r,e,r.look,pic),false).svg.replace(/(id="|href="#|url\(#)([\w-]+)/g,'$1prev$2').replaceAll('alloy','miniAlloy').replaceAll('rxTrim','miniTrim').replaceAll('rxFabric','miniFabric').replaceAll('wash','miniWash')
  $('rxCanvas').innerHTML=output(r,e,play,pic)
  $('rxMode').textContent=play?(r.channel||'Main')+' · '+e.event:'Alert preview'
- $('rxHint').textContent=play?'Simulated · '+(e.user||'Guest')+' · '+r.look.duration+'s':'Sample output · No live connection'+(e.event==='Gift'&&!pic?' · No matching still attached':'')
+ $('rxHint').textContent=play?'Simulated · '+(e.user||'Guest')+' · '+r.look.duration+'s':'Sample output · No live connection'+(gxPictures.current(r)?(gxPictures.current(r).image?' · Custom GIF in still view':' · Custom photo attached'):e.event==='Gift'&&!pic?' · No matching gift icon':'')
 }
 function preview(){
  if(!$('rxCanvas')||playingFx||!$('rxTitle'))return
  const r=draftRule(),has=r.acts.includes(0)
  $('rxDesign').hidden=$('rxJump').hidden=$('rxLooks').hidden=!has
- ;[...$('rxLooks').children].forEach((b,i)=>b.setAttribute('aria-pressed',!form.legacy&&(form.style===packs[i]||i===3&&form.style===packs[4])))
+ ;[...$('rxLooks').children].forEach((b,i)=>b.setAttribute('aria-pressed',!form.legacy&&(form.style===packs[activePacks[i]-1]||i===3&&form.style===packs[4])))
  $('rxTools').lastElementChild.disabled=!has
  if(r.acts.includes(6)&&r.event==='Gift'){$('rxLooks').hidden=false;$('rxJump').hidden=!has}
- $('rxCute').innerHTML=(has||r.acts.includes(6))&&[packs[3],packs[4]].includes(form.style)?otherOptions(form.style===packs[4]?5:cuteID(form.other),"rx.other(+this.value)"):has&&form.style===packs[2]?gamerOptions(cuteID(form.gamer),"rx.gamer(+this.value)") :has&&form.style===packs[1]?minimalOptions(cuteID(form.minimal),"rx.minimal(+this.value)") :has&&form.style===packs[0]?cuteOptions(cuteID(form.cute),"rx.cute(+this.value)"):''
+ $('rxCute').innerHTML=(has||r.acts.includes(6))&&form.style===packs[5]?gxWorld.options(form.world,'rx.world(+this.value)'):(has||r.acts.includes(6))&&[packs[3],packs[4]].includes(form.style)?otherOptions(form.style===packs[4]?5:cuteID(form.other),"rx.other(+this.value)"):has&&form.style===packs[2]?gamerOptions(cuteID(form.gamer),"rx.gamer(+this.value)") :has&&form.style===packs[1]?minimalOptions(cuteID(form.minimal),"rx.minimal(+this.value)") :has&&form.style===packs[0]?cuteOptions(cuteID(form.cute),"rx.cute(+this.value)"):''
  $('rxTools').firstElementChild.textContent='▶ Test '+r.event.toLowerCase()
  $('rxTools').firstElementChild.disabled=r.acts.includes(6)&&r.event!=='Gift'
  $('rxTools').children[1].textContent=!has&&r.acts.includes(6)?'Reset preview':'Still'
@@ -2864,6 +2872,7 @@ function stop(){
 function test(){
  if(!$('rxTitle'))return
  const r=draftRule(),f=$('asset').files[0]
+ if(gxPictures.ready(r))return toast(gxPictures.ready(r))
  if(!$('rxTitle').form.reportValidity())return
  if(!r.acts.length||r.event==='Chat'&&!r.word||r.acts.includes(0)&&!r.message||r.acts.includes(6)&&r.event!=='Gift')return toast('Check your actions, message and event first.')
  if(r.acts.includes(1)&&f)return toast('Save this sound first, then press Test.')
@@ -2873,13 +2882,16 @@ function test(){
 }
 async function out(){
  const r=draftRule(),e=sample(r),f=e.event==='Gift'&&giftLookup(e.gift)
+ if(gxPictures.ready(r))return toast(gxPictures.ready(r))
+ const userPicture=gxPictures.current(r)
+ if(userPicture&&!confirm('Include your local picture in this offline sample? Anyone with the file can view it.'))return
  let pic=''
  if(f&&f.blob.type.startsWith('image/')){
  if(!confirm('Embed this gift image? Only export images you may share. Commercial rights to TikTok icons are unverified.'))return
  pic=await new Promise((ok,fail)=>{const rd=new FileReader();rd.onload=()=>ok(rd.result);rd.onerror=fail;rd.readAsDataURL(f.blob)})
  }
  const dims=wide?'1920x1080':'1080x1920'
- download('GOATIX-alert-'+dims+'.html',`<!doctype html><meta charset="utf-8"><title>GOATIX · Local sample alert · ${dims}</title><style>body{margin:0;background:transparent}main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:${wide?'16/9':'9/16'};width:min(100vw,${wide?'177.77778':'56.25'}vh)}${css}</style><main>${output(r,e,true,pic)}</main>`,'text/html')
+ download('GOATIX-alert-'+dims+'.html',`<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; font-src data:; style-src 'unsafe-inline'"><title>GOATIX · Local sample alert · ${dims}</title><style>body{margin:0;background:transparent}main{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);aspect-ratio:${wide?'16/9':'9/16'};width:min(100vw,${wide?'177.77778':'56.25'}vh)}${css}</style><main>${output(r,e,true,pic)}</main>`,'text/html')
  toast('Sample alert only · Replays on opening · No live feed or audio')
 }
 function map(r,e){
@@ -2890,17 +2902,18 @@ function map(r,e){
 }
 function pickStyle(i){if(!$('rx_style'))return;if(playingFx)return toast('Wait for the alert to finish.');$('rx_style').value=packs[i];input($('rx_style'));preview()}
 function panel(){
- let c=form.style===packs[3]?toneOther(form):form.style===packs[2]?suit(form):form.style===packs[1]?mineral(form):form.style===packs[0]?sweetPalette(form):form
- const sel=(k,t,l)=>'<div>'+selectBox('rx_'+k,t,k==='style'?l.slice(0,4):l,k==='style'&&c[k]===packs[4]?packs[3]:c[k]).replace(/<option (selected)?>Flux · Neon<\/option>/,'<option value="Flux · Neon" $1>Other</option>').replace(/<option (selected)?>Apex · Gamer<\/option>/,'<option value="Apex · Gamer" $1>Gamer</option>').replace(/<option (selected)?>Form · Minimal<\/option>/,'<option value="Form · Minimal" $1>Minimal</option>')+'</div>',range=(k,t,a,b)=>`<div><label for="rx_${k}">${t} <output id="ro${k}">${c[k]}</output></label><input id="rx_${k}" type="range" min="${a}" max="${b}" value="${c[k]}"></div>`
+ let c=form.style===packs[5]?gxWorld.palette(form):form.style===packs[3]?toneOther(form):form.style===packs[2]?suit(form):form.style===packs[1]?mineral(form):form.style===packs[0]?sweetPalette(form):form
+ const sel=(k,t,l)=>'<div>'+selectBox('rx_'+k,t,k==='style'?activePacks.map(j=>l[j-1]):l,k==='style'&&c[k]===packs[4]?packs[3]:c[k]).replace(/<option (selected)?>Flux · Neon<\/option>/,'<option value="Flux · Neon" $1>Other</option>').replace(/<option (selected)?>Apex · Gamer<\/option>/,'<option value="Apex · Gamer" $1>Gamer</option>').replace(/<option (selected)?>Form · Minimal<\/option>/,'<option value="Form · Minimal" $1>Minimal</option>')+'</div>',range=(k,t,a,b)=>`<div><label for="rx_${k}">${t} <output id="ro${k}">${c[k]}</output></label><input id="rx_${k}" type="range" min="${a}" max="${b}" value="${c[k]}"></div>`
  return `<div class="eyebrow">03 · On screen</div><button id="rxMini" type="button" aria-label="Return to alert preview" onclick="document.getElementById('rxStage').scrollIntoView({block:'center'})"></button>
  ${inputBox('rx_head','Headline',c.head,'text','maxlength="64"')}
  <small>Use {viewer}, {event}, {gift}, {count}, {coins} or {message} in either line.</small>
  <div class="rxPair">${sel('style','Stream pack',packs)}${sel('motion','Entrance',['Pack motion','Rise','Glide','Pop','Fade'])}</div>
  <div class="row"><button type="button" onclick="rx.brand()">Apply my identity</button><button type="button" onclick="rx.undo()" ${last?'':'disabled'}>Undo look</button></div>
  <small id="rxNote" role="status">${c.legacy?'Saved artwork · Choose a pack to update this alert.':'Colours and optional artwork from Brand Identity'}</small>
+ ${gxPictures.ui(c,sel,range)}
  ${mx.panel('a',c)}${edges.panel('a',c)}<div class="rxColors">${['primary','secondary','accent','ink'].map((k,i)=>'<div>'+inputBox('rx_'+k,['Primary','Secondary','Accent','Text'][i],c[k],'color')+'</div>').join('')}</div>
  <details class="viewerOptions71"><summary>Viewer pictures</summary><div class="rxPair">${sel('viewerFace','Profile picture',['Off','On'])}${sel('faceShape','Frame',['Round','Tile','Shield'])}${sel('faceSize','Picture size',['Standard','Compact','Large'])}</div><small>Initials in rehearsal. Actual photos need permission and a supported event. Countdown alerts have no viewer.</small></details>
- <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns)}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${range('duration','Seconds',1,15)}${range('logoSize','Logo size',36,100)}${range('opacity','Texture %',0,75)}</div>
+ <div class="rxPair">${sel('logo','Logo',['Off','Left','Right'])}${sel('pattern','Pattern',gxPatterns)}${sel('font','Font',Object.keys(gxFonts))}${sel('weight','Weight',['500','700','900'])}${range('size','Type',30,58)}${sel('captionWrap','Message lines',gxPictures.wraps)}${range('duration','Seconds',1,15)}${range('logoSize','Logo size',36,100)}${range('opacity','Texture %',0,75)}</div>
  <details id="rxBanner"><summary>Pattern &amp; custom banner</summary>${gxUpload('rxBannerPic',c.banner)}${range('patternSize','Scale',50,220)}${range('shiftX','Horizontal',0,100)}${range('shiftY','Vertical',0,100)}</details>
  <details id="rxPlace"><summary>Position &amp; export size</summary>
  <div class="spread"><small>Drag the marker · Output only</small><button type="button" id="rxFormat" onclick="rx.toggle(0)">${wide?'16:9':'9:16'} ⇄</button></div>
@@ -2944,7 +2957,7 @@ function input(el){
  last=structuredClone(form);form.legacy=false
  for(const name of ['primary','secondary','accent','font','ink','weight'])if(!form.manual.includes(name)&&(!form.branded||['font','weight'].includes(name)))form[name]=d[name]
  if(form.branded&&!form.manual.includes('ink'))form.ink=readable(form.secondary)
- if(el.value===packs[3]&&form.style!==packs[3])form.other=otherPick;if(el.value===packs[2]&&form.gamer===0&&form.style!==packs[2])form.gamer=gamePick;if(el.value===packs[1]&&form.minimal===0&&form.style!==packs[1])form.minimal=miniPick;if(el.value===packs[0]&&!form.cute)form.cute=cutePick;form.style=el.value;refresh('Pack changed · Custom choices kept');return
+ if(el.value===packs[5]&&form.style!==packs[5])form.world=worldPick;if(el.value===packs[3]&&form.style!==packs[3])form.other=otherPick;if(el.value===packs[2]&&form.gamer===0&&form.style!==packs[2])form.gamer=gamePick;if(el.value===packs[1]&&form.minimal===0&&form.style!==packs[1])form.minimal=miniPick;if(el.value===packs[0]&&!form.cute)form.cute=cutePick;form.style=el.value;refresh('Pack changed · Custom choices kept');return
  }
  if(!form.manual.includes(k))form.manual.push(k)
  form=clean({...form,[k]:el.value})
@@ -2975,22 +2988,22 @@ function followPlate(c,d,primary,secondary,uid){
   primary,secondary:c.branded&&!c.panelOverride?secondary:c.panel,accent:c.branded?(c[studio60.draftIdentity]||creator.identity)?.accent:undefined})
  const plate=artwork({message:c.label||''},{event:'Follow',user:d.person},opts,'')
  // Each SVG has its own paint servers, including scenes with duplicate followers.
- const body=plate.inside.replace(/(id="|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+uid+'_'+id)
+ const body=plate.inside.replace(/(id="|href="#|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+uid+'_'+id)
  return {h:plate.innerHeight,content:'<g class="castAlert cast'+(c.pack-1)+'">'+body+'</g>'}
 }
 return {output,followPlate,styleKey:i=>packs[i-1],starterArt(i,look){
  const r={...baseRule,...examples[i]}
  const e=sample(r),f=e.event==='Gift'&&giftLookup(e.gift)
- return artwork(r,e,clean(look),f?.blob?.type?.startsWith('image/')?f.url:'').svg.replace(/(id="|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+'demo'+i+'_'+id)
+ return artwork(r,e,clean(look),f?.blob?.type?.startsWith('image/')?f.url:'').svg.replace(/(id="|href="#|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+'demo'+i+'_'+id)
 },zoom(){const r=draftRule();if(!r.acts.includes(0))return toast('Choose Show alert first.')
  const e=sample(r),pic=e.event==='Gift'&&giftLookup(e.gift)?.url||''
  const svg=artwork(r,e,clean(form),pic&&giftLookup(e.gift).blob.type.startsWith('image/')?pic:'').svg
- proof29('Alert preview',svg.replace(/(id="|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+'proof_'+id))
-},other(n){if(playingFx)return;const before=structuredClone(form),dest=n===5?packs[4]:packs[3];if(form.style!==dest){const d=clean({style:dest});for(const key of ['primary','secondary','accent','font','ink','weight'])if(!form.manual.includes(key)&&(!form.branded||['font','weight'].includes(key)))form[key]=d[key]};last=before;form.style=dest;form.other=cuteID(n);form.legacy=false;refresh('Other style updated');preview()},gamer(n){if(playingFx)return;last=structuredClone(form);form.gamer=cuteID(n);form.legacy=false;refresh('Gamer style updated');preview()},minimal(n){if(playingFx)return;last=structuredClone(form);form.minimal=cuteID(n);form.legacy=false;refresh('Minimal style updated');preview()},cute(n){if(playingFx)return;last=structuredClone(form);form.cute=cuteID(n);form.legacy=false;refresh('Cute style updated');preview()},edge(e){form.edge=e;preview()},pickStyle,banner(pic){
+ proof29('Alert preview',svg.replace(/(id="|href="#|url\(#)([a-zA-Z0-9_-]+)/g,(_,pre,id)=>pre+'proof_'+id))
+},world(n){if(playingFx)return;last=structuredClone(form);form.world=cuteID(n);form.legacy=false;refresh('3D style updated');preview()},other(n){if(playingFx)return;const before=structuredClone(form),dest=n===5?packs[4]:packs[3];if(form.style!==dest){const d=clean({style:dest});for(const key of ['primary','secondary','accent','font','ink','weight'])if(!form.manual.includes(key)&&(!form.branded||['font','weight'].includes(key)))form[key]=d[key]};last=before;form.style=dest;form.other=cuteID(n);form.legacy=false;refresh('Other style updated');preview()},gamer(n){if(playingFx)return;last=structuredClone(form);form.gamer=cuteID(n);form.legacy=false;refresh('Gamer style updated');preview()},minimal(n){if(playingFx)return;last=structuredClone(form);form.minimal=cuteID(n);form.legacy=false;refresh('Minimal style updated');preview()},cute(n){if(playingFx)return;last=structuredClone(form);form.cute=cuteID(n);form.legacy=false;refresh('Cute style updated');preview()},edge(e){form.edge=e;preview()},pickStyle,banner(pic){
  form.banner=pic;form.pattern=pic?'Upload':'None';if(!form.manual.includes('pattern'))form.manual.push('pattern')
  $('rx_pattern').value=form.pattern;$('rxBannerPicSample').innerHTML=gxExample('rxBannerPic',pic)
  $('rxBannerPicStatus').textContent=pic?'Image applied · Save the rule to keep it.':'Image removed.';preview()
-},packIndex:look=>Math.max(1,packs.indexOf(look.style)+1),normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,other:form.other,gamer:form.gamer,minimal:form.minimal,cute:form.cute,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion,intensity:form.intensity,pace:form.pace});refresh('Pack defaults restored')},css,media(r,el){
+},packIndex:look=>Math.max(1,packs.indexOf(look.style)+1),normalize:clean,tokens,init,stage,input,panel,brand,paint,stop,preview,test,out,toggle,down,move,up(){grab=null},sample,get(){return clean(form)},undo(){form=last;last=null;refresh('Previous appearance restored')},reset(){last=form;form=clean({style:form.style,world:form.world,other:form.other,gamer:form.gamer,minimal:form.minimal,cute:form.cute,head:form.head,width:form.width,x:form.x,y:form.y,duration:form.duration,motion:form.motion,intensity:form.intensity,pace:form.pace});refresh('Pack defaults restored')},css,media(r,el){
  const box=$('rxCanvas');box.innerHTML=output({...r,look:{...clean(r.look),duration:3.5}},null,false,'',true);box.firstChild.firstChild.append(el)
 }}
 })()
@@ -3022,7 +3035,7 @@ function remove31(i){
 }
 function relay31(r,e,full=false){
  const message=e.id+":"+r.id+(full?":cinema":"")
- const o=route31(r),label=$('sent31'+rules.indexOf(r)),tell=t=>{if(label)label.textContent=o.name+' · '+t};if(!full)bridge52.publish(o.id,r,e)
+ const o=route31(r),label=$('sent31'+rules.indexOf(r)),tell=t=>{if(label)label.textContent=o.name+' · '+t};if(!full&&!r.photoVersion)bridge52.publish(o.id,r,e)
  if(!window.BroadcastChannel)return tell('Local channel unavailable')
  const b=new BroadcastChannel('gx-screen31-'+o.id)
  let heard=false
@@ -3040,7 +3053,7 @@ function receive31(){
  if(!screens31.some(o=>o.id===key)||!window.BroadcastChannel)return
  const ch=new BroadcastChannel('gx-screen31-'+key),seen=new Set()
  let timeout
- ch.onmessage=({data:d})=>{
+ ch.onmessage=async ({data:d})=>{
   if(d&&typeof d.ping60==='string'&&/^[a-f0-9-]{36}$/i.test(d.ping60)){ch.postMessage({pong60:d.ping60});return}
   if(!d||typeof d.id!=='string'||seen.has(d.id))return
   try{
@@ -3048,6 +3061,11 @@ function receive31(){
    if(!r||!Number.isFinite(d.amount)||d.amount<1)return
    if(d.full&&(!r.effect71||!sources71.qualifies({minimum71:r.minCoin},d)||!sources71.match(r.gift,d.giftId||d.gift)||d.amount<r.amount))return
    seen.add(d.id);if(seen.size>180)seen.delete(seen.values().next().value)
+   if(!d.full&&r.photoVersion){
+    await gxPictures.read(r)
+    const still=JSON.parse(localStorage.getItem(configKey)).rules.some(v=>v.id===r.id&&v.photoVersion===r.photoVersion&&v.on&&v.event===d.event&&(v.screen||'main')===key&&v.acts.includes(0))
+    if(!still)return
+   }
    const f=d.event==='Gift'&&giftLookup(d.gift),pic=f?.blob?.type.startsWith('image/')?f.url:''
    const root=$('source31')
    let seconds
@@ -3058,7 +3076,7 @@ function receive31(){
  }
 }
 function rulesPage(){
- editing=-1;ruleAudio.restore()
+ editing=-1;ruleAudio.restore();gxPictures.clear();gxPictures.restore()
  for(const r of rules){r.look=rx.normalize(r.look);if(!r.title)r.title=r.event+' response'}
  return `<div id="visualRules" data-step=""><style>${rx.css}
  #visualRules[data-step=""] .rxGrid,#visualRules:not([data-step=""]) #index31,#visualRules:has(#rxDesign[hidden]):has(#rMedia[hidden]) #lab,#visualRules:not([data-step="5"]) #lab,#lab .lab>:not(#rxStage,style),#visualRules [hidden]{display:none!important}
@@ -3112,7 +3130,7 @@ function starterPanel(){
 }
 function shelf(){
  return studio52.library()+`<div class="spread ruleTitle"><h2>My rules · ${rules.length}</h2><button class="primary" onclick="composeRule(-1,2)">＋ Add new</button></div>${shell60.ruleTools()}`+(rules.length?rules.map((r,i)=>!studio52.show(r)?"":`<article class="card savedRule" data-rule="${i}"><div class="spread"><b>${esc(r.title||r.event)} · ${esc(r.event)} → ${r.acts.length} action${r.acts.length===1?'':'s'}</b><button aria-label="${r.on?'On':'Off'}" aria-pressed="${!!r.on}" onclick="manage(${i},0)">${r.on?'On':'Off'}</button></div>
- <small>${r.folder?esc(r.folder)+" / ":""}Screen · ${esc(route31(r).name)}</small><p>${esc(describeRule(r))}</p><small role="status" id="sent31${i}"></small>${r.acts.includes(1)?'<small id="clipStatus'+i+'" class="'+(attachments.has(r.id)?'':'warn')+'">'+esc(ruleAudio.label(r))+'</small>':''}
+ <small>${r.folder?esc(r.folder)+" / ":""}Screen · ${esc(route31(r).name)}</small><p>${esc(describeRule(r))}</p><small role="status" id="sent31${i}"></small>${r.acts.includes(1)?'<small id="clipStatus'+i+'" class="'+(attachments.has(r.id)?'':'warn')+'">'+esc(ruleAudio.label(r))+'</small>':''}${r.photoVersion?'<small role="status" id="picStatus'+i+'">'+esc(gxPictures.label(r))+'</small>':""}
  <div class="row"><button onclick="tryOne(${i})">Test</button><button onclick="copy31(screens31.indexOf(route31(rules[${i}])))">Copy screen link</button><button onclick="composeRule(${i})">Edit</button><button onclick="studio52.save(${i})">Save sequence</button><button onclick="manage(${i},1)">Duplicate</button><button onclick="manage(${i},2)">Delete</button></div></article>`).join(''):shell60.blueprint())
 }
 function refreshShelf(){if($('screens31'))$('screens31').innerHTML=screensPanel31()+bench52.panel(); $('ruleShelf').innerHTML=shelf() }
@@ -3137,17 +3155,26 @@ async function manage(i,op){
    finally{ruleAudio.lock(panel,false)}
    if(!panel.isConnected||rules[i]!==r||rules.length!==next.length){await ruleAudio.remove(copy);return}
   }
+  if(r.photoVersion){
+   delete copy.photoVersion
+   ruleAudio.lock(panel,true)
+   try{await gxPictures.copy(r,copy)}
+   catch{await ruleAudio.remove(copy);return toast('Picture not copied. Check its attachment and local storage.')}
+   finally{ruleAudio.lock(panel,false)}
+   if(!panel.isConnected||rules[i]!==r||rules.length!==next.length){await gxPictures.drop(copy);await ruleAudio.remove(copy);return}
+  }
   next.splice(i+1,0,copy)
  }
  if(op===2)next.splice(i,1)
  if(!storeActions(next)){
+  if(copy)await gxPictures.drop(copy)
   if(copy)await ruleAudio.remove(copy)
   return
  }
  cancelEffects()
  rules=next
  if(copy)ruleAudio.keep(copy,clip)
- if(op===2){ruleAudio.keep(r);lastRun.delete(r.id);ruleAudio.remove(r)}
+ if(op===2){ruleAudio.keep(r);lastRun.delete(r.id);ruleAudio.remove(r);gxPictures.drop(r)}
  if(op!==0){
  if(editing===i&&op===2)closeComposer()
  else if($('rxTitle')){
@@ -3157,11 +3184,11 @@ async function manage(i,op){
  }
  refreshShelf()
 }
-function closeComposer(){editing=-1;cancelEffects();$('visualRules').dataset.step='';$('composer').innerHTML='';}
+function closeComposer(){editing=-1;gxPictures.clear();cancelEffects();$('visualRules').dataset.step='';$('composer').innerHTML='';}
 function composeRule(i=-1,template=-1,quiet=false,look=null){
  editing=i
  const r={...baseRule,...(rules[i]||examples[template])}
- if(i<0&&!look&&template===2){r.acts=[0];r.message='Welcome to the crew!'}if(look&&i<0)r.look=look;studio52.begin(r);rx.init(r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" novalidate onsubmit="event.preventDefault();advanceRule31()">
+ if(i<0&&!look&&template===2){r.acts=[0];r.message='Welcome to the crew!'}if(look&&i<0)r.look=look;studio52.begin(r);rx.init(r);gxPictures.begin(i<0?null:r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" novalidate onsubmit="event.preventDefault();advanceRule31()">
  <div class="spread"><h2>${i<0?'New rule':'Edit rule'}</h2><button type="button" onclick="closeComposer()">Cancel</button></div>
  <div id="path60" role="group" aria-label="Rule steps"></div><div id="progress31"></div><p id="hint60"></p><section data-part="1"><label>Screen<select id="dest31">${screens31.map(o=>`<option value="${o.id}" ${o.id===route31(r).id?'selected':''}>${esc(o.name)}</option>`).join('')}</select></label><button type="button" onclick="addScreen31(true)">＋ New screen</button><p>Only visual alerts go to the screen. Audio and tools run here.</p></section><section data-part="2">
  ${inputBox('rxTitle','Rule name',r.title||r.event+' response','text','maxlength="50" required')}${inputBox('folder52','Folder (optional)',r.folder||'','text','maxlength="36" placeholder="e.g. Shoutouts" list="folders52"')}<datalist id="folders52">${[...new Set(rules.map(x=>x.folder).filter(Boolean))].map(f=>'<option value="'+esc(f)+'"></option>').join('')}</datalist>
@@ -3169,7 +3196,7 @@ function composeRule(i=-1,template=-1,quiet=false,look=null){
  <div id="wordArea">${inputBox('keyword','Chat contains this text',r.word,'text','maxlength="32" placeholder="!start"')}</div>
   <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button>${giftIcons.show('rule')}</div></section><section data-part="4"><small>Choose one or more actions. They run from top to bottom.</small>
  <div class="pick">${effects.map((x,a)=>`<label><input type="checkbox" id="effect${a}" ${r.acts.includes(a)?'checked':''}>${x}</label>`).join('')}</div>${studio52.builder()}
- </section><section data-part="5"><div id="textArea">${inputBox('response','Alert text',r.message,'text','maxlength="100"')}</div>
+ </section><section data-part="5"><div id="textArea">${inputBox('response','Alert text',r.message,'text','maxlength="100"')}${gxPictures.tokensUI()}</div>
  <div id="rxDesign">${rx.panel()}</div><div id="fileArea">${inputBox('asset','Your MP3 or WAV · up to 10 MB','','file','accept=".mp3,.wav"')}<small role="status" id="clipInfo">${esc(ruleAudio.label(r,true))}</small></div>
  <small id="voiceHint">Uses Voice settings. Chat rules read the filtered test message. Other events read the alert text.</small>
  <div id="pointArea">${numberBox('rPoints','Local points',r.points||1,1,100)}</div>${sources71.ruleFields(r)}
@@ -3210,6 +3237,7 @@ async function saveRule(){if(bannerJobs)return toast('Wait for the image to fini
  if(r.gift&&!/^[a-zA-Z0-9 _-]{1,28}$/.test(r.gift))return issue('Use letters, digits, spaces, underscores or dashes.')
  if(!r.acts.length)return issue('Choose at least one action.')
  if(!$('textArea').hidden&&!r.message)return issue('Add some alert text.')
+ if(gxPictures.ready(r))return issue(gxPictures.ready(r))
  const slot=editing,input=$('asset'),panel=$('visualRules')
  if(panel.inert)return
  const hasSound=r.acts.includes(1)
@@ -3230,15 +3258,27 @@ async function saveRule(){if(bannerJobs)return toast('Wait for the image to fini
    await ruleAudio.remove(r);return
   }
  }else if(hasSound)r.soundVersion=old.soundVersion
+ if(r.acts.includes(0)){
+  const ticket=gxPictures.ticket()
+  ruleAudio.lock(panel,true)
+  try{await gxPictures.stage(r,old)}
+  catch(e){if(clip)await ruleAudio.remove(r);return issue('Picture not saved. Check local storage permissions or free space.')}
+  finally{ruleAudio.lock(panel,false)}
+  if(ticket!==gxPictures.ticket()||!panel.isConnected||input!==$('asset')||slot!==editing||old!==rules[slot]||!old&&rules.length>=30){
+   await gxPictures.discard(r,old);if(clip)await ruleAudio.remove(r);return
+  }
+ }
  const next=rules.slice()
  if(old)next[slot]=r
  else next.unshift(r)
  if(!storeActions(next)){
+  await gxPictures.discard(r,old)
   if(clip)await ruleAudio.remove(r)
   return issue('Rule not saved. Free some browser storage and try again.')
  }
  cancelEffects()
  rules=next
+ gxPictures.discard(old,r)
  if(!hasSound||clip){ruleAudio.keep(r,clip);ruleAudio.remove(old)}
  studio52.filterReset();toast('Rule saved. Choose Test to try it.')
  closeComposer();refreshShelf();$('ruleShelf').scrollIntoView({block:'start'})
@@ -3353,11 +3393,15 @@ function runQueue(){
  const display=(r.channel==='Side'&&$('lxSide'))||$('display')
  if(!display)return cancelEffects()
  if(a===0){
+ const showPicture=async()=>{
+ if(r.photoVersion&&!r.draft31)await gxPictures.read(r)
+ if(token!==fxEpoch||playingFx!==item)return
  const look=rx.normalize(r.look)
  if(rules.some(x=>x.id===r.id)&&!r.draft31)relay31(r,e)
  rx.paint({...r,look},e,true)
- reportFx('#'+n+' · Showing alert · '+route31(r).name)
+ reportFx('#'+n+' · Showing alert · '+route31(r).name+(r.photoVersion&&!gxPictures.current(r)?' · '+gxPictures.label(r):''))
  fxTimer=setTimeout(()=>finish('shown'),Math.max(1,Math.min(15,+look.duration||4))*1000)
+ };showPicture().catch(()=>finish('alert unavailable'))
  }else if(a===1){
  if(desk.padBusy())desk.stopPad();if(cuePlayer)stopCue()
  const play=clip=>{
@@ -3904,6 +3948,7 @@ const widgetTypes=[
 ].map(([id,name,group,event,kind,label,value,target],i)=>({id,name,group,event,kind,label,value,target,i}))
 atlas60.register(widgetTypes)
 const gxFonts={
+ 'Lowbit':'GridPocket, Chakra, monospace',
  'Nunito':'Nunito, sans-serif','Outfit':'Outfit, sans-serif','Barlow Condensed':'Barlow, sans-serif','Space Grotesk':'SpaceGX, sans-serif','Chakra Petch':'Chakra, sans-serif',
  'Sans':'Arial, sans-serif','Mono':'monospace','Serif':'Georgia, serif',
  'Avenir':'Avenir Next, Avenir, Century Gothic, sans-serif','Impact':'Impact, Haettenschweiler, Arial Black, sans-serif','Baskerville':'Baskerville, Palatino, Georgia, serif','Trebuchet':'Trebuchet MS, Verdana, sans-serif','Courier':'Courier New, monospace','Helvetica':'Helvetica Neue, Helvetica, Arial, sans-serif'}
@@ -4037,10 +4082,10 @@ function gxControls(c){
  ${gxRange('logoSize','Logo size',c.logoSize,42,126)}${gxRange('gap','Breathing room',c.gap,8,32)}
  <small>Optional text uses saved identity fields. Inline logos sit on the left when text is hidden.</small><div class="gxChecks">${gxToggle('nameOn','Creator name',c.nameOn)}${gxToggle('communityOn','Community',c.communityOn)}${gxToggle('sloganOn','Slogan',c.sloganOn)}</div></details>
  <details id="gxType"><summary>Typography &amp; colours</summary>
- <div class="pair"><div>${selectBox('wFont','Font family',Object.keys(gxFonts),c.pack===4?toneOther(c):c.pack===3?suit(c).font:c.pack===2?mineral(c).font:c.font)}</div><div>${selectBox('weight','Weight',['400','500','600','700','800','900'],String(c.weight))}</div></div>
+ <div class="pair"><div>${selectBox('wFont','Font family',Object.keys(gxFonts),c.pack===6?gxWorld.palette(c).font:c.pack===4?toneOther(c).font:c.pack===3?suit(c).font:c.pack===2?mineral(c).font:c.font)}</div><div>${selectBox('weight','Weight',['400','500','600','700','800','900'],String(c.weight))}</div></div>
  <small>Device fonts with offline fallbacks. Availability and weights vary by device.</small>
  ${gxRange('textScale','Type scale (%)',c.textScale,80,110)}
- <div class="palette">${[['ink','Text'],['wColor','Highlight'],['panel','Panel']].map(([id,label])=>`<label>${label}<input id="${id}" type="color" value="${safeColour((c.pack===4?toneOther(c):c.pack===3?suit(c):c.pack===2?mineral(c):c.pack===1?sweetPalette(c):c)[id==='wColor'?'color':id])}"><small id="${id}Code"></small></label>`).join('')}</div>
+ <div class="palette">${[['ink','Text'],['wColor','Highlight'],['panel','Panel']].map(([id,label])=>`<label>${label}<input id="${id}" type="color" value="${safeColour((c.pack===6?gxWorld.palette(c):c.pack===4?toneOther(c):c.pack===3?suit(c):c.pack===2?mineral(c):c.pack===1?sweetPalette(c):c)[id==='wColor'?'color':id])}"><small id="${id}Code"></small></label>`).join('')}</div>
  <small id="gxContrast"></small></details>
  <details id="gxPattern" ${c.type==='wheel'?'hidden':''}><summary>Banner &amp; patterns</summary>
  <div class="gxSwatches">${gxPatterns.map((mode,i)=>`<button type="button" onclick="gxSelect(${i})" aria-pressed="${mode===c.pattern}" data-gx="${mode}"><svg viewBox="0 0 122 50" aria-hidden="true">${gxTexture({...c,pattern:mode,opacity:70,patternSize:65},122,50,'swatch'+i,'#78e8e8','#ff6789')}</svg>${mode}</button>`).join('')}</div>
@@ -4054,7 +4099,7 @@ function gxControls(c){
 function gxRefresh(){
  const c=widgetConfig
  for(const id of ['ink','panel','wColor'])$(id+'Code').textContent=v(id).toUpperCase()
- $('wFont').style.fontFamily=gxFonts[c.font]||gxFonts.Sans
+ $('wFont').style.fontFamily=gxFonts[c.pack===6?gxWorld.palette(c).font:c.font]||gxFonts.Sans
  const image=['Upload','Brand'].includes(c.pattern)
  $('patternSize').min=image?100:50
  for(const id of ['logoSize','gap','textScale','opacity','patternSize','shiftX','shiftY']){
@@ -4072,7 +4117,7 @@ function gxRefresh(){
 function gxSync(){
  widgetDirty=true;gxRefresh();paintWidget(true)
  $('saveHint').textContent='Unsaved styling · Save your preset to keep it.'
- $('widgetNotice').textContent=(collections[widgetConfig.pack]||widgetConfig.skin)+' · '+widgetConfig.font+' · '+(widgetConfig.floating?'Transparent':widgetConfig.pattern)+' · Preview updated'
+ $('widgetNotice').textContent=(collections[widgetConfig.pack]||widgetConfig.skin)+' · '+(widgetConfig.pack===6?gxWorld.palette(widgetConfig).font:widgetConfig.font)+' · '+(widgetConfig.floating?'Transparent':widgetConfig.pattern)+' · Preview updated'
 }
 function gxSelect(i){
  const c=widgetConfig
@@ -4090,7 +4135,7 @@ function gxInput(e){
  else if(id==='wColor'){c.manualHighlight=true;c.color=v(id);if(c.branded){c.customBrandColor=c.color;c.brandAuto=false;if($('linkState'))$('linkState').textContent='Custom highlight · '+c.color}}
  else if(id==='panel'){c.panel=v(id);c.panelOverride=true}
  else if(['logoOn','nameOn','communityOn','sloganOn'].includes(id))c[id]=el.checked
- else if(['ink','placement'].includes(id))c[id]=v(id)
+ else if(['ink','placement'].includes(id)){c[id]=v(id);if(id==='ink'&&c.pack===6)c.manualInk=true}
  else if(['weight','textScale','logoSize','gap','patternSize','opacity','shiftX','shiftY'].includes(id))c[id]=Number(el.value)
  gxSync()
 }
@@ -4133,6 +4178,7 @@ try{if(house===4&&localStorage.getItem('gx-other-v1')===null)otherPick=0}catch{}
 function dress(original,i,first=false){
  const c={...original}
  if(!i)return c
+ if(i===6&&c.world==null)c.world=worldPick
  if(i===4&&c.other==null&&c.pack!==4)c.other=otherPick
 if(i===3&&c.gamer==null&&c.pack!==3)c.gamer=gamePick
 if(i===2&&c.minimal==null&&c.pack!==2)c.minimal=miniPick
@@ -4158,7 +4204,7 @@ function useCollection(i){
 }
 function chooseHouse(i,undo=false){
  const prev=undo?null:house
- try{if(i===4)localStorage.setItem('gx-other-v1',String(otherPick));if(i===3)localStorage.setItem('gx-gamer-v1',String(gamePick));if(i===2)localStorage.setItem('gx-minimal-v1',String(miniPick));if(i===1)localStorage.setItem('gx-petal-v1',String(cutePick));localStorage.setItem('gx-house-v1',JSON.stringify({now:i,prev}))}catch{return toast('Storage full. No changes saved.')}
+ try{if(i===6)localStorage.setItem('gx-world-v1',String(worldPick));if(i===4)localStorage.setItem('gx-other-v1',String(otherPick));if(i===3)localStorage.setItem('gx-gamer-v1',String(gamePick));if(i===2)localStorage.setItem('gx-minimal-v1',String(miniPick));if(i===1)localStorage.setItem('gx-petal-v1',String(cutePick));localStorage.setItem('gx-house-v1',JSON.stringify({now:i,prev}))}catch{return toast('Storage full. No changes saved.')}
  house=i;undoHouse=prev;previewPack=i||1
  $('streamShop').innerHTML=shop();showMatches();toast('Gallery updated · Saved presets preserved')
 }
@@ -4229,14 +4275,14 @@ function makeLayout(){
 let wide=false,clean=false,snap=true,pack,items,sel,history=[],redo=[],drag,key,notice='',activeEdit=null
 const W=()=>wide?1920:1080,H=()=>wide?1080:1920
 const initial=()=>[[0,65,17,30.9],[3,37.5,61.4,18.8],[28,31.2,0,16.35],[17,57,20.5,0]].map(([i,w,x,y],j)=>({i,...(!wide&&i===28?{compact:true}:{}),w:wide?[31,20,16,27][j]:w,x:wide?[3,3,76,3][j]:x,y:wide?[5,22,9,79][j]:y}))
-const state=()=>JSON.stringify(items.map(l=>pack===4&&!l.ref&&l.edit?.other==null?{...l,edit:{...l.edit,other:otherPick}}:pack===3&&!l.ref&&l.edit?.gamer==null?{...l,edit:{...l.edit,gamer:gamePick}}:pack===2&&!l.ref&&l.edit?.minimal==null?{...l,edit:{...l.edit,minimal:miniPick}}:pack===1&&!l.ref&&l.edit?.cute==null?{...l,edit:{...l.edit,cute:cutePick}}:l))
+const state=()=>JSON.stringify(items.map(l=>pack===6&&!l.ref&&l.edit?.world==null?{...l,edit:{...l.edit,world:worldPick}}:pack===4&&!l.ref&&l.edit?.other==null?{...l,edit:{...l.edit,other:otherPick}}:pack===3&&!l.ref&&l.edit?.gamer==null?{...l,edit:{...l.edit,gamer:gamePick}}:pack===2&&!l.ref&&l.edit?.minimal==null?{...l,edit:{...l.edit,minimal:miniPick}}:pack===1&&!l.ref&&l.edit?.cute==null?{...l,edit:{...l.edit,cute:cutePick}}:l))
 const current=()=>items[sel]
 const limit=(x,m)=>Math.max(0,Math.min(m,x))
 // Preserve the original per-family keys. Names label those slots, never replace
 // layer data, and never appear in a copied URL or an exported browser source.
 const recent71='gx-last-studio-scene71',tag71=k=>k+':sceneName71'
 const read71=k=>{try{return localStorage.getItem(k)}catch{return null}}
-const parts71=k=>/^gx-layout-1-(1|2|3|4|5|other)-(wide|tall)$/.exec(k||'')
+const parts71=k=>/^gx-layout-1-(1|2|3|4|5|6|other)-(wide|tall)$/.exec(k||'')
 function restore71(k){
  const m=parts71(k)
  if(!m||!read71(k))return false
@@ -4249,7 +4295,7 @@ function restore71(k){
 function title71(k=key){
  const m=parts71(k)
  if(!m)return 'Studio scene'
- const tag={1:'Cute',2:'Minimal',3:'Gamer',other:'Other',4:'Flux',5:'Relay'}[m[1]]
+ const tag={1:'Cute',2:'Minimal',3:'Gamer',other:'Other',4:'Flux',5:'Relay',6:'3D'}[m[1]]
  return tag+(m[2]==='wide'?' · Landscape':' · Portrait')
 }
 function sceneName71(k=key){return read71(tag71(k))?.slice(0,38)||title71(k)}
@@ -4278,7 +4324,7 @@ function save71(){
 }
 function scenes71(edit){
  const rows=[]
- for(const n of ['1','2','3','other','4','5'])for(const shape of ['tall','wide']){
+ for(const n of ['1','2','3','other','4','5','6'])for(const shape of ['tall','wide']){
   const k='gx-layout-1-'+n+'-'+shape
   try{
    const a=JSON.parse(read71(k))
@@ -4321,6 +4367,7 @@ function source(l){
  if(!stored&&!l.art71&&(c.studio60?.composition||c.studio60?.viewerFace))delete c.studio60
  if(!stored&&atlas60.frame(t.id))c.vertical=!wide
  if(e.style&&defaults[e.style])c=dress(c,e.style,!stored)
+ if(c.pack===6&&e.world!=null)c.world=cuteID(e.world)
  if(c.pack===4&&e.other!=null)c.other=cuteID(e.other)
 if(c.pack===3&&e.gamer!=null)c.gamer=cuteID(e.gamer)
 if(c.pack===2&&e.minimal!=null)c.minimal=cuteID(e.minimal)
@@ -4342,9 +4389,9 @@ function quick(l){
  const t=typeFor(c),goal=['goal','jar','challenge','duel'].includes(t.kind)
  const input=(k,title,v,attr='')=>`<label>${title}<input id="qe${k}" ${attr} value="${esc(String(v))}" onchange="mixer.change('${k}',this.value)" oninput="mixer.change('${k}',this.value,true)"></label>`
  return `<div id="quickLayer"><div class="qeRow">${input('label','Label',c.label,'maxlength="48"')}${goal?input('target','Target',c.target,'type="number" min="1" max="9999999"'):''}</div>
- <div class="qeRow"><label>Style<select id="qeStyle" onchange="mixer.change('style',+this.value)">${collections.slice(1,5).map((n,i)=>'<option value="'+(i+1)+'" '+(Math.min(c.pack,4)===i+1?'selected':'')+'>'+n+'</option>').join('')}</select></label>
- ${input('color','Colour',safeColour(c.branded&&c.brandAuto&&creator.identity?creator.identity.primary:(c.pack===4?toneOther(c):c.pack===3?suit(c).color:c.pack===2?mineral(c).color:c.pack===1?sweetPalette(c).color:c.color)),'type="color"')}</div>
- ${c.pack>=4?otherOptions(c.pack===5?5:cuteID(c.other),"mixer.otherLayer(+this.value)",'Layer style'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),"mixer.change('gamer',+this.value)",'Layer style'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),"mixer.change('minimal',+this.value)",'Layer style'):''}${c.pack===1?cuteOptions(cuteID(c.cute),"mixer.change('cute',+this.value)",'Layer style'):''}
+ <div class="qeRow"><label>Style<select id="qeStyle" onchange="mixer.change('style',+this.value)">${activePacks.map(k=>collections[k]).map((n,i)=>'<option value="'+activePacks[i]+'" '+(familyKey(c.pack)===activePacks[i]?'selected':'')+'>'+n+'</option>').join('')}</select></label>
+ ${input('color','Colour',safeColour(c.branded&&c.brandAuto&&creator.identity?creator.identity.primary:(c.pack===6?gxWorld.palette(c).color:c.pack===4?toneOther(c).color:c.pack===3?suit(c).color:c.pack===2?mineral(c).color:c.pack===1?sweetPalette(c).color:c.color)),'type="color"')}</div>
+ ${c.pack===6?gxWorld.options(c.world,"mixer.change('world',+this.value)","Layer style"):''}${familyKey(c.pack)===4?otherOptions(c.pack===5?5:cuteID(c.other),"mixer.otherLayer(+this.value)",'Layer style'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),"mixer.change('gamer',+this.value)",'Layer style'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),"mixer.change('minimal',+this.value)",'Layer style'):''}${c.pack===1?cuteOptions(cuteID(c.cute),"mixer.change('cute',+this.value)",'Layer style'):''}
  <div class="mixToolbar"><button onclick="mixer.zoom()">Close-up</button>${l.ref?'':'<button onclick="mixer.restoreArt()">Style defaults</button>'}<button id="qeBrand"   aria-pressed="${!!(c.branded&&creator.identity)}" onclick="mixer.change('identity',${!c.branded||!!l.edit?.color})">${l.edit?.color?'Use brand colour':c.branded?'Remove identity':'Apply identity'}</button><button id="qeLogo" aria-pressed="${!!(c.branded&&creator.identity?.logo&&c.logoOn!==false)}" onclick="mixer.change('logoOn',${!c.branded||c.logoOn===false})">${c.branded&&creator.identity?.logo&&c.logoOn!==false?'Hide logo':'Show logo'}</button></div></div>`
 }
 function change(k,v,live=false){
@@ -4502,7 +4549,7 @@ function stage(i){
 }
 function panel(){
  const l=current()
- return `<div class="mixTools">${pack>=4&&!clean?otherOptions(pack===5?5:cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===4))?.edit?.other??otherPick),'mixer.other(+this.value)','Scene · Other'):''}${pack===3&&!clean?gamerOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===3))?.edit?.gamer??gamePick),'mixer.gamer(+this.value)','Scene · Gamer'):''}${pack===2&&!clean?minimalOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===2))?.edit?.minimal??miniPick),'mixer.minimal(+this.value)','Scene · Minimal'):''}${pack===1&&!clean?cuteOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===1))?.edit?.cute??cutePick),'mixer.cute(+this.value)','Scene · Cute'):''}${clean?'':`<div class="railAction60"><strong class="qeInfo60">${l?esc(name(l)):'Empty scene'}</strong>${l?`<button type="button" title="Run a test event" onclick="mixer.replay()">${studio60.icon('play')} Test</button><button type="button" class="fullEditor60" title="All content and design settings" onclick="studio60.inspectLayer()">${studio60.icon('edit')} Edit layer</button>`:''}</div><div class="mixToolbar"><select aria-label="Select layer" onchange="mixer.pick(+this.value)">${items.length?items.map((v,j)=>`<option value="${j}" ${j===sel?'selected':''}>${j+1} · ${esc(name(v))}${v.off?' (hidden)':''}</option>`).reverse().join(''):'<option>Empty scene</option>'}</select><button id="mixUndo" onclick="mixer.undo()" ${history.length?'':'disabled'}>Undo</button></div>
+ return `<div class="mixTools">${pack===6&&!clean?gxWorld.options(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===6))?.edit?.world??worldPick,'mixer.world(+this.value)','Scene · 3D'):''}${familyKey(pack)===4&&!clean?otherOptions(pack===5?5:cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===4))?.edit?.other??otherPick),'mixer.other(+this.value)','Scene · Other'):''}${pack===3&&!clean?gamerOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===3))?.edit?.gamer??gamePick),'mixer.gamer(+this.value)','Scene · Gamer'):''}${pack===2&&!clean?minimalOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===2))?.edit?.minimal??miniPick),'mixer.minimal(+this.value)','Scene · Minimal'):''}${pack===1&&!clean?cuteOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===1))?.edit?.cute??cutePick),'mixer.cute(+this.value)','Scene · Cute'):''}${clean?'':`<div class="railAction60"><strong class="qeInfo60">${l?esc(name(l)):'Empty scene'}</strong>${l?`<button type="button" title="Run a test event" onclick="mixer.replay()">${studio60.icon('play')} Test</button><button type="button" class="fullEditor60" title="All content and design settings" onclick="studio60.inspectLayer()">${studio60.icon('edit')} Edit layer</button>`:''}</div><div class="mixToolbar"><select aria-label="Select layer" onchange="mixer.pick(+this.value)">${items.length?items.map((v,j)=>`<option value="${j}" ${j===sel?'selected':''}>${j+1} · ${esc(name(v))}${v.off?' (hidden)':''}</option>`).reverse().join(''):'<option>Empty scene</option>'}</select><button id="mixUndo" onclick="mixer.undo()" ${history.length?'':'disabled'}>Undo</button></div>
  ${l?`<label for="mixSize" class="range60">Layer width</label><input id="mixSize" aria-label="Layer width" type="range" min="12" max="${atlas60.frame(widgetTypes[l.i]?.id)?100:96}" value="${l.w}" oninput="mixer.size(this)" onchange="mixer.endSize()">${quick(l)}<details><summary>Position &amp; layer order</summary><div class="mixFields">${['x','y','w'].map((f,j)=>`<label>${['X px','Y px','Width %'][j]}<input type="number" inputmode="numeric" id="mix${f}" min="0" max="${[W(),H(),atlas60.frame(widgetTypes[l.i]?.id)?100:96][j]}" value="${Math.round(l[f]*[W()/100,H()/100,1][j])}" onchange="mixer.field('${f}',this)"></label>`).join('')}</div>
  <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div></details><details><summary>Motion &amp; timing</summary>${mx.panel('s',source(l))}</details>${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
  <details><summary>Alignment &amp; scene reset</summary>
@@ -4684,7 +4731,7 @@ function redo60(){if(!redo.length)return;history.push(state());items=JSON.parse(
  const before=state();otherPick=cuteID(n)
  for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===4))l.edit={...l.edit,other:otherPick}
  commit(before);redraw()
- },otherLayer(n){const l=current();if(!l)return;const before=state();l.edit={...l.edit,style:n===5?5:4,other:cuteID(n)};fit(l,getRatio(art(l,sel)));commit(before);redraw()},gamer(n){const before=state();gamePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===3))l.edit={...l.edit,gamer:gamePick};commit(before);redraw()},minimal(n){const before=state();miniPick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===2))l.edit={...l.edit,minimal:miniPick};commit(before);redraw()},cute(n){const before=state();cutePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===1))l.edit={...l.edit,cute:cutePick};commit(before);redraw()},refreshGifts(){for(const n of document.querySelectorAll("#mixFrame [data-mix]")){const i=+n.dataset.mix;if(items[i]&&(widgetTypes[items[i].i].kind==="prize"||atlas60.extra.has(widgetTypes[items[i].i].id)))n.outerHTML=layer(items[i],i)}},replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},ensureEdit(){if(clean){clean=false;redraw()}},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;redo.push(state());items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
+ },otherLayer(n){const l=current();if(!l)return;const before=state();l.edit={...l.edit,style:n===5?5:4,other:cuteID(n)};fit(l,getRatio(art(l,sel)));commit(before);redraw()},world(n){const before=state();worldPick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===6))l.edit={...l.edit,world:worldPick};commit(before);redraw()},gamer(n){const before=state();gamePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===3))l.edit={...l.edit,gamer:gamePick};commit(before);redraw()},minimal(n){const before=state();miniPick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===2))l.edit={...l.edit,minimal:miniPick};commit(before);redraw()},cute(n){const before=state();cutePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===1))l.edit={...l.edit,cute:cutePick};commit(before);redraw()},refreshGifts(){for(const n of document.querySelectorAll("#mixFrame [data-mix]")){const i=+n.dataset.mix;if(items[i]&&(widgetTypes[items[i].i].kind==="prize"||atlas60.extra.has(widgetTypes[items[i].i].id)))n.outerHTML=layer(items[i],i)}},replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},ensureEdit(){if(clean){clean=false;redraw()}},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;redo.push(state());items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
 }
 const mixer=makeLayout()
 function proof29(title,markup){
@@ -4698,10 +4745,10 @@ function proof29(title,markup){
 function shop(){
  if(!previewPack)mixer.recall71()
  const i=previewPack||house||1
- return `<small class="tip30">Each family has its own saved scene. Choose a variation to update its matching layers.</small><div class="packRow" role="group" aria-label="Stream pack family">${collections.slice(1,5).map((name,j)=>`<button aria-label="${name}" aria-pressed="${Math.min(i,4)===j+1}" onclick="if(${j}===3&&${i}===5){$('mixPanel').querySelector('select')?.focus();return}previewPack=${j+1};$('streamShop').innerHTML=shop();refreshBrowse29();studio60.layerRail()">${j===0?'Cute':name}</button>`).join('')}</div><div class="shopInner">${mixer.stage(i)}<div id="sceneList60"></div><div id="mixSide"><div id="mixPanel">${mixer.panel()}</div><button class="primary next30" onclick="step30('edit')">Edit this scene →</button><div class="row"><button class="primary" onclick="chooseHouse(${i})">Set ${collections[i].split(' ')[0]} as gallery default</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}</div></div></div>`
+ return `<small class="tip30">Each family has its own saved scene. Choose a variation to update its matching layers.</small><div class="packRow" role="group" aria-label="Stream pack family">${activePacks.map(k=>collections[k]).map((name,j)=>`<button aria-label="${name}" aria-pressed="${familyKey(i)===activePacks[j]}" onclick="if(${j}===3&&${i}===5){$('mixPanel').querySelector('select')?.focus();return}previewPack=${activePacks[j]};$('streamShop').innerHTML=shop();refreshBrowse29();studio60.layerRail()">${j===0?'Cute':j===4?'3D':name}</button>`).join('')}</div><div class="shopInner">${mixer.stage(i)}<div id="sceneList60"></div><div id="mixSide"><div id="mixPanel">${mixer.panel()}</div><button class="primary next30" onclick="step30('edit')">Edit this scene →</button><div class="row"><button class="primary" onclick="chooseHouse(${i})">Set ${collections[i].split(' ')[0]} as gallery default</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}</div></div></div>`
 }
 function packButtons(c){
- return `<h3>Stream packs</h3><div class="skinPicker packPicks">${collections.slice(1,5).map((n,j)=>`<button aria-pressed="${Math.min(c.pack,4)===j+1}" onclick="useCollection(${j+1})">${widgetArt(dress(c,j+1),widgetData,'pk'+j,true)}<strong>${n}</strong></button>`).join('')}</div>${c.pack>=4?otherOptions(c.pack===5?5:cuteID(c.other),'otPreset(+this.value)'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),'gaPreset(+this.value)'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),'mnPreset(+this.value)'):''}${c.pack===1?cuteOptions(cuteID(c.cute),'cutePreset(+this.value)'):''}`
+ return `<h3>Stream packs</h3><div class="skinPicker packPicks">${activePacks.map(k=>collections[k]).map((n,j)=>`<button aria-pressed="${familyKey(c.pack)===activePacks[j]}" onclick="useCollection(${activePacks[j]})">${widgetArt(dress(c,activePacks[j]),widgetData,'pk'+j,true)}<strong>${j===4?"3D":n}</strong></button>`).join('')}</div>${c.pack===6?gxWorld.options(c.world,'worldPreset(+this.value)'):''}${familyKey(c.pack)===4?otherOptions(c.pack===5?5:cuteID(c.other),'otPreset(+this.value)'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),'gaPreset(+this.value)'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),'mnPreset(+this.value)'):''}${c.pack===1?cuteOptions(cuteID(c.cute),'cutePreset(+this.value)'):''}`
 }
 
 function initialWidget(t,raw=false){
@@ -4766,8 +4813,8 @@ function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  const floating=html=>`<g class="gemFloat">${html}</g>`
 
  function packArt(){
-const k=c.pack-1,C=k===0,M=k===1,G=k===2,N=k===3,R=k===4,kind=t.kind,id=t.id
-const a=accent,b=c.branded?second:N&&cuteID(c.other)?horizon[c.other]:G&&cuteID(c.gamer)?tracer[c.gamer]:['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff'][k],ink=safeColour(c.ink),paper=safeColour(c.panel)
+const k=c.pack-1,C=k===0,M=k===1||k===5,G=k===2,N=k===3,R=k===4,kind=t.kind,id=t.id
+const a=accent,b=c.branded?second:N&&cuteID(c.other)?horizon[c.other]:G&&cuteID(c.gamer)?tracer[c.gamer]:['#f7addd','#b59f84','#e1e9fa','#ff57eb','#ac72ff',gxWorld.accent[cuteID(c.world)]][k],ink=safeColour(c.ink),paper=safeColour(c.panel)
 const ov=N?cuteID(c.other):0,gv=G?cuteID(c.gamer):0,mv=ov?ov+8:gv?gv+4:M?cuteID(c.minimal):0,mk=ov?studioKit(ov,a,paper,c.branded?(c[studio60.draftIdentity]||creator.identity)?.accent||b:horizon[ov],ink):gv?arena(gv,a,paper,c.branded?(c[studio60.draftIdentity]||creator.identity)?.accent||b:tracer[gv],ink):mv&&minimalKit(mv,a,paper,c.branded?(c[studio60.draftIdentity]||creator.identity)?.accent||b:['','#a1aaba','#6f8197','#a51d34','#7a7d86'][mv],ink)
 const cv=C?cuteID(c.cute):0,ck=cv&&candyKit(cv,a,b)
  if(id==='welcome'&&(cv||mv)&&broadcast71.chosen(c)==='Pack original')return rx.followPlate(c,d,a,b,sid)
@@ -4806,7 +4853,7 @@ if(kind==='wheel'){
 }
 {
 const airy=c.edge.shape==='Theme'&&c.edge.border==='Off'&&(!c.pattern||c.pattern==='None')&&!c.panelOverride
-const unboxed=(x,y,str,size,width,align='start',tone=ink,extra='')=>mv&&tone===ink&&['#12171b','#0f1117','#242024'].includes(ink)?T(x,y,str,size,width,align,'#fff9fa','style="--outline:#12141a;stroke-width:.10em!important;paint-order:stroke" '+extra):cv&&tone===ink&&['#59264b','#871545','#45173f','#7b2442'].includes(ink)?T(x,y,str,size,width,align,'#fff9fa','style="--outline:#271422;stroke-width:.095em!important;paint-order:stroke;filter:drop-shadow(0 2px 2px #321134)" '+extra):T(x,y,str,size,width,align,C&&c.ink===defaults[1][1]&&tone===ink?'#fff9fa':tone,'style="--outline:'+(luminance(tone)<.16&&!(C&&tone===defaults[1][1])?'#fff8ed':'#080911')+';stroke-width:.105em!important;letter-spacing:-.016em;font-variant-numeric:tabular-nums" '+extra)
+const unboxed=(x,y,str,size,width,align='start',tone=ink,extra='')=>k===5&&(c.world===4||!gxWorld.openStage(t))?T(x,y,str,size,width,align,tone,extra):mv&&tone===ink&&['#12171b','#0f1117','#242024'].includes(ink)?T(x,y,str,size,width,align,'#fff9fa','style="--outline:#12141a;stroke-width:.10em!important;paint-order:stroke" '+extra):cv&&tone===ink&&['#59264b','#871545','#45173f','#7b2442'].includes(ink)?T(x,y,str,size,width,align,'#fff9fa','style="--outline:#271422;stroke-width:.095em!important;paint-order:stroke;filter:drop-shadow(0 2px 2px #321134)" '+extra):T(x,y,str,size,width,align,C&&c.ink===defaults[1][1]&&tone===ink?'#fff9fa':tone,'style="--outline:'+(luminance(tone)<.16&&!(C&&tone===defaults[1][1])?'#fff8ed':'#080911')+';stroke-width:.105em!important;letter-spacing:-.016em;font-variant-numeric:tabular-nums" '+extra)
 const swatch=grad('edgeInk',a+' '+a+' '+b,'h')
 const dark=luminance(ink)>.4?'#070911':'#fff6fa'
 const on=ov===2&&a===spectrum[2]?'#171221':luminance(a)>.35?'#12131a':'#ffffff'
@@ -4815,11 +4862,12 @@ const shadow=(content)=>`<g style="filter:drop-shadow(0 2px 3px #080813ab)">${co
 const gloss=grad('sheen','#ffffff '+a+' '+a,'v'),muted=grad('patina',paper+' '+paper+' '+b,'h')
 const foil=grad('foil','#f8fbff #94acbf #ffffff #738699'),bronze=grad('bronze','#ffdfba #ac673f #ffd4b0')
 const medal=i=>[gold,foil,bronze][i]
-const badgeFace=mv?mk.insignia.replaceAll(a,mv===2||mv===4?'#f9fafb':a):C?petal:G?path('M-33 15L-9 -20H28L4 15ZM17 15L39 -19H54L33 15Z',a):N?tube('M-25 12L-11 -13L2 12L17 -13L31 12'):R?map(3,i=>panel(-30,-19+14*i,60,9,[b,a,ink][i])):circle(0,0,13,a)
+const badgeFace=k===5?gxWorld.badge(c,0,0,62):mv?mk.insignia.replaceAll(a,mv===2||mv===4?'#f9fafb':a):C?petal:G?path('M-33 15L-9 -20H28L4 15ZM17 15L39 -19H54L33 15Z',a):N?tube('M-25 12L-11 -13L2 12L17 -13L31 12'):R?map(3,i=>panel(-30,-19+14*i,60,9,[b,a,ink][i])):circle(0,0,13,a)
 const titleInk=(x,y,t,z,w,align='start')=>unboxed(x,y,t,z,w,align)
 const cut=(w,z)=>G?`M19 0H${w}L${w-19} ${z}H0Z`:R?`M0 0H${w-10}L${w} 10V${z}H10L0 ${z-10}Z`:null
 function bed(x,y,w,z,quiet=false){
  const uid=sid+'rail'+ ++seq
+ if(k===5)return group(x,y,1,gxWorld.surface(c,w,z,uid,a,b,quiet))
  if(mv)return group(x,y,1,mk.frame(w,z,uid,c.edge,gxTexture(c,w,z,uid+'tex',a,b),quiet))
  if(cv)return group(x,y,1,ck.frame(w,z,uid,{...c.edge,candyPaper:paper},gxTexture(c,w,z,uid+'tex',a,b),quiet))
  return group(x,y,1,gxRail(k,w,z,a,paper,detail,uid,c.edge,gxTexture(c,w,z,uid+'tex',a,b),quiet))
@@ -5001,6 +5049,12 @@ else if(kind==='goal'||kind==='challenge'){
  out=bed(17,6,606,76)+emblemAt(71,44,emblem(id))+chip(394,13,177,62)+T(133,58,heading,34,244)+T(482,60,message,48,136,'middle',chipInk)
  }else if(id==='spot'||kind==='banner'){
  h=147;out=group(54,34,.72,id==='spot'?path('M-30 22V-10L-8 -28L-15 -3H-4V22ZM7 22V-10L29 -28L22 -3H33V22Z',a):badgeFace)+titleInk(110,49,heading,43,493)+(id==='spot'&&airy?bed(11,63,615,75)+path('M88 63L68 51V64Z',a):bed(11,63,615,75))+T(51,115,message,45,510)
+
+ }else if(kind==='alert'&&k===5){
+  // Give the two lines their own widths, including on the narrow handheld LCD.
+  const center=c.world===2||c.world===3,align=center?'middle':'start',left=center?366:131
+  h=136
+  out=bed(8,6,624,124)+emblemAt(69,68,emblem(id))+T(left,65,message,48,456,align,scoreInk)+T(left,107,heading,31,456,align,ink)
  }else if(kind==='alert'){
  out=bed(8,6,624,76)+emblemAt(62,44,C?petal:emblem(id))+T(112,56,G?heading.toUpperCase():heading,gv?29:33,gv?201:213)+(G?line('M323 65l18 -42',a,4):R?map(3,i=>panel(332,31+i*11,6,6,a)):C?group(340,43,.28,petal):ov&&ov!==3?group(329,43,.44,mk.insignia):N?tube('M336 30V58'):circle(335,44,4,a))+T(mv?563:G?557:576,59,message,46,mv?206:221,'end',scoreInk)
  }else{
@@ -5011,13 +5065,13 @@ else if(kind==='goal'||kind==='challenge'){
 if(!custom60&&kind==='wheel')out+=group(320,316,1,map(C?12:R?32:16,i=>group(0,0,1,C?group(0,-294,.38,petal):M?path('M0 -284L6 -298L0 -309L-6 -298Z',a):G?path('M-35 -285L-15 -306H28L7 -285Z',a):N?tube('M-25 -297H25',i%2?a:detail):panel(-12,-307,24,18,i%2?b:a),360*i/(C?12:R?32:16)))+circle(0,0,298,'none',`stroke="${foil}" stroke-width="2"`)+map(8,i=>group(0,0,1,path('M0 -279L-8 -263H8Z',gold),i*45))+circle(0,0,36,foil)+circle(0,0,28,paper)+group(0,0,.44,badgeFace))+edges.rim(c.edge,'M320 13A303 303 0 1 1 319.99 13Z')
 if(!custom60&&mv&&['wall','burst','hearts'].includes(kind))out+=group(320,208,.74,mk.insignia)
  if(!custom60&&mv&&kind==='wheel')out+=group(320,316,.83,circle(0,0,46,paper)+mk.insignia)
- if(c.edge.shadow==='Theme')out=shadow(out)
+ if(c.edge.shadow==='Theme'&&k!==5)out=shadow(out)
 
 }
 return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>.4?'#080912':'#fff7ee'}" class="cutout collection cast${k}">${out}</g>`}
 }
  if(defaults[c.pack]&&(t.kind!=="jar"||broadcast71.chosen(c)!=="Pack original"))return packArt()
- const theme=c.pack?[0,0,1,4,3,2][c.pack]:Math.max(0,skinNames.indexOf(c.skin))
+ const theme=c.pack?[0,0,1,4,3,2,1][c.pack]:Math.max(0,skinNames.indexOf(c.skin))
  if(t.kind==='prize'){
  const w=winner(c),run=t.id==='topStreak',displayName=c.showSender!==false&&w,showValue=run||!c.pHide
  const art=run?flower:fox
@@ -5107,7 +5161,7 @@ return {h,box,content:`<defs>${defs}</defs><g style="--outline:${luminance(ink)>
  body+=collar+oval(-r*.42,55,r*.28,3,'white',.78)+oval(r*.52,91,r*.16,2,'white',.72)
 
  }
- out=group(320,0,1,body)+(c.pack===4&&cuteID(c.other)?group(139,484,1,studioKit(c.other,accent,c.panel,second,c.ink).frame(362,80,sid+'tag',{shape:'Theme',border:'Off'})):c.pack===3&&cuteID(c.gamer)?group(139,484,1,arena(c.gamer,accent,c.panel,second,c.ink).frame(362,80,sid+'pod',{shape:'Theme',border:'Off'})):c.pack===2&&cuteID(c.minimal)?group(139,484,1,minimalKit(c.minimal,accent,c.panel,second,c.ink).frame(362,80,sid+'bowl',{shape:'Theme',border:'Off'})):c.pack===1&&cuteID(c.cute)?group(139,484,1,candyKit(c.cute,accent,second).frame(362,80,sid+'bowl',{shape:'Theme',border:'Off',candyPaper:c.panel})):c.pack?group(139,484,1,gxRail(c.pack-1,362,80,accent,safeColour(c.panel),c.branded?second:["","#f5b8df","#e2c19a","#f1f5ff","#fc52dc","#aa65ff"][c.pack],sid+"bowl",{shape:"Theme",border:"Off"})):stars(320,248,206)+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`)+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,c.pack?safeColour(c.ink):'white','middle',245)
+ out=group(320,0,1,body)+(c.pack===4&&cuteID(c.other)?group(139,484,1,studioKit(c.other,accent,c.panel,second,c.ink).frame(362,80,sid+'tag',{shape:'Theme',border:'Off'})):c.pack===3&&cuteID(c.gamer)?group(139,484,1,arena(c.gamer,accent,c.panel,second,c.ink).frame(362,80,sid+'pod',{shape:'Theme',border:'Off'})):c.pack===2&&cuteID(c.minimal)?group(139,484,1,minimalKit(c.minimal,accent,c.panel,second,c.ink).frame(362,80,sid+'bowl',{shape:'Theme',border:'Off'})):c.pack===1&&cuteID(c.cute)?group(139,484,1,candyKit(c.cute,accent,second).frame(362,80,sid+'bowl',{shape:'Theme',border:'Off',candyPaper:c.panel})):c.pack===6?group(139,484,1,gxWorld.surface(c,362,80,sid+'bowl',accent,second)):c.pack?group(139,484,1,gxRail(c.pack-1,362,80,accent,safeColour(c.panel),c.branded?second:["","#f5b8df","#e2c19a","#f1f5ff","#fc52dc","#aa65ff"][c.pack],sid+"bowl",{shape:"Theme",border:"Off"})):stars(320,248,206)+`<rect x="139" y="484" width="362" height="80" rx="40" fill="${c.pack?safeColour(c.panel):"#061329"}" stroke="${accent}" stroke-width="6"/>`)+group(189,524,1,coin)+txt(355,542,`${d.value} / ${d.target}`,47,c.pack?safeColour(c.ink):'white','middle',245)
  if(c.label!=='Fill the jar')out+=center(256,label,40,'white',290)
  }else if(t.kind==='goal'){
  h=174
@@ -5301,10 +5355,11 @@ if(t.kind==='timer'&&theme!==0){
 function widgetArt(c,d,serial,mini=false,tight=false){
  c=content54(c,d);c=gxDesign(c);
  if(c.type==='ranks'&&c.label==='Top gifters'&&['Best streak','Gift coins'].includes(c.studio60?.rankingBy))c={...c,label:c.studio60.rankingBy==='Best streak'?'Top streakers':'Gift coins'}
+ if(c.pack===6)c=gxWorld.palette(c)
  if(c.pack===4)c=toneOther(c);if(c.pack===3)c=suit(c);if(c.pack===2)c=mineral(c);if(c.pack===1)c=sweetPalette(c);c.edge=edges.clean(c.edge)
  const pad=edges.pad(c.edge)
  const t=typeFor(c),brand=c.branded?(c[studio60.draftIdentity]||creator.identity):null
- const accent=safeColour(brand&&c.brandAuto?brand.primary:c.color),second=brand?safeColour(brand.secondary):'#ffffff'
+ const accent=safeColour(brand&&c.brandAuto?brand.primary:c.color),second=brand?safeColour(brand.secondary):c.pack===6?gxWorld.accent[c.world]:'#ffffff'
  const bg=brand?safeColour(brand.primary):'#10131f'
  const font=Object.hasOwn(gxFonts,c.font)?gxFonts[c.font]:gxFonts.Sans
  const neon=c.skin==='Neon',flat=c.skin==='Broadcast'
@@ -5382,10 +5437,10 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  content=`<circle cx="107" cy="100" r="68" fill="${accent}" fill-opacity=".14" stroke="${accent}" stroke-width="3"/>`+mark(107,123,glyph,accent,63)+txt(204,77,t.id==='spot'?label+' · '+who:label,23,accent,'start',404)+txt(204,144,message,51,'white','start',405)
  }}
  const sid='gx'+String(serial).replace(/[^a-zA-Z0-9]/g,'')
- const free=c.floating===true||t.kind==='wheel'
+ const free=c.floating===true||t.kind==='wheel'||gxGallery.ids.has(t.id)
  let mediaTop=38,mediaWidth=216
  if(free){
- const art=studioArt(c,d,t,serial,mini,txt,accent,second,map,content,h)
+ let art=studioArt(c,d,t,serial,mini,txt,accent,second,map,content,h);if(c.pack===6)art=gxWorld.assemble(c,d,t,art,sid,mini,accent,second)
  content=art.content;h=art.h
  if(art.box)[mediaLeft,mediaTop,mediaWidth]=art.box
  if(t.id==='giftCinema'&&!mini&&activeMedia(c)){
@@ -5442,8 +5497,8 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  const x=mini||tight?0:full60&&c.size>=95?(vw-AW*scale)/2:c.position.includes('left')?36:c.position.includes('right')?vw-AW*scale-36:c.position==='Camera seam'?44:(vw-AW*scale)/2
  const y=mini||tight?0:full60&&c.size>=95?(vh-AH*scale)/2:Math.max(32,Math.min(vh-AH*scale-32,c.position==='Camera seam'?(AH*scale>160?660:550):c.position.includes('Top')?(c.vertical?vh*.085:34):c.position.includes('Bottom')?(c.vertical?vh*.81:vh-34)-AH*scale:(vh-AH*scale)/2))
  // Suppress the whole layout, including any attached identity artwork, between cues.
- if(d.hidden||t.id==='spotShow'&&atlas60.pref(c).display==='Clear after 4s'&&!d.n)return `<svg ${mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" data-graphic="${t.id}" aria-label="Waiting for cue"></svg>`
- const svg=`<svg ${mini&&!mediaLayer?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" data-graphic="${t.id}" aria-label="${safe(t.name)}" font-family="${font}">${t.kind==='prize'&&winner(c)?'<title>'+safe(winner(c).gift)+' ×'+winner(c).count+'</title>':''}${c.pack===2&&cuteID(c.minimal)?minimalCss:c.pack===3&&cuteID(c.gamer)?gamerCSS:c.pack===4&&cuteID(c.other)?otherCSS:""}<g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}${wing71?'<g transform="translate('+(contentX-lane71)+' '+contentY+')">'+wing71+'</g>':''}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini||(t.id==="welcome"&&content.includes("castAlert"))?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
+ if(d.hidden||t.id==='spotShow'&&atlas60.pref(c).display==='Clear after 4s'&&!d.n)return `<svg ${mx.data(c.pack===6?{...c,pack:2}:c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${vw} ${vh}" data-graphic="${t.id}" aria-label="Waiting for cue"></svg>`
+ const svg=`<svg ${mini&&!mediaLayer?(t.kind==='prize'?'data-demo="'+t.id+'" data-ms="'+mx.props(c).pace+'" data-glide="'+(mx.props(c).idle==='On'?mx.props(c).intensity:'Off')+'"':''):mx.data(c.pack===6?{...c,pack:2}:c,t,d)} xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${mini?AW+' '+AH:vw+' '+vh}" role="img" data-graphic="${t.id}" aria-label="${safe(t.name)}" font-family="${font}">${t.kind==='prize'&&winner(c)?'<title>'+safe(winner(c).gift)+' ×'+winner(c).count+'</title>':''}${c.pack===2&&cuteID(c.minimal)?minimalCss:c.pack===3&&cuteID(c.gamer)?gamerCSS:c.pack===4&&cuteID(c.other)?otherCSS:""}<g transform="translate(${x+scale*pad} ${y+scale*pad}) scale(${scale})"><g class="${mini||mediaLayer||c.pack===6?'':c.motion==='Rise'?'gxRise':c.motion==='Pop'?'gxPop':c.motion==='Slide'?'gxLift':'gxStill'}">${free?'':frames}${tag}${logoArt}${wing71?'<g transform="translate('+(contentX-lane71)+' '+contentY+')">'+wing71+'</g>':''}<g data-content="true" transform="translate(${contentX} ${contentY})">${edges.wrap(c.edge,content)}${mini||c.pack===6||(t.id==="welcome"&&content.includes("castAlert"))?"":mx.glints(c,t,d,640,h,accent)+mx.ambient(c,t,d,h,accent)}</g></g></g></svg>`
  if(!mediaLayer)return svg
  if(mx.props(c).idle==='Off'||mx.props(c).intensity==='Off'||matchMedia('(prefers-reduced-motion:reduce)').matches)mediaLayer=mediaLayer.replace('autoplay ','')
  const f=activeMedia(c)
@@ -5459,7 +5514,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
 
 }
 
-const fxStyle=broadcast71.css+atlasVisuals.css+`@keyframes gxDrift{0%,100%{transform:translateY(1.3%) rotate(-3.4deg)}25%{transform:translateY(-2.6%) rotate(-.8deg)}50%{transform:translateY(-.6%) rotate(3.6deg)}75%{transform:translateY(-3%) rotate(1.1deg)}}
+const fxStyle=gxGallery.css+gxWorld.css+broadcast71.css+atlasVisuals.css+`@keyframes gxDrift{0%,100%{transform:translateY(1.3%) rotate(-3.4deg)}25%{transform:translateY(-2.6%) rotate(-.8deg)}50%{transform:translateY(-.6%) rotate(3.6deg)}75%{transform:translateY(-3%) rotate(1.1deg)}}
 @keyframes gxLiftGift{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-1.8%) rotate(1.3deg)}}
 @keyframes gxSparkTrail{0%,100%{opacity:.12;transform:translateY(3px) scale(.7)}54%{opacity:.9;transform:translateY(-8px) scale(1.1)}}
 @keyframes gxBackFace{0%,32%,80%,100%{transform:scaleX(0)}40%,72%{transform:scaleX(1)}}
@@ -5704,9 +5759,9 @@ function activeMedia(c){
 const alertTiles29=[[2,'Follow'],[1,'Gift'],[4,'Like'],[0,'Chat'],[3,'Countdown'],[5,'Share'],[6,'Subscriber']]
 function selectedPack29(){
  const trial=studio60.chooseCurrent();if(trial)return trial
- const i=previewPack||house||2,key=['','cute','minimal','gamer','other'][i]
+ const i=previewPack||house||2,key=['','cute','minimal','gamer','other','','world'][i]
  const v=document.querySelector('#mixPanel .mixTools > .petal25 select')?.value
- return {i,key,v:cuteID(+(v??[0,cutePick,miniPick,gamePick,otherPick,0][i]))}
+ return {i,key,v:cuteID(+(v??[0,cutePick,miniPick,gamePick,otherPick,0,worldPick][i]))}
 }
 function browseWidget29(t){
  const {i,key,v}=selectedPack29()
@@ -5778,7 +5833,7 @@ function showMatches(){
 }
 function openWidget(idx,preset=-1){
  const t=widgetTypes[idx]
- studio60.release();if(t.kind==='prize')giftIcons.preload()
+ studio60.release();if(t.kind==='prize'||t.id==='giftGallery')giftIcons.preload()
  widgetConfig=preset<0?browseWidget29(t):gxDesign(structuredClone(widgetPresets[preset]))
  if(preset<0&&mixer.isWide71())widgetConfig.vertical=false
  const migrated=!widgetConfig.pack
@@ -5804,7 +5859,7 @@ function drawEditor(){
  <div class="widgetBench">
  <section class="stagePanel">
  <div class="widgetCanvas ${c.vertical?'vertical':''}" id="widgetCanvas"></div>
- <div class="row testLine"><button aria-pressed="${!!c.vertical}" onclick="changeFormat(true)">9:16 demo</button><button aria-pressed="${!c.vertical}" onclick="changeFormat(false)">16:9</button><button id="detailZoom" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');this.textContent=this.getAttribute('aria-pressed')==='true'?'Show full canvas':'Zoom preview';paintWidget(true)">Zoom preview</button><button onclick="cycleScene(this)">Backdrop · ${c.vertical?"Demo":"Grid"}</button>${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
+ <div class="row testLine"><button aria-pressed="${!!c.vertical}" onclick="changeFormat(true)">9:16 demo</button><button aria-pressed="${!c.vertical}" onclick="changeFormat(false)">16:9</button><button id="detailZoom" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');this.textContent=this.getAttribute('aria-pressed')==='true'?'Show full canvas':'Zoom preview';paintWidget(false);requestAnimationFrame(()=>this.closest('.stagePanel')?.scrollIntoView({block:'center'}))">Zoom preview</button><button onclick="cycleScene(this)">Backdrop · ${c.vertical?"Demo":"Grid"}</button>${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
  <button onclick="resetWidget()">${t.kind==='prize'?'Reset stream':'Reset test'}</button>
  ${ownerData93.button(c)}
  ${t.kind!=='prize'&&lastSynthetic&&([lastSynthetic.event,'Any'].includes(t.event)||t.id==='subRank'&&lastSynthetic.event==='Subscribe'||t.id==='downGoal'&&widgetData.main===lastSynthetic.event)?'<button onclick="testWidget(0,true)">Use last bench event</button>':''}</div>
@@ -5813,7 +5868,8 @@ function drawEditor(){
  <p>Export a transparent ${c.vertical?'1080 × 1920':'1920 × 1080'} HTML file. In OBS use a local Browser source with those dimensions. The fictional backdrop appears only in the preview.</p>
  <p>Exports capture the visible values, including any sample names and scores. Countdown restarts at the configured duration on load. Animations run locally. No TikTok events, external links or live updates.</p>
  ${t.id==='giftCinema'?'<p>This rehearsal plays once on opening the file, even after a test finishes here. Use Copy overlay link for a clean, empty source.</p>':''}
- <button onclick="exportWidget()">${t.id==='giftCinema'?'Download rehearsal HTML':'Download HTML'}</button>
+ ${t.id==='giftGallery'?'<p>This offline file contains only the three samples. A copied source stays clear until creator data is available.</p>':''}
+ <button onclick="exportWidget()">${t.id==='giftCinema'||t.id==='giftGallery'?'Download rehearsal HTML':'Download HTML'}</button>
  </details></section>
  <section class="card customWidget" id="customWidget"><h2>Content</h2><p class="explain60"><strong class="source71">Local preview</strong> ${esc(atlas60.help(t))}</p>${atlas60.options(c)}${c.fromArchive&&!c.id?'<p>Converted to a stream pack. Saving creates a copy and keeps your original.</p>':''}
  ${t.event==='Gift'&&t.kind!=='prize'&&(!atlas60.extra.has(t.id)||t.id==='firework'||t.id==='giftCinema')?`<div class="giftSelection"><button class="bookButton" onclick="giftBook.open('widget')">Choose gift</button>${c.giftId?`<button onclick="delete widgetConfig.giftId;delete widgetConfig.giftName;delete widgetConfig.unitCoins;drawEditor();gxSync()">Any gift</button><small>${esc(c.giftName)} · #${esc(c.giftId)} · ${esc(c.unitCoins)} coins each. Bench events must match this ID.</small>`:''}</div>`:''}
@@ -5823,7 +5879,7 @@ function drawEditor(){
  ${t.kind==='wheel'?`<div oninput="widgetConfig.wedges=v('wSpin');gxSync()">${inputBox('wSpin','Eight prompts separated by commas',c.wedges,'text','maxlength="140"')}</div>`:''}
  ${t.event==='Gift'&&t.kind!=='prize'&&(!atlas60.extra.has(t.id)||t.id==='firework')?goalImageOptions(c):''}${packButtons(c)}${mx.panel("w",c)}${edges.panel("w",c)}
  <div class="widgetFields" oninput="readWidget(event)">
- ${inputBox('wLabel',broadcast71.standings(c)?'Display label · separate from rank':'Headline',c.label,'text','maxlength="38"')}
+ ${inputBox('wLabel',t.kind==='legend'?'Left wording':broadcast71.standings(c)?'Display label · separate from rank':'Headline',c.label,'text','maxlength="38"')}
  ${['alert','latest','level'].includes(t.kind)?inputBox('wPerson','Sample viewer',c.person||'Nova','text','maxlength="28"'):''}
  ${t.id==='spot'?inputBox('wMessage','Message',c.a,'text','maxlength="28"'):''}
  ${pair?`<div class="pair">${inputBoxLine('wA',duo?'Team / option A':'First line',c.a)}${inputBoxLine('wB',duo?'Team / option B':'Second line',c.b)}</div>`:''}
@@ -5850,8 +5906,14 @@ function cycleScene(el){
  }
  function paintWidget(editing=false){
  if(!$('widgetCanvas'))return
- $('widgetCanvas').innerHTML=widgetArt($('detailZoom')?.getAttribute('aria-pressed')==='true'?{...widgetConfig,size:88,position:'Centre'}:widgetConfig,widgetData,'preview')
- $('widgetCanvas').classList.toggle('adjusting',editing)
+ const zoom=$('detailZoom')?.getAttribute('aria-pressed')==='true',frame=$('widgetCanvas')
+ frame.innerHTML=widgetArt(widgetConfig,widgetData,'preview',false,zoom)
+ frame.closest('.stagePanel')?.classList.toggle('inspect114',zoom)
+ if(zoom){
+  const rect=frame.querySelector('svg')?.viewBox?.baseVal
+  if(rect?.width&&rect?.height)frame.style.setProperty('--lens114',String(rect.width/rect.height))
+ }else frame.style.removeProperty('--lens114')
+ $('widgetCanvas').classList.toggle('adjusting',editing&&!gxGallery.ids.has(widgetConfig.type)&&widgetConfig.pack!==6)
  if($('pInfo'))listPrize();playPrize($('widgetCanvas'))
  atlas60.onDraw();studio60.localPulse()
 }
@@ -5872,7 +5934,7 @@ function readWidget(event){
  if(!event.target.checkValidity())return
  if(event.target.id==='wColor')c.manualHighlight=true
  if(event.target.id==='wColor'&&c.branded){c.brandAuto=false;c.customBrandColor=v('wColor')}
- c.label=v('wLabel');c.name=v('wName');if(!(c.pack===1&&c.cute||c.pack===2&&c.minimal||c.pack===3&&c.gamer||c.pack===4&&c.other)||event.target.id==='wColor')c.color=safeColour(v('wColor'));if(!(c.pack===2&&c.minimal||c.pack===3&&c.gamer||c.pack===4&&c.other)||event.target.id==='wFont')c.font=v('wFont')
+ c.label=v('wLabel');c.name=v('wName');if(!(c.pack===1&&c.cute||c.pack===2&&c.minimal||c.pack===3&&c.gamer||c.pack===4&&c.other||c.pack===6)||event.target.id==='wColor')c.color=safeColour(v('wColor'));if(!(c.pack===2&&c.minimal||c.pack===3&&c.gamer||c.pack===4&&c.other||c.pack===6)||event.target.id==='wFont')c.font=v('wFont')
  c.position=v('wPosition');c.size=+v('wSize');if(c.motion!==v('wMotion')){c.intensity=v('wMotion')==='None'?'Off':'Expressive';$('wintensity').value=c.intensity}c.motion=v('wMotion')
  if($('wValue'))c.value=+v('wValue')
  if($('wTarget'))c.target=+v('wTarget')
@@ -5898,7 +5960,7 @@ function setupMissing(done){
  <p>No identity is saved in this browser. Add a creator name and colours here. Your overlay will stay open.</p>
  ${identityPage()}`
  document.body.append(modal)
- modal.querySelector('.hero').remove()
+ modal.querySelectorAll(':scope > .hero,:scope > .pageTitle60,:scope > .subtitle60').forEach(el=>el.remove())
  modal.querySelectorAll('.grid>.card:last-child .row').forEach(el=>el.remove())
  $('saveBrand').textContent='Save and apply'
  $('exitSetup').onclick=()=>modal.close()

@@ -484,6 +484,7 @@ const shell60=(()=>{
      for(let v=1;v<=4;v++)opts+='<option value="'+family+'-'+v+'" '+(family===3&&v===3?'selected':'')+'>'+esc(studio60.chosenName({i:family,v}))+'</option>'
      opts+='</optgroup>'
    }
+   opts+='<optgroup label="3D">'+Array.from({length:5},(_,v)=>'<option value="6-'+v+'">'+esc(studio60.chosenName({i:6,v}))+'</option>').join('')+'</optgroup>'
    return `<section class="card brandTest60"><div class="bar60"><h2>Identity preview</h2><span>Draft</span></div>
    <label>Preview style<select id="brandLook60" onchange="refreshIdentity()">${opts}</select></label>
    <div id="brandShow60" class="ink60" aria-label="Sample goal and alert"></div>
@@ -509,7 +510,7 @@ const shell60=(()=>{
      const [f,v]=$('brandLook60').value.split('-').map(Number)
      const render=(id,serial)=>{
        const t=widgetTypes.find(t=>t.id===id),c=dress(initialWidget(t,true),f,true)
-       c[['','cute','minimal','gamer','other'][f]]=v
+       c[f===6?'world':['','cute','minimal','gamer','other'][f]]=v
        Object.assign(c,{color:safeColour(b.primary),branded:true,brandAuto:true,logoOn:true,placement:'Left',textOptIn:true,nameOn:false,sloganOn:false,communityOn:false,[studio60.draftIdentity]:b})
        return '<div>'+widgetArt(c,widgetModel(c),'identity'+serial,false,true)+'</div>'
      }
