@@ -4671,7 +4671,11 @@ else if(kind==='goal'||kind==='challenge'){
  const gem=group(0,2,.95,path('M-46 -12L-24 -36H24L46 -12L0 40Z',grad('prism','#e1faff #73bcff #784ecb #e6aaff','h'),'stroke="#d3faff" stroke-width="2"')+path('M-46 -12L-24 -36L-18 -12L0 -36L18 -12L24 -36L46 -12Z',light)+path('M-18 -12L0 40L18 -12Z',grad('core','#ffffff #72ffff #4774d9 #29337d'))+mirror(path('M-46 -12L-14 4L0 40L-34 1Z','#fff','opacity=".52"')+line('M-46 -12H0M-18 -12L0 40','#fff',1.1))+group(25,-27,.77,shine))
  const fire=path('M0 43C-34 42 -39 13 -23 -14Q-24 -1 -15 1Q4 -20 -6 -47Q24 -30 17 -3Q25 -5 27 -16C48 18 28 44 0 43',grad('heat','#ff5859 #ff7410 #ffe27e'))+path('M-5 41Q-25 33 -12 9L-8 18Q5 6 6 -12Q34 31 -5 41',cream)+line('M-24 6Q-29 19 -21 28','#ffd78a',3)
  const sun=map(10,i=>group(0,0,1,path('M0 -44L11 -27L0 -14L-11 -27Z',i%2?gold:metal),i*36))+circle(0,0,30,metal)+circle(0,0,24,paper)+group(0,0,.49,crown)
- const symbol=run?(G?fire:R?group(0,0,.98,fire)+mirror(path('M22 39L44 13L42 31Z',gold)):group(0,0,.29,flower)):C?group(0,0,.3,fox):G?cup:R?sun:gem
+ // Keep the Rose sample recognisable across packs when its verified media is unavailable.
+ const symbol=run
+  ? w?.id==='5655'||(!G&&!R)?group(0,0,.29,flower)
+    : G?fire:group(0,0,.98,fire)+mirror(path('M22 39L44 13L42 31Z',gold))
+  : C?group(0,0,.3,fox):G?cup:R?sun:gem
  const orbit=mv?mirror(group(222,68,1,mk.insignia)+group(184,-119,.46,mk.insignia)+line('M159 155h54',a,3)):cv?mirror(group(231,78,1.25,ck.icon,cv===3?0:14)+group(223,-74,1.1,ck.twinkle(ck.spark))+group(192,-134,.65,ck.star)):mirror(C?line('M116 -145Q275 0 119 145',a,4)+group(173,63,.85,petal)+group(154,99,.42,petal):M?path('M134 127H184V77L174 111Z M134 -127H184V-77L174 -111Z',a)+line('M184 -85V85',a,2,.68):G?path('M142 113L214 20V-12L142 81ZM157 56L214 -18V-32L157 41Z',a)+path('M156 -60L214 -134V-151L156 -77Z',b):N?tube('M145 122L197 70V-70L145 -122',detail)+tube('M170 44V-44',a):map(5,i=>panel(178+Math.floor(2-Math.abs(i-2))*17,-97+i*44,17,32,i%2?b:a)))
 
  const plaque=airy?unboxed(320,73,label.toUpperCase(),id==='giftAlert'?40:67,456,'middle')+group(320,38,1,mirror(gv||ov?group(268,0,1.04,mk.insignia):G?path('M232 25L248 -21H268L251 25ZM262 25L279 -21H287L271 25Z',a):N?tube('M232 -16H258L276 1L259 18H231'):R?map(3,i=>panel(236+i*16,-16+i*8,12,32-i*7,[a,b,a][i])):C?group(262,0,.72,petal):path('M245 0L293 -4L277 1L293 5Z',a))):bed(40,6,560,79)+T(320,68,label.toUpperCase(),id==='giftAlert'?40:65,461,'middle')
