@@ -13,8 +13,8 @@ tapRun|Tap sprint|Goals|Like|sprint|Tap sprint|16|50|A short consecutive-like ch
 shareBoard|Top sharers|Rankings|Share|rank|Most shares|0|1|Rank by cumulative shares, with ties in arrival order.|top shares leaderboard
 activeBoard|Top engagement|Rankings|Any|rank|Most active|0|1|One point per accepted interaction. Passive views do not count.|top engagers leaderboard
 boardCycle|Leaderboard rotation|Rankings|Any|boards|Room leaders|0|1|Cycle between gifts, likes, shares, activity and points. Set the dwell time below.|leaderboard rotator top gifters sharers likers engagers points
-place|Live rank|Rankings|Climb|place|Gaming|31|430|Set a starting position and the gap to the next. Rehearse a climb with local points.|room rank gap
-league|League tracker|Rankings|Climb|league|Division B|64|100|Track a manual division target and a promotion. No platform ranking is connected.|level fragments
+place|Live rank|Rankings|Climb|place|Gaming|31|430|Set your starting place and test a climb locally. No rankings are fetched.|room rank gap chart movement position
+league|League tracker|Rankings|Climb|league|Division B|64|100|Choose a division and test promotion locally. No platform data is connected.|level fragments league tracker movement tournament division time left crest badge
 randomRank|Rank drop|Recognition|Follow|badge|Welcome rank|1|1|Award a playful fictional title on follow. No prizes or paid entry.|random rank
 roomScore|Battle record|Rankings|Score|arena|Match score|32|27|Edit team names. Add points to either side, finish a round or reset for a new opponent.|tiktok live battle score wins losses
 summit|Time on top|Games|Chat|summit|On the summit|0|20|Free challenge. A new player can claim the lead with !claim before time expires.|throne king hill
@@ -61,7 +61,8 @@ keys|Input display|Tools|Press|keys|Inputs|0|1|Try the pads or a focused keyboar
 profile|Creator card|Tools|Next|profile|Find me here|0|1|Show an alias and a short line you supply. No profile lookup.|tiktok card follow social
 playerCard|Player card|Tools|Next|player|Party open|0|1|Display a player alias and game name. No account connection.|roblox card gamer
 subAlert|Subscriber alert|Alerts|Subscribe|latest|New subscriber|0|1|Preview a subscription notice, or use an Actions rule for event routing.|subscribe alert
-shareAlert|Share alert|Alerts|Share|latest|Shared by|0|1|Preview an individual share. Use Actions to route a transient alert to a screen.|share alert`.split('\n').map(line=>{
+shareAlert|Share alert|Alerts|Share|latest|Shared by|0|1|Preview an individual share. Use Actions to route a transient alert to a screen.|share alert
+giftCinema|Full-screen Gift Animation|Alerts|Gift|giftCinema|Gift received|1|1|Play an original GOATIX effect or silent local media on a completed gift. Choose a gift, a minimum total, or both. Use a screen rule to queue the animation.|full screen gifts animation animated gifts cinema reaction alert effect celebration full-screen`.split('\n').map(line=>{
  const [id,name,group,event,kind,label,start,end,help,tags]=line.split('|')
  return {id,name,group,event,kind,label,value:+start,target:+end,help,tags}
 })
@@ -152,6 +153,7 @@ function fields(c){
  if(['lastCycle','statLoop','boardCycle'].includes(id))sel('startWith','Start with',id==='lastCycle'?events:id==='statLoop'?metrics:boardLabels)
  if(id==='chatDock')sel('timestamps','Local clock',['Show','Hide'])
  if(['feed','rank'].includes(t.kind)&&!list.some(x=>x.key==='sample'))sel('sample','Starting rows',['Examples','Empty'],['collection','pointsBoard','likesBoard'].includes(id)?'Empty':'Examples')
+ broadcast71.fields(c,list,sel,num,str)
  return list
 }
 function pref(c){
@@ -162,13 +164,13 @@ function pref(c){
  return out
 }
 function applyDefaults(c,t){
- if(['heartGoal','firework','giftCount','giftTrio','giftLoop','coinsGoal','giftFeed','spotShow'].includes(t.id)){
+ if(['heartGoal','firework','giftCount','giftTrio','giftLoop','coinsGoal','giftFeed','spotShow','giftCinema'].includes(t.id)){
   c.giftId='';c.giftName=''
  }
- if(['spotShow','snow','ice'].includes(t.id))c.position='Centre'
- return c
+ if(['spotShow','snow','ice','giftCinema'].includes(t.id))c.position='Centre'
+ return broadcast71.defaults(c)
 }
-const frame=id=>['snow','spotShow','ice'].includes(id)
+const frame=id=>['snow','spotShow','ice','giftCinema'].includes(id)
 function size(t){
  if(frame(t.id))return 100
  if(['spotShow','snow','ice','cameraSkin'].includes(t.id))return 90
@@ -197,12 +199,13 @@ const eligible=(e,f)=>(!f.role||f.role==='Everyone'||f.role===e.viewer||e.viewer
 const alias=(d,x)=>d.n?names[(d.n-1)%names.length]:x||names[0]
 const statIndex={Viewers:0,Like:1,Chat:2,Share:3,Follow:4,Gift:5}
 const countdown=(s,unit=1000)=>Date.now()+s*unit
-const queueSongs=()=>songs54.ready().map(x=>[string(x.title,32),string(x.artist,24)]).slice(0,5)
+const queueSongs=()=>songs54.ready().map(x=>[string(x.title,32),string(x.artist,24),string(x.user,24)]).slice(0,5)
 const readyNames=['Rim Light','Paper Lane','Across Town']
 function seed(c,d){
  const id=c.type,t=typeFor(c),f=pref(c),r=desk.snapshot54(),q=r.rows,examples=f.sample==='Examples'
  const metric=f.metric||t.event
  d.focus=f.startWith?Math.max(0,(id==='lastCycle'?events:id==='statLoop'?metrics:boardLabels).indexOf(f.startWith)):0;d.wave=1;d.open=true;d.stamp=0;d.note=''
+ broadcast71.init(c,d,f)
  d.person=f.alias||d.person
  if(id==='subRank')d.value=f.level
  if(id==='pointCard')d.value=f.points
@@ -236,7 +239,20 @@ function seed(c,d){
  if(id==='randomRank'){d.titles=listOf(f.list);d.badge=d.titles[0]||'Nova'}
  if(id==='keys')d.key=-1
  if(t.kind==='rank'&&['shareBoard','activeBoard','ranks'].includes(id)){
-  const b=score(q,id==='shareBoard'?'Share':id==='ranks'?'Gift':'Activity')
+  let b=score(q,id==='shareBoard'?'Share':id==='ranks'?'Gift':'Activity')
+  if(id==='ranks'&&f.rankingBy!=='Gift units'){
+   b=[]
+   for(const event of q.slice().reverse())if(event.event==='Gift'&&event.user&&event.end!==false){
+    const n=number(event.amount,0,9999999,0)
+    if(f.rankingBy==='Best streak'){
+     if(n<2||String(event.giftId)==='7934'||event.gift==='Heart Me'||event.comboEligible===false)continue
+     const best=b.find(x=>x[0].toLowerCase()===event.user.toLowerCase())?.[1]||0
+     if(n>best)award(b,event.user,n-best)
+    }else if(coinValue(event))award(b,event.user,n*coinValue(event))
+   }
+   if(!b.length&&examples)d.leadingGift71=f.rankingBy==='Best streak'?'Rose':'Lion'
+   if(!b.length&&examples)b=f.rankingBy==='Best streak'?[['Mika',12],['Echo',9],['Rune',4]]:[['Luna',29999],['Mika',12],['Echo',9]]
+  }
   if(b.length||f.sample==='Empty')d.board=b
  }
  if(['collection','pointsBoard','likesBoard'].includes(id)&&!d.board.length&&examples)d.board=sampleBoard(1).map((x,i)=>id==='collection'?[['Rose','Heart Me','Lion'][i],x[1]]:x)
@@ -272,7 +288,7 @@ function tally(d,f){
  if(f.teams==='2 v 2')return [sums[0]+sums[2],sums[1]+sums[3]]
  return f.teams==='Open field'?sums:sums.slice(0,2)
 }
-function giftPass(c,e,f=pref(c)){return c.type==='heartGoal'?giftEq('Heart Me',e):c.type==='giftCount'&&f.selected!=='Any gift'?giftEq(f.selected,e):['gifts','challenge','firework'].includes(c.type)&&c.giftId?String(e.giftId||e.gift_id||e.gift)===String(c.giftId)||!e.giftId&&!e.gift_id&&!!c.giftName&&same(c.giftName,e.gift):true}
+function giftPass(c,e,f=pref(c)){return c.type==='heartGoal'?giftEq('Heart Me',e):c.type==='giftCount'&&f.selected!=='Any gift'?giftEq(f.selected,e):['gifts','challenge','firework','giftCinema'].includes(c.type)&&c.giftId?String(e.giftId||e.gift_id||e.gift)===String(c.giftId)||!e.giftId&&!e.gift_id&&!!c.giftName&&same(c.giftName,e.gift):true}
 function outcome(c,d,f=pref(c)){
  if(!d.target||d.value<d.target||!f.end)return
  d.success=true
@@ -290,6 +306,7 @@ function agree(c,d,e,f){
  if(e.event==='Gift'&&(e.type==='gift_streak'||e.complete===false||e.final===false))return false
  const id=c.type,t=typeFor(c)
  if(id==='downGoal')return d.main===e.event
+ if(id==='giftCinema')return e.event==='Gift'&&e.end!==false&&giftPass(c,e,f)&&sources71.qualifies(f,e)
  if(id==='spotShow')return f.mode===e.event
  if(id==='subEntry')return e.event==='Join'&&e.viewer==='Subscribers'
  if(id==='vipBox')return e.event==='Join'&&e.viewer==='Super Fans'
@@ -309,9 +326,10 @@ function timeLeft(d){return d.stamp>0?Math.max(0,Math.ceil((d.stamp-Date.now())/
 function reconcile(c,d){
  if(!d.stamp||d.stamp>Date.now())return false
  d.stamp=0
+ if(c.type==='giftCinema'&&sources71.advance(c,d))return true
  if(c.type==='summit'){d.closed=true;d.note=d.person+' held the lead.'}
  if(c.type==='tapRun'){d.value=0;d.note='The tap chain expired.'}
- if(c.type==='ice'||c.type==='spotShow'){d.hidden=true;d.note='Cleared · replay to show again'}
+ if(c.type==='ice'||c.type==='spotShow'||c.type==='giftCinema'){d.hidden=true;d.note='Cleared · replay to show again'}
  return true
 }
 function play(c,d,e,side=0,op=''){
@@ -321,7 +339,7 @@ function play(c,d,e,side=0,op=''){
  if(!extra.has(id)&&!goal&&!activity)return false
  reconcile(c,d)
  if(!agree(c,d,e,f)){d.note='This sample doesn’t match. Nothing changed.';return true}
- if(d.hidden&&id!=='ice'&&id!=='spotShow'){d.note='Reset to show the finished goal.';return true}
+ if(d.hidden&&!['ice','spotShow','giftCinema'].includes(id)){d.note='Reset to show the finished goal.';return true}
  const random=n=>Math.floor(Math.random()*n),n=d.n+1,user=string(e?.user,24)||names[n%names.length],key=user.toLowerCase()
  const amount=e?number(e.amount,0,9999999,1):f.step||1
  const event=e?.event||(d.main==='Any'?events[n%5]:d.main)
@@ -329,6 +347,7 @@ function play(c,d,e,side=0,op=''){
  const stop=s=>{d.note=s;return true}
  const next=s=>{d.n=n;d.note=s||'Test '+n+' · '+event;return true}
  d.success=false;d.previous=d.value
+ if(broadcast71.enhanced(c))return broadcast71.move(c,d,f,amount,op,next,stop)
  if(goal||id==='heartGoal'){
   const gauge=id==='viewerGoal'||id==='downGoal'&&f.metric==='Viewers'
   const coins=id==='coinsGoal'||id==='downGoal'&&f.metric==='Coins'
@@ -339,7 +358,17 @@ function play(c,d,e,side=0,op=''){
  if(k==='rank'){
   if(id==='activeBoard'&&['Join','Viewers','Stream start','Stream end'].includes(event))return stop('A view does not count as an interaction.')
   d.order=d.board.map(z=>z[0]);d.person=user
-  award(d.board,user,e?(id==='activeBoard'?1:amount):(d.board[0]?.[1]||0)+1)
+  if(id==='ranks'&&f.rankingBy==='Best streak'){
+   if(e&&(amount<2||e.end===false||String(e.giftId)==='7934'||e.gift==='Heart Me'||e.comboEligible===false))return stop('Waiting for a qualifying streak')
+   const current=d.board.find(row=>row[0].toLowerCase()===user.toLowerCase())?.[1]||0
+   const high=e?amount:Math.max(2,(d.board[0]?.[1]||0)+1)
+   if(high<=current)return stop('Streak already counted')
+   award(d.board,user,high-current)
+  }else if(id==='ranks'&&f.rankingBy==='Gift coins'){
+   if(e&&(!coinValue(e)||e.end===false))return stop('A completed gift and coin value are required')
+   award(d.board,user,e?amount*coinValue(e):(d.board[0]?.[1]||0)+1)
+  }else award(d.board,user,e?(id==='activeBoard'?1:amount):(d.board[0]?.[1]||0)+1)
+  if(id==='ranks'&&d.board[0]?.[0]===user)d.leadingGift71=e?sources71.metadata(e.giftId||e.gift)?.name:f.rankingBy==='Best streak'?'Rose':null
   return next(user+' · table updated')
  }
  if(k==='feed'||k==='dock'){
@@ -486,7 +515,12 @@ function play(c,d,e,side=0,op=''){
  case 'giftEntry':d.person=e?.user||f.alias;break
  case 'keys':d.key=op==='pad'?side:n%4;break
  case 'ice':d.hidden=false;d.stamp=op==='thaw'?0:countdown(f.seconds);d.hidden=op==='thaw';return next(d.hidden?'Thawed':'Frost active')
- case 'spotShow':d.hidden=false;d.person=user;d.stamp=f.display==='Hold for layout'?0:countdown(4);return next(f.mode+' · '+user)
+ case 'giftCinema':{
+   const accepted=sources71.cue(c,d,e,f)
+   if(!accepted.ok)return stop(accepted.note)
+   return next(accepted.note)
+  }
+  case 'spotShow':d.hidden=false;d.person=user;d.stamp=f.display==='Hold for layout'?0:countdown(4);return next(f.mode+' · '+user)
  case 'pet':d.value=d.value>=d.target?1:d.value+1;d.success=d.value>=d.target;break
  case 'firework':d.person=user;d.value=amount;break
  default:d.person=user;d.value+=amount
@@ -498,7 +532,7 @@ const legacyHints={
  follow:'Count new followers towards a target.',likes:'Count the likes in each sample, not just the number of events.',shares:'Celebrate a share target.',gifts:'Count completed gift units. Choose a specific gift in the library.',timer:'Start, pause or adjust your countdown. Extensions are capped per session.',ranks:'Rank by gift count and animate new positions.',battle:'Practise both scores here. Stream Lab accepts !team a and !team b.',chat:'A short, readable list of chat messages.',hearts:'Send a stream of hearts on likes.',jar:'Drop gifts into a transparent jar. Set its capacity.',count:'Set your starting follower total.',watch:'Set the starting audience reading.',stats:'Show viewers, likes and activity together.',last:'Display the newest interaction.',lastFollow:'Recognise the newest follower.',lastGift:'Display your latest supporter.',welcome:'A follower thank-you. Use Actions for automatic cues.',entrance:'A welcome when a viewer joins.',level:'Show a sample gifter level increase.',challenge:'Track one gift challenge.',poll:'Two choices. Practise a vote here or use Stream Lab for one vote per alias.',wall:'React to chat with animated emblems.',burst:'Use the gift library to replace the star with a matching icon.',news:'Alternate two messages on cue.',social:'Display your social handles one at a time.',ticker:'Mix events or filter by audience and event type.',spot:'Bring a single message on screen.',topGift:'Highest single gift value. Counts are shown separately.',topStreak:'Best consecutive gift count. Rose is the sample. No native gift video is bundled.',wheel:'Rotate through eight free activity prompts.',train:'Build a 30-second chain of activity.',milestone:'Show successive follower targets.',collection:'See the most collected gifts, ranked by units.',likesBoard:'Rank by total likes.',pointsBoard:'Compare points in this local rehearsal.',fanBadge:'Greet a fan and display their fan club level.',playing:'Uses the title marked on air. No audio or service is connected.',guess:'Practise !guess in Stream Lab.',disc:'Try !drop in Stream Lab. Points are for practice only.',draw:'Use !join in Stream Lab. Free draws with no prizes.',campaign:'Count a set of gifts over a campaign.',giftAlert:'Welcome a gift on screen. Use Actions for automatic cues.'
 }
 const help=t=>t.help||legacyHints[t.id]||''
-const labels={tapRun:'Send taps',place:'Add points',league:'Add progress',boardCycle:'Next table',roomScore:'Point A',prediction:'Vote A',summit:'Take lead',pitch:'Try a vote',survival:'Eliminate one',roll:'Roll',compass:'Try answer',cipher:'Try word',missing:'Try letter',scramble:'Try answer',relayWord:'Add word',odd:'Try a pick',raid:'Send likes',queue:'Join queue',pointCard:'Show points',giftLoop:'Next gift',giftTrio:'Add gift',songQueue:'Refresh queue',snow:'Stir flakes',ice:'Freeze',cameraSkin:'Run lights',pet:'Recharge',keys:'Tap pad',actionStrip:'Next prompt',spotShow:'Play alert',statLoop:'Next stat',lastCycle:'Next event',randomRank:'Reveal rank',firework:'Launch',downGoal:'Add progress',customGoal:'Add step'}
+const labels={giftCinema:'Test gift animation',tapRun:'Send taps',place:'Add points',league:'Add progress',boardCycle:'Next table',roomScore:'Point A',prediction:'Vote A',summit:'Take lead',pitch:'Try a vote',survival:'Eliminate one',roll:'Roll',compass:'Try answer',cipher:'Try word',missing:'Try letter',scramble:'Try answer',relayWord:'Add word',odd:'Try a pick',raid:'Send likes',queue:'Join queue',pointCard:'Show points',giftLoop:'Next gift',giftTrio:'Add gift',songQueue:'Refresh queue',snow:'Stir flakes',ice:'Freeze',cameraSkin:'Run lights',pet:'Recharge',keys:'Tap pad',actionStrip:'Next prompt',spotShow:'Play alert',statLoop:'Next stat',lastCycle:'Next event',randomRank:'Reveal rank',firework:'Launch',downGoal:'Add progress',customGoal:'Add step'}
 const typed={summit:'!claim',pitch:'!pick 1',survival:'!in',roll:'!roll',compass:'Answer',cipher:'Five letters',missing:'A letter',scramble:'Answer',relayWord:'Next word',odd:'1–4',queue:'!join',pointCard:'!points',prediction:'!vote b'}
 const extras={
  pitch:[['close','End voting']],roomScore:[['b+','Point B'],['close','Final'],['again','Rematch']],
@@ -510,21 +544,22 @@ const extras={
 const padLabels=f=>f.keys==='Arrows'?['↑','←','↓','→']:f.keys==='Pad'?['X','Y','A','B']:['W','A','S','D']
 function testBar(c){
  const f=pref(c),id=c.type
- let options=(extras[id]||[]).slice()
+ let options=[...broadcast71.tryButtons(c),...(extras[id]||[])]
  if(id==='roomScore'&&f.teams!=='1 v 1')options.splice(1,0,['c+','Point C'],['d+','Point D'])
  const bar=options.map(([key,title])=>`<button type="button" data-atlas="${key}" onclick="atlas60.operate('${key}')">${title}</button>`).join('')
  const hint=typed[id]
  const form=hint?`<form class="entry60" onsubmit="event.preventDefault();atlas60.tryChat()"><label>Test alias<input id="alias60" value="Nova" required autocomplete="off" maxlength="22"></label><label>Practice input<input id="guess60" autocomplete="off" required maxlength="48" placeholder="${hint}"></label><button>Try</button></form>`:''
  const pad=id==='keys'?`<div class="key60" role="group" tabindex="0" aria-label="Test pad. Listens only while this area has focus." onkeydown="atlas60.pad(event)">${padLabels(f).map((s,i)=>`<button type="button" onclick="atlas60.operate('pad',${i})">${s}</button>`).join('')}</div>`:''
- return bar||form||pad?`<div class="atlasTry">${bar?'<div class="row">'+bar+'</div>':''}${form}${pad}</div>`:''
+ return bar||form||pad||broadcast71.standings(c)?`<div class="atlasTry">${bar?'<div class="row">'+bar+'</div>':''}${form}${pad}</div>`:''
 }
 function options(c){
  const f=pref(c),fs=fields(c)
  if(!fs.length)return ''
- return `<div class="opts60">${fs.map(x=>{
+ const field=x=>{
   const key='data-setting="'+x.key+'" onchange="atlas60.edit(this)"',val=f[x.key]
   return '<label>'+x.label+(x.values?'<select '+key+'>'+x.values.map(v=>'<option '+(v===val?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input '+(x.key==='additional'?'':'required ')+key+(x.cap?' maxlength="'+x.cap+'"':' type="number" min="'+x.min+'" max="'+x.max+'"')+' value="'+esc(String(val))+'">')+'</label>'
- }).join('')}</div>`
+ }
+ return broadcast71.optionPanel(c,f,fs,field)||`<div class="opts60">${fs.map(field).join('')}</div>`
 }
 let watch,sendTimer
 function reset(){
@@ -534,6 +569,14 @@ function onDraw(){
  reset()
  const c=widgetConfig,d=widgetData,root=$('widgetCanvas')
  if(!root||!c||!d)return
+ if(d.round71&&root.querySelector('[data-round71]')){
+  const tick=()=>{
+   if(widgetData!==d||!root.isConnected){reset();return}
+   broadcast71.syncClock(root,d)
+   if(!broadcast71.seconds(d))reset()
+  }
+  watch=setInterval(tick,400);tick()
+ }
  if(d.stamp>0){
   const sync=()=>{
    if(widgetData!==d||!root.isConnected){reset();return}
@@ -594,6 +637,8 @@ function edit(el){
  const f=pref(c),name=el.dataset.setting,old=f[name]
  if(old===undefined)return
  f[name]=el.type==='number'?+el.value:string(el.value,140)
+ if(name==='collected'&&f.collected>=f.slots){el.value=old;return toast('Held fragments must be fewer than the promotion target.')}
+ if(name==='slots'&&f.collected>=f.slots){f.collected=f.slots-1;document.querySelector('[data-setting="collected"]').value=f.collected}
  if(!String(f[name]).trim()&&name!=='additional'||el.type!=='number'&&el.tagName!=='SELECT'&&(privateText(f[name])||/[<>]/.test(el.value))){el.value=old;return toast('Use short display text without private details or links.')}
  if(name.startsWith('item')){
   const other=Object.keys(f).find(key=>key!==name&&key.startsWith('item')&&f[key]===f[name])
@@ -612,7 +657,12 @@ function edit(el){
   if(c.type==='statLoop'&&(arr.length!==6||arr.some(x=>!/^\d{1,6}$/.test(x)))||!arr.length||c.type==='survival'&&unique(arr).length<2){el.value=old;return toast(c.type==='statLoop'?'Use six numbers, separated by commas.':'Check your list. At least two names for knockout.')}
  }
  c.studio60={...c.studio60,...f};widgetDirty=true
- if(name==='teams'){const group=el.closest('.opts60');group.outerHTML=options(c);document.querySelector('[data-setting=teams]')?.focus({preventScroll:true})}
+ if(name==='viewerFace'&&typeFor(c).kind==='prize')c.showAvatar=f.viewerFace==='On'
+ const layoutChanged=name===broadcast71.keyFor(c)
+ if(c.type==='giftCinema'&&name==='ratio'){changeFormat(f.ratio==='9:16');return}
+ if(name==='teams'||layoutChanged)broadcast71.refresh(el,c)
+ if(layoutChanged&&broadcast71.standings(c)&&(old==='Pack original'||f[name]==='Pack original')){resetWidget();return}
+ if(broadcast71.visual(c,name)){paintWidget(true);return}
  if(c.type==='timer'){paintWidget(true);return}
  if(['rotate','period','shape','ratio','finish','mode','density','caption','captionText','handle','line','keys','growth','end','step'].includes(name)){paintWidget(true);return}
  if(name==='teams'||name==='source'){
@@ -627,7 +677,7 @@ function tryChat(){
  play(widgetConfig,widgetData,{user,text,event:'Chat',amount:1});paintWidget();note()
 }
 function aliases(t){
- const common={'ranks':'top gifters gift board','level':'gifter level up','timer':'subathon countdown timer','lastFollow':'last follower','lastGift':'last gifter','giftAlert':'gift alerts','welcome':'follower alert','fanBadge':'fan club entrance','news':'announcements','social':'social media','wall':'emote wall','battle':'team vs team','burst':'gift cannon','jar':'coin jar','topGift':'top gift','topStreak':'top streak rose'}
+ const common={'ranks':'top gifters gift board top streakers streak leaderboard best streak coin leaders','level':'gifter level up','timer':'subathon countdown timer','lastFollow':'last follower','lastGift':'last gifter','giftAlert':'gift alerts','welcome':'follower alert','fanBadge':'fan club entrance','news':'announcements','social':'social media','wall':'emote wall','battle':'team vs team','burst':'gift cannon','jar':'coin jar','topGift':'top gift','topStreak':'top streak rose'}
  return [t.tags,common[t.id],{"topGift":"highest single gifter","ticker":"live feed activity","chat":"feeds chat chatbox","draw":"last one in free raffle name draw","train":"hype train","campaign":"gift campaigns","lastCycle":"last x overlays last events carousel","lastRail":"last x overlays last events bar","cameraSkin":"graphic overlays frame trim","collection":"gift challenges","giftTrio":"gift challenges progress","last":"last events last x overlays","chatDock":"feeds obs dock","giftCount":"gift counter","ranks":"top gifter leaderboards","boardCycle":"leaderboards","news":"announcements","disc":"discdrop","poll":"polls/predictions predictions polls","prediction":"polls/predictions predictions polls","guess":"guess the number","downGoal":"countdown goals","timer":"timers","wheel":"wheel of actions wheel actions spin wheel","statLoop":"stream stats rotator","fanBadge":"fan club level super fans","profile":"tiktok card profile","giftAlert":"gift alerts","spotShow":"full screen alerts"}[t.id],t.kind==='goal'?'goal overlays bar radial dial text tower progress target':t.kind==='rank'?'rankings leaderboards':t.kind==='feed'?'feeds':'',t.name,t.group].join(' ')
 }
 return {frame,preset,tally,listOf,giftEq,giftPass,coinValue,additions,register,extra,fields,pref,seed,play,options,testBar,operate,tryChat,edit,pad,padLabels,applyDefaults,size,help,labels,aliases,available,gifts,events,boardLabels,metrics,reconcile,timeLeft,onDraw,reset,agree}

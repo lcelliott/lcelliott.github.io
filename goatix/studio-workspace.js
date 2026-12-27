@@ -46,7 +46,7 @@ const studio60=(()=>{
  }
  function chooseCurrent(){
   const i=previewPack||house||2
-  return work30==='browse'&&trial&&trial.i===i?trial:null
+  return work30==='browse'&&trial?trial:null
  }
  function pick(f,v,convert=false){
   const prev=selectedPack29(),card=document.activeElement?.id,active=document.activeElement?.dataset?.family
@@ -54,9 +54,12 @@ const studio60=(()=>{
   if(!familiesAs(f).includes(v))v=1
   const i=v===5?5:f;memo[f]=v
   trial={i,key:ks[i],v:cuteID(v)}
-  if(i===4)otherPick=trial.v
-  previewPack=i
-  if($('streamShop'))$('streamShop').innerHTML=shop()
+  // Browsing a different look must never swap a saved scene out from under the editor.
+  if(convert||!mixer.locked71()){
+   if(i===4)otherPick=trial.v
+   previewPack=i
+   if($('streamShop'))$('streamShop').innerHTML=shop()
+  }
   if(convert){
    if(i<5){
     const which=ks[i];mixer[which](trial.v)
@@ -197,7 +200,7 @@ const studio60=(()=>{
    let action=isRule?'editSample29('+rule+')':'openWidget('+t.i+','+j+')',title=esc(name)
    let sub=isRule?'Alert rule':saved?esc(t.name):human(bucket(t))
    let link=isRule?`<button class="toRule60" aria-label="Create ${title} rule" title="Create rule" onclick="${action}">${icon('launch')}</button>`:
-    !saved||p.pack?`<button class="add30" aria-label="Add ${title} to scene" title="Add to scene" onclick="add30(${saved?widgetTypes.length+j:t.i})">${icon('plus')}</button>`:''
+    !saved||p.pack?`<button class="add30" aria-label="Customise ${title}" title="Edit before adding" onclick="${action}">${icon('edit')}</button>`:''
    let caption=t?.kind==='prize'?`<small class="media60">${esc(giftIcons.medium(winner(browseWidget29(t))).replace('Placeholder','Sample art').replace('Static TikTok icon','TikTok icon'))}</small>`:''
    return `<article class="widgetTile unit60" data-type="${id}" data-id="${key}">
      <button class="pickWidget" aria-label="${isRule?'Create a rule for':'Edit'} ${title}" onclick="${action}">
@@ -268,14 +271,14 @@ const studio60=(()=>{
   if(!rail||work30!=='edit'||!$('mixPanel'))return
   const x=mixer.inspect60(),pos=rail.querySelector('.levels60')?.scrollTop||0
   rail.innerHTML=`<div class="railTitle60"><strong>Layers <small>${x.slots.length}/12</small></strong><div>
-    <button aria-label="Undo layout" title="Undo" onclick="mixer.undo()" ${x.canUndo?'':'disabled'}>${icon('undo')}</button><button aria-label="Redo layout" title="Redo" onclick="mixer.redo60()" ${x.canRedo?'':'disabled'}>${icon('redo')}</button></div></div>
+    <button aria-label="Undo layout" title="Undo" onclick="mixer.undo()" ${x.canUndo?'':'disabled'}>${icon('undo')}Undo</button><button aria-label="Redo layout" title="Redo" onclick="mixer.redo60()" ${x.canRedo?'':'disabled'}>${icon('redo')}</button></div></div>
     <div class="levels60">${x.slots.map((l,j)=>`<div class="level60" data-layer-id="${j}" data-chosen="${x.index===j}" data-off="${!!l.off}">
        <button class="layerSelect60" aria-pressed="${j===x.index}" onclick="mixer.pick(${j})"><span>${String(j+1).padStart(2,'0')}</span><b>${esc(l.title)}</b>${l.ref?icon('link'):''}</button>
        <button aria-label="${l.off?'Show':'Hide'} ${esc(l.title)}" title="${l.off?'Show':'Hide'}" onclick="mixer.pick(${j});mixer.act('off')">${icon(l.off?'hide':'eye')}</button>
     </div>`).reverse().join('')||'<p>Add a layer to start laying out your stream.</p>'}</div>
    <div class="reorder60">${x.slots.length?`<button title="Move up" aria-label="Move up one layer" onclick="mixer.shift60(1)" ${x.index+1===x.slots.length?'disabled':''}>${icon('up')}</button><button title="Move down" aria-label="Move down one layer" onclick="mixer.shift60(-1)" ${x.index===0?'disabled':''}>${icon('down')}</button>
     <button title="Duplicate" aria-label="Duplicate selected layer" onclick="mixer.act('copy')">${icon('copy')}</button>
-    <button title="Remove" aria-label="Remove selected layer" onclick="mixer.act('remove')">${icon('close')}</button>`:''}</div>
+    <button title="Remove" aria-label="Remove selected layer" onclick="mixer.act('remove')">${icon('close')}Remove</button>`:''}</div>
    <div id="identity60"></div>`
   const holder=rail.querySelector('.levels60')
   holder.scrollTop=pos
@@ -297,7 +300,7 @@ const studio60=(()=>{
   const x=mixer.inspect60()
   if(!x.layer)return toast('Choose a layer with an available design.')
   layerToken={index:x.index,slot:x.id,initial:x.layer,ref:x.slots[x.index].ref}
-  const c=widgetConfig={...x.layer,id:'',size:Math.max(25,Math.min(90,Math.round(x.width))),vertical:!x.wide}
+  const c=widgetConfig={...structuredClone(x.layer),id:'',size:Math.max(25,Math.min(atlas60.frame(x.layer.type)?100:90,Math.round(x.width))),vertical:!x.wide}
   widgetReturn=scrollY;widgetDirty=false;widgetData=widgetModel(c);widgetSource=null
   if(c.type==='train')trainClock54(c,widgetData)
   $('quickGallery').hidden=true
@@ -314,12 +317,17 @@ const studio60=(()=>{
   const mod=!!layerToken
   const links=document.createElement('div')
   links.className='commitBar60'
-  links.innerHTML=`<button class="primary" onclick="studio60.toScene()" title="${mod?'Relink just this layer to its own saved preset':'Save this design and place it in the current scene'}">${icon(mod?'check':'plus')}${mod?'Apply to layer':'Add to scene'}</button>
+  links.innerHTML=`<button class="primary" onclick="studio60.toScene()" title="${mod?'Relink just this layer to its own saved preset':'Save this design and place it in the current scene'}">${icon(mod?'check':'plus')}${mod?'Apply to layer':'Add to Studio'}</button>
    <button onclick="saveWidget()">${icon('book')}${widgetConfig.id?'Update':'Save'}</button>
-   <button onclick="exportWidget(true)">${icon('link')}Copy link</button>`
+   <button onclick="exportWidget(true)">${icon('link')}Copy overlay link</button>`
+  links.append(links.children[0])
   hub.querySelector('.editHeading').append(links)
   const act=hub.querySelector('.editHeading>button')
-  act.innerHTML='‹ '+(mod?'Scene':'Library')
+  act.innerHTML='‹ '+(mod||work30==='edit'?'Scene':'Browse')
+  const stageNote=hub.querySelector('.editHeading > small')
+  stageNote.innerHTML='<span>'+(mod?'Edit layer':'Edit overlay')+'</span> → '+esc(mixer.destination71())
+  stageNote.className='step71'
+  stageNote.title='Edit one overlay. Copy its link or add it to this layout.'
   const basic=custom.querySelector('#wLabel')?.parentElement
   const basicWrap=document.createElement('div')
   basicWrap.className='fields60'
@@ -355,6 +363,7 @@ const studio60=(()=>{
    if(id&&openLook?.has(id))d.open=true
   }
   stage.setAttribute('aria-label',typeFor(widgetConfig).name+' preview')
+  broadcast71.alignCurrent()
   const i=hub.querySelector('[data-return60]')
   if(i)i.focus({preventScroll:true})
  }
@@ -375,6 +384,7 @@ const studio60=(()=>{
    if(c.id)c.name=c.name.slice(0,41)+' copy'
    c.id=uid()
    if(!persistWidgets([c,...widgetPresets]))return
+   if(!widgetConfig.id)tagSaved(c)
   }
   const edit=!!layerToken
   widgetDirty=false
@@ -428,6 +438,7 @@ const studio60=(()=>{
   }
  }
  function localSend(slot,data){
+  data=sources71.safeOutput(data)
   if(!linked||linked.slot!==slot||typeof data!=='string')return
   if(data.includes('blob:')||data.length>8*1024*1024)return localClear()
   if(linked.data===data)return
@@ -472,10 +483,11 @@ const studio60=(()=>{
   const rows=list.map(row=>row.map(x=>Number.isFinite(+x)?Math.max(-1,Math.min(999999,+x)):0))
   return `<script>(()=>{
    ${updateCountdown.toString()}
+   ${broadcast71.clock.toString()}
    for(const [pos,total,mode,period] of ${JSON.stringify(rows)}){
     const el=pos===-1?document.body:document.querySelector('[data-mix="'+pos+'"]')
     if(!el)continue
-    const field=el.querySelector(mode>2?'[data-time60]':'[data-timer]')
+    const field=el.querySelector(mode>4?'[data-round71]':mode>2?'[data-time60]':'[data-timer]')
     if(mode<3&&!field)continue
     let end=Date.now()+total*1000,last
     const update=()=>{
@@ -483,7 +495,7 @@ const studio60=(()=>{
      if(left===last)return
      last=left
      if(mode<3)updateCountdown(el,left,period||total)
-     else if(field)field.textContent=left?left+'s':mode===3?'Held':''
+     else if(field)field.textContent=mode>4?clock(left,mode===6):left?left+'s':mode===3?'Held':''
      if(!left){
       if(mode===2&&period>0){end=Date.now()+period*1000}
       else{clearInterval(timer);if(mode===1||mode===4)el.style.display='none'}

@@ -98,14 +98,16 @@ function draw(c,d,t,u){
  const write=(height,art)=>{h=height;html=art}
  const indicator=(x,y)=>P('dim',circle(x,y,6,a)+circle(x,y,10,'none',stroke(a,1,.6)),3.14)
  const dial=(x,y,w,n)=>lens(x,y,w,n)+map(24,i=>group(x,y,1,line(`M0 -${w+11}v${i%6===0?-13:-6}`,i<24*n?a:ink,i%6?2:4,i<24*n?.9:.47),15*i))
- if((k==='goal'||k==='challenge')&&f.shape&&f.shape!=='Bar'||id==='downGoal'){
+ const rendered=broadcast71.render(c,d,t,u,{k,id,f,p,run,fire,pace,pix,angle,scale,colour,back,dark,white,ringInk,num,head,v,target,r,pct,person,P,tag,mid,clear,stroke,arc,shinePath,lens,tab,strip,cap,capValue,pip,rail,dot,gem,stamp,symbols,icon,crest,round,tile,write,indicator,dial})
+ if(rendered){ /* Composition wrote the art and its own intrinsic height. */ }
+ else if((k==='goal'||k==='challenge')&&f.shape&&f.shape!=='Bar'||id==='downGoal'){
   const left=id==='downGoal',count=left?Math.max(0,target-v):v,frac=left?1-r:r,score=num(count)+(left?' left':' / '+num(target)),title=left?f.metric+' · '+head:head
   if(f.shape==='Dial'){
-   write(412,group(320,195,1,circle(0,0,174,paper,stroke(a,2,.5))+dial(0,0,156,frac)+P('dim',group(0,-95,.52,badgeFace))+mid(0,22,Math.round(frac*100)+'%',86,216,scoreInk)+mid(0,72,score,35,218))+clear(320,400,title,38,555))
+   write(412,group(320,195,1,circle(0,0,174,paper,stroke(a,2,.5))+dial(0,0,156,frac)+P('dim',group(0,-95,.52,badgeFace))+mid(0,16,Math.round(frac*100)+'%',81,216,scoreInk)+mid(0,79,score,34,218))+clear(320,400,title,38,555))
   }else if(f.shape==='Number'){
-   write(116,clear(25,43,title,36,477,'start')+group(571,32,.55,badgeFace)+clear(25,102,score,63,574,'start')+hair(27,53,285))
+   write(142,clear(25,42,title,35,477,'start')+group(571,32,.55,badgeFace)+clear(25,115,score,59,574,'start')+hair(27,55,285))
   }else if(f.shape==='Tower'){
-   write(554,group(250,245,1,tab(-34,-204,68,408,paper)+map(14,i=>tab(-25,164-27*i,50,21,i<14*frac?a:ink,i<14*frac?1:.18))+shinePath('M-28 192V-193'))+group(353,53,.8,badgeFace)+clear(312,258,num(count),69,202,'start')+clear(312,297,left?'left':'of '+num(target),33,226,'start')+clear(320,515,title,48,530))
+   write(554,group(250,245,1,tab(-34,-204,68,408,paper)+map(14,i=>tab(-25,164-27*i,50,21,i<14*frac?a:ink,i<14*frac?1:.18))+shinePath('M-28 192V-193'))+group(353,53,.8,badgeFace)+clear(312,245,num(count),66,202,'start')+clear(312,307,left?'left':'of '+num(target),33,226,'start')+clear(320,515,title,48,530))
   }else write(128,strip(9,109)+tag(54,61,title,37,293)+tag(578,61,score,37,210,'end',scoreInk)+rail(53,78,521,18,frac,f.shape==='Steps'?10:scale))
  }else if(k==='pulse'){
   const heart=pix?'M0 -107L19 -107V-130H108V-107H139V-76H159V14H139V42H114V71H83V100H51V125H24V149H-24V125H-51V100H-83V71H-114V42H-139V14H-159V-76H-139V-107H-108V-130H-19V-107H0Z':'M0 149C-43 113 -163 47 -163 -43C-163 -143 -54 -169 0 -95C54 -169 163 -143 163 -43C163 47 43 113 0 149Z'
@@ -124,7 +126,7 @@ function draw(c,d,t,u){
   const n=f.limit
   write(89+76*n,round(d.boards,d.focus,(rows,i)=>cap(atlas60.boardLabels[i],22,443)+pip(484,43,5,i)+(rows.length?rows.slice(0,n).map(([name,score],j)=>{
    const y=77+j*76
-   return strip(y,67)+mid(78,y+46,j+1,39,50,scoreInk)+tag(132,y+46,name,j?36:42,255)+tag(563,y+47,num(score),41,146,'end',scoreInk)
+   return strip(y,67)+(broadcast71.face(f,j,name,78,y+31,46,a,b,j+1)||mid(78,y+46,j+1,39,50,scoreInk))+tag(132,y+46,name,j?36:42,255)+tag(563,y+47,num(score),41,146,'end',scoreInk)
   }).join(''):clear(320,150,'No scores yet',35))))
  }else if(k==='place'||k==='league'){
   const league=k==='league',progress=league?r:Math.max(0,1-d.target/Math.max(1,c.target))
@@ -218,18 +220,18 @@ function draw(c,d,t,u){
   const rows=k==='statsRoll'?atlas60.metrics.map((name,j)=>[name,num(d.numbers[j])]):k==='eventCycle'?d.last:d.prompts.length?d.prompts.map(x=>[head,x]):[[head,'No prompts']]
   write(136,strip(6,124)+round(rows,d.focus,([name,score],i)=>{
    const ev=k==='eventCycle'?atlas60.events[i]:k==='actions'?'Chat':['Viewers','Like','Chat','Share','Follow','Gift'][i]
-   return icon(ev,93,67,1.29)+tag(163,56,name,29,248)+tag(164,108,score,49,398,'start',scoreInk)+pip(571-23*(rows.length-1),43,rows.length,i)
+   return ((k==='eventCycle'?broadcast71.face(f,i,score,93,67,86,a,b):'')||icon(ev,93,67,1.29))+tag(163,56,name,29,248)+tag(164,108,score,49,398,'start',scoreInk)+pip(571-23*(rows.length-1),43,rows.length,i)
   }))
  }else if(k==='eventBar'){
   write(135,strip(6,122)+d.last.map(([key,n],i)=>{
    const x=93+i*111
-   return (i?line('M'+(x-55)+' 25v79',ink,1,.35):'')+icon(key,x,48,.72)+mid(x,104,n,30,98,scoreInk)
+   return (i?line('M'+(x-55)+' 25v79',ink,1,.35):'')+(broadcast71.face(f,i,n,x,48,53,a,b)||icon(key,x,48,.72))+mid(x,104,n,30,98,scoreInk)
   }).join(''))
  }else if(k==='dock'){
   const y=d.feed.length
   write(110+100*Math.max(y,1),cap(head)+indicator(561,43)+(y?d.feed.slice(0,6).map(([name,msg,ev,time],i)=>{
    const y=79+i*99
-   return strip(y,89)+icon(ev,76,y+44,.87)+tag(126,y+34,name,29,207,'start',scoreInk)+(f.timestamps==='Show'?tag(436,y+34,time||'—',24,82,'end'):'')+tag(561,y+34,ev||'Chat',24,103,'end')+tag(126,y+72,msg,34,425)
+   return strip(y,89)+ (broadcast71.face(f,i,name,76,y+44,64,a,b)||icon(ev,76,y+44,.87))+tag(126,y+34,name,29,207,'start',scoreInk)+(f.timestamps==='Show'?tag(436,y+34,time||'—',24,82,'end'):'')+tag(561,y+34,ev||'Chat',24,103,'end')+tag(126,y+72,msg,34,425)
   }).join(''):capValue(80,'No events yet',459,35)))
  }else if(k==='trio'||k==='gallery'){
   if(k==='trio')write(250,cap(head)+strip(82,155)+d.items.map(([name,n],i)=>{
@@ -280,10 +282,10 @@ function draw(c,d,t,u){
    const core=map(14,i=>group(0,0,1,line('M0 -121V-159',i%2?a:b,3,.72)+dot(0,-166,i%2?.58:.97,white),i*360/14))
    const offset=hot?140:53
    const event=f.mode==='Gift'?tile('Rose',320,y-offset,hot?147:66):icon(f.mode,320,y-offset,hot?2.05:.82)
-   html=group(320,y-offset,hot?1.2:.54,P('fire',core))+P('wave',event)+strip(y+(hot?-27:10),hot?145:122)+mid(320,y+(hot?12:42),head+'  /  '+f.mode,30,479)+P('step',mid(320,y+(hot?97:105),person,hot?65:48,484,scoreInk))+clear(320,y+(hot?184:164),f.line,hot?44:32,510)
+   html=group(320,y-offset,hot?1.2:.54,P('fire',core))+P('wave',broadcast71.face(f,0,person,320,y-offset,hot?134:64,a,b)||event)+strip(y+(hot?-27:10),hot?145:122)+mid(320,y+(hot?12:42),head+'  /  '+f.mode,30,479)+P('step',mid(320,y+(hot?97:105),person,hot?65:48,484,scoreInk))+clear(320,y+(hot?184:164),f.line,hot?44:32,510)
   }
  }else if(k==='vip'){
-  write(178,cap(head,28,409)+clear(585,50,d.fans.length,39,94,'end')+strip(75,89)+(d.fans.length?d.fans.slice(0,3).map((p,i)=>group(119+177*i,119,1,gem(-49,-2,.61)+mid(13,11,p,33,99,scoreInk))).join(''):mid(320,130,'No arrivals yet',36,447)))
+  write(178,cap(head,28,409)+clear(585,50,d.fans.length,39,94,'end')+strip(75,89)+(d.fans.length?d.fans.slice(0,3).map((p,i)=>group(119+177*i,119,1,(broadcast71.face(f,i,p,-52,-1,42,a,b)||gem(-49,-2,.61))+mid(18,11,p,33,95,scoreInk))).join(''):mid(320,130,'No arrivals yet',36,447)))
  }else if(k==='pet'){
   const blue=grad('pod',white+' '+b+' '+a+' '+paper),glass=grad('petglass','#313158 #100f20 #030712','r')
   const helmet=path('M-143 6Q-143 -86 -59 -90L58 -90Q144 -85 143 7Q143 99 43 100H-41Q-143 99 -143 6Z',blue,stroke(dark,8))+path('M-115 4Q-115 -59 -55 -58H55Q116 -58 116 4Q116 65 41 66H-41Q-115 65 -115 4Z',glass,stroke(white,4,.6))+line('M-115 -28Q-102 -73 -34 -72',white,6,.78)
@@ -410,7 +412,7 @@ function draw(c,d,t,u){
  }else return null
  const hidden=d.hidden||id==='spotShow'&&f.display==='Clear after 4s'&&!d.n
  const timer=d.stamp&&['ice','spotShow'].includes(id)?`style="animation:gxThaw60 .17s linear ${Math.max(0,(d.stamp-Date.now())/1000-.17)}s forwards"`:''
- const wrapper=`<g class="gxAt60 ${run?'running60':''} ${fire?'fired60':''}" style="--pace60:${pace}" data-kind="${t.id}" ${hidden?'opacity="0"':''}>${defs?'<defs>'+defs+'</defs>':''}<g ${timer}>${html}</g></g>`
+ const wrapper=`<g class="gxAt60 ${run?'running60':''} ${fire?'fired60':''}" style="--pace60:${pace}" data-kind="${t.id}" data-art71="${rendered?'custom':'original'}" data-layout71="${f[broadcast71.keyFor(c)]||'Pack original'}" ${hidden?'opacity="0"':''}>${defs?'<defs>'+defs+'</defs>':''}<g ${timer}>${html}</g></g>`
  return {h,html:wrapper}
 }
 return {draw,css}
