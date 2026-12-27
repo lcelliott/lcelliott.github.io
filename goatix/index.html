@@ -1259,7 +1259,7 @@ $('sheet').onclose=()=>document.body.classList.remove('locked')
 $('sheet').onclick=e=>{if(e.target===$('sheet')&&e.clientY<$('sheet').getBoundingClientRect().top)$('sheet').close()}
 matchMedia('(min-width: 821px)').onchange=e=>{if(e.matches)$('sheet').close()}
 
-function tone(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);o.onended=()=>a.close()}catch(e){toast('Audio unavailable')}}function speak(t){if(state.tts&&'speechSynthesis'in window){try{speechSynthesis.speak(new SpeechSynthesisUtterance(t))}catch(e){}}}function eventTest(t){const trigger=t.split(' ')[0];if(page==='Live Studio'&&triggers.includes(trigger)&&getRule(trigger))return fireCue(trigger);state.events.unshift({t,time:new Date().toLocaleTimeString()});state.events=state.events.slice(0,40);if(t==='Follow received')state.count++;save();tone();speak(t);toast('Simulated: '+t);if(page==='Live Studio')render()}function toggleTTS(){state.tts=!state.tts;save();toast('TTS '+(state.tts?'on':'off'));render()}function scene(s){state.scene=s;save();render()}
+function tone(){try{const a=new (window.AudioContext||window.webkitAudioContext)(),o=a.createOscillator(),g=a.createGain();o.connect(g);g.connect(a.destination);o.frequency.value=660;g.gain.value=.08;o.start();o.stop(a.currentTime+.25);o.onended=()=>a.close()}catch(e){toast('Audio unavailable')}}function speak(t){if(state.tts&&'speechSynthesis'in window){voiceTest(t,'Guest',false,()=>{})}}function eventTest(t){const trigger=t.split(' ')[0];if(page==='Live Studio'&&triggers.includes(trigger)&&getRule(trigger))return fireCue(trigger);state.events.unshift({t,time:new Date().toLocaleTimeString()});state.events=state.events.slice(0,40);if(t==='Follow received')state.count++;save();tone();speak(t);toast('Simulated: '+t);if(page==='Live Studio')render()}function toggleTTS(){state.tts=!state.tts;if(!state.tts&&voiceBusy){voiceRun52++;clearTimeout(voiceTimeout);voiceBusy=false;window.speechSynthesis?.cancel();studio52.history('Cancelled · TTS off')}save();toast('TTS '+(state.tts?'on':'off'));render()}function scene(s){state.scene=s;save();render()}
 const triggers=['Gift','Follow','Like'], cueFiles=new Map()
 let selectedTrigger='Gift', cuePlayer=null, flashTimer
 function getRule(event){
@@ -1325,7 +1325,7 @@ function fireCue(event){
  const el=$('alertLayer')
  el.textContent=r.message;el.classList.add('on')
  el.scrollIntoView({block:'center'})
- if(cueFiles.has(event)){
+ if(cueFiles.has(event)&&!playingFx&&!voiceBusy&&!desk.padBusy()){
  cuePlayer=new Audio(cueFiles.get(event))
  cuePlayer.play().catch(()=>toast('Sound unavailable. Check your file.'))
  }
@@ -1546,7 +1546,7 @@ function tips32(){
  if(!(str.startsWith('ID3')||head[0]===255&&(head[1]&224)===224||str.startsWith('RIFF')&&str.endsWith('WAVE')))return say('Unsupported sound header.')
  stopPad();if(pads[i])URL.revokeObjectURL(pads[i]);pads[i]=URL.createObjectURL(file);paint();say('Sound attached for this tab. Press the pad to preview.')
  }else{
- if(room.mode!=='Running'||!pads[i])return
+ if(playingFx||voiceBusy||cuePlayer&&!cuePlayer.paused)return say('Audio busy. Wait for the queue.');if(room.mode!=='Running'||!pads[i])return
  stopPad();const audio=player=new Audio(pads[i]);audio.volume=.55
  audio.play().catch(()=>say('Sound could not play.'));setTimeout(()=>audio.pause(),10000)
  }}
@@ -1640,7 +1640,7 @@ function tips32(){
  out.textContent='Checking local voice…'
  voiceTest(v('lxSpeech'),v('lxSpeaker'),true,msg=>out.textContent=msg,+v('lxLevel'))
  }
- return {tips,cue,speak,style,start,stop,pause,send,preview,next,init,report,inspect,queue,leave,resumeView(){clearInterval(beat);beat=setInterval(tick,500);paint()},pad,stopPad,normalize,adapt,approve,award,toggle,fixture,round,repeat:()=>repeat?accept(repeat):say('Send one event first.'),clear(){silence();paint()}}
+ return {padBusy:()=>!!player&&!player.paused,tips,cue,speak,style,start,stop,pause,send,preview,next,init,report,inspect,queue,leave,resumeView(){clearInterval(beat);beat=setInterval(tick,500);paint()},pad,stopPad,normalize,adapt,approve,award,toggle,fixture,round,repeat:()=>repeat?accept(repeat):say('Send one event first.'),clear(){silence();paint()}}
 })()
 function stampRule(r,e){
  lastRun.set(r.id,Date.now())
@@ -1687,8 +1687,267 @@ function deskPage(){
  </details><details id="manual31"><summary>Scenes, sounds &amp; manual controls</summary>${legacyControls()}</details><details><summary>Follow and gift rehearsal links</summary>${quickScreens()}</details>${auditPanel()}</div>`
 }
 
+
+// Saved sequences are independent copies. They never inherit files, IDs, conditions or destinations.
+const studio52=(()=>{
+const voices={device:{available:()=>!!window.speechSynthesis,list:localVoices,play:u=>speechSynthesis.speak(u)},licensed:{available:()=>false,list:()=>[]}}
+const pref=()=>voiceSettings.studio52||{}
+const set=p=>{voiceSettings.studio52={...pref(),...p};return storeActions()}
+const sets=()=>pref().sets||[],groups=()=>pref().groups||[],favorites=()=>pref().favorites||[]
+const btn=(label,action,attr='')=>`<button type="button" ${attr} onclick="studio52.${action}">${label}</button>`
+let order=[],log=[],folder=''
+const safe=x=>x.length<=36&&!privateText(x)&&!/[\x00-\x1f<>]/.test(x)
+const style=`<style>
+.g52{margin:12px 0;min-width:0}.g52 summary{cursor:pointer;font-weight:650;padding:12px 0}.g52 button{min-height:42px}.g52 .unit52{display:flex;align-items:center;gap:6px;border-bottom:1px solid #ffffff16;padding:8px 0;flex-wrap:wrap}.unit52>span{flex:1 1 115px;overflow-wrap:anywhere}.g52 small{display:block;line-height:1.5}.g52 button[aria-pressed=true]{color:#8dfaff;border-color:#6fe2ee}.g52 select{max-width:100%}.g52 label:has(>input[type=checkbox]){display:flex;align-items:center;gap:10px;min-height:42px}.g52 input[type=checkbox]{width:18px;height:18px;min-height:0;margin:0;accent-color:#72edff}.g52 :is(button,input,select):focus-visible{outline:2px solid cyan}#voiceList52{overflow:auto;max-height:288px}.g52 .tiny52{font-size:12px;letter-spacing:.09em;color:#89f5ff}.g52 .mix52{display:grid;grid-template-columns:repeat(auto-fit,minmax(94px,1fr));gap:8px}.g52 b{overflow-wrap:anywhere}</style>`
+function ordered(){
+ const a=effects.map((_,i)=>i).filter(i=>$('effect'+i).checked)
+ order=[...new Set([...order.filter(i=>a.includes(i)),...a])]
+ return order.slice()
+}
+function draw(){
+ const el=$('steps52');if(!el)return
+ const a=ordered(),key=a.join(',')
+ if(el.dataset.order===key)return
+ el.dataset.order=key
+ el.innerHTML=a.map((id,i)=>`<div class="unit52"><span>${i+1}　${effects[id]}</span>${btn('↑','move('+i+',-1)','aria-label="Move '+effects[id]+' earlier" '+(!i?'disabled':''))}${btn('↓','move('+i+',1)','aria-label="Move '+effects[id]+' later" '+(i===a.length-1?'disabled':''))}</div>`).join('')+(a.includes(7)?'<small>OBS cue only. No scene or source will change.</small>':'')
+}
+function move(i,d){if(order[i+d]==null)return;[order[i],order[i+d]]=[order[i+d],order[i]];summarize();$('steps52').querySelectorAll('.unit52')[i+d].querySelector('button:not(:disabled)')?.focus()}
+function save(i){
+ const r=rules[i],name=prompt('Save this sequence as',r.title||r.event)?.trim()
+ if(!name)return
+ if(!safe(name)||sets().length>=24||sets().some(s=>s.name.toLowerCase()===name.toLowerCase()))return toast('Use a unique short name. Up to 24 sequences.')
+ const {acts,look,message,seconds,points,channel}=r
+ if(set({sets:[...sets(),structuredClone({name,acts,look,message,seconds,points,channel,folder:r.folder||''})]})){refreshShelf();toast('Saved to action library')}
+}
+function use(i){
+ const s=structuredClone(sets()[i]);if(!s)return
+ if(!confirm('Replace the actions, look and message in this draft? The trigger and screen stay the same.'))return
+ effects.forEach((_,j)=>$('effect'+j).checked=s.acts.includes(j));order=s.acts
+ $('response').value=s.message;$('seconds').value=s.seconds||30;$('rPoints').value=s.points||1;$('rChannel').value=s.channel||'Main'
+ rx.init({...draftRule(),look:s.look});$('rxDesign').innerHTML=rx.panel();summarize()
+ toast('Sequence copied. Check the message and local sound.')
+}
+const options=()=>sets().map((s,i)=>`<option value="${i}">${esc([s.folder,s.name].filter(Boolean).join(' · '))}</option>`).join('')
+function builder(){return `<div class="g52">${sets().length?'<label>Reuse a sequence<select id="reuse52">'+options()+'</select></label>'+btn('Use copy',"use(+v('reuse52'))")+ '<small>Saved rules stay independent. Local audio must be attached separately.</small>':''}<div id="steps52" aria-live="polite"></div></div>`}
+function library(){
+ const names=[...new Set(rules.map(r=>r.folder).filter(Boolean))]
+ if(!names.includes(folder))folder=''
+ return style+`<div class="g52"><details><summary>Action library · ${sets().length}</summary><small>Save a rule’s ordered actions with Save sequence. Reuse them in step 4 of another rule.</small>${sets().map((s,i)=>`<div class="unit52"><span>${esc(s.name)}<small>${esc(s.folder)}　${s.acts.map(a=>effects[a]).join(' → ')}</small></span>${btn('Remove','dropSet('+i+')')}</div>`).join('')}</details>${names.length?'<label>Rule folder<select onchange="studio52.filter(this.value)"><option value="">All rules</option>'+names.map(n=>'<option '+(n===folder?'selected':'')+'>'+esc(n)+'</option>').join('')+'</select></label>':''}</div>`
+}
+function dropSet(i){if(confirm('Remove this sequence from the library? Saved rules stay intact.')){set({sets:sets().filter((_,j)=>i!==j)});refreshShelf()}}
+function groupUI(){
+ $('groupList52').innerHTML=groups().map((g,i)=>`<div class="unit52"><span>${esc(g.label)}<small>${g.names.length} viewers · ${esc(localVoices().find(x=>x.voiceURI===g.voice)?.name||'Fallback')}</small></span>${btn('Edit','editGroup('+i+')')}${btn('Remove','removeGroup('+i+')')}</div>`).join('')
+}
+function editGroup(i){const g=groups()[i];$('group52').dataset.index=i;$('group52').value=g?.label||'';$('members52').value=g?.names.join(', ')||'';if(g)$('alt31').value=g.voice;$('group52').focus()}
+function removeGroup(i){if(confirm('Remove this group assignment?')){set({groups:groups().filter((_,j)=>j!==i)});editGroup(-1);groupUI()}}
+function saveGroup(){
+ const label=v('group52'),names=[...new Set(v('members52').split(',').map(name31))],voice=v('alt31'),i=Number($('group52').dataset.index??-1)
+ const other=groups().filter((_,j)=>j!==i)
+ if(!label||!safe(label)||!voice||names.includes('')||names.length>50||other.length>=20)return toast('Choose a device voice, group name and up to 50 valid handles. Limit 20 groups.')
+ if(other.some(g=>g.label.toLowerCase()===label.toLowerCase()||names.some(n=>g.names.includes(n))))return toast('Group name or viewer already assigned to another group.')
+ if(set({groups:[...other,{label,names,voice}]}))toast('Voice group saved')
+ editGroup(-1);groupUI()
+}
+const checks=[['Followers','Followers'],['Super Fans','Super Fans'],['Moderators','Moderators'],['Subscribers','Subscribers'],['Level','Fan level'],['Gifter','Gifter level']]
+function panel(){
+ const p=pref()
+ return style+`<div class="g52"><div class="tiny52">ON DEVICE　/　LICENSED AI OFFLINE</div>
+ <label>Find a voice<input type="search" placeholder="Name or language" id="query52" oninput="studio52.list()"></label>
+ <label><input id="only52" type="checkbox" onchange="studio52.list()"> Favourites only</label>
+ <div id="voiceList52"></div>
+ <label><input id="shuffle52" type="checkbox" ${p.shuffle?'checked':''}> Random favourite for unassigned viewers</label>
+ <details><summary>Mix the selected device voice</summary><div class="mix52">${numberBox('gain52','Volume %',70,0,100)}${numberBox('rate52','Speed',1,.5,2,.1)}${numberBox('pitch52','Pitch',1,.5,2,.1)}</div>${btn('Save mix','mix(true)')}${btn('Use defaults','mix(false)')}<small>Saved mixes override default levels. Some device voices ignore pitch.</small></details></div>`
+}
+function extra(){
+ const p=pref()
+ return `<details class="g52" ${p.gates?.length?'open':''}><summary>Combine audience conditions</summary><small>These checks apply after the main audience gate. Leave it on Everyone to use only this list.</small>${selectBox('mode52','Require',['Any','All'],p.mode)}${checks.map(([id,name],i)=>`<label><input type="checkbox" id="gate52${i}" ${p.gates?.includes(id)?'checked':''}> ${name}</label>`+(i>=4?numberBox('min52'+i,'Minimum '+name,p[id]||1,1,100):'')).join('')}</details>`
+}
+function settings(){return {...pref(),shuffle:$('shuffle52').checked,mode:v('mode52'),gates:checks.filter((_,i)=>$('gate52'+i).checked).map(a=>a[0]),Level:+v('min524'),Gifter:+v('min525')}}
+function eligible(p,who,level,gift){
+ if(!p?.gates?.length)return true
+ const roles=Array.isArray(who)?who:[who]
+ const ok=id=>id==='Level'?Number.isInteger(level)&&level>=Math.max(1,p.Level||1):id==='Gifter'?Number.isInteger(gift)&&gift>=Math.max(1,p.Gifter||1):roles.includes(id)
+ return p.mode==='All'?p.gates.every(ok):p.gates.some(ok)
+}
+function list(){
+ if(!$('query52'))return
+ const q=v('query52').toLowerCase(),only=$('only52').checked
+ $('voiceList52').innerHTML=voices.device.list().map((o,i)=>{
+ const fav=favorites().includes(o.voiceURI)
+ if((only&&!fav)||!(o.name+' '+o.lang).toLowerCase().includes(q))return ''
+ return `<div class="unit52"><span>${esc(o.name)}<small>${esc(o.lang)}</small></span>${btn(fav?'★':'☆','star('+i+')','aria-pressed="'+fav+'" aria-label="Favourite '+esc(o.name)+'"')}${btn('Use','pick('+i+')','aria-pressed="'+($('systemVoice').value===o.voiceURI)+'"')}</div>`
+ }).join('')||'<small>No matching local voice. Install a system voice or change the filter.</small>'
+}
+function star(i){const id=localVoices()[i].voiceURI;set({favorites:favorites().includes(id)?favorites().filter(x=>x!==id):favorites().concat(id)});list()}
+function pick(i){$('systemVoice').value=localVoices()[i].voiceURI;levels();list()}
+const tuning=id=>pref().mixes?.find(m=>m.id===id)
+function levels(){const m=tuning(v('systemVoice'));$('gain52').value=m?.gain??v('volume');$('rate52').value=m?.rate??v('speed');$('pitch52').value=m?.pitch??1}
+function mix(keep){
+ const id=v('systemVoice')
+ if(!localVoices().some(o=>o.voiceURI===id))return toast('No local voice selected')
+ if(keep&&['gain52','rate52','pitch52'].some(k=>!$(k).reportValidity()))return
+ const a=(pref().mixes||[]).filter(m=>m.id!==id)
+ if(keep)a.push({id,gain:+v('gain52'),rate:+v('rate52'),pitch:+v('pitch52')})
+ if(set({mixes:a}))toast(keep?'Voice mix saved':'Using default levels');levels()
+}
+function history(msg){
+ if(msg)log=[new Date().toLocaleTimeString()+' · '+msg,...log].slice(0,25)
+ if($('log52'))$('log52').innerHTML=log.map(x=>'<small>'+esc(x)+'</small>').join('')||'No attempts this session.'
+}
+function choose(a,s,user){
+ const n=name31(user),id=s.overrides?.find(x=>x.name===n)?.voice||s.studio52?.groups?.find(x=>x.names.includes(n))?.voice
+ const pool=s.studio52?.shuffle&&!id?a.filter(x=>s.studio52.favorites?.includes(x.voiceURI)):[]
+ return a.find(x=>x.voiceURI===id)||pool[Math.floor(Math.random()*pool.length)]||a.find(x=>x.voiceURI===s.voice)||a[0]
+}
+return {filterReset:()=>folder="",ordered,begin:r=>order=[...r.acts],builder,draw,move,save,use,library,dropSet,filter:n=>{folder=n;refreshShelf()},show:r=>!folder||r.folder===folder,
+ panel,extra,settings,eligible,list,pick,star,mix,levels,tuning,choose,voices,history,groupUI,editGroup,removeGroup,saveGroup}
+})()
+
+// Fixture monitor. Local sockets are opt-in and bounded to documented loopback ports.
+// Event fields are reduced to counters. Incoming text never reaches speech, storage or rules.
+const bench52=(()=>{
+ let socket=null,version=0,seen=new Set(),total=0,high=0,duplicates=0,count=0,origin='',status='Disconnected',spoken=new Set()
+ const local=['127.0.0.1','localhost'].includes(location.hostname)
+ const map=new Map([['chat','Chat'],['member','Join'],['subscribe','Subscribe'],['roomUser','Viewers'],['like','Like'],['share','Share'],['follow','Follow'],['gift','Gift'],['comment','Chat'],['join','Join'],['viewer_count','Viewers'],['superfan','Subscribe']])
+ function show(){
+ if($('status52'))$('status52').textContent=status+' · '+count+' events · '+total+' completed gift units · '+high+' peak streak · '+duplicates+' repeats · '+spoken.size+' speaking'
+ }
+ function frame(x){
+ const d=x?.data,t=x?.type||x?.event
+ if(!d||typeof d!=='object')return
+ if(['ttsStarted','ttsCancelled','ttsSkipped','ttsFinished'].includes(t)){
+ if(typeof d.ttsId!=='string'||!d.ttsId||d.ttsId.length>100)return
+ if(t==='ttsStarted'&&spoken.size<50)spoken.add(d.ttsId);else if(t!=='ttsStarted')spoken.delete(d.ttsId)
+ show();return
+ }
+ const id=x.type?x.id:d.msgId
+ if(!(typeof id==='string'&&id.length&&id.length<=128||Number.isSafeInteger(id)))return
+ const key=t+':'+id
+ if(seen.has(key)){duplicates++;show();return}
+ if(!map.has(t)&&t!=='gift_streak')return
+ const valid=n=>Number.isSafeInteger(n)&&n>=1&&n<=9999
+ if(t==='gift_streak'){
+ if(!valid(d.streak_count)||!valid(d.gift_count)||d.gift_count>d.streak_count||typeof d.streak_ended!=='boolean')return
+ high=Math.max(high,d.streak_count)
+ }else if(t==='gift'){
+ // Only the hosted completed event has documented accounting semantics.
+ if(x.type){if(!valid(d.gift_count))return;total+=d.gift_count}
+ else if(valid(d.repeatCount))high=Math.max(high,d.repeatCount)
+ }
+ seen.add(key);if(seen.size>2048)seen.delete(seen.values().next().value)
+ count++;show()
+ }
+ function stop(){version++;socket?.close();socket=null;spoken.clear();status='Disconnected';show()}
+ function clear(){stop();seen.clear();total=high=duplicates=count=0}
+ function fixture(){
+ clear();status='Sample · Rose ×5'
+ for(const n of [1,3,5,3,2])frame({id:'s'+n,type:'gift_streak',data:{gift_count:1,streak_count:n,streak_ended:false}})
+ for(let i=0;i<2;i++)frame({id:'complete',type:'gift',data:{gift_count:5}})
+ }
+ function connect(){
+ if(!local)return
+ const port=+v('port52'),label=v('feed52')
+ if(!Number.isInteger(port)||port<21213||port>21222||label==='TikFinity'&&port!==21213)return toast('Check the desktop app port. TikFinity uses 21213.')
+ clear();const id=version
+ origin=label+' · '+port;status='Connecting';show()
+ try{
+ const ws=socket=new WebSocket('ws://127.0.0.1:'+port)
+ ws.onopen=()=>{if(id===version){status=origin+' · Socket open';show()}}
+ ws.onmessage=e=>{if(id!==version||typeof e.data!=='string'||e.data.length>16384)return;try{frame(JSON.parse(e.data))}catch{}}
+ ws.onclose=()=>{if(id===version){stop();status='Disconnected · gaps possible';show()}}
+ }catch{stop()}
+ }
+ function panel(){return `<details class="g52"><summary>Desktop compatibility · local tests</summary>
+ <p>Euler is the planned primary feed. No provider is connected by default. Test a five-Rose combo with repeated and late updates. Only completed gift events count towards the total.</p>
+ <button onclick="bench52.fixture()">Run streak sample</button><p id="status52" role="status">Disconnected</p>
+ ${local?selectBox('feed52','One read-only feed',['BetterTok','TikFinity'],'BetterTok')+numberBox('port52','Port shown by desktop app',21213,21213,21222)+'<button onclick="bench52.connect()">Connect monitor</button><button onclick="bench52.stop()">Disconnect</button>':''}
+ <small>On loopback only, the monitor counts recognised messages with IDs. Local gift frames lack verified final totals. No chat playback, saved payloads or automatic rule triggers. Changing tools disconnects.</small>
+ <p>Separate browser profiles? The optional Python 3 companion serves a clean local Studio. Run it beside a local copy of the goatix folder, open the printed Studio address and create a test rule there. Copy a paired screen link for a second browser. Stop the process to revoke all links.</p>
+ <a href="studio-loopback.py" download>Download local test companion</a> · <a href="studio-loopback.txt" target="_blank" rel="noopener">Setup &amp; limits</a></details>`}
+ window.addEventListener('pagehide',stop)
+ return {panel,stop,connect,fixture,frame}
+})()
+
+// Ephemeral pairing only on the explicit local companion. No token is stored in Studio.
+const bridge52=(()=>{
+ const root=location.origin==='http://127.0.0.1:18753'
+ const secret=root&&/^#desk=[\w-]{43}$/.test(location.hash)?location.hash.slice(6):''
+ if(secret)history.replaceState(null,'',location.pathname)
+ async function send(path,data){
+ if(!secret)return
+ const res=await fetch('/'+path,{method:'POST',redirect:'error',cache:'no-store',headers:{Authorization:'Bearer '+secret,'Content-Type':'application/json'},body:JSON.stringify(data)})
+ if(!res.ok)throw Error('Not paired')
+ return res.json()
+ }
+ async function pair(i){
+ const el=$('copyStatus31')
+ try{
+ const {key}=await send('pair',{screen:screens31[i].id})
+ const url=location.origin+'/output#'+key
+ await navigator.clipboard.writeText(url);el.textContent='Private local link copied. Keep it on this computer.'
+ }catch{el.textContent='Pairing unavailable. Reopen the local start link and allow clipboard access.'}
+ }
+ function publish(id,r,e){
+ if(!secret)return
+ send('cue',{screen:id,html:rx.output(r,e,true,''),seconds:rx.normalize(r.look).duration}).then(x=>{if($('copyStatus31'))$('copyStatus31').textContent=x.sent?'Local cue published. Receiver playback unconfirmed.':'Pair this screen first.'}).catch(()=>toast('Local companion unavailable'))
+ }
+ return {enabled:!!secret,pair,publish}
+})()
+
+function output52(){
+ const key=location.hash.slice(1);history.replaceState(null,'','/output')
+ document.body.innerHTML='<style>html,body{background:transparent!important;margin:0!important;overflow:hidden}body:before,body:after{display:none!important}iframe{position:fixed;inset:0;width:100%;height:100%;border:none}</style>'
+ if(!/^[\w-]{43}$/.test(key))return
+ let last=0,timeout
+ async function read(){
+ try{
+ const r=await fetch('/read',{method:'POST',cache:'no-store',redirect:'error',headers:{Authorization:'Bearer '+key,'Content-Type':'application/json'},body:JSON.stringify({last})})
+ if(r.status===403){document.body.replaceChildren();return}
+ const x=await r.json()
+ if(x.seq>last&&x.ms>0){
+ last=x.seq
+ const f=document.createElement('iframe')
+ f.setAttribute('sandbox','')
+ f.srcdoc=`<!doctype html><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none';img-src data:;style-src 'unsafe-inline';font-src data:;base-uri 'none';form-action 'none'"><style>body{margin:0;background:transparent}main{position:absolute;inset:0;margin:auto;aspect-ratio:9/16;width:min(100vw,56.25vh)}${rx.css}</style><main>${x.html}</main>`
+ document.body.replaceChildren(f);clearTimeout(timeout);timeout=setTimeout(()=>f.remove(),Math.min(15000,x.ms))
+ }
+ }catch{}
+ setTimeout(read,220)
+ }
+ read()
+}
+// Convert documented event names only. Native settings require a verified schema.
+function map52(input){
+ const names=new Map(Object.entries({comment:'Chat',chat:'Chat',gift:'Gift',follow:'Follow',like:'Like',share:'Share',member:'Join',join:'Join',subscribe:'Subscribe',superfan:'Subscribe',roomUser:'Viewers',viewer_count:'Viewers'}))
+ const rows=Array.isArray(input)?input:[input]
+ if(!rows.length||rows.length>250)fail('Choose up to 250 samples.')
+ const values=[],seen=new Set();let ignored=0
+ for(const x of rows){
+ if(!x||typeof x!=='object'||!x.data||typeof x.data!=='object'||Array.isArray(x.data))fail('Expected sanitised event frames. Native presets remain unmapped.')
+ const type=x.event??x.type
+ if(!names.has(type)){ignored++;continue}
+ const event=names.get(type)
+ if(seen.has(event))continue
+ seen.add(event);values.push({category:'event',name:event+' trigger',trigger:event})
+ }
+ if(!values.length)fail('No supported event types. All fields unmapped.')
+ return {values,ignored}
+}
+
+function draft52(i){
+ const item=vault.items[i]
+ if(!item||!kinds.includes(item.trigger)||!['event','alert'].includes(item.category))return
+ if(rules.length>=30)return toast('Rule limit reached')
+ if(!confirm('Create a new switched-off alert rule? Review the screen, trigger and actions before enabling it. No links, media or commands transfer.'))return
+ const r={...baseRule,id:uid(),title:item.name.slice(0,50),event:item.trigger,word:item.trigger==='Chat'?'!example':'',on:false,screen:'main',folder:'Imported',message:(item.message||'Sample alert').slice(0,100),cool:Math.min(item.cooldown??5,3600)}
+ rules.unshift(r)
+ if(!storeActions()){rules.shift();return}
+ studio52.filterReset()
+ go(pages[1]);openStudio(0);toast('Added to Imported · Off until reviewed')
+}
+
 const kinds=['Gift','Follow','Like','Share','Chat','Join','Subscribe','Viewers','Goal reached','Stream start','Stream end','Battle start','Battle won','Battle lost','Poll start','Poll end','Overlay event'], roles=['Everyone','Followers','Subscribers','Moderators','Super Fans']
-const effects=['Show alert','Play sound','Speak text','Add to goal','Start timer','Award points','Show gift media']
+const effects=['Show alert','Play sound','Speak text','Add to goal','Start timer','Award points','Show gift media','OBS cue (offline)']
 const examples=[
  {title:'Reward a chat command',event:'Chat',word:'!hello',message:'Welcome to the studio!',acts:[0,5],personal:60},
  {title:'Thank a gifter',event:'Gift',message:'Thanks for the gift!',acts:[0]},
@@ -1724,13 +1983,13 @@ function numberBox(id,title,value,min,max,step=1){
 function describeRule(r){
  const subject={Gift:'sends a gift',Follow:'follows',Like:'likes the stream',Share:'shares the stream',Chat:'writes a message containing “'+r.word+'”'}
  const actor={Everyone:'someone',Followers:'a follower',Subscribers:'a subscriber',Moderators:'a moderator','Super Fans':'a Super Fan'}
- const phrases=['show “'+r.message+'”','play your sound','read '+(r.event==='Chat'?'the chat message':'“'+r.message+'”')+' aloud','add 1 to the test goal','start a '+r.seconds+'s timer','award '+(r.points||1)+' points','show local gift media']
+ const phrases=['show “'+r.message+'”','play your sound','read '+(r.event==='Chat'?'the chat message':'“'+r.message+'”')+' aloud','add 1 to the test goal','start a '+r.seconds+'s timer','award '+(r.points||1)+' points','show local gift media','mark an offline OBS cue']
  return 'When '+actor[r.role]+' '+(subject[r.event]||'triggers '+r.event)+(r.event==='Gift'&&r.amount>1?' in a combo of '+r.amount+' or more':'')+', '+(r.acts.map(a=>phrases[a]).join(', then ')||'choose an action')+'.'+(r.cool?' Wait '+r.cool+'s before repeating.':'')
 }
 function live(){
 const info=[
-['Actions & Events','Automate a response','Choose what happens when someone follows, sends a gift, likes or chats.'],
-['Text to Speech','Choose who can speak','Choose a voice, set chat permissions and try a message.'],
+['Actions & Events','Automate a response','Start with Add new. Choose your screen, set the trigger and action order, then test one rule. Save sequences to reuse them.'],
+['Text to Speech','Choose who can speak','Choose a device voice, combine permissions and try a sample. Individual voices take priority over groups.'],
 ['Overlay Studio','Arrange your screen','Drag overlays on the preview, apply your brand and export a transparent scene.'],
 ['Manual controls','Try an action now','Press a button to test a saved response, play a sound or preview a scene.'],
 ['Live Dashboard','Run a session','See session status, recent events and how your responses performed.']]
@@ -2453,7 +2712,7 @@ try{for(const o of JSON.parse(localStorage.getItem('gx-screens31')||'[]'))if(/^[
 const route31=r=>screens31.find(o=>o.id===r.screen)||screens31[0]
 const link31=o=>location.origin+location.pathname+'?screen='+o.id
 function screensPanel31(){
- return '<h3>Browser screens</h3><p>Open a link in a second tab of this browser profile. It stays transparent until a matching alert plays. Use 1080 × 1920. Separate OBS or LIVE Studio browser sources will need a companion connection before they can receive events.</p>'+screens31.map((o,i)=>`<div class="row screen31"><b>${esc(o.name)}</b><a target="_blank" rel="noopener" href="${link31(o)}">Open ↗</a><button onclick="copy31(${i})">Copy link</button><button onclick="addScreen31(false,${i})">Rename</button>${i?'<button onclick="remove31('+i+')">Remove</button>':''}</div>`).join('')+'<button onclick="addScreen31()">＋ New screen</button><small id="copyStatus31" role="status"></small>'
+ return '<h3>Browser screens</h3><p>Open a link in a second tab of this browser profile. It stays transparent until a matching alert plays. Use 1080 × 1920. Separate OBS or LIVE Studio browser sources will need a companion connection before they can receive events.</p>'+screens31.map((o,i)=>`<div class="row screen31"><b>${esc(o.name)}</b><a target="_blank" rel="noopener" href="${link31(o)}">Open ↗</a><button onclick="copy31(${i})">Copy link</button>${bridge52.enabled?`<button onclick="bridge52.pair(${i})">Pair local output</button>`:""}<button onclick="addScreen31(false,${i})">Rename</button>${i?'<button onclick="remove31('+i+')">Remove</button>':''}</div>`).join('')+'<button onclick="addScreen31()">＋ New screen</button><small id="copyStatus31" role="status"></small>'
 }
 async function copy31(i){const url=link31(screens31[i]);try{await navigator.clipboard.writeText(url);$('copyStatus31').textContent='Copied · '+screens31[i].name+' · local rehearsal only'}catch{prompt('Copy this rehearsal link',url)}}
 function save31(list){try{localStorage.setItem('gx-screens31',JSON.stringify(list.slice(1)));localStorage.setItem('gx-main31',list[0].name);screens31=list;refreshShelf();return true}catch{toast('Could not save screen');return false}}
@@ -2473,12 +2732,12 @@ function remove31(i){
  if(confirm('Remove '+screens31[i].name+' and retire its link?'))save31(screens31.filter((_,j)=>j!==i))
 }
 function relay31(r,e){
- const o=route31(r),label=$('sent31'+rules.indexOf(r)),tell=t=>{if(label)label.textContent=o.name+' · '+t}
+ const o=route31(r),label=$('sent31'+rules.indexOf(r)),tell=t=>{if(label)label.textContent=o.name+' · '+t};bridge52.publish(o.id,r,e)
  if(!window.BroadcastChannel)return tell('Local channel unavailable')
  const b=new BroadcastChannel('gx-screen31-'+o.id)
  let heard=false
- b.onmessage=({data})=>{if(data===e.id){heard=true;tell('Screen received the alert')}}
- b.postMessage({id:e.id,rule:r.id,event:e.event,user:e.user,gift:e.gift,text:e.text,amount:e.amount,coins:e.coins})
+ b.onmessage=({data})=>{if(data===e.id+":"+r.id){heard=true;tell('Screen received the alert')}}
+ b.postMessage({id:e.id+":"+r.id,rule:r.id,event:e.event,user:e.user,gift:e.gift,text:e.text,amount:e.amount,coins:e.coins})
  tell('Sent to local screen')
  setTimeout(()=>{b.close();if(!heard)tell('No response. Open this screen in a second tab.')},1500)
 }
@@ -2514,7 +2773,7 @@ function rulesPage(){
  .screen31 b{margin-right:auto;overflow-wrap:anywhere}.screen31 a{color:#68f3ff}
  #progress31{margin:14px 0;font-size:18px;color:#74eff9}#result31{display:block;color:#74eff9;margin:14px 0}
  #visualRules #rxTools button:first-child{display:none}
- </style><div id="index31"><div id="screens31" class="card">${screensPanel31()}</div><output id="result31"></output><div id="ruleShelf">${shelf()}</div></div>
+ </style><div id="index31"><div id="screens31" class="card">${screensPanel31()}${bench52.panel()}</div><output id="result31"></output><div id="ruleShelf">${shelf()}</div></div>
  <div class="rxGrid"><div id="lab">${lab()}</div><div id="composer"></div></div></div>`
 }
 function step31(n){
@@ -2546,11 +2805,11 @@ function starterPanel(){
  <button class="primary" onclick="composeRule()">＋ Create a rule</button></div>`
 }
 function shelf(){
- return `<div class="spread ruleTitle"><h2>My rules · ${rules.length}</h2><button class="primary" onclick="composeRule(-1,2)">＋ Add new</button></div>`+(rules.length?rules.map((r,i)=>`<article class="card savedRule"><div class="spread"><b>${esc(r.title||r.event)} · ${esc(r.event)} → ${r.acts.length} action${r.acts.length===1?'':'s'}</b><button aria-label="${r.on?'On':'Off'}" aria-pressed="${!!r.on}" onclick="manage(${i},0)">${r.on?'On':'Off'}</button></div>
- <small>Screen · ${esc(route31(r).name)}</small><p>${esc(describeRule(r))}</p><small role="status" id="sent31${i}"></small>${r.acts.includes(1)&&!attachments.has(r.id)?'<small class="warn">Edit to reattach your sound.</small>':''}
- <div class="row"><button onclick="tryOne(${i})">Test</button><button onclick="copy31(screens31.indexOf(route31(rules[${i}])))">Copy screen link</button><button onclick="composeRule(${i})">Edit</button><button onclick="manage(${i},1)">Duplicate</button><button onclick="manage(${i},2)">Delete</button></div></article>`).join(''):'<p class="muted">No automatic responses yet. Choose Add new to make your first rule.</p>')
+ return studio52.library()+`<div class="spread ruleTitle"><h2>My rules · ${rules.length}</h2><button class="primary" onclick="composeRule(-1,2)">＋ Add new</button></div>`+(rules.length?rules.map((r,i)=>!studio52.show(r)?"":`<article class="card savedRule"><div class="spread"><b>${esc(r.title||r.event)} · ${esc(r.event)} → ${r.acts.length} action${r.acts.length===1?'':'s'}</b><button aria-label="${r.on?'On':'Off'}" aria-pressed="${!!r.on}" onclick="manage(${i},0)">${r.on?'On':'Off'}</button></div>
+ <small>${r.folder?esc(r.folder)+" / ":""}Screen · ${esc(route31(r).name)}</small><p>${esc(describeRule(r))}</p><small role="status" id="sent31${i}"></small>${r.acts.includes(1)&&!attachments.has(r.id)?'<small class="warn">Edit to reattach your sound.</small>':''}
+ <div class="row"><button onclick="tryOne(${i})">Test</button><button onclick="copy31(screens31.indexOf(route31(rules[${i}])))">Copy screen link</button><button onclick="composeRule(${i})">Edit</button><button onclick="studio52.save(${i})">Save sequence</button><button onclick="manage(${i},1)">Duplicate</button><button onclick="manage(${i},2)">Delete</button></div></article>`).join(''):'<p class="muted">No automatic responses yet. Choose Add new to make your first rule.</p>')
 }
-function refreshShelf(){if($('screens31'))$('screens31').innerHTML=screensPanel31(); $('ruleShelf').innerHTML=shelf() }
+function refreshShelf(){if($('screens31'))$('screens31').innerHTML=screensPanel31()+bench52.panel(); $('ruleShelf').innerHTML=shelf() }
 function manage(i,op){
  const r=rules[i]
  if(op===2&&!confirm('Delete this rule?'))return
@@ -2576,14 +2835,14 @@ function closeComposer(){editing=-1;cancelEffects();$('visualRules').dataset.ste
 function composeRule(i=-1,template=-1,quiet=false,look=null){
  editing=i
  const r={...baseRule,...(rules[i]||examples[template])}
- if(i<0&&!look&&template===2){r.acts=[0];r.message='Welcome to the crew!'}if(look&&i<0)r.look=look;rx.init(r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" novalidate onsubmit="event.preventDefault();advanceRule31()">
+ if(i<0&&!look&&template===2){r.acts=[0];r.message='Welcome to the crew!'}if(look&&i<0)r.look=look;studio52.begin(r);rx.init(r);$("rxTools").hidden=false;$('composer').innerHTML=`<form class="card compose" oninput="rx.input(event.target);summarize()" onchange="rx.input(event.target);summarize()" novalidate onsubmit="event.preventDefault();advanceRule31()">
  <div class="spread"><h2>${i<0?'New rule':'Edit rule'}</h2><button type="button" onclick="closeComposer()">Cancel</button></div>
  <div id="progress31"></div><section data-part="1"><label>Screen<select id="dest31">${screens31.map(o=>`<option value="${o.id}" ${o.id===route31(r).id?'selected':''}>${esc(o.name)}</option>`).join('')}</select></label><button type="button" onclick="addScreen31(true)">＋ New screen</button><p>Only visual alerts go to the screen. Audio and tools run here.</p></section><section data-part="2">
- ${inputBox('rxTitle','Rule name',r.title||r.event+' response','text','maxlength="50" required')}
+ ${inputBox('rxTitle','Rule name',r.title||r.event+' response','text','maxlength="50" required')}${inputBox('folder52','Folder (optional)',r.folder||'','text','maxlength="36" placeholder="e.g. Shoutouts" list="folders52"')}<datalist id="folders52">${[...new Set(rules.map(x=>x.folder).filter(Boolean))].map(f=>'<option value="'+esc(f)+'"></option>').join('')}</datalist>
  </section><section data-part="3">${selectBox('when','What happens?',kinds,r.event)}
  <div id="wordArea">${inputBox('keyword','Chat contains this text',r.word,'text','maxlength="32" placeholder="!start"')}</div>
   <div id="comboArea">${numberBox('amount','Minimum gifts in one combo',r.amount,1,999)}${inputBox('rGift','Specific gift ID or name (blank for any)',r.gift||'','text','maxlength="28"')}${numberBox('rCoin','Minimum combo coins',r.minCoin||0,0,9999999)}<button type="button" class="bookButton" onclick="giftBook.open('rule')">Choose gift by ID</button>${giftIcons.show('rule')}</div></section><section data-part="4"><small>Choose one or more actions. They run from top to bottom.</small>
- <div class="pick">${effects.map((x,a)=>`<label><input type="checkbox" id="effect${a}" ${r.acts.includes(a)?'checked':''}>${x}</label>`).join('')}</div>
+ <div class="pick">${effects.map((x,a)=>`<label><input type="checkbox" id="effect${a}" ${r.acts.includes(a)?'checked':''}>${x}</label>`).join('')}</div>${studio52.builder()}
  </section><section data-part="5"><div id="textArea">${inputBox('response','Alert text',r.message,'text','maxlength="100"')}</div>
  <div id="rxDesign">${rx.panel()}</div><div id="fileArea">${inputBox('asset','Your MP3 or WAV · up to 10 MB','','file','accept=".mp3,.wav"')}<small>${attachments.has(r.id)?'Attached. Choose a file to replace it.':'Local files must be reattached after reload.'}</small></div>
  <small id="voiceHint">Uses Voice settings. Chat rules read the filtered test message. Other events read the alert text.</small>
@@ -2602,7 +2861,7 @@ function composeRule(i=-1,template=-1,quiet=false,look=null){
  $('composer').querySelector('[data-part="3"]').append($('limits31'));summarize();step31(look?5:1);if(!quiet)$('visualRules').scrollIntoView({block:'start'})
 }
 function draftRule(){
- return {screen:v('dest31'),look:rx.get(),title:v('rxTitle'),gift:v('rGift'),minCoin:+v('rCoin'),personal:+v('rPersonal'),channel:v('rChannel'),delivery:v('rDelivery'),points:+v('rPoints'),event:v('when'),word:v('keyword'),message:v('response'),acts:effects.map((_,i)=>i).filter(i=>$('effect'+i).checked),role:v('audience'),amount:+v('amount'),cool:+v('cool'),seconds:+v('seconds')}
+ return {folder:v('folder52'),screen:v('dest31'),look:rx.get(),title:v('rxTitle'),gift:v('rGift'),minCoin:+v('rCoin'),personal:+v('rPersonal'),channel:v('rChannel'),delivery:v('rDelivery'),points:+v('rPoints'),event:v('when'),word:v('keyword'),message:v('response'),acts:studio52.ordered(),role:v('audience'),amount:+v('amount'),cool:+v('cool'),seconds:+v('seconds')}
 }
 function summarize(){
  const r=draftRule(), has=a=>r.acts.includes(a)
@@ -2611,11 +2870,11 @@ function summarize(){
  $(id).hidden=!visible
  $(id).querySelectorAll('input').forEach(x=>x.disabled=!visible)
  }
- $('sentence').textContent=describeRule(r);rx.preview()
+ $('sentence').textContent=describeRule(r);rx.preview();studio52.draw()
 }
 function saveRule(){if(bannerJobs)return toast('Wait for the image to finish loading.')
  const r=draftRule(),old=rules[editing],f=$('asset').files[0]
- function issue(t){$('ruleError').textContent=t}
+ function issue(t){$('ruleError').textContent=t};if(r.folder&&(privateText(r.folder)||/[<>]/.test(r.folder)))return issue('Choose a short public folder label.')
  if(!old&&rules.length>=30)return issue('Remove a rule first. This preview supports 30.')
  if(r.event==='Chat'&&!r.word)return issue('Enter a chat word or command.')
  if(r.acts.includes(6)&&r.event!=='Gift')return issue('Select Gift to show matched media.')
@@ -2633,7 +2892,7 @@ function saveRule(){if(bannerJobs)return toast('Wait for the image to finish loa
  if(r.acts.includes(1)&&f)attachments.set(r.id,URL.createObjectURL(f))
  if(old)rules[editing]=r
  else rules.unshift(r)
- if(storeActions())toast('Rule saved. Choose Test to try it.')
+ studio52.filterReset();if(storeActions())toast('Rule saved. Choose Test to try it.')
  closeComposer();refreshShelf();$('ruleShelf').scrollIntoView({block:'start'})
 }
 
@@ -2719,14 +2978,14 @@ function cancelEffects(notify=false){rx.stop();
  if(playingFx?.audio)playingFx.audio.pause()
  if($('lxSide')){$('lxSide').classList.remove('on');$('lxSide').textContent='Second channel'}
  const wasSpeaking=playingFx?.a===2
- if(wasSpeaking){playingFx=null;clearTimeout(voiceTimeout);voiceBusy=false;window.speechSynthesis?.cancel()}
+ if(wasSpeaking){voiceRun52++;playingFx=null;clearTimeout(voiceTimeout);voiceBusy=false;window.speechSynthesis?.cancel()};if(wasSpeaking)studio52.history('Cancelled · queue stopped')
  pendingFx=[];playingFx=null
  if($('display')){$('display').classList.remove('on');$('display').textContent='Your overlay preview'}
  countQueue()
  if(notify)reportFx('Queue stopped. Goal and timer are independent.')
 }
 function runQueue(){
- if(playingFx||!pendingFx.length)return countQueue()
+ if(playingFx||!pendingFx.length)return countQueue();if(voiceBusy)return countQueue()
  const item=playingFx=pendingFx.shift(),{r,a,e,n}=item
  const token=++fxEpoch
  countQueue();rx.stop()
@@ -2735,7 +2994,7 @@ function runQueue(){
  clearTimeout(fxTimer);rx.stop();playingFx=null
  reportFx('#'+n+' · '+effects[a]+' · '+msg)
  runQueue()
- }
+ };if(a===7)return finish('offline · no OBS command sent')
  const display=(r.channel==='Side'&&$('lxSide'))||$('display')
  if(!display)return cancelEffects()
  if(a===0){
@@ -2745,8 +3004,8 @@ function runQueue(){
  reportFx('#'+n+' · Showing alert · '+route31(r).name)
  fxTimer=setTimeout(()=>finish('shown'),Math.max(1,Math.min(15,+look.duration||4))*1000)
  }else if(a===1){
- if(!attachments.has(r.id))return finish('skipped · reattach sound in Edit')
- const player=item.audio=new Audio(attachments.get(r.id))
+ if(desk.padBusy())desk.stopPad();if(cuePlayer)stopCue();if(!attachments.has(r.id))return finish('skipped · reattach sound in Edit')
+ const player=item.audio=new Audio(attachments.get(r.id));player.onerror=()=>finish('sound unavailable')
  player.onended=()=>finish('played')
  fxTimer=setTimeout(()=>{player.pause();finish('stopped at 10s limit')},10000)
  player.play().catch(()=>finish('blocked or unreadable sound'))
@@ -5253,18 +5512,18 @@ function localVoices(){
 }
 const voiceGates31={'Everyone':'Everyone','Followers':'Followers only','Club':'Fan club members only','Level':'Minimum fan club level','Gifter':'Minimum gifter level','Super Fans':'Superfans only','Subscribers':'Subscribers only','Moderators':'Moderators only'}
 function name31(v){const n=String(v||'').trim().replace(/^@/,'').toLowerCase();return /^[a-z0-9_.]{1,24}$/.test(n)?n:''}
-function gate31(s,viewer,level,gift,chat){
+function gate31(s,viewer,level,gift,chat){;if(!studio52.eligible(s.studio52,viewer,level,gift))return 'additional audience conditions not met';const audience=Array.isArray(viewer)?viewer:[viewer]
  const meets=(n,t)=>Number.isInteger(n)&&n>=Math.max(1,+t||1)
- if(s.role==='Club'&&viewer!=='Fan club member'&&!meets(level,1))return 'fan club membership required'
+ if(s.role==='Club'&&!audience.includes('Fan club member')&&!meets(level,1))return 'fan club membership required'
  if(s.role==='Level'&&!meets(level,s.threshold))return 'fan club level too low or unknown'
  if(s.role==='Gifter'&&!meets(gift,s.threshold))return 'gifter level too low or unknown'
- if(!['Everyone','Club','Level','Gifter'].includes(s.role)&&s.role!==viewer)return 'viewer not eligible for speech'
+ if(!['Everyone','Club','Level','Gifter'].includes(s.role)&&!audience.includes(s.role))return 'viewer not eligible for speech'
  if(chat&&s.fanLevel>0&&!meets(level,s.fanLevel))return 'Fan Club level too low'
  return ''
 }
 function choice31(voices,s,user){
- const pick=s.overrides?.find(o=>o.name===name31(user))
- return voices.find(x=>x.voiceURI===pick?.voice)||voices.find(x=>x.voiceURI===s.voice)||voices[0]
+ return studio52.choose(voices,s,user)
+
 }
 function gateUI31(){
  const k=v('permitted')
@@ -5297,7 +5556,7 @@ function assign31(){
  list31();editVoice31(-1)
 }
 function preview31(i){
- const s={...voiceSettings,voice:i===-1?v('systemVoice'):i===-2?v('alt31'):voiceSettings.overrides[i].voice,overrides:[],role:'Everyone',volume:+v('volume'),speed:+v('speed')}
+ const s={...voiceSettings,voice:i===-1?v('systemVoice'):i===-2?v('alt31'):voiceSettings.overrides[i].voice,overrides:[],studio52:{},role:'Everyone',volume:+v('volume'),speed:+v('speed')}
  voiceTest('Hello', 'Guest',false,m=>{ $('audition31').textContent=m;toast(m) },0,'',0,s)
 }
 
@@ -5315,47 +5574,47 @@ function fillVoices(){
  for(const voice of localVoices())sel.add(new Option(voice.name+' · '+voice.lang,voice.voiceURI))
  if(!sel.options.length)sel.add(new Option('No local voice detected',''))
  if(before&&![...sel.options].some(o=>o.value===before))sel.add(new Option('Unavailable · uses first local voice',before))
- if([...sel.options].some(x=>x.value===before))sel.value=before
+ if([...sel.options].some(x=>x.value===before))sel.value=before;studio52.list();studio52.levels();studio52.groupUI();studio52.history()
 }
 window.speechSynthesis?.addEventListener?.('voiceschanged',fillVoices)
-let voiceTimeout,voiceBusy=false
-function voiceTest(text,viewer,chat,complete,level=0,user="",gift=0,s=voiceSettings){
+let voiceRun52=0,voiceTimeout,voiceBusy=false
+function voiceTest(text,viewer,chat,complete,level=0,user="",gift=0,s=voiceSettings){;const done52=complete;complete=msg=>{studio52.history(msg);done52(msg);queueMicrotask(runQueue)}
  const stop=why=>complete('skipped · '+why)
  if(!state.tts)return stop('TTS is off')
  const why=gate31(s,viewer,level,gift,chat);if(why)return stop(why)
  if(chat&&s.prefix){
  if(!text.toLowerCase().startsWith(s.prefix.toLowerCase()))return stop('missing speech prefix')
  text=text.slice(s.prefix.length).trim()
- }
+ };text=String(text).normalize('NFKC').replace(/[\u200B-\u200F\u202A-\u202E\u2060-\u206F\uFEFF]/g,'').trim()
  if(!text)return stop('no text')
  if(text.length>s.limit)return stop('message too long')
- if(/https?:|www\.|[<>]|(.)\1{7,}/i.test(text)||s.deny.split(',').map(t=>t.trim().toLowerCase()).some(w=>w&&text.toLowerCase().includes(w)))return stop('message filtered')
- if(voiceBusy||Date.now()-spokenAt<Math.max(1,s.wait)*1000)return stop('speech busy or cooling down')
+ if(/(?:https?|ftp|file|javascript|data):|\b[\w.-]+\.(?:com|org|net|gg|io|co|me|uk|app)\b|www\.|[<>]|(.)\1{7,}/i.test(text)||s.deny.split(',').map(t=>t.trim().toLowerCase()).some(w=>w&&text.toLowerCase().includes(w)))return stop('message filtered')
+ if(desk.padBusy()||cuePlayer&&!cuePlayer.paused||playingFx&&playingFx.a!==2||voiceBusy||Date.now()-spokenAt<Math.max(1,s.wait)*1000)return stop('speech busy or cooling down')
  const voices=localVoices()
  const voice=choice31(voices,s,user)
  if(!voice)return stop('no matching local voice. Check Voice settings.')
  const u=new SpeechSynthesisUtterance(text)
- u.voice=voice;u.volume=s.volume/100;u.rate=s.speed
- voiceBusy=true;spokenAt=Date.now()
+ u.voice=voice;u.volume=s.volume/100;u.rate=s.speed;const mix=studio52.tuning(voice.voiceURI);if(mix){u.pitch=mix.pitch;u.rate=mix.rate;u.volume=mix.gain/100}u.onstart=()=>studio52.history('Playing · device voice')
+ const run52=++voiceRun52;voiceBusy=true;spokenAt=Date.now()
  let done=false
  function end(result){
- if(done)return
+ if(done||run52!==voiceRun52)return
  done=true;clearTimeout(voiceTimeout);voiceBusy=false;complete(result)
  }
  u.onend=()=>end('speech finished')
  u.onerror=()=>end('speech unavailable or stopped')
  voiceTimeout=setTimeout(()=>{speechSynthesis.cancel();end('speech timed out')},15000)
- try{speechSynthesis.speak(u)}catch{end('device speech unavailable')}
+ try{studio52.voices.device.play(u)}catch{end('device speech unavailable')}
 }
 function speechPage(){
  const s=voiceSettings
  return `<div class="grid"><form class="card" onsubmit="event.preventDefault();saveSpeech()"><h2>Default voice</h2>
- <p>Used by new rules and voice tests. Only voices installed on this device appear here.</p>
- <label for="systemVoice">Device voice</label><select id="systemVoice"></select>
+ <p>Used by new rules and voice tests. Only voices this browser reports as local are listed. AI voices require a licensed provider.</p>
+ <label for="systemVoice">Device voice</label><select id="systemVoice" onchange="studio52.levels();studio52.list()"></select>${studio52.panel()}
  ${numberBox('volume','Volume (%)',s.volume,0,100)}${numberBox('speed','Speed (1 is normal)',s.speed,0.5,2,0.1)}
  <button type="button" onclick="preview31(-1)">Preview voice</button><small role="status" id="audition31"></small>
  <label>Who can speak?<select id="permitted" onchange="gateUI31()">${Object.entries(voiceGates31).map(([k,n])=>`<option value="${k}" ${k===s.role?'selected':''}>${n}</option>`).join('')}</select></label>
- <div id="threshold31">${numberBox('threshold','Required level',s.threshold||1,1,100)}</div><small>Restricted messages need verified viewer details. Unknown levels cannot qualify.</small>
+ <div id="threshold31">${numberBox('threshold','Required level',s.threshold||1,1,100)}</div><small>Restricted messages need verified viewer details. Unknown levels cannot qualify.</small>${studio52.extra()}
  <details><summary>Extra chat limits &amp; filters</summary>${numberBox('minFan','Minimum Fan Club level for chat (0 = off)',s.fanLevel||0,0,100)}
  ${inputBox('prefix','Required chat prefix (optional)',s.prefix,'text','maxlength="20" placeholder="!say"')}
  ${inputBox('banned','Blocked words, separated by commas',s.deny,'text','maxlength="250"')}
@@ -5365,18 +5624,18 @@ function speechPage(){
  <button class="primary">Save voice settings</button></form>
  <div><form class="card" onsubmit="event.preventDefault();assign31()"><h2>Individual voices</h2><p>Saved in this browser. The viewer must still qualify. Missing voices fall back to the default.</p>
  <label>Viewer handle<input id="handle31" placeholder="@nova" maxlength="25" autocomplete="off" required></label><label>Voice<select id="alt31"></select></label>
- <div class="row"><button type="button" onclick="preview31(-2)">Preview choice</button><button class="primary">Save assignment</button></div><div id="assigned31"></div></form>
- ${card('Try a message',`<p>Test saved settings with synthetic chat. No live chat is connected.</p>${inputBox('speakerName','Sample handle','@Nova')}${selectBox('speaker','Test viewer',[...viewers,'Fan club member'],'Guest')}${numberBox('giftLevel','Gifter level',0,0,100)}${numberBox('testFan','Fan Club level',0,0,100)}${inputBox('voiceLine','Test message','Hello studio','text','maxlength="250"')}<div class="row"><button onclick="testVoiceLine()">Test voice</button><button onclick="window.speechSynthesis?.cancel()">Stop speech</button><button onclick="toggleTTS()">TTS ${state.tts?'on':'off'}</button></div><div class="note" id="voiceResult" role="status">A local voice is required for playback.</div>`)}</div>
+ <div class="row"><button type="button" onclick="preview31(-2)">Preview choice</button><button class="primary">Save assignment</button></div><div id="assigned31"></div></form><details class="card g52"><summary>Viewer groups</summary><p>Use the voice selected above for these viewers. Each handle can belong to one group. Eligibility still applies.</p><label>Group name<input id="group52" maxlength="36"></label><label>Handles separated by commas<input id="members52" placeholder="@Nova, @Echo" maxlength="1300"></label><button onclick="studio52.saveGroup()">Save group</button><button onclick="studio52.editGroup(-1)">Clear</button><div id="groupList52"></div></details>
+ ${card('Try a message',`<p>Test saved settings with synthetic chat. No live chat is connected.</p>${inputBox('speakerName','Sample handle','@Nova')}${selectBox('speaker','Test viewer',[...viewers,'Fan club member'],'Guest')}<label>Second role<select id="second52"><option value="">None</option>${viewers.slice(1).map(r=>'<option>'+esc(r)+'</option>').join('')}</select></label>${numberBox('giftLevel','Gifter level',0,0,100)}${numberBox('testFan','Fan Club level',0,0,100)}${inputBox('voiceLine','Test message','Hello studio','text','maxlength="250"')}<div class="row"><button onclick="testVoiceLine()">Test voice</button><button onclick="window.speechSynthesis?.cancel()">Stop speech</button><button onclick="toggleTTS()">TTS ${state.tts?'on':'off'}</button></div><div class="note" id="voiceResult" role="status">A local voice is required for playback.</div>`)}<details class="card g52"><summary>Playback history · this session</summary><small>Reasons only. No viewer names or chat stored.</small><div id="log52" role="log"></div></details></div>
  </div>`
 }
 function saveSpeech(){
- voiceSettings={...voiceSettings,threshold:+v('threshold')||1,fanLevel:+v('minFan'),voice:v('systemVoice')||voiceSettings.voice,volume:+v('volume'),speed:+v('speed'),role:v('permitted'),limit:+v('limit'),wait:+v('wait'),deny:v('banned'),prefix:v('prefix')}
+ voiceSettings={...voiceSettings,studio52:studio52.settings(),threshold:+v('threshold')||1,fanLevel:+v('minFan'),voice:v('systemVoice')||voiceSettings.voice,volume:+v('volume'),speed:+v('speed'),role:v('permitted'),limit:+v('limit'),wait:+v('wait'),deny:v('banned'),prefix:v('prefix')}
  if(storeActions())toast('Voice settings saved')
 }
 function testVoiceLine(){
  const output=$('voiceResult')
  output.textContent='Requesting device speech…'
- voiceTest(v('voiceLine'),v('speaker'),true,t=>output.textContent=t,+v('testFan'),v('speakerName'),+v('giftLevel'))
+ voiceTest(v('voiceLine'),[v('speaker'),v('second52')],true,t=>output.textContent=t,+v('testFan'),v('speakerName'),+v('giftLevel'))
 }
 const destinations=[
  [1,'Live Studio','Actions & Events, TTS, overlays and alerts','Simulator'],
@@ -5793,6 +6052,9 @@ function gLink(k){
 const gProvider={
  answer({question:q,context:k}){
  const p=gFAQ(k),result=(a,target=k)=>({a,target:gStudio.includes(target)?target:''})
+ if(/sequence|reusable|folders?/i.test(q))return result('Save a rule, choose Save sequence and reuse it at step 4. Move actions with the arrows. Set folders at step 2. OBS cues are offline reminders only.','actions')
+ if(/voice group|favourite|random voice/i.test(q))return result('Star local voices and save Random favourite, or choose an individual voice and open Viewer groups to assign handles. Individuals override groups. Everyone still passes your filters.','speech')
+ if(/bettertok|tikfinity|migration/i.test(q))return result('Use Migration Centre with sanitised templates or event frames. Native presets need manual mapping. Actions & Events has a desktop compatibility sample. No account keys are needed.','actions')
  if(k==='editing')return result(cutLab.answer(q))
  const speech=/\b(tts|voice|speech|text[ -]to[ -]speech|read aloud|speak)\b/i.test(q)
  const gift=/\bgifts?\b/i.test(q),issue=/test|rehears|fail|broke|trouble|didn|doesn|not work|won.t|simulate|isn.t|missing/i.test(q)
@@ -6182,7 +6444,7 @@ function migration(){
  attempt++;pending=[]
  try{snapshot=localStorage.getItem(storage);vault=JSON.parse(snapshot)||{items:[]}}catch{return card('Storage unavailable','Enable local storage to manage drafts.')}
  return hero('LOCAL IMPORT','Migration Centre','Bring settings into an inactive library. Review each entry before saving. Nothing runs or connects to your stream.')+
- '<div class="grid">'+card('1 &nbsp; Prepare your file', '<p>Use only authorised, non-sensitive settings. Remove private names, account details, keys, links and scripts. This public preview shares browser storage with other pages on this site.</p><label for="platform">Current platform</label><select id="platform" onchange="guide()">'+['TikFinity','Streamer.bot','Mix It Up','StreamElements','Streamlabs','OBS Studio','Other / GOATIX drafts'].map(x=>'<option>'+x+'</option>').join('')+'</select><div class="note" id="guide">'+guides[0]+'</div><div class="row">'+btn('CSV template','templateCSV()')+btn('JSON example','jsonFile(example)')+'</div><details><summary>Supported fields &amp; categories</summary>Use a JSON array of flat objects or CSV with headers. Require name and category (or select one below). Categories include '+categories.join(', ')+'. Optional fields include '+columns.slice(2).join(', ')+'. Volume is 0–100. Positions, sizes and cooldown are whole numbers, 0–10000. Use filenames only. Text up to 200 characters.</details>')+
+ '<div class="grid">'+card('1 &nbsp; Prepare your file', '<p>Use only authorised, non-sensitive settings. Remove private names, account details, keys, links and scripts. This public preview shares browser storage with other pages on this site.</p><label for="platform">Current platform</label><select id="platform" onchange="guide()">'+['TikFinity','Streamer.bot','Mix It Up','StreamElements','Streamlabs','OBS Studio','Other / GOATIX drafts','BetterTok','BetterTok / TikFinity event frames'].map(x=>'<option>'+x+'</option>').join('')+'</select><div class="note" id="guide">'+guides[0]+'</div><div class="row">'+btn('CSV template','templateCSV()')+btn('JSON example','jsonFile(example)')+btn('Event sample','sample52()')+'</div><details><summary>Supported fields &amp; categories</summary>Use a JSON array of flat objects or CSV with headers. Require name and category (or select one below). Categories include '+categories.join(', ')+'. Optional fields include '+columns.slice(2).join(', ')+'. Volume is 0–100. Positions, sizes and cooldown are whole numbers, 0–10000. Use filenames only. Text up to 200 characters.</details>')+
  card('2 &nbsp; Load settings','<label for="fallback">Map all rows to a category</label><select id="fallback" onchange="clearReview()"><option value="">Use file categories</option>'+categories.map(x=>'<option>'+x+'</option>').join('')+'</select><label for="upload">JSON or CSV · 512 KiB · 250 entries per file</label><input id="upload" type="file" accept=".csv,.json" onchange="loadSettings(this.files[0])"><div class="row">'+btn('Try sample settings','sample()')+'</div><div class="note">Media, scripts, effects and live bindings are excluded. Asset names are reminders to relink manually. Matching category and name counts as a duplicate.</div>')+
  '</div><div id="review" role="status"></div>'+libraryView()
 }
@@ -6193,8 +6455,9 @@ const guides=[
  'StreamElements • Copy widget names, text and positions. Overlay links and custom widgets are unsupported.',
  'Streamlabs • Copy alert text and sound names. Theme archives and widget links are unsupported.',
  'OBS Studio • From a sanitised Scene Collection JSON copy only scene_order with name entries into a new JSON object. Only scene names transfer. Exclude sources and account data.',
- 'Use the templates for other tools, or reload an exported draft array. Native project files are unsupported.']
+ 'Use the templates for other tools, or reload an exported draft array. Native project files are unsupported.', 'BetterTok • Use the flat template. Never paste a share code. Native presets are unmapped. For event samples select the event frames option.', 'Sanitised JSON only. Maps documented trigger names to inactive drafts. All payload details, thresholds and voice assignments are unmapped. Remove links and identifying data first.']
 function guide(){clearReview();$('guide').textContent=guides[$('platform').selectedIndex]}
+function sample52(){clearReview();$('platform').selectedIndex=8;guide();$('fallback').value='';preview(JSON.stringify([{event:'chat',data:{}},{type:'gift',data:{}},{event:'unknown',data:{}}]),false)}
 function clearReview(){attempt++;pending=[];$('review').className='';$('upload').value='';$('review').innerHTML=''}
 function templateCSV(){download('settings.csv',[columns.join(','),...example.map(r=>columns.map(k=>JSON.stringify(r[k]??'')).join(','))].join('\r\n'),'text/csv')}
 function jsonFile(a){download('goatix-drafts.json',JSON.stringify(a,null,2),'application/json')}
@@ -6220,7 +6483,7 @@ function csvRows(t){
 function clean(t,csv,override){
  let input
  try{input=csv?csvRows(t):JSON.parse(t)}catch(e){fail(csv?e.message:'Invalid JSON. Check the template.')}
- const unsafe=/token|passw(or)?d|password|secret|api(key)?$|privatekey|auth|cookie|webhook|credential|session|streamkey|signature|bearer|constructor|prototype|^proto$|^key$|script|url|email/i
+ const unsafe=/token|passw(or)?d|password|secret|api(key)?$|privatekey|auth|cookie|command|keystroke|hotkey|shell|webhook|credential|session|streamkey|signature|bearer|constructor|prototype|^proto$|^key$|script|url|email/i
  function inspect(o,d=0){
  if(d>6)fail('Nested backups are unsupported.')
  if(o&&typeof o==='object')for(const [k,x] of Object.entries(o)){
@@ -6229,11 +6492,11 @@ function clean(t,csv,override){
  }
  if(typeof o==='string'&&/[<>\\\/\u0000-\u001f\u202a-\u202e]|(?:https?|javascript|data|file):|www\.|@|bearer\s|(?:token|secret|password|key)\s*[:=]|[a-z0-9_-]{32,}/i.test(o))fail('Remove links, paths, private values, markup or control characters.')
  }
- inspect(input)
+ inspect(input);let mapped=null;if($('platform')?.selectedIndex===8){mapped=map52(input);input=mapped.values;override=''}
  let obs=Array.isArray(input?.scene_order)
  if(obs){if(Object.keys(input).length!==1)fail('Keep only scene_order. Remove all other OBS data.');input=input.scene_order}
  if(!Array.isArray(input)||!input.length||input.length>250)fail('Expected 1–250 rows. Use our template.')
- let warnings=new Set()
+ let warnings=new Set();if(mapped)warnings.add('Trigger names only. Payload fields unmapped. Unsupported rows: '+mapped.ignored)
  let items=input.map((r,i)=>{
  let bad=m=>fail('Row '+(i+1)+' • '+m)
  if(!r||typeof r!=='object'||Array.isArray(r))bad('Expected an object.')
@@ -6241,13 +6504,13 @@ function clean(t,csv,override){
  for(let [k,x] of Object.entries(r)){
  k=k.trim().toLowerCase()
  if(obs&&k!=='name')bad('Keep only OBS scene names.')
- if(!['string','number'].includes(typeof x))bad('Only plain text or numbers supported.')
+ if(!columns.includes(k)){warnings.add('Unmapped fields in row '+(i+1));continue}if(!['string','number'].includes(typeof x))bad('Only plain text or numbers supported.')
  if(!columns.includes(k)){warnings.add('Unrecognised columns ignored in row '+(i+1));continue}
  if(Object.hasOwn(a,k))bad('Duplicate field.')
  if(typeof x==='number'&&!['volume','x','y','width','height','cooldown'].includes(k))bad('Expected text for '+k)
  x=String(x).trim()
  if(!x)continue
- if(x.length>200||/^[=+@]/.test(x))bad('Check field length or formula prefix.')
+ if(x.length>200||/^[=+@-]/.test(x))bad('Check field length or formula prefix.')
  if(['volume','x','y','width','height','cooldown'].includes(k)){
  if(!/^\d+$/.test(x)||Number(x)>(k==='volume'?100:10000))bad('Invalid '+k)
  x=Number(x)
@@ -6280,7 +6543,7 @@ async function loadSettings(f){
  clearReview();let id=attempt
  if(!f)return
  try{
- if(/\.tfc$/i.test(f.name))fail('Native TikFinity .TFC support is unverified. Use the CSV or JSON template.')
+ if(/\.tfc$/i.test(f.name))fail('Unmapped .TFC file. TikFinity documents file support but no verified preset schema. Use the JSON or CSV template.')
  if(f.size>524288||!/\.(csv|json)$/i.test(f.name))fail('Use JSON or CSV up to 512 KiB.')
  let t=await f.text();if(id===attempt)preview(t,/\.csv$/i.test(f.name))
  }catch(e){if(id===attempt){$('review').textContent=e.message;$('review').className='note warn'}}
@@ -6290,7 +6553,7 @@ function applyImport(){
  pending.forEach((r,i)=>{if(v('decision'+i)!=='Skip')m.set(identity(r),r)})
  let items=[...m.values()]
  if(items.length>250)return toast('Library limit is 250 drafts.')
- if(JSON.stringify(items)===JSON.stringify(vault.items))return toast('No changes selected.')
+ if(JSON.stringify(items)===JSON.stringify(vault.items))return toast('No changes selected.');if(pending.some((_,i)=>v('decision'+i)==='Replace')&&!confirm('Replace selected inactive drafts? Existing rules stay unchanged.'))return
  persist({items,undo:vault.items})
 }
 function persist(next){
@@ -6298,14 +6561,14 @@ function persist(next){
  localStorage.setItem(storage,JSON.stringify(next))}catch{return toast('Could not save. Check browser storage.')}
  render();toast(next.undo?'Saved inactive drafts':'Last import undone');$('saved').scrollIntoView()
 }
-function libraryView(){return '<div id="saved" style="margin-top:16px">'+card('Inactive library · '+vault.items.length,'<div class="log">'+list(vault.items,r=>row(describe(r),'<small>Inactive</small>'))+'</div><div class="row">'+(vault.items.length?btn('Export drafts','jsonFile(vault.items)'):'')+(vault.undo?btn('Undo last import','persist({items:vault.undo})'):'')+'</div>')+'</div>'}
+function libraryView(){return '<div id="saved" style="margin-top:16px">'+card('Inactive library · '+vault.items.length,'<div class="log">'+list(vault.items,(r,i)=>row(describe(r),kinds.includes(r.trigger)&&['event','alert'].includes(r.category)?btn('Create disabled rule','draft52('+i+')'):'<small>Inactive</small>'))+'</div><div class="row">'+(vault.items.length?btn('Export drafts','jsonFile(vault.items)'):'')+(vault.undo?btn('Undo last import','persist({items:vault.undo})'):'')+'</div>')+'</div>'}
 
 
 function symbol(i){
  const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){if(page===pages[1]&&!typesReady){typeLoad.then(()=>{if(page===pages[1])render()});return}cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();window.dispatchEvent(new Event('gxpage'));if(page===pages[2])cutLab.init();if(page===pages[4]&&thread34.length)show34();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(new URLSearchParams(location.search).has('overlay'))view35();else if(new URLSearchParams(location.search).has('screen'))receive31();else if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{
+function render(){if(page===pages[1]&&!typesReady){typeLoad.then(()=>{if(page===pages[1])render()});return}bench52.stop();cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();window.dispatchEvent(new Event('gxpage'));if(page===pages[2])cutLab.init();if(page===pages[4]&&thread34.length)show34();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(location.pathname==='/output'&&location.hostname==='127.0.0.1')output52();else if(new URLSearchParams(location.search).has('overlay'))view35();else if(new URLSearchParams(location.search).has('screen'))receive31();else if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{
  // Same-origin review link. Preview only, never change the saved gallery or scene.
  if(new URLSearchParams(location.search).get('packs')==='other'){
   page=pages[1];liveSection=2;previewPack=4;otherPick=otherPick||1
