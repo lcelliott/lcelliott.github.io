@@ -1052,7 +1052,7 @@ html body #app .hub14 .pilot14{background:var(--assistant50) center/contain no-r
 </style><dialog id="pop35" aria-labelledby="popTitle35"></dialog><dialog id="sheet" aria-labelledby="sheetTitle"><div class="spread"><h2 id="sheetTitle">Studio tools</h2><button onclick="document.getElementById('sheet').close()">Done</button></div><div id="choices" aria-label="All studio tools"></div></dialog><div role="navigation" aria-label="Quick navigation" id="dock"></div><div class="layout"><aside><div class="brand"><img src="goatix.png?v=f0dfc7b2" alt="GOATIX"></div><nav id="nav" aria-label="Studio navigation"></nav><div class="asidebottom">Local preview · Demo data</div></aside><main><div class="top"><b id="crumb">Workspace / Overview</b><button class="find35" onclick="search35()" aria-label="Search studio"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L22 22"/></svg></button><div id="acct35"></div><button aria-label="Ask GIX" class="helpButton" onclick="gFull()"><span class="gFace" aria-hidden="true"></span><span class="gxPair24">Ask <img class="gxWord24" alt="GIX" src="gix24.svg"></span></button></div><div id="app" tabindex="-1"><div class="hero"><h1><img class="gxWord24" alt="GOATIX" src="goatix24.svg"> Creator Studio</h1><p>Welcome to the browser preview. If scripts are unavailable, the interactive tools cannot run.</p></div></div><footer>Public alpha · No live connections or AI services · Use sample data only</footer></main></div><div id="toast" class="toast" role="status"></div>
 <script src="motion-r2.js?v=2.2"></script><script>
 'use strict';
-const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
+const pages=['Overview','Live Studio','GIX Edit','Design Studio','Stream Coach','Content Planner','Business','Creator AI','Migration Centre','Settings','Community','Brand Identity','Song Requests','Stream Lab'],icons=['◈','◉','▷','✧','↗','▦','£','✦','⚙'];
 const key='goatix-preview-v1';let state={name:'Creator',tasks:[],sessions:[],clips:[],prefs:[],money:[],events:[],goal:25,count:0,tts:true,scene:'Starting soon',design:{title:'STREAM STARTING',subtitle:'GOATIX',colour:'#00e0e4'},feedback:[]};try{const s=JSON.parse(localStorage.getItem(key)||'null');if(s)state={...state,...s}}catch(e){}
 let page='Overview',source=null,sourceUrl='',toastTimer;const app=document.getElementById('app');const $=id=>document.getElementById(id);const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch(e){toast('Storage unavailable; changes only last this session.')}}function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)}
@@ -1151,7 +1151,7 @@ function search35(){
  results35();$('term35').onkeydown=e=>{if(e.isComposing)return;const b=$('results35').querySelector('button');if(b&&['Enter','ArrowDown'].includes(e.key)){e.preventDefault();if(e.key==='Enter')b.click();else b.focus()}};$('term35').focus()
 }
 function results35(){
- const q=v('term35').toLowerCase(),list=[...routes53.map((t,i)=>[t.label,'select53('+i+')',t.terms,t===target53()]),...widgetTypes.map(t=>[t.name+' · '+t.group,'jump35('+t.i+')','overlay'])]
+ const q=v('term35').toLowerCase(),list=[...routes53.map((t,i)=>[t.label,'select53('+i+')',t.terms,t===target53()]),...widgetTypes.map(t=>[t.name+' · '+t.group,'jump35('+t.i+')','overlay '+aliases54(t)])]
  $('results35').innerHTML=list.filter(([n,a,terms])=>q.split(/\s+/).every(k=>(n+' '+terms).toLowerCase().includes(k))).map(([n,a,terms,active])=>'<button '+(active?'aria-current="page"':'')+' onclick="'+a+'">'+studioName24(n)+(active?' · Current':'')+'</button>').join('')||'<p>No results</p>'
 
 }
@@ -1206,7 +1206,9 @@ const routes53=[
  ['coach',4,null,'Coach GIX',4,'stream coach review sessions'],
  ['brand',11,null,'Brand Identity',11,'logo colours identity'],
  ['import',8,null,'Migration Centre',8,'import drafts'],
- ['settings',9,null,'Settings',9,'account backup preferences plan']
+ ['settings',9,null,'Settings',9,'account backup preferences plan'],
+ ['songs',12,null,'Song Requests',14,'music now playing track request queue artist playlist'],
+ ['lab',13,null,'Stream Lab',15,'games giveaways commands chatbot poll points profiles soundboard decks webhook automation rehearsal']
 ].map(([slug,p,section,label,icon,terms])=>({slug,page:pages[p],section,label,icon,terms}))
 function target53(p=page,i=liveSection){return routes53.find(t=>t.page===p&&(p!==pages[1]||t.section===i))||routes53[0]}
 function url53(t){
@@ -1234,14 +1236,14 @@ function group53(name,ids){return '<small>'+studioName24(name)+'</small>'+ids.ma
 function menu(gix=false){
  $('sheetTitle').innerHTML=gix?studioName24('GIX tools'):'More tools'
  $('choices').setAttribute('aria-label',gix?'GIX tools':'More tools')
- $('choices').innerHTML=gix?[5,6,7].map(i=>link53(i)).join(''):group53('Stream tools',[3,4])+group53('Workspace',[8,9,10])
+ $('choices').innerHTML=gix?[5,6,7].map(i=>link53(i)).join(''):group53('Stream tools',[3,4,11,12])+group53('Workspace',[8,9,10])
  $('sheet').showModal();$('sheet').scrollTop=0;document.body.classList.add('locked')
  $('dock').querySelector('[data-sheet="'+(gix?'gix':'more')+'"]')?.setAttribute('aria-expanded','true')
 }
 function navigation(){
  account35()
  const t=target53(),i=routes53.indexOf(t)
- $('nav').innerHTML=link53(0)+group53('Stream tools',[1,2,3,4])+group53('GIX',[5,6,7])+group53('Workspace',[8,9,10])
+ $('nav').innerHTML=link53(0)+group53('Stream tools',[1,2,3,4,11,12])+group53('GIX',[5,6,7])+group53('Workspace',[8,9,10])
  const toggle=(g,active)=>'<button data-sheet="'+(g?'gix':'more')+'" aria-haspopup="dialog" aria-controls="sheet" aria-expanded="false" '+(active?'aria-current="true"':'')+' onclick="menu('+g+')">'+(g?symbol(10)+studioName24('GIX'):'<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 12h1m6 0h1m6 0h1" stroke-width="3"/></svg>More')+'</button>'
  $('dock').innerHTML=link53(0)+link53(1,'Live')+link53(2,'Overlays')+toggle(true,i>=5&&i<=7)+toggle(false,i===3||i===4||i>=8)
  $('crumb').innerHTML=studioName24(t.label)
@@ -1590,7 +1592,7 @@ function tips32(){
  if(['Follow','Gift'].includes(e.event))cueBus?.postMessage({route:e.event.toLowerCase(),sample:e})
  tips.observe(e,Math.floor((room.elapsed+Date.now()-room.started)/1000));room.rows.unshift(e);lastSynthetic=e;seenEvents.add(e.id);if(seenEvents.size>1000)seenEvents.delete(seenEvents.values().next().value)
  if(e.event==='Gift'){
- room.total+=e.amount;room.coin+=e.amount*e.coins;room.gifts.set(e.gift,(room.gifts.get(e.gift)||0)+e.amount)
+ lab54.credit(e);room.total+=e.amount;room.coin+=e.amount*e.coins;room.gifts.set(e.gift,(room.gifts.get(e.gift)||0)+e.amount)
  }
  if(e.event==='Viewers'){room.viewers=e.amount;room.peak=Math.max(room.peak,e.amount)}
  if(['Follow','Like','Share','Subscribe','Gift'].includes(e.event)){
@@ -1605,7 +1607,7 @@ function tips32(){
  else note+=' · Try again'
  }
  if(e.event==='Chat'&&e.text.toLowerCase()==='!points')note+=' · '+(room.points.get(key(e))||0)+' points'
- const results=[]
+ if(e.event==='Chat')note+=lab54.chat(e.user,e.text);const results=[]
  rules.forEach((r,i)=>{
  if(r.event!==e.event)return
  const reason=matchReason(r,e)
@@ -1624,7 +1626,7 @@ function tips32(){
  function start(){
  if(room.mode==='Running'||room.mode==='Paused')return
  if(room.rows.length&&!confirm('Start fresh? Previous rehearsal results will be cleared. Saved rules and presets stay.'))return
- cancelEffects();tips.reset();room=fresh();repeat=null;lastSynthetic=null;lastRun.clear();sandboxGoal=0;until=0;historyLines=[];room.started=Date.now();room.mode='Running';filter='All';search=''
+ cancelEffects();tips.reset();room=fresh();lab54.clearCredits();repeat=null;lastSynthetic=null;lastRun.clear();sandboxGoal=0;until=0;historyLines=[];room.started=Date.now();room.mode='Running';filter='All';search=''
  $('lxFilter').value='All';$('lxSearch').value='';paint();say('Ready · Play one sample or build a test event.');updateStats()
  }
  function silence(){
@@ -1750,7 +1752,7 @@ function tips32(){
  out.textContent='Checking local voice…'
  voiceTest(v('lxSpeech'),v('lxSpeaker'),true,msg=>out.textContent=msg,+v('lxLevel'))
  }
- return {padBusy:()=>!!player&&!player.paused,tips,cue,speak,style,start,stop,pause,send,preview,next,init,report,inspect,queue,leave,resumeView(){clearInterval(beat);beat=setInterval(tick,500);paint()},pad,stopPad,normalize,adapt,approve,award,toggle,fixture,round,repeat:()=>repeat?accept(repeat):say('Send one event first.'),clear(){silence();paint()}}
+ return {snapshot54:()=>room,padBusy:()=>!!player&&!player.paused,tips,cue,speak,style,start,stop,pause,send,preview,next,init,report,inspect,queue,leave,resumeView(){clearInterval(beat);beat=setInterval(tick,500);paint()},pad,stopPad,normalize,adapt,approve,award,toggle,fixture,round,repeat:()=>repeat?accept(repeat):say('Send one event first.'),clear(){silence();paint()}}
 })()
 function stampRule(r,e){
  lastRun.set(r.id,Date.now())
@@ -3622,7 +3624,18 @@ const widgetTypes=[
  ['spot','Chat spotlight','Activity','Chat','alert','From chat',0,1],
  ['topGift','Top Gift','Gift records','Gift','prize','Top Gift',1,1],
  ['topStreak','Top Streak','Gift records','Gift','prize','Top Streak',1,1],
- ['wheel','Prompt wheel','Interactive','Next','wheel','Choose a prompt',1,1]
+ ['wheel','Prompt wheel','Interactive','Next','wheel','Choose a prompt',1,1],
+ ['train','Hype train','Goals','Boost','goal','Hype train',0,5],
+ ['milestone','Milestone ladder','Goals','Follow','goal','Follow milestone',24,25],
+ ['collection','Gift collection','Gift records','Gift','rank','Gift collection',0,1],
+ ['likesBoard','Top likes','Activity','Like','rank','Most likes',0,1],
+ ['pointsBoard','Chat points','Activity','Chat','rank','Chat points',0,1],
+ ['fanBadge','Fan club arrival','Alerts','Join','level','Fan club',5,1],
+ ['playing','Now playing','Tools','Next','banner','Now playing',0,1],
+ ['guess','Guess the number','Interactive','Guess','banner','Guess 1–100',0,1],
+ ['disc','Disc drop','Interactive','Drop','banner','Disc drop',0,1],
+ ['draw','Free name draw','Interactive','Draw','banner','Chat pick',0,1],
+ ['campaign','Campaign progress','Goals','Gift','goal','Gift campaign',0,100]
 ].map(([id,name,group,event,kind,label,value,target],i)=>({id,name,group,event,kind,label,value,target,i}))
 const gxFonts={
  'Nunito':'Nunito, sans-serif','Outfit':'Outfit, sans-serif','Barlow Condensed':'Barlow, sans-serif','Space Grotesk':'SpaceGX, sans-serif','Chakra Petch':'Chakra, sans-serif',
@@ -4019,7 +4032,7 @@ function browse(){
  if(!l)return ''
  const t=widgetTypes[l.i],c=source(l)
  if(l.ref?g!=='My presets':g!=='All types'&&(g==='Gifts'?t.event!=='Gift':t.group!==g))return ''
- if(![t.name,c.name,t.group,t.event,t.kind,c.label,t.kind==='rank'?'leaderboard':''].join(' ').toLowerCase().includes(q))return ''
+ if(![aliases54(t),t.name,c.name,t.group,t.event,t.kind,c.label,t.kind==='rank'?'leaderboard':''].join(' ').toLowerCase().includes(q))return ''
  return `<button onclick="mixer.insert(${j})"><span class="thumb">${widgetArt(c,widgetModel(c),'choice'+j,true)}</span><b>${esc(c.name)}</b><small>${esc(t.group)}</small></button>`
  }).join('')||'<p>No matches. Try All types or clear the search.</p>'
  }
@@ -4040,6 +4053,7 @@ function replay(){
  const l=current(),c=source(l),t=typeFor(c),el=$('mixFrame').querySelector('[data-mix="'+sel+'"]')
  if(!el)return toast('Show this layer to test it.')
  const d=previews.get(l)||widgetModel(c);previews.set(l,d)
+ if(play54(c,d,null)){el.outerHTML=layer(l,sel);return}
  d.order=d.board.map(z=>z[0]);if(t.kind!=='timer')d.previous=d.value;d.n++
  d.person=demoNames[d.n%3];d.message=['Nice play','One more!','So close!'][d.n%3];d.what=t.event==='Any'?'Share':t.event
  if(t.kind==='rank'){const a=d.board.pop();a[1]=d.board[0][1]+1;d.board.unshift(a)}
@@ -4083,7 +4097,7 @@ function panel(){
  ${l?`<input id="mixSize" aria-label="Layer width" type="range" min="12" max="96" value="${l.w}" oninput="mixer.size(this)" onchange="mixer.endSize()">${quick(l)}<details><summary>Position &amp; layer order</summary><div class="mixFields">${['x','y','w'].map((f,j)=>`<label>${['X px','Y px','Width %'][j]}<input type="number" inputmode="numeric" id="mix${f}" min="0" max="${[W(),H(),96][j]}" value="${Math.round(l[f]*[W()/100,H()/100,1][j])}" onchange="mixer.field('${f}',this)"></label>`).join('')}</div>
  <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div></details><details><summary>Motion &amp; timing</summary>${mx.panel('s',source(l))}</details>${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
  <details><summary>Alignment &amp; scene reset</summary>
- <div class="mixToolbar"><select id="mixAdd" aria-label="Add overlay"><optgroup label="Demo widgets">${widgetTypes.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</optgroup><optgroup label="My presets">${widgetPresets.map((p,j)=>p.pack?`<option value="${31+j}">${esc(p.name)}</option>`:'').join('')}</optgroup></select><button onclick="mixer.act('add')">Add</button></div>
+ <div class="mixToolbar"><select id="mixAdd" aria-label="Add overlay"><optgroup label="Demo widgets">${widgetTypes.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</optgroup><optgroup label="My presets">${widgetPresets.map((p,j)=>p.pack?`<option value="${widgetTypes.length+j}">${esc(p.name)}</option>`:'').join('')}</optgroup></select><button onclick="mixer.act('add')">Add</button></div>
  <div class="mixToolbar"><button onclick="mixer.toggle(this)" aria-pressed="${snap}">Snap ${snap?'on':'off'}</button><button onclick="mixer.act('center')">Centre</button><button onclick="if(confirm('Reset this scene? You can undo this change.'))mixer.act('reset')">Reset scene</button></div>
  <small>Up to 12 layers. Presets stay linked. Layouts save separately for each pack and aspect ratio.</small></details>`}
  <div class="row"><button onclick="mixer.exportScene(false,true)">Copy scene link</button>${l?'<button onclick="mixer.exportScene(true,true)">Copy layer link</button>':''}</div><small>Local previews only · Recopy to update this scene or layer slot.</small><details class="deliver30"><summary>Export HTML</summary><div class="mixToolbar"><button onclick="mixer.exportScene()">Export transparent scene</button>${l?'<button onclick="mixer.exportScene(true)">Export selected layer</button>':''}</div><small>Local sample values. Timers are frozen.</small></details><small id="qeNote" role="status">${notice}</small></div>`
@@ -4147,7 +4161,7 @@ function act(action){
  const before=state(),l=current()
  if(action==='add'){
  if(items.length>=12)return toast('12 layers maximum')
- const n=+$('mixAdd').value,p=n>=31?widgetPresets[n-31]:null
+ const n=+$('mixAdd').value,p=n>=widgetTypes.length?widgetPresets[n-widgetTypes.length]:null
  const choice=selectedPack29()
  items.push({i:p?typeFor(p).i:n,ref:p?.id,...!p&&choice.key?{edit:{[choice.key]:choice.v}}:{},x:8,y:40,w:wide?26:47});sel=items.length-1
  }else if(action==='reset'){items=initial();sel=0}
@@ -4226,6 +4240,8 @@ function packButtons(c){
 function initialWidget(t,raw=false){
  const pair=t.id==='poll'?['Solo','Squads']:t.id==='battle'?['Orbit','Comet']:t.id==='news'?['Q&A in five','Final round']:t.id==='social'?['@creator','@studio']:['What a play!','One more round?']
  const next={type:t.id,id:'',name:t.name,person:'Nova',label:t.label,value:t.value,target:t.target,a:pair[0],b:pair[1],skin:skinNames[t.i%3],font:'Sans',color:colorways[t.i%5],size:58,position:'Centre',motion:'Rise',branded:false}
+ if(t.id==='timer'){const {seconds,limit}=lab54.pref();next.extend54={seconds,limit,gift:''}}
+ if(t.id==='train')next.target=lab54.pref().goal
  next.skin=skinNames[t.i%6];if(t.kind==='prize'){next.size=84;next.skin=t.id==='topGift'?'Editorial':'Stadium';next.color=t.id==='topGift'?'#ffc359':'#52f4ff'}Object.assign(next,gxDefault(next))
  next.floating=true;next.size=82;next.font='Avenir';next.weight=900
  if(t.kind==='goal'){
@@ -4248,7 +4264,7 @@ function changeFormat(vertical){
  drawEditor();gxSync()
 }
 function widgetModel(c){
- return {n:0,value:c.value,target:c.target,person:c.person||demoNames[0],what:'Follow',message:c.type==='spot'?c.a:'What a play!',stats:[26,c.value,7],board:[['Nova',8],['Echo',5],['Sol',3]],feed:[['Nova',c.type==='ticker'?'Follow':c.a],['Echo',c.type==='ticker'?'Like':c.b],['Sol',c.type==='ticker'?'Gift':'Let’s go!']],end:0}
+ return seed54(c,{n:0,value:c.value,target:c.target,person:c.person||demoNames[0],what:'Follow',message:c.type==='spot'?c.a:'What a play!',stats:[26,c.value,7],board:[['Nova',8],['Echo',5],['Sol',3]],feed:[['Nova',c.type==='ticker'?'Follow':c.a],['Echo',c.type==='ticker'?'Like':c.b],['Sol',c.type==='ticker'?'Gift':'Let’s go!']],end:0})
 }
 function studioArt(c,d,t,serial,mini,txt,accent,second,map,prior,oldH){
  const sid='cut'+String(serial).replace(/\W/g,'')
@@ -4806,7 +4822,7 @@ if(t.kind==='timer'&&theme!==0){
 
 }
 function widgetArt(c,d,serial,mini=false,tight=false){
- c=gxDesign(c);if(c.pack===4)c=toneOther(c);if(c.pack===3)c=suit(c);if(c.pack===2)c=mineral(c);if(c.pack===1)c=sweetPalette(c);c.edge=edges.clean(c.edge)
+ c=content54(c,d);c=gxDesign(c);if(c.pack===4)c=toneOther(c);if(c.pack===3)c=suit(c);if(c.pack===2)c=mineral(c);if(c.pack===1)c=sweetPalette(c);c.edge=edges.clean(c.edge)
  const pad=edges.pad(c.edge)
  const t=typeFor(c),brand=c.branded?creator.identity:null
  const accent=safeColour(brand&&c.brandAuto?brand.primary:c.color),second=brand?safeColour(brand.secondary):'#ffffff'
@@ -4898,6 +4914,7 @@ function widgetArt(c,d,serial,mini=false,tight=false){
  mediaLayer=`<div class="prizeBox" style="--tone:${accent}"><${video?'video muted autoplay playsinline':'img alt="Gift"'} class="prizeMedia" style="object-fit:contain" src="${f.url}">${video?'</video>':''}</div>`
  }
  }
+ const extra=panel54(c,d,h,txt,accent,mini);content+=extra.svg;h+=extra.h
  const editorial=c.skin==='Editorial',sport=c.skin==='Stadium',capsule=c.skin==='Capsule'
  const logo=brand&&c.logoOn?safeLogo(brand.logo):''
  const title=brand&&c.nameOn?String(brand.name||'').trim():''
@@ -5250,7 +5267,7 @@ function showMatches(){
  giftIcons.preload()
  const saved=widgetGroup==='Saved'
  const pool=saved?widgetPresets.map(p=>p.pack?packBrand.apply(gxDesign(p),true):p):[10,0,8,9,20,2,28,29,7,3,30,1,6,...widgetTypes.map(t=>t.i).filter(i=>![10,0,8,9,20,2,28,29,7,3,30,1,6].includes(i))].map(i=>browseWidget29(widgetTypes[i]))
- const matches=pool.map((c,i)=>({c,i,t:typeFor(c)})).filter(({c,t})=>(saved||widgetGroup==='All'||widgetGroup===t.group)&&[t.name,t.event,t.group,t.kind,c.name,c.label,c.skin,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'timer countdown':''].join(' ').toLowerCase().includes(widgetTerm.trim().toLowerCase()))
+ const matches=pool.map((c,i)=>({c,i,t:typeFor(c)})).filter(({c,t})=>(saved||widgetGroup==='All'||widgetGroup===t.group)&&[aliases54(t),t.name,t.event,t.group,t.kind,c.name,c.label,c.skin,t.kind==='rank'?'leaderboard top gifters':'',t.kind==='timer'?'timer countdown':''].join(' ').toLowerCase().includes(widgetTerm.trim().toLowerCase()))
  const options=['All','Alerts'].includes(widgetGroup)?alertTiles29.filter(([i,name])=>(name+' alert '+examples[i].title).toLowerCase().includes(widgetTerm.trim().toLowerCase())):[]
  const choice=selectedPack29()
  $('widgetResults').dataset.pack=choice.i+':'+choice.v
@@ -5260,7 +5277,7 @@ function showMatches(){
  $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):t.kind==='jar'?'jarCard':''}">
  <button class="pickWidget" onclick="openWidget(${t.i},${saved?i:-1})"><span class="thumb tone${t.i%5}">${widgetArt(c,widgetModel(c),i,true)}</span>
  <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${t.kind==='prize'?giftIcons.medium(winner(c))+' · ':''}${esc(c.pack?collections[c.pack]:"Earlier preset · opens as a copy")}</small></span></button>
- ${!saved||c.pack?`<button class="add30" aria-label="Add ${esc(saved?c.name:t.name)} to scene" onclick="add30(${saved?31+i:t.i})">＋ Add to scene</button>`:''}${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||(options.length?'':`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`)
+ ${!saved||c.pack?`<button class="add30" aria-label="Add ${esc(saved?c.name:t.name)} to scene" onclick="add30(${saved?widgetTypes.length+i:t.i})">＋ Add to scene</button>`:''}${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||(options.length?'':`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`)
 }
 function openWidget(idx,preset=-1){
  const t=widgetTypes[idx]
@@ -5274,17 +5291,17 @@ function openWidget(idx,preset=-1){
  }
  if(widgetConfig.branded&&widgetConfig.brandAuto==null)widgetConfig.brandAuto=!widgetConfig.customBrandColor
  if(widgetConfig.branded&&creator.identity&&widgetConfig.brandAuto)widgetConfig.color=safeColour(creator.identity.primary)
- widgetReturn=scrollY;widgetDirty=false;widgetData=widgetModel(widgetConfig);widgetSource=null
+ widgetReturn=scrollY;widgetDirty=false;widgetData=widgetModel(widgetConfig);widgetSource=null;if(t.id==="train")trainClock54(widgetConfig,widgetData)
  $('quickGallery').hidden=true
  drawEditor();if(widgetConfig.branded)brandResult($('widgetCanvas'),creator.identity?'Saved identity linked.':'The saved identity is missing. Set it up below or reset.',!!creator.identity,false);$('widgetHub').scrollIntoView({block:'start'})
 }
 function releaseStage(){const host=$('widgetCanvas');host?.prizeObserver?.disconnect();host?.querySelector('video')?.pause()}
 function drawEditor(){
  releaseStage()
- const c=widgetConfig,t=typeFor(c),duo=t.kind==='duel',pair=['banner','social','feed'].includes(t.kind)&&t.id!=='ticker'||duo
+ const c=widgetConfig,t=typeFor(c),duo=t.kind==='duel',pair=!generated54(t.id)&&['banner','social','feed'].includes(t.kind)&&t.id!=='ticker'||duo
  const valued=['goal','counter','timer','stats','duel','jar','challenge','level','hearts','burst'].includes(t.kind)
  const target=['goal','challenge','jar','duel'].includes(t.kind)
- const testLabel=t.kind==='wheel'?'Spin to next prompt':t.kind==='prize'?'Next sample':{Start:'Start timer',Next:'Next message',Any:'Send event',Join:'Add viewer',Level:'Level up'}[t.event]||'Test '+t.event.toLowerCase()
+ const testLabel=t.id==='playing'?'Refresh title':t.id==='draw'?'Pick a name':t.kind==='wheel'?'Spin to next prompt':t.kind==='prize'?'Next sample':{Start:'Start timer',Next:'Next message',Any:'Send event',Join:'Add viewer',Level:'Level up'}[t.event]||'Test '+t.event.toLowerCase()
  $('widgetHub').innerHTML=`<div class="spread editHeading"><button onclick="backGallery()">‹ Gallery</button><h2>${esc(t.name)}</h2><small>Local simulation</small></div>
  <div class="widgetBench">
  <section class="stagePanel">
@@ -5292,7 +5309,7 @@ function drawEditor(){
  <div class="row testLine"><button aria-pressed="${!!c.vertical}" onclick="changeFormat(true)">9:16 demo</button><button aria-pressed="${!c.vertical}" onclick="changeFormat(false)">16:9</button><button id="detailZoom" aria-pressed="false" onclick="this.setAttribute('aria-pressed',this.getAttribute('aria-pressed')!=='true');this.textContent=this.getAttribute('aria-pressed')==='true'?'Show full canvas':'Zoom preview';paintWidget(true)">Zoom preview</button><button onclick="cycleScene(this)">Backdrop · ${c.vertical?"Demo":"Grid"}</button>${duo?`<button class="primary" onclick="testWidget(0)">${t.event} A</button><button onclick="testWidget(1)">${t.event} B</button>`:`<button class="primary" onclick="testWidget()">${testLabel}</button>`}
  <button onclick="resetWidget()">${t.kind==='prize'?'Reset stream':'Reset test'}</button>
  ${t.kind!=='prize'&&lastSynthetic&&[lastSynthetic.event,'Any'].includes(t.event)?'<button onclick="testWidget(0,true)">Use last bench event</button>':''}</div>
- <div id="widgetNotice" role="status">${t.kind==='prize'?'Synthetic gift stream · Sample animation or your local file':'Try a sample event. Reset to return to your starting values.'}</div>${t.kind==='prize'?prizeControls(c):''}
+ <div id="widgetNotice" role="status">${t.kind==='prize'?'Synthetic gift stream · Sample animation or your local file':'Try a sample event. Reset to return to your starting values.'}</div>${t.kind==='prize'?prizeControls(c):''}${css54}${controls54(c)}
  <details class="delivery"><summary>Export &amp; use in OBS</summary>
  <p>Export a transparent ${c.vertical?'1080 × 1920':'1920 × 1080'} HTML file. In OBS use a local Browser source with those dimensions. The fictional backdrop appears only in the preview.</p>
  <p>Exports capture the visible values, including any sample names and scores. Countdown restarts at the configured duration on load. Animations run locally. No TikTok events, external links or live updates.</p>
@@ -5506,15 +5523,16 @@ function galleryIdentity(){
 function relinkWidget(){widgetConfig.branded=false;widgetConfig.color=widgetConfig.before||widgetConfig.color;brandWidget()}
 function resetWidget(){
  if(typeFor(widgetConfig).kind==='prize')return runPrize('reset')
- clearInterval(widgetClock);widgetData=widgetModel(widgetConfig);widgetSource=null;paintWidget()
+ clearInterval(widgetClock);widgetData=widgetModel(widgetConfig);widgetSource=null;if(widgetConfig.type==="train")trainClock54(widgetConfig,widgetData);paintWidget()
  $('widgetNotice').textContent='Preview reset to your starting values.'
 }
 function testWidget(side=0,bench=false){
  if(typeFor(widgetConfig).kind==='prize')return runPrize('next')
  const c=widgetConfig,t=typeFor(c),d=widgetData,e=bench?lastSynthetic:null
- if(e&&c.giftId&&e.gift!==c.giftId)return toast('Expected gift ID '+c.giftId+'. No change.')
+ if(e&&c.campaignGift&&String(e.gift).toLowerCase()!==c.campaignGift.toLowerCase())return toast('Campaign gift does not match');if(e&&d.seen54.has(e.id))return toast("Already applied this simulator event");if(e&&c.giftId&&e.gift!==c.giftId)return toast('Expected gift ID '+c.giftId+'. No change.')
  if(e&&widgetSource===e.id)return toast('Already used this event. Reset the test to reuse it.')
- if(e)widgetSource=e.id
+ if(e){widgetSource=e.id;d.seen54.add(e.id)}
+ if(play54(c,d,e)){paintWidget();$('widgetNotice').textContent=d.note||'Sample updated';return}
  d.order=d.board.map(z=>z[0]);if(t.kind!=='timer')d.previous=d.value;d.n++
  d.person=demoNames[d.n%(t.kind==='rank'?3:demoNames.length)]
  d.what=e?.event||(t.event==='Any'?['Follow','Like','Share','Gift'][d.n%4]:t.event)
@@ -5522,7 +5540,7 @@ function testWidget(side=0,bench=false){
  d.message=e?.text&&d.what==='Chat'?String(e.text).slice(0,28):['Hello studio','What a run!','Again please','Great timing'][d.n%4]
  if(t.kind==='duel'){if(side)d.target++;else d.value++}
  else if(t.kind==='timer'){
- clearInterval(widgetClock);d.end=Date.now()+c.value*1000;d.value=c.value
+ if(d.end> Date.now())return toast("Countdown running · reset before restarting");d.extra=0;d.seen54.clear();clearInterval(widgetClock);d.end=Date.now()+c.value*1000;d.value=c.value
  runWidgetClock(d,c)
  }else if(t.kind==='rank'){
  const entry=d.board.find(x=>x[0]===d.person)
@@ -5545,7 +5563,7 @@ function runWidgetClock(d,c){
  function sync(){
   if(!root.isConnected||widgetData!==d||id!==widgetClock){clearInterval(id);return}
   const next=Math.max(0,Math.ceil((d.end-Date.now())/1000))
-  if(next!==d.value){d.value=next;updateCountdown(root,next,c.value)}
+  if(next!==d.value){d.value=next;updateCountdown(root,next,c.value+(d.extra||0))}
   if(!next){
    clearInterval(id);widgetClock=0;d.end=0
    $('widgetNotice').textContent='Countdown complete.'
@@ -5555,7 +5573,7 @@ function runWidgetClock(d,c){
 }
 function updateCountdown(root,n,total){
  root.querySelector('[data-timer]').textContent=String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0')
- root.querySelector('[data-ring]').setAttribute('stroke-dasharray',(100*n/total)+' 100')
+ root.querySelector('[data-ring]').setAttribute('stroke-dasharray',(100*n/Math.max(1,total))+' 100')
 }
 function backGallery(){
  releaseStage()
@@ -5596,8 +5614,8 @@ function removeWidget(i){
 function exportWidget(link=false){
  if(!validateWidget())return
  const c=widgetConfig,t=typeFor(c)
- const data=t.kind==='timer'?widgetModel(c):widgetData
- const timer=t.kind==='timer'?`<script>const total=${Number(c.value)},end=Date.now()+total*1000;${updateCountdown.toString()};const tick=setInterval(()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));updateCountdown(document,n,total);if(!n)clearInterval(tick)},200)<`+'/script>':''
+ const data=t.kind==='timer'?{...widgetModel(c),value:d54(widgetData,c)}:widgetData
+ const timer=t.kind==='timer'?`<script>const total=${Number(data.value)},end=Date.now()+total*1000;${updateCountdown.toString()};const tick=setInterval(()=>{let n=Math.max(0,Math.ceil((end-Date.now())/1000));updateCountdown(document,n,total);if(!n)clearInterval(tick)},200)<`+'/script>':''
  const asset=activeMedia(c)
  const player=asset?'<script>('+playPrize.toString()+')(document)<'+ '/script>':''
  const doc=`<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; media-src data:; script-src ${timer||asset?"'unsafe-inline'":"'none'"}"><title>GOATIX · ${esc(t.name)}</title><style>html,body,svg{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;display:block}${fxStyle}</style><body>${widgetArt(c,data,'file')}${timer}${player}</body></html>`
@@ -6679,10 +6697,246 @@ function libraryView(){return '<div id="saved" style="margin-top:16px">'+card('I
 
 
 function symbol(i){
- const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z','M3 4h6v6H3z M15 14h6v6h-6z M9 7h5a4 4 0 0 1 4 4v3m-3-3 3 3 3-3','M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4']
+ const d=['M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h7v7h-7z','M3 12h3l3-8 5 16 3-8h4','M4 4h16v16H4z M10 8l6 4-6 4z','M12 2l10 7-10 7L2 9z M2 14l10 7 10-7','M3 20V4 M3 20h18 M6 14l5-6 4 3 6-7','M3 5h18v16H3z M3 10h18 M8 3v4 M16 3v4','M2 7h20v14H2z M8 7V3h8v4 M2 12h20 M12 11v3','M10 3l2 7 7 2-7 2-2 7-2-7-6-2 6-2z M18 2v6 M15 5h6','M12 3v12 M7 10l5 5 5-5 M3 15v6h18v-6','M3 7h7m4 0h7M3 17h10m4 0h4M10 5h4v4h-4zM13 15h4v4h-4z','M3 4h18v13H9l-6 4z M8 10h1m3 0h1m3 0h1','M3 4h18v12l-9 5-9-5z M8 13l4-6 4 6z','M3 4h6v6H3z M15 14h6v6h-6z M9 7h5a4 4 0 0 1 4 4v3m-3-3 3 3 3-3','M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4','M9 18V5l12-2v13M9 18a3 3 0 1 1-3-3h3m12 1a3 3 0 1 1-3-3h3M9 9l12-2','M3 4h18v16H3z M3 10h18M10 10v10M14 15h3']
  return '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d[i]+'"/></svg>'
 }
-function render(){if(page===pages[1]&&!typesReady){typeLoad.then(()=>{if(page===pages[1])render()});return}bench52.stop();cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage][pages.indexOf(page)];try{app.innerHTML=f();window.dispatchEvent(new Event('gxpage'));if(page===pages[2])cutLab.init();if(page===pages[4]&&thread34.length)show34();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(location.pathname==='/output'&&location.hostname==='127.0.0.1')output52();else if(new URLSearchParams(location.search).has('overlay'))view35();else if(new URLSearchParams(location.search).has('screen'))receive31();else if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{
+
+const aliases54=t=>({burst:'gift cannon animated gift effects',battle:'battle score scoreboard team vs',ticker:'live feed',chat:'live feed',wheel:'spin wheel',timer:'subathon timer gift extension',collection:'gift gallery sticker album',playing:'song requests music',draw:'giveaway free raffle',train:'hype combo',milestone:'milestones',fanBadge:'fan level entrance',disc:'drop game',guess:'guess number game',pointsBoard:'points leaderboard',likesBoard:'likes leaderboard'}[t.id]||'')
+function safe54(x,n=56){return typeof x==='string'&&!!x.trim()&&x.length<=n&&!privateText(x)&&!/[<>\x00-\x1f]|(?:[a-z]+:)?\/\/|\b[\w-]+\.[a-z]{2,}\b/i.test(x)}
+function keep54(key,data){try{localStorage.setItem('gx54-'+key,JSON.stringify(data));return true}catch{toast('Browser storage unavailable · Changes are temporary');return false}}
+function read54(key,defaults){try{return JSON.parse(localStorage.getItem('gx54-'+key))||defaults}catch{return defaults}}
+const css54=`<style>
+.room54{max-width:1120px;margin:auto;overflow-wrap:anywhere;--ice:#77edfa}
+#game54 svg{display:block;width:100%;height:auto;max-height:235px;overflow:visible}.room54 h1{font-size:clamp(26px,4vw,46px);letter-spacing:-.045em;margin:12px 0}
+.room54 h2{font-size:20px;margin:0 0 14px}
+.room54 label,.controls54 label{display:grid;gap:6px;min-width:0;font-size:13px}
+.room54 small,.controls54 small{display:block;color:#b6c3d6;line-height:1.55}
+.room54 form,.room54 summary+div{display:grid;gap:12px}
+.room54 input,.room54 select,.controls54 input,.controls54 select{width:100%;min-width:0}
+.room54 .split54{display:grid;grid-template-columns:minmax(260px, .78fr) minmax(0,1.22fr);gap:18px;margin:18px 0;align-items:start}
+.room54 .panel54,.controls54{min-width:0;border:1px solid #ffffff1c;border-radius:20px;padding:clamp(14px,2vw,24px);background:#0d1421d6}
+.controls54{margin:10px 0;padding:14px}
+.room54 button,.controls54 button{min-height:41px}
+.room54 details{margin-top:15px}
+.room54 summary{cursor:pointer;font-weight:700;padding:10px 0}
+.room54 .track54{padding:15px 0;border-top:1px solid #ffffff1c;display:grid;gap:6px}
+.room54 .active54{border-left:3px solid var(--ice);padding-left:13px;margin:10px 0 18px}
+.room54 .hero54{background:radial-gradient(ellipse at right top,#17465775,transparent 65%),#101624;border:1px solid #85efff38;display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:space-between;margin:18px 0}
+.room54 .hero54 strong{display:block;font-size:clamp(20px,2.3vw,30px);margin:6px 0}
+.room54 .hero54>div:first-child{flex:1;min-width:145px}
+.room54 .cap54{letter-spacing:.13em;text-transform:uppercase;font-size:11px;font-weight:750;color:var(--ice)}
+.room54 output{display:block;margin:10px 0;color:#94f2ff}
+.room54 .row,.controls54 .row{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+@media(max-width:900px){.room54 .split54{grid-template-columns:minmax(0,1fr)}.room54 button{min-height:44px}}
+</style>`
+function show54(id){jump35(widgetTypes.find(t=>t.id===id).i)}
+
+
+const songs54=(()=>{
+ const providers=['Manual','Spotify','Apple Music'],s=read54('songs',{q:[],log:[],last:[],provider:0,cool:60,open:true})
+ const current=()=>s.q.find(x=>x.state==='On air')
+ const line=x=>`<strong>${esc(x.title)}</strong><small>${esc(x.artist)} · requested by ${esc(x.user)}</small>`
+ const save=()=>keep54('songs',s)
+ function add(user,title,artist,at=Date.now()){
+  user=user.trim().replace(/^@/,'');title=title.trim();artist=artist.trim()
+  if(!s.open)return 'Requests paused'
+  if(!safe54(user,24)||!safe54(title)||!safe54(artist,40))return 'Use a short alias, title and artist only. No links, addresses or private details.'
+  if(s.q.length>=50)return 'Queue full · 50 requests'
+  const key=user.toLowerCase(),match=s.last.find(([u])=>u===key)
+  if(s.q.some(x=>x.title.toLowerCase()===title.toLowerCase()&&x.artist.toLowerCase()===artist.toLowerCase()))return 'Already in the queue'
+  if(match&&at-match[1]<s.cool*1000)return 'Cooldown · '+Math.ceil((s.cool*1000-at+match[1])/1000)+'s left'
+  s.last=[[key,at],...s.last.filter(([u])=>u!==key)].slice(0,300)
+  s.q.push({title,artist,user,state:'Review'});save();return 'Added for review'
+ }
+ function move(i,op){
+  const x=s.q[i];if(!x)return
+  if(op==='approve'&&x.state==='Review')x.state='Ready'
+  else if(op==='air'&&x.state==='Ready'&&!current())x.state='On air'
+  else if(['up','down'].includes(op)){const step=op==='up'?-1:1;let j=i+step;if(s.q[j]?.state==='On air')j+=step;if(!s.q[j])return;[s.q[i],s.q[j]]=[s.q[j],s.q[i]]}
+  else if(op==='remove')s.q.splice(i,1)
+  else if(['skip','done'].includes(op)&&x===current()){s.log.unshift({...s.q.splice(i,1)[0],state:op==='done'?'Finished':'Skipped'});s.log.length=Math.min(20,s.log.length)}
+  else return
+  save();refresh(x.title+' · '+({up:'Moved up',down:'Moved down',remove:'Removed',skip:'Skipped',done:'Finished'}[op]||x.state))
+ }
+ function refresh(note){if(!$('requests54'))return;$('requests54').innerHTML=list();$('note54').textContent=note}
+ const btn=(i,op,title,off=false)=>`<button ${off?'disabled':''} onclick="songs54.move(${i},'${op}')">${title}</button>`
+ function list(){
+ const x=current(),i=s.q.indexOf(x)
+ return `<div class="hero54 panel54"><div><span class="cap54">Now playing · display only</span>${x?line(x):'<strong>Off air</strong><small>Approve a request, then mark it on air.</small>'}</div><div class="row">${x?btn(i,'done','Finish')+btn(i,'skip','Skip'):''}<button onclick="show54('playing')">Open overlay ›</button></div></div>
+ <div class="panel54"><div class="spread"><h2>Queue · ${s.q.length-(x?1:0)}</h2><button onclick="songs54.pause()">${s.open?'Pause requests':'Resume requests'}</button></div>
+ ${s.q.map((y,j)=>y===x?'':`<div class="track54"><span class="cap54">${y.state}</span>${line(y)}<div class="row">${y.state==='Review'?btn(j,'approve','Approve'):btn(j,'air','Mark on air',!!x)}${btn(j,'up','↑ Up',!s.q.slice(0,j).some(z=>z!==x))}${btn(j,'down','↓ Down',!s.q.slice(j+1).some(z=>z!==x))}${btn(j,'remove','Remove')}</div></div>`).join('')||'<small>No pending titles.</small>'}
+ <details><summary>Recent · ${s.log.length}</summary>${s.log.map(y=>`<p>${esc(y.title)} · ${y.state}</p>`).join('')}<button onclick="songs54.clear()">Clear history</button></details></div>`
+ }
+ function page(){return css54+`<section class="room54"><div class="cap54">Stream tools / Local queue</div><h1>Song Requests</h1><small>Display song details in your scene. No playback, account connection or automatic posting. Use sample aliases only. Entries stay in this browser.</small>
+ <div class="split54"><div class="panel54"><h2>New request</h2><form onsubmit="event.preventDefault();songs54.submit(this)">
+ <label>Title<input id="title54" required maxlength="56"></label><label>Artist<input id="artist54" required maxlength="40"></label><label>Requester alias<input id="alias54" required maxlength="24"></label><button class="primary">Add to review</button></form>
+ <output id="note54" aria-live="polite"></output>
+ <details><summary>Request settings</summary><div><label>Cooldown per viewer · seconds<input id="cool54" type="number" min="0" max="3600" required value="${s.cool}" onchange="songs54.configure()"></label><label>Preferred player<select id="player54" onchange="songs54.configure()">${providers.map((p,i)=>`<option value="${i}" ${s.provider===i?'selected':''}>${p}${i?' · disconnected':''}</option>`).join('')}</select></label><small>Preference only. Playback requires a future authorised connection. In Live Dashboard’s simulator try !sr Title | Artist. Copy the overlay again after changing titles to refresh an open same-profile source.</small></div></details></div><div id="requests54">${list()}</div></div></section>`}
+ return {page,current,add,move,submit(f){let n=add(v('alias54'),v('title54'),v('artist54'));if(n==='Added for review')f.reset();refresh(n)},configure(){if(!$('cool54').reportValidity())return;s.cool=+v('cool54');s.provider=+v('player54');save();refresh('Request settings updated')},pause(){s.open=!s.open;save();refresh(s.open?'Requests open':'Requests paused')},clear(){s.log=[];save();refresh('History cleared')}}
+})()
+
+
+const lab54=(()=>{
+ const defaults=()=>({command:'!setup',reply:'Find the scene guide in my profile.',seconds:5,limit:300,goal:5,trigger:'Follow',cue:'Change OBS scene',label:'Wide'})
+ const config=read54('profiles',{i:0,profiles:[defaults(),defaults(),defaults()]})
+ const pref=()=>config.profiles[config.i],fresh=()=>({teams:new Map(),votes:new Map(),names:new Map(),secret:1+Math.floor(Math.random()*100),tries:0,hint:'Waiting for guesses',land:2,score:0,drops:0,winner:'',solved:false})
+ let g=fresh(),counts=new Map(),log=[],focus="disc"
+ const emit=m=>{log.unshift(m);log.length=Math.min(6,log.length);if($('labOut54'))$('labOut54').textContent=m;refresh();if($('labLog54'))$('labLog54').innerHTML=log.map(x=>'<p>'+esc(x)+'</p>').join('');return m}
+ function run(who,msg){
+ const user=who.trim().replace(/^@/,''),key=user.toLowerCase(),cmd=msg.trim().toLowerCase(),p=pref()
+ if(!safe54(user,24)||!safe54(msg,110))return 'Use a short alias and plain text'
+ if(cmd.startsWith('!sr ')){const [t,a]=msg.trim().slice(4).split('|');return songs54.add(user,t||'',a||'')}
+ if(/^!team [ab]$/.test(cmd)){g.teams.set(key,cmd.at(-1));return 'One supporter per side · '+g.teams.size+' playing'}
+ if(cmd===p.command)return 'Local reply · '+p.reply
+ if(/^!vote [ab]$/.test(cmd)){g.votes.set(key,cmd.at(-1));return 'One vote per name · '+g.votes.size+' voted'}
+ if(cmd==='!join'){if(g.winner)return 'Round closed';g.names.set(key,user);return 'Free entries · '+g.names.size}
+ if(cmd==='!drop'){let slot=0;g.path=Array.from({length:4},()=>slot+=Math.random()<.5?0:1);g.land=slot;g.score=[5,10,15,10,5][slot];g.drops++;g.player=user;return user+' · '+g.score+' practice points'}
+ if(/^!guess \d{1,3}$/.test(cmd)){
+ const n=+cmd.split(' ')[1];if(n<1||n>100)return 'Choose 1–100';if(g.solved)return 'Solved · Start a new round'
+ g.tries++;g.solved=n===g.secret;g.hint=user+' · '+n+(g.solved?' correct':n<g.secret?' ↑ higher':' ↓ lower');return g.hint}
+ return 'No matching local command'
+ }
+ function pick(){if(!g.names.size)return 'Type !join first';if(!g.winner)g.winner=[...g.names.values()][Math.floor(Math.random()*g.names.size)];return 'Selected · '+g.winner}
+ function cue(event){const p=pref();return event===p.trigger?'Dry run · '+p.cue+' / '+p.label:'Ignored · waiting for '+p.trigger}
+ const sel=(id,label,items,x)=>`<label>${label}<select id="${id}54">${items.map(v=>`<option ${x===v?'selected':''}>${v}</option>`).join('')}</select></label>`
+ const events=['Follow','Gift','Chat','Like','Share','Subscribe','Join']
+ const shortcut=(id,label)=>`<button onclick="show54('${id}')">${label} ›</button>`
+ function refresh(){const host=$('game54');if(!host)return;let t=widgetTypes.find(t=>t.id===focus),c=browseWidget29(t),d=widgetModel(c);host.innerHTML=widgetArt(c,d,'lab',false,true)}
+ function page(){const p=pref();return css54+`<section class="room54"><div class="cap54">Stream tools / Offline simulator</div><h1>Stream Lab</h1>
+ <small>Rehearse with aliases here or in the Live Dashboard simulator. No chat posts, device controls or real rewards. Games use free chat only.</small>
+ <div class="hero54 panel54"><div style="min-width:min(265px,100%);max-width:420px" id="game54"></div><div style="flex:1;min-width:min(210px,100%)"><span class="cap54">Round overlays</span><strong>From chat to your scene</strong><small>Choose a command below and run it here. Open the overlay to style and publish a snapshot.</small><div class="row">${shortcut('battle','Team battle')+shortcut('poll','Poll')+shortcut('guess','Guess')+shortcut('disc','Disc drop')+shortcut('draw','Free draw')}</div></div></div>
+ <div class="split54"><div class="panel54"><h2>Chat rehearsal</h2><form onsubmit="event.preventDefault();lab54.submit()">
+ <label>Sample viewer<input id="who54" maxlength="24" required value="Nova"></label>
+ <label>Message<input id="msg54" maxlength="110" required value="!drop"></label><div class="row">${['!team a','!team b','!vote a','!vote b','!guess 50','!join','!drop',p.command].map((x,i)=>`<button type="button" onclick="$('msg54').value=this.textContent">${esc(x)}</button>`).join('')}</div>
+ <button class="primary">Run locally</button></form><div class="row"><button onclick="lab54.pickUI()">Pick a name</button><button onclick="lab54.reset()">New round</button></div>
+ <output id="labOut54" aria-live="polite"></output><small>One vote and one free entry per alias. Round data lasts for this tab. No purchases, prizes or points required.</small>
+ <details><summary>Recent results</summary><div id="labLog54">${log.map(x=>'<p>'+esc(x)+'</p>').join('')}</div></details></div>
+ <div class="panel54"><h2>Rehearsal profiles</h2><small>Switch command, timer defaults and cue together. Existing presets keep their values.</small><div class="row">${['Gaming','Talk','Backup'].map((x,i)=>`<button aria-pressed="${i===config.i}" onclick="lab54.switchTo(${i})">${x}</button>`).join('')}</div>
+ <form onsubmit="event.preventDefault();lab54.save()"><label>Chat command<input id="cmd54" pattern="![a-zA-Z0-9_]{1,16}" required value="${esc(p.command)}"></label><label>Local reply<input id="reply54" required maxlength="90" value="${esc(p.reply)}"></label>
+ <details><summary>Timer &amp; hype defaults</summary><div>${[['seconds','Seconds per completed gift',60],['limit','Total extra seconds',3600],['goal','Train target',999]].map(([k,l,m])=>`<label>${l}<input id="${k}54" type="number" required min="1" max="${m}" value="${p[k]}"></label>`).join('')}</div></details>
+ <details><summary>Device cue · dry run</summary><div>${sel('trigger','When',events,p.trigger)}${sel('cue','Intended action',['Change OBS scene','Stream Deck key','Light preset','Smart plug','Voicemod preset','Streamer.bot action','Webhook label'],p.cue)}
+ <label>Target label only<input id="dest54" required maxlength="30" value="${esc(p.label)}"></label><small>Save, then match an event below. No addresses, network calls, secrets or device execution.</small></div></details>
+ <button>Save profile</button></form><div class="row">${sel('try','Test saved cue',events,p.trigger)}<button onclick="lab54.tryCue()">Test match</button></div><output id="dry54" aria-live="polite"></output>
+ <div class="row">${shortcut('timer','Countdown')+shortcut('train','Hype train')+shortcut('collection','Collection')+shortcut('pointsBoard','Points')}<button onclick="select53(1);const el=$('lxRoot')?.querySelector('details:has(#lxKind)');if(el){el.open=true;el.scrollIntoView()}">Simulator &amp; soundboard</button></div></div></div></section>`}
+ return {page,refresh,pref,round:()=>g,pick,run,credit(e){if(!counts.has(e.gift))counts.set(e.gift,e.user)},credits:()=>counts,clearCredits(){counts.clear()},chat(u,t){return /^!(team|vote|guess|join|drop|sr)\b/i.test(t)||t.toLowerCase()===pref().command?' · '+emit(run(u,t)):''},
+ submit(){focus=({'!team':'battle','!vote':'poll','!guess':'guess','!drop':'disc','!join':'draw'})[v('msg54').split(' ')[0].toLowerCase()]||focus;emit(run(v('who54'),v('msg54')))},pickUI(){focus="draw";emit(pick())},reset(){if(confirm('Clear votes, entries and both free games?')){g=fresh();log=[];emit('New round ready')}},
+ tryCue(){$('dry54').textContent=cue(v('try54'))},switchTo(i){config.i=i;keep54('profiles',config);render()},
+ save(){let command=v('cmd54').toLowerCase(),reply=v('reply54'),label=v('dest54');if(!safe54(reply,90)||!safe54(label,30)||/^!(team|vote|guess|join|drop|sr|points|answer)$/.test(command))return $('dry54').textContent='Choose an unused command and plain text only.'
+ Object.assign(pref(),{command,reply,label,trigger:v('trigger54'),cue:v('cue54'),seconds:+v('seconds54'),limit:+v('limit54'),goal:+v('goal54')})
+ keep54('profiles',config);render();$('dry54').textContent='Profile updated'}}
+})()
+
+
+function generated54(id){return ['playing','guess','draw','disc'].includes(id)}
+function seed54(c,d){
+ const r=desk.snapshot54(),g=lab54.round(),rank=entries=>[...entries].sort((a,b)=>b[1]-a[1]).slice(0,20)
+ d.players=new Map();d.seen54=new Set()
+ switch(c.type){
+ case 'battle':if(g.teams.size){d.value=[...g.teams.values()].filter(x=>x==='a').length;d.target=g.teams.size-d.value}break
+ case 'ticker':case 'chat':{const rows=r.rows.filter(x=>c.type==='ticker'||x.event==='Chat').slice(0,3);if(rows.length)d.feed=rows.map(e=>[e.user,c.type==='ticker'?e.event:e.text]);break}
+ case 'entrance':{const join=r.rows.find(x=>x.event==='Join');if(join)d.person=join.user;break}
+ case 'poll':if(g.votes.size){d.value=[...g.votes.values()].filter(x=>x==='a').length;d.target=g.votes.size-d.value}break
+ case 'train':d.until=r.mode==='Paused'&&r.hold?r.hold+Date.now():r.end;d.value=d.until>Date.now()?r.hype:0;break
+ case 'campaign':if(r.rows.length)d.value=r.rows.filter(x=>x.event==='Gift'&&(!c.campaignGift||c.campaignGift.toLowerCase()===x.gift.toLowerCase())).reduce((n,x)=>n+x.amount,0);break
+ case 'collection':d.board=rank(r.gifts);d.first=new Map(lab54.credits());break
+ case 'pointsBoard':d.board=rank(r.points);break
+ case 'likesBoard':{const m=new Map();for(let e of r.rows)if(e.event==='Like')m.set(e.user,(m.get(e.user)||0)+e.amount);d.board=rank(m);break}
+ case 'fanBadge':{let e=r.rows.find(x=>x.level>0);if(e){d.person=e.user;d.value=e.level}}break
+ case 'guess':case 'disc':case 'draw':Object.assign(d,g);break
+ case 'playing':d.song=songs54.current();break
+ }
+ return d
+}
+function content54(c,d){
+ if(!generated54(c.type))return c
+ const m=c.type==='playing'?(d.song?d.song.title+' / '+d.song.artist:'Off air'):c.type==='guess'?d.hint:c.type==='disc'?(d.drops?d.player+' · +'+d.score:'Type !drop'):d.winner||('!join · '+d.names.size+' entered')
+ return {...c,a:m,b:m}
+}
+function d54(d,c){return d.end?Math.max(0,Math.ceil((d.end-Date.now())/1000)):c.value}
+function extend54(c,d,e,now=Date.now()){
+ if(!d.end||d.end<=now)return 'Start the countdown first'
+ if(!e||e.event!=='Gift'||e.type==='gift_streak'||!Number.isSafeInteger(e.amount)||e.amount<1||!e.id)return 'Use a completed gift'
+ if(d.seen54.has(e.id))return 'Already counted'
+ const rule=c.extend54||{},key=String(rule.gift||'').toLowerCase()
+ if(key&&key!==String(e.gift).toLowerCase())return 'Gift does not match'
+ const seconds=Math.min(60,Math.max(1,+rule.seconds||5)),cap=Math.min(3600,Math.max(1,+rule.limit||300))
+ const add=Math.min(e.amount*seconds,Math.max(0,cap-(d.extra||0)))
+ if(!add)return 'Extension limit reached'
+ d.seen54.add(e.id);d.extra=(d.extra||0)+add;d.end+=add*1000;d.value=Math.ceil((d.end-now)/1000)
+ return '+'+add+'s · '+d.extra+' / '+cap+'s added'
+}
+function addTime54(bench){
+ const c=widgetConfig,d=widgetData
+ const result=extend54(c,d,bench?lastSynthetic:{event:'Gift',id:'local.'+(++d.n),gift:c.extend54?.gift||'Rose',amount:1})
+ paintWidget();$('widgetNotice').textContent=result
+}
+function trainClock54(c,d){
+ if(d.until>Date.now()&&d===widgetData)setTimeout(()=>{if(widgetData===d&&d.until<=Date.now()&&$('widgetCanvas')){d.value=0;paintWidget();$('widgetNotice').textContent='Train reset · 30 seconds without activity'}},d.until-Date.now()+5)
+}
+function play54(c,d,e){
+ const id=c.type
+ if(!generated54(id)&&!['train','milestone','collection','likesBoard','pointsBoard','fanBadge'].includes(id))return false
+ d.n++;d.previous=d.value;d.order=d.board.map(z=>z[0]);d.person=e?.user||['Nova','Echo','Sol'][d.n%3];d.note='Sample · '+d.n
+ if(id==='train'){d.value=(d.until>Date.now()?d.value:0)+1;d.until=Date.now()+30000;trainClock54(c,d);d.note='Chain resets after 30 seconds of inactivity'}
+ if(id==='milestone'){if(d.value>=d.target)d.target=(Math.floor(d.value/Math.max(c.target,1))+1)*Math.max(1,c.target);d.value++;if(d.value===d.target)d.note='Milestone reached · Next follow advances the target'}
+ if(['collection','pointsBoard','likesBoard'].includes(id)){
+ const who=id==='collection'?e?.gift||['Rose','Lion','Heart Me'][d.n%3]:d.person
+ let row=d.board.find(x=>x[0]===who);if(!row)d.board.push(row=[who,0])
+ if(d.first&&!d.first.has(who))d.first.set(who,d.person)
+ row[1]+=id==='pointsBoard'?1:e?.amount||d.n;d.board.sort((a,b)=>b[1]-a[1])
+ }
+ if(id==='fanBadge'){if(e&&!e.level){d.note='No fan level supplied';d.person=c.person}else d.value=e?.level||d.value+1}
+ if(id==='playing'){d.song=songs54.current();d.note=d.song?'Showing marked title':'Mark a track on air in Song Requests'}
+ if(id==='draw'){d.note=lab54.pick();d.winner=lab54.round().winner}
+ if(id==='guess'||id==='disc'){d.note=lab54.run(d.person,id==='disc'?'!drop':'!guess '+(1+d.n*17%100));Object.assign(d,lab54.round())}
+ return true
+}
+function controls54(c){
+ const id=c.type
+ if(id==='timer'){
+ const r=c.extend54||lab54.pref()
+ return `<details class="controls54"><summary>Subathon · extend with gifts</summary>
+ <small>Start first. Each completed gift adds time up to a total bonus cap. Streak previews never count. Export starts with the remaining time, without live events.</small>
+ <form oninput="if(this.checkValidity()){widgetConfig.extend54={seconds:+v('bonus54'),limit:+v('cap54'),gift:v('match54')};widgetDirty=true}">
+ <label>Seconds per gift<input required type="number" min="1" max="60" id="bonus54" value="${r.seconds}"></label>
+ <label>Bonus cap in seconds<input required type="number" min="1" max="3600" id="cap54" value="${r.limit}"></label>
+ <label>Gift name or ID · blank for any<input id="match54" maxlength="28" value="${esc(r.gift||'')}"></label>
+ <div class="row"><button type="button" onclick="if(this.form.reportValidity())addTime54(false)">+ Sample gift</button><button type="button" onclick="if(this.form.reportValidity())addTime54(true)">Last simulator gift</button></div></form></details>`}
+ if(id==='campaign')return `<div class="controls54"><label>Count completed gifts · blank for all<input id="campaign54" maxlength="28" value="${esc(c.campaignGift||'')}" onchange="widgetConfig.campaignGift=this.value.trim();widgetDirty=true;resetWidget()"></label><small>Enter a gift name or ID exactly as used in the simulator. With no session, the preview uses your starting value.</small></div>`
+ const message={battle:'Free team scores from !team a and !team b. One side per alias.',playing:'Mark a title on air, then publish a new snapshot. Text only.',train:'Each activity extends the 30-second chain. Outputs show a snapshot.',milestone:'Every target reached unlocks another equal step.',collection:'Top three gifts by count with the first contributor shown below.',likesBoard:'Rank viewers by their total likes in this rehearsal.',pointsBoard:'Quiz and rule points from your simulator. Test adds a practice point.',fanBadge:'Uses the latest known fan level, or a sample.',campaign:'Share drive · starting value uses the simulator when available.',disc:'Free chat game · !drop. The centre lane scores 15 practice points.',guess:'Try !guess 50 in Stream Lab. Follow the clues to solve 1–100.',draw:'Free, unique !join entries. Pick once per round. No prizes.',poll:'Votes from Stream Lab replace sample values. One vote per alias.'}[id]
+ return message?`<div class="controls54"><small>${message}</small><button onclick="select53(${id==='playing'?11:['battle','guess','disc','draw','poll'].includes(id)?12:1})">${id==='playing'?'Song Requests':['battle','guess','disc','draw','poll'].includes(id)?'Stream Lab':'Live Dashboard'} ↗</button></div>`:''
+}
+
+
+function panel54(c,d,h,txt,a,mini){
+ const id=c.type,m=mx.props(c),anim=!mini&&m.intensity!=='Off',bite=c.pack===3?19:0,round=c.pack===1?23:c.pack===2?9:4
+ const row=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+ const text=(x,y,t,w=450,k=29,col='#fff')=>txt(x,y,t,k,col,'middle',w)
+ const dot=(x,y,r,fill=a)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${fill}"/>`
+ let b='',height=58
+ if(id==='disc'){
+ height=310
+ b=row(4,i=>row(i+1,j=>dot(320+104*(j-i/2),52+i*52,7,'#ebf6ff')+dot(320+104*(j-i/2),49+i*52,4)))+
+ row(5,i=>`<rect x="${67+i*104}" y="244" width="90" height="49" rx="${round}" fill="${a}" opacity="${d.drops&&i===d.land?1:.13}"/>`+text(112+i*104,280,[5,10,15,10,5][i],78,31,d.drops&&i===d.land?contrast54(a):'#fff'))
+ const points=[[320,23],...(d.path||[]).map((v,i)=>[320+104*(v-(i+1)/2),73+i*51])]
+ const [x,y]=points.at(-1)
+ b+=`<g transform="translate(${x} ${y})">${anim&&d.drops&&!matchMedia("(prefers-reduced-motion:reduce)").matches?`<animateTransform attributeName="transform" type="translate" dur=".85s" values="${points.map(p=>p.join(' ')).join(';')}"/>`:''}${dot(0,0,18)+dot(0,0,11,'white')+dot(0,0,7)}</g>`
+ }else if(id==='playing'){
+ b=row(11,i=>{const v=7+(i*17)%29;return `<rect x="${44+i*10}" y="${30-v/2}" width="6" height="${v}" fill="${a}" rx="3" class="meter54" style="animation-delay:-${i*.35}s"/>`})+text(385,39,d.song?'Request · '+d.song.user:'Song requests',400,26)
+ }else if(id==='collection'){
+ const top=d.board[0]?.[0];b=text(320,39,top?top+' · first from '+(d.first?.get(top)||'guest'):'Waiting for a gift',550)
+ }else if(id==='guess'){
+ b=row(10,i=>dot(56+i*21,29,7,i<d.tries?a:'#465169'))+text(430,39,d.tries+' guesses',286)
+ }else if(id==='draw')b=text(320,39,d.winner?'Selected from '+d.names.size:'Free entry · one per alias',548)
+ else if(id==='train')b=row(12,i=>`<path d="M${26+i*49} 15h28l9 15-9 15h-28l9-15Z" fill="${a}" opacity="${i<12*d.value/Math.max(1,d.target)?1:.2}"/>`)
+ else if(id==='milestone')b=row(3,i=>{let x=109+i*210;return dot(x-65,30,9,d.value>=d.target+i*c.target?a:'#7e8b9b')+text(x+15,40,d.target+i*c.target,122)})
+ else return {svg:'',h:0}
+ const plate=bite?`<path d="M31 1H628V${height-20}l-19 19H12V20Z"/>`:`<rect x="12" y="1" width="616" height="${height-2}" rx="${round}"/>`
+ return {h:height+6,svg:`${id==='playing'&&anim&&m.idle==='On'&&d.song?'<style>@media(prefers-reduced-motion:no-preference){.meter54{transform-box:fill-box;transform-origin:center;animation:beat54 1.6s ease-in-out infinite alternate}@keyframes beat54{to{transform:scaleY(.35)}}}</style>':''}<g transform="translate(0 ${h+4})"><g fill="#080f1e" opacity=".96" stroke="${a}" stroke-width="2">${plate}</g>${b}</g>`}
+}
+function contrast54(hex){let [r,g,b]=hex.slice(1).match(/../g).map(x=>parseInt(x,16));return r*.3+g*.59+b*.11>143?'#090c13':'#fff'}
+
+function render(){if(page===pages[1]&&!typesReady){typeLoad.then(()=>{if(page===pages[1])render()});return}bench52.stop();cutLab.stop();gStop();gStop=()=>{};desk.leave();releaseStage();clearInterval(widgetClock);cancelEffects();stopCue();navigation();app.dataset.page=pages.indexOf(page);const f=[home,live,editor,brandedDesign,coach,planner,business,ai,migration,settings,community,identityPage,()=>songs54.page(),()=>lab54.page()][pages.indexOf(page)];try{app.innerHTML=f();if(page===pages[13])lab54.refresh();window.dispatchEvent(new Event('gxpage'));if(page===pages[2])cutLab.init();if(page===pages[4]&&thread34.length)show34();if(page===pages[7])gStart();if(page==='Brand Identity')refreshIdentity();if(page==='Design Studio'){if(links.screen&&creator.identity)applyBrand(true);else paintDesign()}if(page==='Live Studio'&&liveSection===2){galleryIdentity();showMatches()}if($('lxRoot')){desk.init();$('lxKind').onchange=desk.preview;$('lxSearch').oninput=$('lxFilter').onchange=desk.inspect}fillVoices();updateStats();if($('eventType'))$('eventType').onchange=chooseEvent}catch(e){app.innerHTML='<div class="note">Unable to render this page. Try another section or clear this site’s local preview data.</div>';console.error(e)}}if(location.pathname==='/output'&&location.hostname==='127.0.0.1')output52();else if(new URLSearchParams(location.search).has('overlay'))view35();else if(new URLSearchParams(location.search).has('screen'))receive31();else if(routeNames.includes(sampleRoute))sampleScreen(sampleRoute);else{
  // Same-origin review link. Preview only, never change the saved gallery or scene.
  const first53=read53();page=first53.page;liveSection=first53.section??4;history.replaceState({gx:page,tool:first53.slug},'');if(first53.slug==='overlays'&&new URLSearchParams(location.search).get('packs')==='other'){
   page=pages[1];liveSection=2;previewPack=4;otherPick=otherPick||1
