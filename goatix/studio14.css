@@ -134,3 +134,26 @@ html:not(.calmStudio) .lane14:hover .art14{transform:scale(1.08)}
 
 #app #gWelcome .mark14{margin-left:.12em}
 #app .lane14 b{word-spacing:.065em}
+
+/* GOATIX · grazing light. The transparent source views have no studio shell. */
+#app>.hero,#app>.studioHead,#app #gMain,#boot[open]{background:radial-gradient(ellipse 39% 135% at 66% -30%,#13d7ff22,transparent),radial-gradient(ellipse 32% 110% at 98% 115%,#ff307624,transparent),linear-gradient(118deg,#09101c,#0e1929 60%,#080912)}
+.layout .rails14{display:none}
+body>.layout{background:#040710;isolation:isolate}
+body>.layout::before,body>.layout::after{content:"";position:fixed;pointer-events:none;inset:-18% 0;z-index:-1;opacity:0.48;background-repeat:no-repeat}
+body>.layout::before{background:
+ radial-gradient(ellipse 42% 46% at -27% 16%,#07334900 60%,#17c3f01a 85%,#3cdaff31 95%,#83edff47 98%,#31c0ff12 100%,transparent 113%),
+ radial-gradient(ellipse 64% 47% at 0% 19%,#007ca34a,#103b632f 57%,transparent)}
+body>.layout::after{background:
+ radial-gradient(ellipse 46% 45% at 129% 84%,transparent 68%,#bf3a7916 89%,#ff47842f 96%,#ffaabb42 98%,#db326b14 100%,transparent 113%),
+ radial-gradient(ellipse 61% 47% at 100% 80%,#9b174a4f,#39183c43 52%,transparent)}
+@keyframes gxTide49{from{transform:translateY(-4%) scaleX(1)}to{transform:translateY(6%) scaleX(1.12)}}
+@keyframes gxDepth49{to{translate:0 6%}}
+@media(prefers-reduced-motion:no-preference){
+ body>.layout::before{animation:gxTide49 13s ease-in-out -5s infinite alternate}
+ body>.layout::after{animation:gxTide49 17s ease-in-out -8s infinite alternate-reverse}
+ @supports (animation-timeline:scroll(root)){
+  body>.layout::before,body>.layout::after{animation-name:gxTide49,gxDepth49;animation-duration:15s,auto;animation-delay:-5s,0s;animation-iteration-count:infinite,1;animation-timing-function:ease-in-out,linear;animation-fill-mode:both;animation-direction:alternate,normal;animation-timeline:auto,scroll(root)}
+  body>.layout::after{animation-direction:alternate-reverse,reverse;animation-duration:18s,auto}
+ }
+}
+.calmStudio .layout:before,.calmStudio .layout:after{animation:none}
