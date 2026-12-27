@@ -881,7 +881,54 @@ svg[data-demo][data-glide=Subtle] .cutout .gxDrift{animation-name:gxLiftGift!imp
 .gxArrival div{background:none}
 .gxArrival video{position:absolute;display:block;opacity:0;inset:-16.6667%;width:133.3333%;height:133.3333%;max-width:none;object-fit:contain;border-radius:50%}
 </style><style>
-#flyby{visibility:hidden}</style><link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="studio14.css"><script defer src="orbit14.js"></script><style>.gxWord24{display:inline-block!important;height:.84em!important;width:auto!important;max-width:none!important;object-fit:contain;vertical-align:-.035em;flex:none;margin:0;letter-spacing:0}.gxPair24{white-space:nowrap}.gxPair24 img{margin-inline:.02em}#widgetCanvas.vertical.gamePreview,#widgetCanvas.vertical.lightPreview{background-position:center,center top,center bottom;background-size:100% 100%,100% 30.67%,100% 69.36%;background-repeat:no-repeat}.ice14 img[src="gix24.svg"]{filter:drop-shadow(0 0 1px #031021) drop-shadow(0 1px 1px #031021)}.top .helpButton img.gxWord24{margin-left:.17em}#app .mark14{height:.86em}</style><style>.petal25{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;color:#ffd7ee;font-size:14px}.petal25 select{flex:1;min-width:130px;min-height:44px;margin:0;max-width:100%}.petal25 option{color:white;background:#161526}</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
+#flyby{visibility:hidden}</style><link rel="preload" href="unbounded.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="studio14.css"><script defer src="orbit14.js"></script><style>.gxWord24{display:inline-block!important;height:.84em!important;width:auto!important;max-width:none!important;object-fit:contain;vertical-align:-.035em;flex:none;margin:0;letter-spacing:0}.gxPair24{white-space:nowrap}.gxPair24 img{margin-inline:.02em}#widgetCanvas.vertical.gamePreview,#widgetCanvas.vertical.lightPreview{background-position:center,center top,center bottom;background-size:100% 100%,100% 30.67%,100% 69.36%;background-repeat:no-repeat}.ice14 img[src="gix24.svg"]{filter:drop-shadow(0 0 1px #031021) drop-shadow(0 1px 1px #031021)}.top .helpButton img.gxWord24{margin-left:.17em}#app .mark14{height:.86em}</style><style>.petal25{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0;color:#ffd7ee;font-size:14px}.petal25 select{flex:1;min-width:130px;min-height:44px;margin:0;max-width:100%}.petal25 option{color:white;background:#161526}</style><style>
+#steps30{display:grid;grid-template-columns:1fr 1fr 1.4fr;gap:4px;padding:4px;border:1px solid #292d39;border-radius:18px;background:#090c13;margin-bottom:14px;scroll-margin-top:80px}
+#steps30 button{border:none;background:none;color:#bbbfd0;min-height:46px;padding:6px;font-weight:650}
+#steps30 button[aria-pressed=true]{background:#effbff;color:#08111c}
+#widgetHub[data-step]:not([data-step=browse]) :is(.list30),#widgetHub[data-step]:not([data-step=browse])+#quickGallery,
+#widgetHub[data-step=edit] :is(.packRow,#mixSide>p,#mixSide>.row,.next30,#packBrand,.tip30,.mixTools>.petal25),
+#widgetHub[data-step=browse] :is(#mixArea,#mixSide>.row,.next30,.tip30),
+#widgetHub:not([data-step=edit]) #mixPanel .mixTools>:not(.petal25){display:none!important}
+#widgetHub[data-step=browse] .shopInner{display:block;padding:0}
+#widgetHub[data-step=browse] :is(#mixSide,#mixPanel,.mixTools){margin:0;padding:0;border:0;min-height:0}
+#widgetHub[data-step=browse] #streamShop{margin-bottom:8px;padding:12px}
+#widgetHub .add30{width:100%;border:none;border-radius:0;border-top:1px solid #303442;color:#77eef6;min-height:43px}
+#widgetHub .widgetTile{display:flex;flex-direction:column;justify-content:space-between}
+#widgetHub .next30{width:100%;margin:14px 0}
+#widgetHub .mixTools details{padding:12px 0;border-top:1px solid #272d3b}
+#widgetHub summary{cursor:pointer;min-height:30px;line-height:1.55}
+#widgetHub[data-step=edit] #mixPanel{order:0}
+#widgetHub[data-step=style] #mixPanel{order:-1}
+#widgetHub[data-step=edit] #mixSize{accent-color:#69e7fc;width:100%;margin:0}
+@media(max-width:760px){
+#steps30 button{font-size:12px;line-height:1.22}
+#widgetHub[data-step=edit] #mixFrame:not(.gxWide){width:min(100%,25svh);margin:auto}
+#widgetHub[data-step=edit] #mixArea:has(#qeAdd) #mixFrame:not(.gxWide){width:min(100%,23svh)}
+#widgetHub[data-step=edit] #mixArea:not(:has(#qeAdd)) #mixFrame:not(.gxWide){width:min(100%,39svh)}
+#widgetHub[data-step=edit] #mixSide{padding:9px;border-radius:18px;background:#111521}
+#widgetHub[data-step=style] .shopInner{display:flex;flex-direction:column-reverse}
+#widgetHub[data-step=style] .shopInner>*{width:100%}
+#widgetHub[data-step] #mixSide{max-height:none;overflow:visible}
+#widgetHub[data-step=browse] .widgetGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#widgetHub .tileText{padding:9px;font-size:13px}
+}
+</style><style>
+#widgetHub[data-step] #mixArea>details{margin-top:6px;color:#c2c7dc;font-size:13px}
+#widgetHub[data-step] #mixArea>details:not([open]){order:10}
+@media(max-width:760px){
+#widgetHub #browse29{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+#widgetHub #browse29>div{grid-column:1/-1}
+#widgetHub #browse29 p,#widgetHub #browse29 h2{display:none}
+#widgetHub #browse29 button{margin:0;width:auto;min-width:0}
+#widgetHub[data-step] #streamShop{padding:8px}
+#widgetHub[data-step] .tip30{display:none}
+#widgetHub[data-step] #mixArea{margin:0;padding:0}
+#widgetHub[data-step] .packRow{margin:0 0 6px}
+#widgetHub[data-step] .mixTools>.petal25{margin:0}
+#widgetHub[data-step] .finder{margin:9px 0}
+#widgetHub[data-step=edit] #mixArea:has(#qeAdd) #mixFrame:not(.gxWide){width:min(100%,21svh)}
+}
+</style></head><body><dialog id="companion" aria-labelledby="helpTitle">
  <div class="spread headHelp"><div><small class="eyebrow" id="where"></small><h2 id="helpTitle"><span class="gFace" aria-hidden="true"></span><img class="gxWord24" alt="GIX" src="gix24.svg"></h2></div><button onclick="document.getElementById('companion').close()">Close</button></div>
  <div class="helperScroll">
  <small>Demo • AI model not connected. Use sample details only. Chat never becomes a preference automatically.</small>
@@ -3310,13 +3357,13 @@ function browse(){
  d.onclose=()=>d.remove();$('qeSearch').oninput=$('qeGroup').onchange=show;show();d.showModal()
 }
 function insert(j){
- $('qePick').close();$('mixAdd').value=j;act('add')
+ $('qePick').close();add30(j)
  $('mixFrame').scrollIntoView({block:'start'})
 }
 function advanced(){
  const l=current(),c=source(l)
- return c?`<details><summary>Advanced options</summary><div class="qeRow"><label>Font<select onchange="mixer.change('font',this.value)">${Object.keys(gxFonts).map(n=>'<option '+(n===c.font?'selected':'')+'>'+n+'</option>').join('')}</select></label><label>Sample value<input type="number" min="0" max="9999999" value="${c.value}" onchange="mixer.change('value',this.value)"></label></div>
- <div class="mixToolbar"><button onclick="mixer.act('clear')">Reset styling</button><button onclick="mixer.exportScene(true)">Export this layer</button></div><small>For media, patterns and event tests, edit a preset below and add it from My presets.</small></details>`:''
+ return c?`<details><summary>Font, sample value &amp; layer export</summary><div class="qeRow"><label>Font<select onchange="mixer.change('font',this.value)">${Object.keys(gxFonts).map(n=>'<option '+(n===c.font?'selected':'')+'>'+n+'</option>').join('')}</select></label><label>Sample value<input type="number" min="0" max="9999999" value="${c.value}" onchange="mixer.change('value',this.value)"></label></div>
+ <div class="mixToolbar"><button onclick="mixer.act('clear')">Reset styling</button><button onclick="mixer.exportScene(true)">Export this layer</button></div><small>For media, patterns and event tests, edit a preset in Browse and add it from My presets.</small></details>`:''
 }
 function name(l){return source(l)?.name||'Missing preset'}
 const previews=new WeakMap()
@@ -3359,21 +3406,20 @@ function layer(l,j,output=false){
 }
 function stage(i){
  loadScene(i)
- return `<div id="mixArea">${packBrand.draw()}<div class="mixToolbar">${clean?"":`<button id="qeAdd" onclick="mixer.browse()">＋ Add overlay</button>`}<button aria-pressed="${wide}" onclick="mixer.format()">${wide?'16:9':'9:16'} ⇄</button><button onclick="mixer.mode()">${clean?'Edit':'Preview'}</button></div><div class="portraitDemo ${wide?'gxWide':''}" id="mixFrame">${items.map((l,j)=>layer(l,j)).join('')}<i id="mixV"></i><i id="mixH"></i></div><small>Demo · ${W()} × ${H()} · ${clean?'Preview only':'Drag a layer to move it'}</small>${clean?'':giftIcons.show('scene',i)}</div>`
+ return `<div id="mixArea">${packBrand.draw()}<div class="mixToolbar">${clean?"":`<button id="qeAdd" onclick="mixer.browse()">＋ Add overlay</button>`}<button aria-pressed="${wide}" onclick="mixer.format()">${wide?'16:9':'9:16'} ⇄</button><button onclick="mixer.mode()">${clean?'Edit':'Preview'}</button></div><div class="portraitDemo ${wide?'gxWide':''}" id="mixFrame">${items.map((l,j)=>layer(l,j)).join('')}<i id="mixV"></i><i id="mixH"></i></div><small>Demo · ${W()} × ${H()} · ${clean?'Preview only':'Drag a layer to move it'}</small>${clean?'':'<details><summary>Sample gift artwork</summary>'+giftIcons.show('scene',i)+'</details>'}</div>`
 }
 function panel(){
  const l=current()
  return `<div class="mixTools">${pack>=4&&!clean?otherOptions(pack===5?5:cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===4))?.edit?.other??otherPick),'mixer.other(+this.value)','Scene · Other'):''}${pack===3&&!clean?gamerOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===3))?.edit?.gamer??gamePick),'mixer.gamer(+this.value)','Scene · Gamer'):''}${pack===2&&!clean?minimalOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===2))?.edit?.minimal??miniPick),'mixer.minimal(+this.value)','Scene · Minimal'):''}${pack===1&&!clean?cuteOptions(cuteID(items.find(l=>!l.ref&&(!l.edit?.style||l.edit.style===1))?.edit?.cute??cutePick),'mixer.cute(+this.value)','Scene · Cute'):''}${clean?'':`<div class="mixToolbar"><select aria-label="Select layer" onchange="mixer.pick(+this.value)">${items.length?items.map((v,j)=>`<option value="${j}" ${j===sel?'selected':''}>${j+1} · ${esc(name(v))}${v.off?' (hidden)':''}</option>`).reverse().join(''):'<option>Empty scene</option>'}</select><button id="mixUndo" onclick="mixer.undo()" ${history.length?'':'disabled'}>Undo</button></div>
- ${l?`${quick(l)}<div class="mixFields">${['x','y','w'].map((f,j)=>`<label>${['X px','Y px','Width %'][j]}<input type="number" inputmode="numeric" id="mix${f}" min="0" max="${[W(),H(),96][j]}" value="${Math.round(l[f]*[W()/100,H()/100,1][j])}" onchange="mixer.field('${f}',this)"></label>`).join('')}</div>
- <input id="mixSize" aria-label="Layer width" type="range" min="12" max="96" value="${l.w}" oninput="mixer.size(this)" onchange="mixer.endSize()">
- <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div>${mx.panel('s',source(l))}${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
+ ${l?`<input id="mixSize" aria-label="Layer width" type="range" min="12" max="96" value="${l.w}" oninput="mixer.size(this)" onchange="mixer.endSize()">${quick(l)}<details><summary>Position &amp; layer order</summary><div class="mixFields">${['x','y','w'].map((f,j)=>`<label>${['X px','Y px','Width %'][j]}<input type="number" inputmode="numeric" id="mix${f}" min="0" max="${[W(),H(),96][j]}" value="${Math.round(l[f]*[W()/100,H()/100,1][j])}" onchange="mixer.field('${f}',this)"></label>`).join('')}</div>
+ <div class="mixToolbar"><button onclick="mixer.act('copy')">Duplicate</button><button onclick="mixer.act('off')">${l.off?'Show':'Hide'}</button><button onclick="mixer.act('up')" ${sel===items.length-1?'disabled':''}>Front</button><button onclick="mixer.act('down')" ${sel===0?'disabled':''}>Back</button><button onclick="mixer.act('remove')">Delete</button></div></details><details><summary>Motion &amp; timing</summary>${mx.panel('s',source(l))}</details>${advanced()}${source(l)?edges.panel('s',source(l)):''}`:''}
  <details><summary>Alignment &amp; scene reset</summary>
  <div class="mixToolbar"><select id="mixAdd" aria-label="Add overlay"><optgroup label="Demo widgets">${widgetTypes.map(t=>`<option value="${t.i}">${esc(t.name)}</option>`).join('')}</optgroup><optgroup label="My presets">${widgetPresets.map((p,j)=>p.pack?`<option value="${31+j}">${esc(p.name)}</option>`:'').join('')}</optgroup></select><button onclick="mixer.act('add')">Add</button></div>
  <div class="mixToolbar"><button onclick="mixer.toggle(this)" aria-pressed="${snap}">Snap ${snap?'on':'off'}</button><button onclick="mixer.act('center')">Centre</button><button onclick="if(confirm('Reset this scene? You can undo this change.'))mixer.act('reset')">Reset scene</button></div>
  <small>Up to 12 layers. Presets stay linked. Layouts save separately for each pack and aspect ratio.</small></details>`}
- <div class="mixToolbar"><button onclick="mixer.exportScene()">Export transparent scene</button></div><small>Local HTML snapshot · Sample values, no live events. Timers are frozen.</small><small id="qeNote" role="status">${notice}</small></div>`
+ <details class="deliver30"><summary>Export HTML</summary><div class="mixToolbar"><button onclick="mixer.exportScene()">Export transparent scene</button>${l?'<button onclick="mixer.exportScene(true)">Export selected layer</button>':''}</div><small>Local sample values. Timers are frozen.</small></details><small id="qeNote" role="status">${notice}</small></div>`
 }
-function refresh(){if($('mixPanel')){$('mixPanel').innerHTML=panel();refreshBrowse29()}}
+function refresh(){const p=$('mixPanel');if(p){const open=new Set([...p.querySelectorAll('details[open]>summary')].map(n=>n.textContent));p.innerHTML=panel();for(const n of p.querySelectorAll('details>summary'))if(open.has(n.textContent))n.parentElement.open=true;refreshBrowse29()}}
 function redraw(){drag=null; $('mixArea').outerHTML=stage(pack);refresh() }
 function pick(j){editKey="";
  sel=j
@@ -3433,7 +3479,8 @@ function act(action){
  if(action==='add'){
  if(items.length>=12)return toast('12 layers maximum')
  const n=+$('mixAdd').value,p=n>=31?widgetPresets[n-31]:null
- items.push({i:p?typeFor(p).i:n,ref:p?.id,x:8,y:40,w:wide?26:47});sel=items.length-1
+ const choice=selectedPack29()
+ items.push({i:p?typeFor(p).i:n,ref:p?.id,...!p&&choice.key?{edit:{[choice.key]:choice.v}}:{},x:8,y:40,w:wide?26:47});sel=items.length-1
  }else if(action==='reset'){items=initial();sel=0}
  else if(l){
  if(action==='copy'){
@@ -3487,7 +3534,7 @@ return {zoom(){const l=current();if(l&&source(l))proof29(name(l),widgetArt(sourc
  const before=state();otherPick=cuteID(n)
  for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===4))l.edit={...l.edit,other:otherPick}
  commit(before);redraw()
- },otherLayer(n){const l=current();if(!l)return;const before=state();l.edit={...l.edit,style:n===5?5:4,other:cuteID(n)};fit(l,getRatio(art(l,sel)));commit(before);redraw()},gamer(n){const before=state();gamePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===3))l.edit={...l.edit,gamer:gamePick};commit(before);redraw()},minimal(n){const before=state();miniPick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===2))l.edit={...l.edit,minimal:miniPick};commit(before);redraw()},cute(n){const before=state();cutePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===1))l.edit={...l.edit,cute:cutePick};commit(before);redraw()},refreshGifts(){for(const n of document.querySelectorAll("#mixFrame [data-mix]")){const i=+n.dataset.mix;if(items[i]&&widgetTypes[items[i].i].kind==="prize")n.outerHTML=layer(items[i],i)}},replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
+ },otherLayer(n){const l=current();if(!l)return;const before=state();l.edit={...l.edit,style:n===5?5:4,other:cuteID(n)};fit(l,getRatio(art(l,sel)));commit(before);redraw()},gamer(n){const before=state();gamePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===3))l.edit={...l.edit,gamer:gamePick};commit(before);redraw()},minimal(n){const before=state();miniPick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===2))l.edit={...l.edit,minimal:miniPick};commit(before);redraw()},cute(n){const before=state();cutePick=cuteID(n);for(const l of items)if(!l.ref&&(!l.edit?.style||l.edit.style===1))l.edit={...l.edit,cute:cutePick};commit(before);redraw()},refreshGifts(){for(const n of document.querySelectorAll("#mixFrame [data-mix]")){const i=+n.dataset.mix;if(items[i]&&widgetTypes[items[i].i].kind==="prize")n.outerHTML=layer(items[i],i)}},replay,change,browse,insert,resize,redraw,stage,panel,start,keys,pick,field,act,exportScene,format(){wide=!wide;redraw()},ensureEdit(){if(clean){clean=false;redraw()}},mode(){clean=!clean;redraw()},toggle(b){snap=!snap;b.textContent='Snap '+(snap?'on':'off');b.setAttribute('aria-pressed',snap)},size(input){activeEdit??=state();let l=current();l.w=+input.value;move(l.x,l.y)},endSize(){commit(activeEdit);activeEdit=null;refresh()},undo(){if(!history.length)return;items=JSON.parse(history.pop());sel=0;commit(null);redraw()}}
 }
 const mixer=makeLayout()
 function proof29(title,markup){
@@ -3500,7 +3547,7 @@ function proof29(title,markup){
 }
 function shop(){
  const i=previewPack||house||1
- return `<div class="spread"><h2>Stream packs</h2><small>Scene · ${collections[i]}</small><div class="row"><button onclick="document.getElementById('browse29').scrollIntoView()">Browse all 36</button><button onclick="mixer.exportScene()">Export scene ↗</button></div></div><div class="packRow" role="group" aria-label="Stream pack family">${collections.slice(1,5).map((name,j)=>`<button aria-label="${name}" aria-pressed="${Math.min(i,4)===j+1}" onclick="if(${j}===3&&${i}===5){$('mixPanel').querySelector('select')?.focus();return}previewPack=${j+1};$('streamShop').innerHTML=shop();refreshBrowse29()">${name}</button>`).join('')}</div><div class="shopInner">${mixer.stage(i)}<div id="mixSide"><div id="mixPanel">${mixer.panel()}</div><p>Fictional camera and game still · Applying a pack changes gallery defaults only.</p><div class="row"><button class="primary" onclick="chooseHouse(${i})">Set ${collections[i].split(' ')[0]} as gallery default</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}</div></div></div>`
+ return `<small class="tip30">Each family has its own saved scene. Choose a variation to update its matching layers.</small><div class="packRow" role="group" aria-label="Stream pack family">${collections.slice(1,5).map((name,j)=>`<button aria-label="${name}" aria-pressed="${Math.min(i,4)===j+1}" onclick="if(${j}===3&&${i}===5){$('mixPanel').querySelector('select')?.focus();return}previewPack=${j+1};$('streamShop').innerHTML=shop();refreshBrowse29()">${name}</button>`).join('')}</div><div class="shopInner">${mixer.stage(i)}<div id="mixSide"><div id="mixPanel">${mixer.panel()}</div><button class="primary next30" onclick="step30('edit')">Edit this scene →</button><div class="row"><button class="primary" onclick="chooseHouse(${i})">Set ${collections[i].split(' ')[0]} as gallery default</button>${undoHouse!==null?'<button onclick="chooseHouse(undoHouse,true)">Undo</button>':''}</div></div></div>`
 }
 function packButtons(c){
  return `<h3>Stream packs</h3><div class="skinPicker packPicks">${collections.slice(1,5).map((n,j)=>`<button aria-pressed="${Math.min(c.pack,4)===j+1}" onclick="useCollection(${j+1})">${widgetArt(dress(c,j+1),widgetData,'pk'+j,true)}<strong>${n}</strong></button>`).join('')}</div>${c.pack>=4?otherOptions(c.pack===5?5:cuteID(c.other),'otPreset(+this.value)'):''}${c.pack===3?gamerOptions(cuteID(c.gamer),'gaPreset(+this.value)'):''}${c.pack===2?minimalOptions(cuteID(c.minimal),'mnPreset(+this.value)'):''}${c.pack===1?cuteOptions(cuteID(c.cute),'cutePreset(+this.value)'):''}`
@@ -4498,14 +4545,32 @@ function refreshBrowse29(){
  const {i,v}=selectedPack29(),key=i+':'+v
  if($('widgetResults').dataset.pack!==key)showMatches()
 }
+
+let work30=new URLSearchParams(location.search).get('packs')==='other'?'style':'browse'
+const steps30={browse:'Browse',style:'Choose style',edit:'Customise & position'}
+function step30(k){
+ work30=k
+ const h=$('widgetHub')
+ h.dataset.step=k
+ mixer.ensureEdit()
+ for(const b of h.querySelectorAll('[data-work]'))b.setAttribute('aria-pressed',b.dataset.work===k)
+ $('steps30').scrollIntoView({block:'start'})
+}
+function add30(n){
+ mixer.ensureEdit()
+ $('mixAdd').value=n
+ if($('mixAdd').value==='')return toast('Choose another preset')
+ mixer.act('add')
+ step30('edit')
+}
 function overlayPage(){
- return `<section id="widgetHub"><section id="streamShop">${shop()}</section>
- <div id="browse29" class="spread hubHeader"><div><h2>Overlays &amp; alerts</h2><p>Choose an alert to edit its rule or a widget to customise and save as a preset.</p></div><button class="bookButton" onclick="giftBook.open()">Gift library</button><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
+ return `<section id="widgetHub" data-step="${work30}"><div id="steps30" role="group" aria-label="Overlay workspace">${Object.entries(steps30).map(([k,v])=>`<button data-work="${k}" aria-pressed="${k===work30}" onclick="step30('${k}')">${v}</button>`).join('')}</div><section id="streamShop">${shop()}</section>
+ <div class="list30"><div id="browse29" class="spread hubHeader"><div><h2>Overlays &amp; alerts</h2><p>Add a layer straight to your scene, or open a tile to edit a preset or rule.</p></div><button class="bookButton" onclick="giftBook.open()">Gift library</button><button id="presetLink" onclick="filterWidgets('Saved')">My presets · ${widgetPresets.length}</button></div>
  <div class="finder"><input type="search" id="widgetSearch" aria-label="Search overlays" placeholder="Search goals, gifts, timers…" value="${esc(widgetTerm)}" oninput="widgetTerm=this.value;showMatches()">
  <select id="widgetFilter" aria-label="Category" onchange="widgetGroup=this.value;showMatches()">${['All',...new Set(widgetTypes.map(t=>t.group)),'Saved'].map(g=>`<option value="${g}" ${g===widgetGroup?'selected':''}>${g==='All'?'All types':g}</option>`).join('')}</select></div>
  <div class="spread counts"><small id="resultCount" role="status"></small><small>Sample data · No live connection</small></div>
- <div id="alertGrid29" class="widgetGrid"></div><div id="widgetResults" class="widgetGrid"></div></section>
- <section id="quickGallery"><h2>Quick previews</h2>${galleryPage()}</section>`
+ <div id="alertGrid29" class="widgetGrid"></div><div id="widgetResults" class="widgetGrid"></div></div></section>
+ <details id="quickGallery"><summary>More preview tools</summary>${galleryPage()}</details>`
 }
 function filterWidgets(group){
  widgetGroup=group;widgetTerm='';$('widgetFilter').value=group;$('widgetSearch').value='';showMatches()
@@ -4525,7 +4590,7 @@ function showMatches(){
  $('widgetResults').innerHTML=matches.map(({c,t,i})=>`<article class="widgetTile ${t.kind==='prize'?'feature'+(t.id==='topStreak'?' run':''):t.kind==='jar'?'jarCard':''}">
  <button class="pickWidget" onclick="openWidget(${t.i},${saved?i:-1})"><span class="thumb tone${t.i%5}">${widgetArt(c,widgetModel(c),i,true)}</span>
  <span class="tileText"><b>${esc(saved?c.name:t.name)}</b><small>${esc(saved?t.name:t.group)} · ${t.kind==='prize'?giftIcons.medium(winner(c))+' · ':''}${esc(c.pack?collections[c.pack]:"Earlier preset · opens as a copy")}</small></span></button>
- ${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||(options.length?'':`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`)
+ ${!saved||c.pack?`<button class="add30" aria-label="Add ${esc(saved?c.name:t.name)} to scene" onclick="add30(${saved?31+i:t.i})">＋ Add to scene</button>`:''}${saved?`<div class="row"><button onclick="copyWidget(${i})">Duplicate</button><button onclick="removeWidget(${i})">Remove</button></div>`:''}</article>`).join('')||(options.length?'':`<div class="empty">${saved?'No matching presets. Save a design in the editor.':'No matching widgets. Try “gift” or another category.'}<br><button onclick="filterWidgets('All')">Show all widgets</button></div>`)
 }
 function openWidget(idx,preset=-1){
  const t=widgetTypes[idx]
