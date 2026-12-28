@@ -381,26 +381,28 @@ const gxPictures=(()=>{
 })()
 
 
-/* Gifter entrances • the only level accepted here is an explicit global gifter
-   level on a Join. There is no entitlement or viewer-level feed in this build.
-   Only this browser's practice routes carry samples, never the production link. */
+/* Two opt-in Join templates. Each uses its own typed practice evidence.
+   Neither can open a live channel in this build. */
 const entry145=(()=>{
  'use strict'
  const tiers=[10,20,30,40,50],all=()=>({min:10,enabled:[...tiers]})
  const range=n=>n===50?'50':n+'–'+(n+9)
- const active=r=>r?.event==='Join'&&Object.prototype.hasOwnProperty.call(r,'entrance145')
+ // No inferred memberships. This adapter accepts practice fixtures scoped to
+ // the synthetic room only. Live metadata requires a separate authenticated
+ // server adapter confirming current creator, user and native join provenance.
+ const club=r=>r?.event==='Join'&&Object.prototype.hasOwnProperty.call(r,'club146')
+ const gifter=r=>r?.event==='Join'&&Object.prototype.hasOwnProperty.call(r,'entrance145')
+ const active=r=>club(r)||gifter(r)
+ const badgeTitle=r=>club(r)?'Fan Club':'Gifter'
  const tier=n=>Number.isInteger(n)&&n>=10&&n<=50?Math.floor(n/10)*10:0
  const setup=r=>{
-  const x=r?.entrance145
+  const x=club(r)?r.club146:r?.entrance145
   return {min:tiers.includes(x?.min)?x.min:0,enabled:tiers.filter(n=>Array.isArray(x?.enabled)&&x.enabled.includes(n))}
  }
  const permitted=(c,n)=>c.min&&tier(n)>=c.min&&c.enabled.includes(tier(n))
  const allowed=r=>tiers.filter(n=>permitted(setup(r),n))
- const describe=r=>active(r)?'Gifter level '+(allowed(r).map(range).join(', ')||'· no active tiers'):''
- // Do not infer levels from amounts, other badges, fan levels or a display
- // name. Only explicitly synthetic inputs enter this path. Real sources are
- // gated before channel construction, with no unverified provider fallback.
- const rehearsals=new WeakSet(),portraits=new WeakMap()
+ const describe=r=>active(r)?badgeTitle(r)+' level '+(allowed(r).map(range).join(', ')||'· no active tiers'):''
+ const rehearsals=new WeakSet(),portraits=new WeakMap(),clubs=new WeakMap()
  function fixture(e,avatar){
   if(e?.event==='Join'){
    rehearsals.add(e)
@@ -408,47 +410,61 @@ const entry145=(()=>{
   }
   return e
  }
+ function member(e,x){
+  clubs.delete(e)
+  if(!rehearsals.has(e)||e.event!=='Join'||!x||x.schema!=='goatix.practice.club.v1'||x.creator!=='practice-room'||x.status!=='active'||x.viewer!==e.user||!tier(x.level))return e
+  clubs.set(e,Object.freeze({schema:x.schema,creator:x.creator,status:x.status,viewer:x.viewer,level:x.level}))
+  return e
+ }
+ function clubFixture(e,n,avatar){
+  return member(fixture(e,avatar),{schema:'goatix.practice.club.v1',creator:'practice-room',status:'active',viewer:e.user,level:n})
+ }
  const portrait=e=>portraits.get(e)
  function place(root,e){
   const face=root?.querySelector('[data-visitor145] [data-face71]'),blob=portrait(e)
   if(face&&blob)return broadcast71.placePhoto(face,blob)
   return false
  }
- const known=e=>e?.event==='Join'&&rehearsals.has(e)&&tier(e.gifterLevel)&&typeof e.user==='string'&&!!e.user.trim()&&e.user.length<=80
+ const level=(r,e)=>club(r)?(clubs.get(e)?.viewer===e.user?clubs.get(e)?.level:undefined):e?.gifterLevel
+ const known=(e,r)=>e?.event==='Join'&&rehearsals.has(e)&&!!tier(level(r,e))&&typeof e.user==='string'&&!!e.user.trim()&&e.user.length<=80
  function gate(r,e){
   if(!active(r))return ''
-  if(!known(e))return 'requires a gifter level from 10 to 50'
-  const c=setup(r)
-  return !c.min||e.gifterLevel<c.min?'below minimum gifter level':permitted(c,e.gifterLevel)?'':'gifter tier off'
+  if(club(r)&&gifter(r))return 'choose one entrance type per rule'
+  if(!known(e,r))return club(r)?'requires an active member of this Fan Club with an explicit level from 10 to 50':'requires a gifter level from 10 to 50'
+  const c=setup(r),n=level(r,e),label=club(r)?'Fan Club':'gifter'
+  return !c.min||n<c.min?'below minimum '+label+' level':permitted(c,n)?'':label+' tier off'
  }
- // Independently created rules may overlap. Choose the narrowest eligible
- // minimum, then the first rule in Studio order. Exact tier toggles never
- // fall through to a lower badge. Cooldowns cannot promote a duplicate.
- function winner(e){
+ // Each enabled family may independently match once per join. The closest
+ // qualifying minimum wins, with stable rule order for equal minima.
+ function winner(e,isClub=false){
   if(e?.event!=='Join')return null
   let best=null
-  for(const r of rules)if(active(r)&&r.on&&r.acts.includes(0)&&(r.role==='Everyone'||r.role===e.viewer)&&!gate(r,e)){
+  for(const r of rules)if(active(r)&&club(r)===isClub&&r.on&&r.acts.includes(0)&&(r.role==='Everyone'||r.role===e.viewer)&&!gate(r,e)){
    if(!best||setup(r).min>setup(best).min)best=r
   }
   return best
  }
+ const winners=e=>new Set([winner(e),winner(e,true)].filter(Boolean))
  function eligibleError(r){
-  return active(r)&&!allowed(r).length?'Enable at least one tier at or above your minimum.':active(r)&&!r.acts.includes(0)?'Keep Show alert on for a gifter entrance.':''
+  return active(r)&&!allowed(r).length?'Enable at least one tier at or above your minimum.':active(r)&&!r.acts.includes(0)?'Keep Show alert on for the '+badgeTitle(r)+' entrance.':''
  }
  function sample(r,e){
   if(!active(r))return e
   const select=r.id&&$('sample145-'+rules.indexOf(r))
-  return fixture({...e,gifterLevel:select?Number(select.value):r.id&&!r.draft31?allowed(r).at(-1)||0:chosen})
+  const n=select?Number(select.value):r.id&&!r.draft31?allowed(r).at(-1)||0:chosen
+  return club(r)?clubFixture({...e},n):fixture({...e,gifterLevel:n})
  }
  function receive(r,e){
-  if(!active(r))return true
+  if(!active(r))return !e.club146
   if(!sources71.practice()||typeof e.user!=='string'||e.user.length>80||!e.user.trim()||
-     (r.role!=='Everyone'&&r.role!==e.viewer)||!tier(e.gifterLevel))return false
+     (r.role!=='Everyone'&&r.role!==e.viewer)||club(r)!==!!e.club146)return false
   fixture(e,e.avatar145)
+  if(club(r))member(e,e.club146)
   return !gate(r,e)
  }
  function payload(r,e){
-  return active(r)&&!gate(r,e)?{gifterLevel:e.gifterLevel,avatar145:portrait(e)}:{}
+  if(!active(r)||gate(r,e))return {}
+  return club(r)?{club146:clubs.get(e),avatar145:portrait(e)}:{gifterLevel:e.gifterLevel,avatar145:portrait(e)}
  }
 
  // Original medallion silhouettes, flanks and top pieces. All contours share
@@ -554,7 +570,7 @@ const entry145=(()=>{
   })
   return '<path d="'+d+'" fill="'+ink+'"/>'
  }
- function crest(c,level,id){
+ function crest(c,level,id,isClub=false){
   const key=finish140.look(c),[name,outline,tail,top]=styles[key]||styles[archive[key]]||styles['2-5']
   const t=tier(level)/10,px=['terminal','candy','pocket','disk'].includes(name),lcd=name==='pocket'
   const accent=c.primary,body=c.secondary
@@ -592,7 +608,30 @@ const entry145=(()=>{
   const ribbon=t<4?'':loop('fob145',pair(streamers)+at(0,46,finial('gem',blaze,accent,dark,hi),.81))
   const frame=t===1?'':loop('line145',`<path d="${outline}" pathLength="100" fill="none" stroke="${hi}" stroke-width="${px?2:2.5}" stroke-dasharray="11 42 6 41" opacity="${t===2?.5:.85}"/>`)
   const digits=px?pixelNumber(level,ink):''
-  const text=`<g text-anchor="middle" fill="${ink}" style="font-variant-numeric:tabular-nums"><text y="-10.5" font-family="-apple-system,system-ui,sans-serif" font-size="13.8" font-weight="750" textLength="52" lengthAdjust="spacingAndGlyphs">Gifter</text>${digits||`<text y="21" font-family="${txt}" font-weight="800" font-size="38" textLength="46" lengthAdjust="spacingAndGlyphs">${level}</text>`}</g>`
+  const text=`<g text-anchor="middle" fill="${ink}" style="font-variant-numeric:tabular-nums"><text y="-10.5" font-family="-apple-system,system-ui,sans-serif" font-size="13.8" font-weight="750" textLength="${isClub?55:52}" lengthAdjust="spacingAndGlyphs">${isClub?'Fan Club':'Gifter'}</text>${digits||`<text y="21" font-family="${txt}" font-weight="800" font-size="38" textLength="46" lengthAdjust="spacingAndGlyphs">${level}</text>`}</g>`
+  if(isClub){
+   // A heart locket, side pins, cut fans, rosette and an awarded coronet.
+   // Family-specific dies and engraved surrounds preserve each pack's shape.
+   const angular=!!['alloy','arena','voltage','titan','signal','dusk','ember','exo','nova'].includes(name)
+   const cut=px?'M0-10H5V-15H15V-10H20V0H15V5H10V10H5V15H-5V10H-10V5H-15V0H-20V-10H-15V-15H-5V-10Z':
+    angular?'M0-8L9-16H18L23-9L21-2L0 18L-21-2L-23-9L-18-16H-9Z':
+    'M0-8C-11-25-31-13-19 1L0 18L19 1C31-13 11-25 0-8Z'
+   const warm=lcd?hi:name==='terminal'?rimTint:contrast(mixing(accent,'#ff648e',.42),dark)
+   const heart=path(cut,px?warm:metal,dark,3)+at(0,0,path(cut,t>3?blaze:warm,hi,1.6),.74)+
+    (px?path('M-11-8H-6V-3H-11Z',hi):line(angular?'M-13-5L-10-8L-6-7':'M-12-3Q-13-9-7-7',hi,2.25))
+   const locket=(x,y,z)=>at(x,y,loop('clubPulse146',heart),z)
+   const tab=t<2?'':pair(loop('seal145',at(name==='cloud'?62:53,-1,px?path('M-5-7H5V7H-5Z',metal,dark,1)+path(pixel,gloss):disc(0,0,7,metal,dark,1.6)+disc(-1,-1,3,gloss),.9)))
+   const sides=t<3?tab:pair(loop('wing145',flank(tail,metal,t>3?blaze:warm,dark,hi)))
+   const medal=t<4?'':loop('fob145',pair(px?path('M13 16H36V34H42V51H34V46H26V56H18V35H13Z',metal,dark,2):
+    path(angular?'M11 21L29 13L53 51L36 46L27 60Z':'M7 21Q28 18 33 8Q32 26 51 50L35 46L26 58Q17 36 7 21Z',metal,dark,2)+line('M22 27L31 43L40 45',gloss,2.5))+
+    at(0,44,finial(top,blaze,accent,dark,hi),.64))
+   const diadem=t===5?loop('crown145',pair(px?path('M13-35V-47H20V-56H26V-48H35V-55H41V-34Z',blaze,dark,2):
+    path('M8-30L18-59L28-44L44-52L36-25Z',blaze,dark,2)+line('M30-33L38-46',hi,2))):''
+   const ring=loop('core145',stamp+frame+(t>1?pair(gleam(27,22,3.7,gloss)):''))
+   const jewel=locket(0,t===5?-48:t>2?-40:-36,t===5?1.065:t>=3?.72:.56)
+   const ribbon=t===5?pair(loop('pin145',at(62,36,heart,.39)+at(60,-43,px?path(pixel,foil):gleam(0,0,9,foil),.8))):''
+   return `<g data-club146="${name}" data-crest145="${name}" data-level145="${level}" data-tier145="${t*10}" aria-label="Fan Club level ${level}">${defs}<g${shape}>${sides+medal+diadem+ring+jewel+ribbon}</g>${text}</g>`
+  }
   return `<g data-crest145="${name}" data-level145="${level}" data-tier145="${t*10}" aria-label="Gifter level ${level}">${defs}<g${shape}>${wings}${markers}${ribbon}${loop('core145',stamp+frame+gems)}${crown}${flare}</g>${text}</g>`
  }
 
@@ -608,19 +647,20 @@ const entry145=(()=>{
  }
  const pxWing=key=>['2-1','1-3','4-1','6-4'].includes(key)
  function artwork(r,e,source,pack,tokens){
-  if(!known(e))return {svg:'',h:160}
+  if(!known(e,r))return {svg:'',h:160}
+  const n=level(r,e),isClub=club(r)
   const c={...[null,sweetPalette,mineral,suit,toneOther,o=>o,gxWorld.palette][pack](source),pack}
   c.color=c.primary;c.panel=c.secondary
   const key=finish140.look(c),id='arrival145x'+(++serial)+'x'
-  const glass=key==='2-5',s=c.secondary,ink=contrast(c.ink,s),t=tier(e.gifterLevel)/10
+  const glass=key==='2-5',s=c.secondary,ink=contrast(c.ink,s),t=tier(n)/10
   const family=glass?finish140.notice.family(c,gxFonts[c.font]):gxFonts[c.font],pixelFace=key==='6-4'||(key==='1-3'&&c.font==='Nunito')
   const logo=c.logo!=='Off'&&safeLogo(creator.identity?.logo),ls=logo?Math.min(92,c.logoSize):0
   const face=c.viewerFace==='On',left=c.logo==='Left'&&logo,right=c.logo==='Right'&&logo
   const margin=c.edge.shape==='Pill'?61:pack===3?58:pack===4?51:pack===1?46:38
   const dx=margin+(left?ls+14:0),avatar=c.faceSize==='Compact'?72:c.faceSize==='Large'?101:89
   const x=dx+(face?avatar+16:0),cx=640-margin-86-(right?ls+13:0),width=cx-93-x
-  const title=tokens(c.head,e).trim()||e.user,size=Math.round(c.size*(pixelFace?.85:1))
-  const body=tokens(r.message,e),subSize=glass?31:pixelFace?24:28
+  const title=tokens(c.head,e,r).trim()||e.user,size=Math.round(c.size*(pixelFace?.85:1))
+  const body=tokens(r.message,e,r),subSize=glass?31:pixelFace?24:28
   const lines=gxWorld.rows(body,gxPictures.wrap(c,width),family,subSize,3)
   const gap=glass?41:36,core=size+lines.length*gap,h=Math.max(glass?155:pack===3?172:166,core+(glass?56:69))
   const cy=h/2,base=Math.round(cy+(size*.68-lines.length*gap)/2)
@@ -643,7 +683,7 @@ const entry145=(()=>{
   }
   const titleArt=type(title,base,size,titleInk,glass&&c.weight==='700'?660:c.weight,true)
   const copy=lines.map((str,i)=>type(str,base+gap*(i+1),subSize,bodyInk,glass?470:600,false)).join('')
-  const rank=crest(c,e.gifterLevel,id+'c'),z=[0,.87,.98,1,1.03,1.06][t]*(glass?.96:1)
+  const rank=crest(c,n,id+'c',isClub),z=[0,.87,.98,1,1.03,1.06][t]*(glass?.96:1)
   // Anchor the crest alongside the text reserve. The number always comes
   // from the event. No creator-entered field supplies or rounds it.
   const badge=at(cx,cy+(t===5?4:0),loop('arrive145',rank),z)
@@ -652,7 +692,7 @@ const entry145=(()=>{
    at(34,30,path(pixel,c.primary,s,1),.8):disc(-34,-36,12,s)+gleam(-34,-36,12,sparkle)+disc(34,35,9,s)+gleam(34,35,9,sparkle))),avatar/88):''
   const art=loop('castPanel',plate(c,h,id+'p'))+`<g data-visitor145="${key}">${pic+people+salute+titleArt+copy+badge}</g>`
   const result=gxWorld.frameAlert(c,art,h,id,c.primary,c.accent)
-  result.svg=result.svg.replace('role="img" aria-label="'+(gxWorld.names[c.world]||'Creator')+' alert"',`role="img" aria-label="Gifter level ${e.gifterLevel} · ${esc(String(e.user)).replaceAll('"','&quot;')}" data-entrance145="${key}"`)
+  result.svg=result.svg.replace('role="img" aria-label="'+(gxWorld.names[c.world]||'Creator')+' alert"',`role="img" aria-label="${badgeTitle(r)} level ${n} · ${esc(String(e.user)).replaceAll('"','&quot;')}" data-entrance145="${key}"`)
   return result
  }
 
@@ -663,7 +703,7 @@ const entry145=(()=>{
  @keyframes top145{0%{transform:translateY(-9px) scale(.4);opacity:0}68%{transform:translateY(1.5px) scale(1.16);opacity:1}100%{transform:none}}
  @keyframes mount145{from{transform:translateY(-11px);opacity:0}to{transform:none;opacity:1}}
  @keyframes flash145{0%{transform:scale(.35);opacity:0}65%{transform:scale(1.15);opacity:1}to{transform:none;opacity:1}}
- @keyframes rim145{from{stroke-dashoffset:65;opacity:0}}
+ @keyframes rim145{from{opacity:.27}65%{opacity:1}to{opacity:1}}
  @keyframes pulse145{0%,100%{opacity:.95}55%{opacity:.42}}
  @keyframes bits145{0%{opacity:0;transform:translateY(6px)}66%{opacity:1;transform:translateY(-2px)}to{transform:none}}
  @keyframes last145{0%,99%{opacity:1}100%{opacity:0}}
@@ -682,6 +722,12 @@ const entry145=(()=>{
   animation:bits145 .38s .04s steps(5,end) both}
  .rxOut[data-idle=On]:not([data-mx=Off]) .core145 .line145 path{animation:pulse145 2.7s 1s ease-in-out infinite}
  .rxOut[data-idle=On]:not([data-mx=Off]) .pin145 path{animation:pulse145 1.9s 1.1s ease-in-out infinite}
+ @keyframes salute146{0%,66%,92%,100%{scale:1}74%{scale:1.073}80%{scale:1.005}85%{scale:1.031}}
+ @keyframes nod146{from{translate:0 4px;scale:.86;opacity:.2}68%{translate:0 -.8px;scale:1.04;opacity:1}to{translate:0 0;scale:1;opacity:1}}
+ .rxOut[data-mx=Expressive] .rxPlay .clubPulse146{transform-box:fill-box;transform-origin:center bottom;animation:nod146 .31s .19s both}
+ .rxOut[data-idle=On][data-mx=Expressive] .rxPlay .clubPulse146{animation:nod146 .31s .19s both,salute146 2.64s .02s ease-in-out infinite}
+ .rxOut[data-idle=On][data-mx=Expressive] .rxPlay [data-tier145="50"] .clubPulse146{animation-delay:.28s,-1.1s}
+ .rxOut[data-mx=Expressive] .rxPlay :is([data-crest145=terminal],[data-crest145=candy],[data-crest145=disk],[data-crest145=pocket]) .clubPulse146{animation-timing-function:steps(5,end),steps(4,end)}
  }
  .rxOut[data-mx=Off]:has([data-crest145]) .rxPlay{animation:last145 var(--time) steps(1,end) forwards!important}
  .rxOut[data-mx=Off] [data-visitor145] *{animation:none!important}
@@ -690,10 +736,12 @@ const entry145=(()=>{
 
  // Separate one-tap art previews from matched Test events. Neither the
  // carousel selection nor the test selector becomes a saved viewer field.
- let chosen=50,browseLevel=50
- function cardSteps(){
-  const arrow=d=>`<button type="button" title="${d===1?'Next':'Previous'} gifter tier" aria-label="${d===1?'Next':'Previous'} gifter tier" data-step145="${d}" onclick="entry145.shift(this,${d})"><svg class="glyph60" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d===1?'m7.5 4.5 5.5 5.5-5.5 5.5':'m12.5 4.5-5.5 5.5 5.5 5.5'}"/></svg></button>`
-  return `<div class="tierSteps145" role="group" aria-label="Gifter level examples" onkeydown="entry145.keyStep(event)">${arrow(-1)}<span aria-live="polite" aria-atomic="true">Level ${browseLevel}</span>${arrow(1)}</div>`
+ let chosen=50
+ const positions={7:50,8:50}
+ function cardSteps(slot=7){
+  const browseLevel=positions[slot],kind=slot===8?'Fan Club':'gifter'
+  const arrow=d=>`<button type="button" title="${d===1?'Next':'Previous'} ${kind} tier" aria-label="${d===1?'Next':'Previous'} ${kind} tier" data-step145="${d}" onclick="entry145.shift(this,${d})"><svg class="glyph60" aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d===1?'m7.5 4.5 5.5 5.5-5.5 5.5':'m12.5 4.5-5.5 5.5 5.5 5.5'}"/></svg></button>`
+  return `<div class="tierSteps145" role="group" aria-label="${kind} level examples" data-slot146="${slot}" onkeydown="entry145.keyStep(event)">${arrow(-1)}<span aria-live="polite" aria-atomic="true">Level ${browseLevel}</span>${arrow(1)}</div>`
  }
  function keyStep(event){
   if(!['ArrowLeft','ArrowRight'].includes(event.key)||event.altKey||event.ctrlKey||event.metaKey)return
@@ -703,31 +751,34 @@ const entry145=(()=>{
  function shift(button,d){
   const root=button.closest('.unit60'),thumb=root.querySelector('[data-thumb]')
   if(!thumb||Math.abs(d)!==1)return
-  browseLevel=tiers[(tiers.indexOf(browseLevel)+d+tiers.length)%tiers.length]
+  const slot=+root.querySelector('.tierSteps145').dataset.slot146
+  const browseLevel=positions[slot]=tiers[(tiers.indexOf(positions[slot])+d+tiers.length)%tiers.length]
   root.querySelector('.tierSteps145 span').textContent='Level '+browseLevel
-  thumb.innerHTML=gxWorld.tile(rx.starterArt(7,starter29()))
+  thumb.innerHTML=gxWorld.tile(rx.starterArt(slot,starter29()))
   thumb.classList.remove('rest60');thumb.dataset.ready='1'
   if(!document.documentElement.classList.contains('calmStudio')&&matchMedia('(prefers-reduced-motion:no-preference)').matches)
    thumb.querySelector('[data-crest145]')?.animate?.([{opacity:.54},{opacity:1}],{duration:180,easing:'ease-out'})
  }
  function tile(r,look){
-  const e=fixture({event:'Join',user:'Nova',viewer:'Guest',amount:1,gifterLevel:browseLevel})
+  const viewer={event:'Join',user:'Nova',viewer:'Guest',amount:1}
+  const e=club(r)?clubFixture(viewer,positions[8]):fixture({...viewer,gifterLevel:positions[7]})
   const c=rx.normalize({...look,viewerFace:'On'})
   return artwork(r,e,c,rx.packIndex(c),rx.tokens).svg
  }
  function init(r,fromTile){
-  chosen=fromTile?browseLevel:active(r)?allowed(r).at(-1)||50:50
+  chosen=fromTile?positions[club(r)?8:7]:active(r)?allowed(r).at(-1)||50:50
  }
  function settings(r){
   const on=active(r),c=on?setup(r):all()
   return `<div id="joinOptions145" ${r.event!=='Join'?'hidden':''}>
-   <label class="opt145"><input type="checkbox" id="use145" ${on?'checked':''} aria-controls="gates145" onchange="entry145.switchFace(this)"><span>Gifter level badges<small>Recognise viewers as they join your room.</small></span></label>
+   <label class="opt145"><input type="checkbox" id="use145" ${on?'checked':''} aria-controls="gates145" onchange="entry145.switchFace(this)"><span>Level entrance badges<small>Recognise viewers as they join your room.</small></span></label>
    <div id="gates145" ${on?'':'hidden'}>
-    <label for="min145">Minimum gifter level</label><select id="min145">${tiers.map(n=>'<option value="'+n+'" '+(n===c.min?'selected':'')+'>'+n+' and up</option>').join('')}</select>
+    <label for="type146">Which level?</label><select id="type146"><option value="gifter">Gifter level · global</option><option value="club" ${club(r)?'selected':''}>Fan Club level · your room</option></select>
+    <div id="consent146" ${club(r)?'':'hidden'}><label class="opt145"><input type="checkbox" id="startClub146" ${club(r)&&r.on?'checked':''}><span>Enable Fan Club entrance on save<small>Off by default. You can switch it on later in My rules.</small></span></label></div>
+    <label id="minLabel146" for="min145">Minimum gifter level</label><select id="min145">${tiers.map(n=>'<option value="'+n+'" '+(n===c.min?'selected':'')+'>'+n+' and up</option>').join('')}</select>
     <fieldset class="tiers145"><legend>Active tiers</legend><div>${tiers.map(n=>`<label><input type="checkbox" id="tier145-${n}" ${c.enabled.includes(n)?'checked':''}><span>${range(n)}</span></label>`).join('')}</div></fieldset>
     <small id="summary145" role="status"></small>
-    <p>One badge per join, showing the exact global gifter level. Unknown levels and levels below 10 are skipped. Fan Club levels are separate.</p>
-    <small>Rehearsal only. Live joins need verified level data.</small>
+    <p id="scope146"></p><small>Rehearsal only. Live joins require verified membership or gifter data. You can enable both as separate rules.</small>
    </div>
   </div>`
  }
@@ -737,16 +788,20 @@ const entry145=(()=>{
  }
  function read(){
   if(v('when')!=='Join'||!$('use145')?.checked)return {}
-  return {entrance145:{min:+v('min145'),enabled:tiers.filter(n=>$('tier145-'+n)?.checked)}}
+  return {[v('type146')==='club'?'club146':'entrance145']:{min:+v('min145'),enabled:tiers.filter(n=>$('tier145-'+n)?.checked)}}
  }
  function sync(r){
   if(!$('joinOptions145'))return
   const on=active(r)
   $('joinOptions145').hidden=r.event!=='Join'
   $('gates145').hidden=!on
+  const kind=club(r)?'Fan Club':'gifter'
+  $('consent146').hidden=!club(r)
+  $('minLabel146').textContent='Minimum '+kind+' level'
+  $('scope146').textContent=club(r)?'One badge for an active member of your own Fan Club. Shows the exact level. Skips paused, unknown or other creators’ memberships.':'Shows the exact global gifter level. Skips unknown levels and levels below 10.'
   if($('levelToken145'))$('levelToken145').hidden=!on
   $('tags110')?.querySelectorAll('[data-trigger145=gift],[data-trigger145=count]').forEach(b=>b.hidden=on)
-  for(const [id,line] of [['tagHelp145','The badge uses the viewer’s exact gifter level. Examples use sample data.'],['headHelp145','Use {viewer} or {level} in either line.']]){
+  for(const [id,line] of [['tagHelp145','The badge uses the viewer’s exact '+kind+' level. Examples use sample data.'],['headHelp145','Use {viewer} or {level} in either line.']]){
    const el=$(id)
    if(!el)continue
    if(!el.dataset.base145)el.dataset.base145=el.textContent
@@ -767,12 +822,14 @@ const entry145=(()=>{
   if(!panel)return
   panel.hidden=!active(r)||!r.acts.includes(0)
   if(panel.hidden)return
-  const c=setup(r)
+  const c=setup(r),kind=club(r)?'Fan Club':'gifter'
+  panel.querySelector('.tierHead145 b').textContent='Test a '+kind+' level'
+  $('tierRail145').setAttribute('aria-label','Preview a sample '+kind+' entrance')
   for(const b of panel.querySelectorAll('[data-pick145]')){
    const n=+b.dataset.pick145,muted=!permitted(c,n)
    b.setAttribute('aria-pressed',String(chosen===n))
    b.dataset.muted=String(muted)
-   b.setAttribute('aria-label','Replay sample gifter level '+n+(muted?' · disabled for this rule':''))
+   b.setAttribute('aria-label','Replay sample '+kind+' level '+n+(muted?' · disabled for this rule':''))
   }
   $('explain145').textContent=(permitted(c,chosen)?'Tier '+range(chosen):'Tier '+range(chosen)+' is off')+' · '+r.look.duration+'s · Artwork only'
  }
@@ -797,7 +854,7 @@ const entry145=(()=>{
   return `<div class="entryRule145">
    <div class="receipt145" id="receipt145-${i}" hidden></div>
    <div class="direct145">
-    <label for="sample145-${i}">Test level<select id="sample145-${i}" aria-label="Sample gifter level for ${esc(r.title)}">${choices(r)}</select></label>
+    <label for="sample145-${i}">Test ${club(r)?'Fan Club':'gifter'} level<select id="sample145-${i}" aria-label="Sample ${club(r)?'Fan Club':'gifter'} level for ${esc(r.title)}">${choices(r)}</select></label>
     ${link?`<button type="button" data-copy145="${i}" onclick="entry145.copy(${i})">Copy entrance link</button><a href="${esc(link)}&amp;practice=1" target="_blank" rel="noopener" aria-label="Open test for ${esc(r.title)} in another tab">Open test ↗</a>`:''}
    </div>
    <small id="linkNote145-${i}" role="status">This rule only. Live delivery isn’t connected. Use Open test in this browser, then press Test here.</small>
@@ -825,6 +882,6 @@ const entry145=(()=>{
   place(root,e)
   setTimeout(()=>{if(root.dataset.cue===stamp){root.replaceChildren();root.hidden=true}},rx.normalize(r.look).duration*1000)
  }
- return {active,allowed,all,describe,gate,eligibleError,fixture,known,sample,receive,payload,winner,init,settings,switchFace,
+ return {active,allowed,all,describe,gate,eligibleError,fixture,known,sample,receive,payload,winner,winners,init,settings,switchFace,club,clubFixture,member,level,
   read,sync,deck,repaint,replay,row,copy,receipt,cardSteps,keyStep,shift,tile,artwork,place,motion}
 })()

@@ -4,11 +4,10 @@ const atlasVisuals=(()=>{
 const css=`
 @keyframes gxFirePoint60{0%{transform:translate(var(--shotX),var(--shotY)) scale(.12) rotate(-22deg);opacity:0}18%{opacity:1}73%{transform:translateY(-6px) scale(1.04) rotate(4deg)}100%{transform:none}}
 @keyframes gxKick60{0%,100%{transform:none}22%{transform:translateY(7px) scale(1.08,.9)}55%{transform:translateY(-3px) scale(.97,1.03)}}
-@keyframes gxSkim60{0%{stroke-dashoffset:120}100%{stroke-dashoffset:-40}}
 @keyframes gxBlink60{0%,88%,96%,100%{transform:scaleY(1)}92%{transform:scaleY(.16)}}
 @keyframes gxTrip60{0%,100%{transform:translate(0,1px)}49%{transform:translate(0,-7px)}}
 @keyframes gxEase60{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes gxSweep60{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes gxPointer60{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
 @keyframes gxRoll60{0%{transform:translateY(-18px) rotate(-23deg) scale(.84)}60%{transform:translateY(3px) rotate(6deg)}100%{transform:none}}
 @keyframes gxRipple60{0%{transform:scale(.7);opacity:.22}100%{transform:scale(1.12);opacity:0}}
 @keyframes gxStep60{0%{transform:translateX(-22px);opacity:.2}72%{transform:translateX(2px);opacity:1}100%{transform:none}}
@@ -20,14 +19,15 @@ const css=`
 @keyframes gxFire60{0%{transform:scale(.14);opacity:0}35%{opacity:1}100%{transform:scale(1);opacity:.1}}
 @keyframes gxShift60{0%{transform:translateY(8px);opacity:0}100%{transform:none;opacity:1}}
 .gxAt60 .cell60{transform-box:fill-box;transform-origin:center}
+/* Rotation owns the motion. Do not run every invisible podium or face. */
+.gxAt60 .reel146 :is(.cell60,.f140,.app144>g>path,.portrait144 path,.gxDrift,.wcGleam){animation:none!important}
 .gxAt60 .off60{opacity:0}
 @media(prefers-reduced-motion:no-preference){
-.gxAt60.running60 .cell60{animation-duration:calc(var(--sec60,4s) * var(--pace60,1));animation-iteration-count:infinite;animation-delay:var(--lag60,0s);animation-timing-function:ease-in-out}
-.gxAt60.running60 .skim60{animation-name:gxSkim60;animation-timing-function:linear}
+.gxAt60.running60 .loop146{animation-duration:calc(var(--sec60,4s) * var(--pace60,1));animation-iteration-count:infinite;animation-delay:var(--lag60,0s);animation-timing-function:ease-in-out}
 .gxAt60.running60 .eye60{animation-name:gxBlink60}
 .gxAt60.running60 .wave60{animation-name:gxTrip60}
 .gxAt60.running60 .dim60{animation-name:gxEase60}
-.gxAt60.running60 .sway60{animation-name:gxSweep60}
+.gxAt60.running60 .sway60{animation-name:gxPointer60}
 .gxAt60.running60 .snow60{animation-name:gxFlake60;animation-timing-function:linear}
 .gxAt60.running60 .pulse60{animation-name:gxRipple60}
 .gxAt60.fired60 .firePoint60{transform-box:fill-box;transform-origin:center;animation:gxFirePoint60 calc(.71s * var(--pace60,1)) cubic-bezier(.21,.6,.25,1) var(--cue) both}
@@ -52,14 +52,14 @@ function draw(c,d,t,u){
  const back=luminance(paper)>.6?'#141524':'#f6f9ff'
  const dark='#090e1c',white='#f9fbff',ringInk=contrast(ink,paper)>=3.5?ink:back
  const num=x=>tightNumber(Math.max(0,Number(x)||0)),head=(c.label||t.name),v=d.value,target=Math.max(1,d.target),r=Math.min(1,v/target),pct=Math.round(100*r),person=d.person||'Nova'
- const P=(key,s,n=4,i=0)=>`<g class="cell60 ${key}60" style="--sec60:${n}s;--lag60:${i}s">${s}</g>`
+ const cycles=new Set(['eye','wave','dim','sway','snow','pulse','drift','lustre','soft','flare','live','lean','wink','rotor'])
+ const P=(key,s,n=4,i=0)=>`<g class="cell60 ${key}60${cycles.has(key)?' loop146':''}" style="--sec60:${n}s;--lag60:${i}s">${s}</g>`
  const tag=(x,y,s,z=25,w=480,align='start',col=ringInk)=>T(x,y,G||mv===1||ov===4?String(s).toUpperCase():s,z,w,align,col)
  const mid=(x,y,s,z=41,w=540,col=ringInk)=>tag(x,y,s,z,w,'middle',col)
  const clear=(x,y,s,z=41,w=540,align='middle')=>unboxed(x,y,s,z,w,align)
  const stroke=(x,width=3,opacity=1)=>`stroke="${x}" stroke-width="${width}" stroke-opacity="${opacity}" stroke-linejoin="round" stroke-linecap="round"`
  const arc=(x,y,z,ratio,col,width,off=-90,fill='none')=>circle(x,y,z,fill,stroke(col,width)+` transform="rotate(${off} ${x} ${y})" pathLength="100" stroke-dasharray="${Math.max(0,Math.min(1,ratio))*100} 100"`)
- const shinePath=(s,col=white,w=2)=>P('skim',path(s,'none',stroke(col,w,.82)+' pathLength="100" stroke-dasharray="7 153"'),G?3.4:5.2)
- const lens=(x,y,z,ratio,col=a)=>circle(x,y,z,paper,stroke(back,z*.13,.16))+arc(x,y,z,ratio,col,z*.13)+P('sway',arc(x,y,z*.83,.24,detail,2,31),5)
+ const lens=(x,y,z,ratio,col=a)=>circle(x,y,z,paper,stroke(back,z*.13,.16))+arc(x,y,z,ratio,col,z*.13)+P('dim',arc(x,y,z*.83,.24,detail,2,31),4.2)
  const tab=(x,y,w,h,col,opacity=1)=>angle?path(`M${x+9} ${y}h${w-9}l-8 ${h}H${x}z`,col,'opacity="'+opacity+'"'):panel(x,y,w,h,col,pix?0:C||ov===2?h/2:Math.min(8,h*.22),opacity)
  const strip=(y,z=90,x=8,w=624)=>bed(x,y,w,z,false)
  const cap=(s=head,x=34,w=554)=>group(x+26,41,.61,badgeFace)+clear(x+69,55,s,46,w-82,'start')
@@ -69,21 +69,21 @@ function draw(c,d,t,u){
  const rail=(x,y,w,h,rate,steps=scale,col=a)=>{
   const z=steps&&Math.min(steps,Math.round(w/(angle?16:8))),cut=z?map(z,i=>tab(i*w/z,0,w/z-3,h,col)):tab(0,0,w,h,col)
   let ii=sid+'bar'+(++serial)
-  return group(x,y,1,panel(0,0,w,h,ringInk,pix?0:h/2,.13)+`<clipPath id="${ii}"><rect width="${w*Math.min(1,Math.max(0,rate))}" height="${h}"/></clipPath><g clip-path="url(#${ii})">${cut+shinePath('M0 1H'+w,white,1.7)}</g>`)
+  return group(x,y,1,panel(0,0,w,h,ringInk,pix?0:h/2,.13)+`<clipPath id="${ii}"><rect data-open146="" width="${w*Math.min(1,Math.max(0,rate))}" height="${h}"/></clipPath><g data-fill146="" clip-path="url(#${ii})">${cut}</g>`)
  }
  let serial=0,defs='',html='',h=164
- const dot=(x,y,z=1,color=a)=>group(x,y,z,pix?path('M-3 -10H3V-3H10V3H3V10H-3V3H-10V-3H-3Z',color):angle?path('M0 -14L8 0L0 14L-8 0Z',color):path('M0 -14Q2 0 12 0Q1 1 0 14Q-1 2 -12 0Q-2 -1 0 -14',color))
- const gem=(x,y,z=1)=>group(x,y,z,C?path('M-19 -16Q-6 -28 0 -14Q14 -32 23 -13Q30 -1 0 23Q-33 -2 -19 -16',paint,stroke(ringInk,2,.4))+oval(-10,-11,5,3,white,.7):G?path('M-27 -8L-12 -23H14L27 -8L0 23Z',gold,stroke(dark,2))+path('M-11 -7L0 -22L12 -7L0 18Z',paint)+line('M-23 -7H23',white,2,.7):N?group(0,0,1,dot(0,0,1.7,b)+dot(0,0,.9,a)):circle(0,0,19,paper,stroke(a,3))+group(0,0,.4,badgeFace))
- const stamp=(x,y,sym,z=.9)=>group(x,y,z,tab(-30,-27,60,54,a)+group(0,0,.71,path(sym,'none',stroke(on,5))))
+ const dot=(x,y,z=1,color=a)=>group(x,y,z,'<g data-notch146="">'+(pix?path('M-3 -10H3V-3H10V3H3V10H-3V3H-10V-3H-3Z',color):angle?path('M0 -14L8 0L0 14L-8 0Z',color):path('M0 -14Q2 0 12 0Q1 1 0 14Q-1 2 -12 0Q-2 -1 0 -14',color))+'</g>')
+ const gem=(x,y,z=1)=>group(x,y,z,'<g data-notch146="">'+(C?path('M-19 -16Q-6 -28 0 -14Q14 -32 23 -13Q30 -1 0 23Q-33 -2 -19 -16',paint,stroke(ringInk,2,.4))+oval(-10,-11,5,3,white,.7):G?path('M-27 -8L-12 -23H14L27 -8L0 23Z',gold,stroke(dark,2))+path('M-11 -7L0 -22L12 -7L0 18Z',paint)+line('M-23 -7H23',white,2,.7):N?group(0,0,1,dot(0,0,1.7,b)+dot(0,0,.9,a)):circle(0,0,19,paper,stroke(a,3))+group(0,0,.4,badgeFace))+'</g>')
+ const stamp=(x,y,sym,z=.9)=>group(x,y,z,'<g data-notch146="">'+(tab(-30,-27,60,54,a)+group(0,0,.71,path(sym,'none',stroke(on,5))))+'</g>')
  const symbols={heart:'M0 21C-46 -11 -16 -36 0 -17C16 -36 46 -11 0 21Z',gift:'M-21 0H21V22H-21ZM-26 -15H26V0H-26ZM0 -15V22M0 -15C-36 -17 -8 -45 0 -15C36 -17 8 -45 0 -15',share:'M-25 21Q-24 -12 0 -12V-24L26 -4L0 17V5Q-14 4 -25 21Z',chat:'M-24 -18H24V11H-5L-19 22L-15 11H-24ZM-12 -4H12',star:'M0 -25L8 -8L26 -6L13 7L17 24L0 15L-17 24L-13 7L-26 -6L-8 -8Z',follow:'M-22 18Q-9 -5 5 18M-2 -10A7 7 0 1 1 -16 -10A7 7 0 1 1 -2 -10M7 -3H26M16 -13V7',play:'M-13 -20L21 0L-13 20Z',rise:'M-24 8L-8 -9L0 2L22 -20M4 -20H22V-1M-24 21H24',eye:'M-29 0Q0 -35 29 0Q0 35 -29 0ZM10 0A10 10 0 1 1 -10 0A10 10 0 1 1 10 0'}
  const icon=(event,x,y,z=.92)=>stamp(x,y,symbols[({Subscribe:'star',Viewers:'eye',Follow:'follow',Chat:'chat',Gift:'gift',Like:'heart',Share:'share',Join:'follow'})[event]]||symbols.rise,z)
- const crest=(x,y,z=1)=>group(x,y,z,(C?group(0,0,.87,badgeFace):G?path('M-40 -21L0 -34L40 -21L30 15L0 38L-30 15Z',paper,stroke(a,3)):circle(0,0,35,paper,stroke(a,2)))+gem(0,0,.91))
+ const crest=(x,y,z=1)=>group(x,y,z,'<g data-notch146="">'+((C?group(0,0,.87,badgeFace):G?path('M-40 -21L0 -34L40 -21L30 15L0 38L-30 15Z',paper,stroke(a,3)):circle(0,0,35,paper,stroke(a,2)))+gem(0,0,.91))+'</g>')
  const round=(arr,index,body)=>{
   if(!arr.length)return ''
   const at=Number(index)%arr.length;if(!run||f.rotate==='Manual'||arr.length===1)return body(arr[at],at)
   const name=pathID+'swap',len=arr.length,sec=f.period||5,q=100/len,e=Math.min(3,q*.09)
   defs+=`<style>@media(prefers-reduced-motion:no-preference){@keyframes ${name}{0%{opacity:0;transform:translateY(4px)}${e}%{opacity:1;transform:none}${q-e}%{opacity:1;transform:none}${q}%,100%{opacity:0;transform:translateY(-5px)}}.${name}{animation:${name} ${sec*len}s ease infinite;animation-delay:var(--pause60)}} </style>`
-  return map(len,i=>`<g class="${name} ${i?'off60':''}" style="--pause60:${-(len-i)*sec-sec*.11}s">${body(arr[(i+at)%len],(i+at)%len)}</g>`)
+  return map(len,i=>`<g class="reel146 ${name} ${i?'off60':''}" style="--pause60:${-(len-i)*sec-sec*.11}s">${body(arr[(i+at)%len],(i+at)%len)}</g>`)
  }
  const tile=(name,x,y,z,selected=false)=>{
   const f60=selected?activeMedia(c):null
@@ -99,7 +99,7 @@ function draw(c,d,t,u){
  const write=(height,art)=>{h=height;html=art}
  const indicator=(x,y)=>P('dim',circle(x,y,6,a)+circle(x,y,10,'none',stroke(a,1,.6)),3.14)
  const dial=(x,y,w,n)=>lens(x,y,w,n)+map(24,i=>group(x,y,1,line(`M0 -${w+11}v${i%6===0?-13:-6}`,i<24*n?a:ink,i%6?2:4,i<24*n?.9:.47),15*i))
- const helpers={k,id,f,p,run,fire,pace,pix,angle,scale,colour,back,dark,white,ringInk,num,head,v,target,r,pct,person,P,tag,mid,clear,stroke,arc,shinePath,lens,tab,strip,cap,capValue,pip,rail,dot,gem,stamp,symbols,icon,crest,round,tile,write,indicator,dial}
+ const helpers={k,id,f,p,run,fire,pace,pix,angle,scale,colour,back,dark,white,ringInk,num,head,v,target,r,pct,person,P,tag,mid,clear,stroke,arc,lens,tab,strip,cap,capValue,pip,rail,dot,gem,stamp,symbols,icon,crest,round,tile,write,indicator,dial}
  const rendered=(finish140.notice.active(c)&&finish140.notice.draw(c,d,t,u,helpers))||broadcast71.render(c,d,t,u,helpers)
  if(rendered){ /* Composition wrote the art and its own intrinsic height. */ }
  else if((k==='goal'||k==='challenge')&&f.shape&&f.shape!=='Bar'||id==='downGoal'){
@@ -109,14 +109,14 @@ function draw(c,d,t,u){
   }else if(f.shape==='Number'){
    write(142,clear(25,42,title,35,477,'start')+group(571,32,.55,badgeFace)+clear(25,115,score,59,574,'start')+hair(27,55,285))
   }else if(f.shape==='Tower'){
-   write(554,group(250,245,1,tab(-34,-204,68,408,paper)+map(14,i=>tab(-25,164-27*i,50,21,i<14*frac?a:ink,i<14*frac?1:.18))+shinePath('M-28 192V-193'))+group(353,53,.8,badgeFace)+clear(312,245,num(count),66,202,'start')+clear(312,307,left?'left':'of '+num(target),33,226,'start')+clear(320,515,title,48,530))
+   write(554,group(250,245,1,tab(-34,-204,68,408,paper)+map(14,i=>tab(-25,164-27*i,50,21,i<14*frac?a:ink,i<14*frac?1:.18)))+group(353,53,.8,badgeFace)+clear(312,245,num(count),66,202,'start')+clear(312,307,left?'left':'of '+num(target),33,226,'start')+clear(320,515,title,48,530))
   }else write(128,strip(9,109)+tag(54,61,title,37,293)+tag(578,61,score,37,210,'end',scoreInk)+rail(53,78,521,18,frac,f.shape==='Steps'?10:scale))
  }else if(k==='pulse'){
   const heart=pix?'M0 -107L19 -107V-130H108V-107H139V-76H159V14H139V42H114V71H83V100H51V125H24V149H-24V125H-51V100H-83V71H-114V42H-139V14H-159V-76H-139V-107H-108V-130H-19V-107H0Z':'M0 149C-43 113 -163 47 -163 -43C-163 -143 -54 -169 0 -95C54 -169 163 -143 163 -43C163 47 43 113 0 149Z'
   const fill=grad('juice',b+' '+a+' '+a)
   defs+=`<clipPath id="${pathID}"><path d="${heart}"/></clipPath>`
   const water=f.mode==='Segmented'?map(15,i=>panel(-160,131-19*i,320,15,i<15*r?fill:ink,5,i<15*r?1:.07)):panel(-165,150-300*r,330,300*r,fill,0,f.mode==='Glass'?.95:.65)+P('dim',line(`M-160 ${150-300*r}q75 -20 160 0t160 0`,white,6,.9))
-  const body=path(heart,paper,stroke(a,9))+`<g clip-path="url(#${pathID})">${water}${f.mode==='Glass'?path('M-180 -150H180L-172 23Z',white,'opacity=".17"'):''}</g>`+path(heart,'none',stroke(ringInk,2,.48))+shinePath(heart,white,3)
+  const body=path(heart,paper,stroke(a,9))+`<g clip-path="url(#${pathID})">${water}${f.mode==='Glass'?path('M-180 -150H180L-172 23Z',white,'opacity=".17"'):''}</g>`+path(heart,'none',stroke(ringInk,2,.48))
   const meter=f.meter==='Remaining'?num(target-v):f.meter==='Percent'?pct+'%':num(v)
   const footer=f.footer==='Last contributor'?(d.n||d.hasGift?'Last · '+person:'Awaiting a gift'):head
   write(f.footer==='Hidden'?318:405,P('wave',group(320,159,1,body+group(0,-75,1,tile('Heart Me',0,0,76))+clear(0,14,meter,70,180)+clear(0,72,f.meter==='Remaining'?'to go':'/ '+num(target),36,139)),3.8)+P('dim',dot(114,128,1.6)+dot(488,236,1,b))+(f.footer==='Hidden'?'':capValue(316,footer,490,43)))
@@ -140,7 +140,7 @@ function draw(c,d,t,u){
    write(174,strip(9,156)+rank+tag(164,62,head,34,374)+P('step',tag(164,115,person,43,202))+tag(578,114,num(v)+' pts',39,180,'end',scoreInk)+rail(164,131,415,9,progress,12))
   }else if(id==='subEntry'||id==='giftEntry'){
    const sub=id==='subEntry',pennant=pix?'M-40 -61H40V25H28V40H13V54H-13V40H-28V25H-40Z':C?'M-43 -60H43V6C43 70 -43 70 -43 6Z':'M-41 -60H41V30L0 56L-41 30Z'
-   const flag=group(99,82,1,path(pennant,paint,stroke(ringInk,2,.34))+path(pennant,'none',stroke(white,1,.6))+shinePath(pennant)+group(0,-10,1.03,path(symbols[sub?'star':'gift'],'none',stroke(on,4.4))))
+   const flag=group(99,82,1,path(pennant,paint,stroke(ringInk,2,.34))+path(pennant,'none',stroke(white,1,.6))+group(0,-10,1.03,path(symbols[sub?'star':'gift'],'none',stroke(on,4.4))))
    const wings=map(3,i=>P('dim',tab(474+i*30,48,22,7,i%2?b:a,.8-i*.13),2.4,-i*.42))
    write(168,strip(20,138)+P('roll',flag)+wings+tag(178,67,head,32,271)+P('step',tag(177,125,person,54,377,'start',scoreInk))+P('wave',dot(553,109,.91)))
   }else{
@@ -274,12 +274,12 @@ function draw(c,d,t,u){
    })
    const rim=`M10 10H630V${h-10}H10Z`
    const rim2=`M22 22H618V${h-22}H22Z`
-   html=path(rim,'none',stroke(mist,17,.46))+path(rim2,'none',stroke(mist,6,.22))+shinePath(rim2)+frame+map(21,i=>P('dim',group(30+(i%2)*580,88+i*(h-176)/21,1,dot(0,0,.3+i%3*.16,i%4?white:a)),4,-i*.33))
+   html=path(rim,'none',stroke(mist,17,.46))+path(rim2,'none',stroke(mist,6,.22))+frame+map(21,i=>P('dim',group(30+(i%2)*580,88+i*(h-176)/21,1,dot(0,0,.3+i%3*.16,i%4?white:a)),4,-i*.33))
   }else if(k==='trim'){
    const rad=c.edge.shape==='Square'?0:pix?0:C?29:M?11:0,shape=angle&&c.edge.shape==='Theme'?`M38 14H625V${h-40}L596 ${h-14}H15V40Z`:`M${15+rad} 14H${625-rad}q${rad} 0 ${rad} ${rad}V${h-14-rad}q0 ${rad} -${rad} ${rad}H${15+rad}q-${rad} 0 -${rad} -${rad}V${14+rad}q0 -${rad} ${rad} -${rad}Z`
    const corners=group(49,43,.71,badgeFace)+group(597,h-42,.54,badgeFace)
    const y=f.caption==='Top'?27:h-27
-   html=path(shape,'none',stroke(paper,16))+path(shape,'none',stroke(paint,6))+shinePath(shape)+corners+map(3,i=>tab(511+i*24,18,18,8,a))+(f.caption==='None'?'':tab(198,y-21,244,42,paper)+hair(222,y+19,197)+mid(321,y+10,f.captionText,30,170))
+   html=path(shape,'none',stroke(paper,16))+path(shape,'none',stroke(paint,6))+corners+map(3,i=>tab(511+i*24,18,18,8,a))+(f.caption==='None'?'':tab(198,y-21,244,42,paper)+hair(222,y+19,197)+mid(321,y+10,f.captionText,30,170))
   }else{
    const core=map(14,i=>group(0,0,1,line('M0 -121V-159',i%2?a:b,3,.72)+dot(0,-166,i%2?.58:.97,white),i*360/14))
    const offset=hot?140:53
@@ -305,7 +305,7 @@ function draw(c,d,t,u){
   const diam=map(3,j=>group(128+192*j,127,1,(j<=0&&r>=1?gem(-60,0,.58):circle(-59,0,9,j?b:a,stroke(ink,1.5,.55)))+mid(8,10,num(target+step*j),30,104)))
   const track=map(12,j=>group(54+j*43,92,1,(pix||!angle?tab(0,0,37,21,(j<12*r?a:ink),j<12*r?1:.14):path('M-3 0H28L40 10L28 21H-3L9 10Z',j<12*r?a:ink,'opacity="'+(j<12*r?1:.17)+'"'))))
   const crestArt=train?path('M6 -34L-18 4H-3L-11 32L21 -9H4Z',a,stroke(ink,1.8,.45)):path('M-23 26V-30Q-14 -35 2 -29T24 -30V1Q11 10 -2 2T-23 1M-31 26H-15','none',stroke(scoreInk,4))
-  write(train?144:173,strip(5,train?132:161)+P('dim',group(73,53,.82,crestArt))+tag(118,65,head,c.pack===2&&c.minimal===1&&!train?31:39,263)+tag(572,66,num(v)+' / '+num(target),44,176,'end',scoreInk)+(train?track+shinePath('M53 97H564',white,1.5):rail(52,83,521,11,r,0)+diam))
+  write(train?144:173,strip(5,train?132:161)+P('dim',group(73,53,.82,crestArt))+tag(118,65,head,c.pack===2&&c.minimal===1&&!train?31:39,263)+tag(572,66,num(v)+' / '+num(target),44,176,'end',scoreInk)+(train?track:rail(52,83,521,11,r,0)+diam))
  }else if(id==='timer'&&f.clock!=='Stopwatch'){
   const clock=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')
   const remaining=Math.min(1,v/Math.max(1,c.value+(d.extra||0)))
@@ -341,7 +341,7 @@ function draw(c,d,t,u){
   }))
   const pts=[[320,111],...(d.path||[]).map((p,i)=>[320+94*(p-(i+1)/2),170+i*57])]
   const [x,y]=pts.at(-1)
-  const chip=`<g transform="translate(${x} ${y})">${d.drops&&!mini&&p.intensity!=='Off'&&!matchMedia('(prefers-reduced-motion:reduce)').matches?'<animateTransform attributeName="transform" type="translate" values="'+pts.map(z=>z.join(' ')).join(';')+'" dur=".92s" fill="freeze"/>':''}${circle(0,0,18,paint,stroke(ink,3))+dot(0,0,.89,white)}</g>`
+  const chip=`<g transform="translate(${x} ${y})"${mx.drop(pts,d.drops&&!mini&&p.intensity!=='Off')}>${circle(0,0,18,paint,stroke(ink,3))+dot(0,0,.89,white)}</g>`
   write(450,cap(head,20,278)+clear(590,50,d.drops?d.player+' +'+d.score:'!drop',39,234,'end')+strip(82,355)+map(5,j=>{
    const x=320+(j-2)*94,hot=d.drops&&d.land===j
    return tab(x-41,365,82,48,hot?a:ink,hot?1:.14)+mid(x,403,[5,10,15,10,5][j],36,64,hot?on:ink)
@@ -366,7 +366,7 @@ function draw(c,d,t,u){
     panel(-73,-8,146,28,angle?steel:paint,pix?0:10)+
     line('M-61 18H62',dark,4)+line('M-62 15H62',a,3)+
     (pix?panel(-70,-12,140,16,ripple)+panel(-61,-8,122,9,dark):oval(0,-9,74,16,dark)+oval(0,-9,72,14,ripple)+oval(0,-10,62,8,dark)+oval(0,-8,51,4,a,.8))+
-    shinePath('M-54 8H54',white,3)+group(0,48,.74,crest(0,0,.83))
+    group(0,48,.74,crest(0,0,.83))
   const nozzle=group(320,178,1,P('kick',barrel))
   const slots=slot?[[70,159,.96],[120,71,1.10],[202,111,.89],[255,45,1.08],[320,98,1.3],[385,45,1.08],[438,111,.89],[520,71,1.1],[570,159,.96]]:
    fan?[[60,158,.96],[118,79,1.14],[203,52,1.25],[320,76,1.66],[437,52,1.25],[522,79,1.14],[580,158,.96]]:
@@ -376,7 +376,7 @@ function draw(c,d,t,u){
   const pieces=slots.map(([x,y,z],i)=>{
    const side=(x-320)/260
    const rear=`M320 173 Q${320+side*72} ${y-30} ${x} ${y}`
-   const trace=path(rear,'none',stroke(rim,3,.48)+' stroke-dasharray="3 10"')+shinePath(rear,white,2)
+   const trace=path(rear,'none',stroke(rim,3,.48)+' stroke-dasharray="3 10"')
    const drawing=c.giftName?tile(c.giftName,0,0,55,true):star
    const token=group(x,y,z,P('wave',P('sway',drawing,2.5,-.59*i),3.4+i%3*.42,-i*.7),side*19)
    const offset=String(Math.round(Math.abs(side)*120)+i%3*24)

@@ -408,7 +408,6 @@ const css=`
 @keyframes bcFlare{0%,100%,63%{filter:brightness(1)}75%{filter:brightness(1.22)}88%{filter:brightness(1)}}
 @keyframes bcFloat{0%,100%{transform:translateY(.75px)}52%{transform:translateY(-3.5px)}}
 @keyframes bcScale{0%,100%{transform:scale(.99)}50%{transform:scale(1.019)}}
-@keyframes bcGlint{0%{stroke-dashoffset:12}100%{stroke-dashoffset:-118}}
 @keyframes bcTilt{0%,100%{transform:rotate(-2deg)}54%{transform:rotate(2.8deg)}}
 @keyframes bcMeter{0%{transform:scaleX(.2);opacity:.42}100%{transform:scaleX(1);opacity:1}}
 @keyframes bcChase{0%{transform:translateX(-8px);opacity:.1}52%{opacity:1}100%{transform:translateX(0);opacity:1}}
@@ -423,7 +422,6 @@ const css=`
 .gxAt60.running60 .soft60{animation-name:bcFloat}
 .gxAt60.running60 .flare60{animation-name:bcFlare}
 .gxAt60.running60 .live60{animation-name:bcScale}
-.gxAt60.running60 .glint60{animation-name:bcGlint;animation-timing-function:linear}
 .gxAt60.running60 .lean60{animation-name:bcTilt}
 .gxAt60.running60 .wink60{animation-name:bcSpark}
 .gxAt60.running60 .rotor60{animation-name:bcRotor;animation-timing-function:linear}
@@ -434,7 +432,7 @@ const css=`
 `
 function render(c,d,t,u,helpers){
  const {sid,tightNumber,T,unboxed,group,map,path,circle,oval,panel,line,mirror,shine,a,b,ink,paper,scoreInk,detail,bed,badgeFace,on,paint,gold,foil,cv,mv,gv,ov,C,M,G,N,R,mini,grad,luminance,contrast,emblemAt,hair,asset,portrait,flower,crown,coin,avatar}=u
- const {k,id,f,p,run,fire,pace,pix,angle,scale,colour,back,dark,white,ringInk,num,head,v,target,r,pct,person,P,tag,mid,clear,stroke,arc,shinePath,lens,tab,strip,cap,capValue,pip,rail,dot,gem,stamp,symbols,icon,crest,round,tile,write,indicator,dial}=helpers
+ const {k,id,f,p,run,fire,pace,pix,angle,scale,colour,back,dark,white,ringInk,num,head,v,target,r,pct,person,P,tag,mid,clear,stroke,arc,lens,tab,strip,cap,capValue,pip,rail,dot,gem,stamp,symbols,icon,crest,round,tile,write,indicator,dial}=helpers
  const key=keyFor(c),mode=f[key],codes=design.get(id)?.values
  if(!mode||mode===original||!codes?.includes(mode))return false
  if(key==='shape'&&!['Flag posts','Finish line','Liquid tube'].includes(mode))return false
@@ -446,7 +444,6 @@ function render(c,d,t,u,helpers){
  const punch=luminance(a)>.21?'#0b1120':'#fcfdff'
  const hairline=(d,z=1.5)=>path(d,'none',stroke(ringInk,z,.32))
  const chip=(x,y,w,h,paint)=>panel(x,y,w,h,paint,pix?1:angle?4:Math.min(h*.45,14))
- const glint=(route,fill=white,width=2.4,pause=4.6)=>P('glint',path(route,'none',stroke(fill,width,.88)+' pathLength="100" stroke-dasharray="10 120"'),pause)
  const lit=(x,y,z=1,col=white,wait=0)=>group(x,y,z,P('wink',dot(0,0,1,col),3.7,wait))
  const pins=(x,y,n,col=a)=>map(n,i=>P('dim',group(x+12*i,y,1,pix?panel(-3,-3,6,6,col,0):angle?path('M-3 5L0 -5H5L2 5Z',col):circle(0,0,3.2,col)),2.8,-.5*i))
  let idn=0
@@ -460,7 +457,7 @@ function render(c,d,t,u,helpers){
  const padInk=(x,y,s,z,w,align='middle',col=ringInk,ext='')=>T(x,y,s,z,w,align,col,'style="--outline:transparent;stroke-width:0!important;font-variant-numeric:tabular-nums" '+ext)
  const knock=(x,y,s,z,w,align='middle',col=white,ext='')=>T(x,y,s,z,w,align,col,'style="--outline:#080b18;stroke-width:.113em!important;paint-order:stroke;stroke-linejoin:round;font-variant-numeric:tabular-nums" '+ext)
  const baseLabel=(s=head)=>clear(27,47,s,40,550,'start')
- const flick=(route)=>line(route,a,4,.96)+glint(route,white,2)
+ const flick=(route)=>line(route,a,4,.96)
  const rim=(x,y,z,ratio=1,cc=a)=>circle(x,y,z,paper,stroke(ringInk,2,.65))+circle(x,y,z-5,'none',stroke(ringInk,3,.18))+arc(x,y,z-5,ratio,cc,6)
  const medallion=(x,y,size,what)=>group(x,y,size/100,rim(0,0,48,1)+group(0,0,.96,what)+lit(33,-32,.65))
  const glyph=(val,fill=a)=>path(symbols[val]||symbols.rise,'none',stroke(fill,5))
@@ -483,11 +480,11 @@ function render(c,d,t,u,helpers){
  function wings(s=1){
   const lineA=pix?'M31 -23H92V-7H83V4H69V15H57V26H33Z':C?'M26 -16C70 -10 82 -45 96 -23Q104 -3 81 0Q83 17 62 18Q58 30 30 27Z':M?'M20 -19L91 -25L51 25L16 19Z':'M23 -29H64L103 -41L77 -5L81 -4L63 16H65L47 33H23Z'
   const detail=pix?'M43 -11H76M41 0H63M41 11H52':C?'M48 -1Q69 -4 78 -15M44 13L65 6':'M41 -15L79 -21L58 -2L48 2M42 16L64 4'
-  return group(0,0,s,mirror(path(lineA,paper,stroke(dark,5,.8))+path(lineA,metallic,stroke(white,1.4,.92))+line(detail,a,4.5)+path(detail,'none',stroke(dark,1.1,.5))+glint(lineA,white,2.7,5)))
+  return group(0,0,s,mirror(path(lineA,paper,stroke(dark,5,.8))+path(lineA,metallic,stroke(white,1.4,.92))+line(detail,a,4.5)+path(detail,'none',stroke(dark,1.1,.5))))
  }
  function seal(x,y,z,core,opt='Crest',side=false,spark=true){
   const outline=profile(),frameless=opt==='None'
-  const outer=opt==='Simple'?circle(0,0,55,paper,stroke(a,3)):frameless?'':path(outline,paper,stroke(dark,6,.88))+path(outline,metallic,stroke(a,2))+group(0,0,.89,path(outline,paper,stroke(ringInk,3,.68)))+group(0,0,.81,path(outline,glaze,'opacity=".48"')+path(outline,'none',stroke(a,2,.67)))+group(0,0,.98,glint(outline,white,2.9,6.1))
+  const outer=opt==='Simple'?circle(0,0,55,paper,stroke(a,3)):frameless?'':path(outline,paper,stroke(dark,6,.88))+path(outline,metallic,stroke(a,2))+group(0,0,.89,path(outline,paper,stroke(ringInk,3,.68)))+group(0,0,.81,path(outline,glaze,'opacity=".48"')+path(outline,'none',stroke(a,2,.67)))
   const inset=opt==='Crown'?group(0,-57,.49,crown):opt==='Laurel'?frond(0,0,1.16):opt==='Crest'&&!M?group(0,47,.36,gem(0,0,.88)):''
   return group(x,y,z,(!frameless&&side&&opt!=='Simple'?wings():'' )+outer+inset+core+(spark&&!frameless?lit(-40,-42,.62,white,-1.1):''))
  }
@@ -525,7 +522,7 @@ function render(c,d,t,u,helpers){
    const core=f.showRank==='Show'?(f.shield==='None'?knock:padInk)(0,13,div,(league?47:v>99?36:40)*f.badgeSize/100,86,'middle',f.shield==='None'?white:ringInk):group(0,0,.61,badgeFace)
    return f.showRank==='Hide'&&f.shield==='None'?'':animated('badge',P(isAwarded?'press':'in',seal(x,y,z,core,f.shield,side,f.badgeMotion!=='Still')),'soft')
   }
-  const gap=(x,y,z,w,align='middle',loose=false)=>f.showDelta!=='Hide'?animated('gap',P('chase',text(x,y,data,z*f.gapSize/100,w,align,safeType,loose))+(f.gapMotion==='Gleam'?glint('M'+(x-(align==='middle'?w/2:align==='end'?w:0))+' '+(y+6)+'h'+w,a,2):'')):''
+  const gap=(x,y,z,w,align='middle',loose=false)=>f.showDelta!=='Hide'?animated('gap',P('chase',text(x,y,data,z*f.gapSize/100,w,align,safeType,loose))):''
   const time=(x,y,z,w,align='middle',loose=false)=>{
    if(f.clockStyle==='Hidden')return ''
    const fine=f.clockStyle==='Minutes & seconds',s=seconds(d)
@@ -579,7 +576,7 @@ function render(c,d,t,u,helpers){
    result(344,group(320,120,1.66,frond(0,0,1.09,metallic))+rank(320,114,1.26)+flick('M58 123H157M488 123H582')+title(102,102,29,166,'middle',true)+time(533,104,29,164,'middle',true)+slab(57,218,526,106)+pips(97,266,167,.56)+gap(353,281,37,162)+arrow(500,279,30,86)+bar(111,299,418,8))
   }else if(mode==='Vertical pennant'){
    const banner=pix?'M141 26H499V431H453V462H390V490H350V514H289V490H250V462H187V431H141Z':'M134 32H506L476 430L320 519L164 430Z'
-   const weave=path(banner,paper,stroke(dark,7))+path(banner,'none',stroke(metallic,4))+glint(banner)+path('M133 29H505L320 294Z',white,'opacity=".06"')
+   const weave=path(banner,paper,stroke(dark,7))+path(banner,'none',stroke(metallic,4))+path('M133 29H505L320 294Z',white,'opacity=".06"')
    result(541,(open?'':weave+flick('M104 26H536'))+title(320,91,40,240)+rank(320,198,1.27,true)+pips(201,314,238,.8)+gap(320,381,48,257)+bar(206,401,228)+time(320,441,30,179)+arrow(320,480,26,95,'middle',true))
   }else if(mode==='Astrolabe'){
    const cy=201,B=169
@@ -596,7 +593,7 @@ function render(c,d,t,u,helpers){
    })
    result(480,(f.showRank==='Hide'?'':flick('M180 69v330'))+title(53,39,33,275,'start',true)+time(582,39,32,178,'end',true)+(f.showRank==='Hide'?slab(90,168,468,124)+pips(202,211,236,.67)+gap(320,272,43,341):ladder)+bar(101,441,307,12)+arrow(487,457,33,101,'middle',true))
   }else if(mode==='Duel ribbon'){
-   const bands=group(320,100,1,mirror(path('M83 -62H304L273 -5L308 52H81Z',paper,stroke(primary,3))+line('M97 -50H286',a,3)+glint('M97 -50H286')+line('M98 40H283',b,3)))
+   const bands=group(320,100,1,mirror(path('M83 -62H304L273 -5L308 52H81Z',paper,stroke(primary,3))+line('M97 -50H286',a,3)+line('M98 40H283',b,3)))
    result(217,(open?'':bands)+rank(320,100,1.43)+title(138,86,34,172)+time(134,128,30,158)+gap(496,90,34,164)+pips(408,121,174,.57)+bar(118,192,322)+arrow(504,205,30,108,'middle',true))
   }else if(mode==='Crystal vault'){
    const pieces=map(5,i=>{const x=320+(i-2)*75;return group(x,136+Math.abs(i-2)*31,1-i*.07,path('M-17 -24L0 -69L18 -24L9 23H-9Z',metal,stroke(white,1.6,.88))+path('M0 -69V22L18 -24Z',a,'opacity=".78"')+lit(0,-62,.68,white,-i*.59),19*(i-2))})
@@ -623,7 +620,7 @@ function render(c,d,t,u,helpers){
   }
   if(mode==='Finish line'){
    const x=132,m=409
-   const track=line('M132 99H540',ringInk,20,.18)+P('gain',line('M132 99h'+(m*meter),coat,20,.91))+strokes(138,99,399,21,meter*21)+glint('M132 91h'+(m*meter),white,2.4)
+   const track=line('M132 99H540',ringInk,20,.18)+P('gain',line('M132 99h'+(m*meter),coat,20,.91))+strokes(138,99,399,21,meter*21)
    write(158,strip(13,130)+P('press',stampAt(76,78,74))+tag(132,66,caption,36,231)+P('in',tag(553,67,points,42,176,'end',safeType))+track+pointer(x+m*meter,98)+finish(566,97,.76,meter>=1)+victory(547,93)+checked(157,116,146))
   }else if(mode==='Flag posts'){
    const past=f.flagCount||4
@@ -636,7 +633,7 @@ function render(c,d,t,u,helpers){
   }else{
    const y=364-297*meter
    const clip=sid+'jar71',shell=pix?'M117 49H203V64H215V367H97V64H117Z':angle?'M106 44H222L210 338L191 373H105Z':'M101 48Q160 31 219 48V326Q219 379 160 379Q101 379 101 326Z'
-   const tube=path(shell,paper,stroke(ringInk,4,.7))+`<clipPath id="${clip}"><path d="${shell}"/></clipPath><g clip-path="url(#${clip})">`+panel(70,y,190,397-y,g(a+' '+b),0,.98)+P('soft',path(`M76 ${y}q35 -13 83 0t83 0v20H76Z`,a))+map(5,i=>P('soft',circle(132+17*(i%4),365-(365-y)*(.2+i*.15),3+i%3,white,'opacity=".55"'),2.9,-i*.5))+panel(118,43,8,318,white,4,.44)+map(13,i=>line('M207 '+(66+i*23)+'h-'+(i%3?16:33),ringInk,i%3?2:4,.67))+'</g>'+glint(shell)+path('M88 45L101 29H218L233 45V61H88Z',steel,stroke(dark,1.5))
+   const tube=path(shell,paper,stroke(ringInk,4,.7))+`<clipPath id="${clip}"><path d="${shell}"/></clipPath><g clip-path="url(#${clip})">`+panel(70,y,190,397-y,g(a+' '+b),0,.98)+P('soft',path(`M76 ${y}q35 -13 83 0t83 0v20H76Z`,a))+map(5,i=>P('soft',circle(132+17*(i%4),365-(365-y)*(.2+i*.15),3+i%3,white,'opacity=".55"'),2.9,-i*.5))+panel(118,43,8,318,white,4,.44)+map(13,i=>line('M207 '+(66+i*23)+'h-'+(i%3?16:33),ringInk,i%3?2:4,.67))+'</g>'+path('M88 45L101 29H218L233 45V61H88Z',steel,stroke(dark,1.5))
    write(415,tube+stampAt(342,96,107)+clear(265,203,caption,41,318,'start')+clear(265,274,points,58,331,'start')+clear(268,337,f.scoreStyle==='Percent'?num(v)+' / '+num(target):Math.round(meter*100)+'%',38,177,'start')+pins(491,321,5))
   }
   return true
@@ -651,11 +648,11 @@ function render(c,d,t,u,helpers){
   const clock=(x,y,z=34)=>!raid&&!heart?T(x,y,d.success?'Done':(atlas60.timeLeft(d)||f.seconds)+'s',z,118,'middle',safeType,'data-time60=""'):''
   if(mode==='Reactor'||mode==='Heart locket'){
    const border=map(22,i=>group(0,0,1,path('M-8 -99L9 -99L7 -83L-7 -83Z',i<q*22?a:ringInk,'opacity="'+(i<q*22?1:.17)+'"'),360*i/22))
-   const circleArt=heart?group(0,0,2.96,path(heartPath,paper,stroke(ringInk,2,.85))+path(heartPath,'none',stroke(a,4)+' pathLength="100" stroke-dasharray="'+(100*q)+' 100"')+glint(heartPath,white,.9)):group(0,0,1.05,circle(0,0,100,paper,stroke(a,2))+border+P('lean',arc(0,0,72,.47,coat,2,180),6))
+   const circleArt=heart?group(0,0,2.96,path(heartPath,paper,stroke(ringInk,2,.85))+path(heartPath,'none',stroke(a,4)+' pathLength="100" stroke-dasharray="'+(100*q)+' 100"')):group(0,0,1.05,circle(0,0,100,paper,stroke(a,2))+border+P('lean',arc(0,0,72,.47,coat,2,180),6))
    write(279,bed(117,65,493,145)+group(156,133,1,circleArt+P('press',P('soft',mark)))+tag(296,121,title,33,heart||raid?257:168)+clock(522,117,29)+P('chase',tag(295,180,phrase,52,264,'start',safeType))+pins(327,225,4)+lit(83,50,.7,white)+victory(157,136))
   }else{
    const slots=18
-   write(162,strip(10,141)+P('hit',group(86,82,.75,mark))+tag(149,66,title,34,154)+clock(370,64,31)+tag(576,65,phrase,38,136,'end',safeType)+map(slots,i=>group(145+i*23,102,1,path(angle?'M0 15L10 -16H31L20 15Z':'M0 13V-12L8 -18L19 -11V14Z',i<q*slots?coat:ringInk,'opacity="'+(i<q*slots?1:.16)+'"')))+glint('M155 87H551',white,2.5))
+   write(162,strip(10,141)+P('hit',group(86,82,.75,mark))+tag(149,66,title,34,154)+clock(370,64,31)+tag(576,65,phrase,38,136,'end',safeType)+map(slots,i=>group(145+i*23,102,1,path(angle?'M0 15L10 -16H31L20 15Z':'M0 13V-12L8 -18L19 -11V14Z',i<q*slots?coat:ringInk,'opacity="'+(i<q*slots?1:.16)+'"'))))
   }
   return true
  }
@@ -725,7 +722,7 @@ function render(c,d,t,u,helpers){
    write(262,clear(320,43,head,39,463)+strip(58,176,63,514)+side(213)+side(427)+read(320,179,97,364)+path('M115 247H525','none',rule(8))+pins(22,140,3)+pins(594,140,3))
   }else{
    const track='M145 132H548A49 49 0 0 0 548 34H145'
-   write(185,bed(62,11,563,146,true)+path(track,'none',stroke(ringInk,8,.13))+path(track,'none',rule(7))+medallion(105,85,137,finish(0,0,1.26,true))+tag(194,98,head,36,141)+read(454,107,65,205)+map(6,i=>group(215+i*15,128,1,line('M-2 -4L-5 4',paper,3)))+glint('M145 33H530',white,3))
+   write(185,bed(62,11,563,146,true)+path(track,'none',stroke(ringInk,8,.13))+path(track,'none',rule(7))+medallion(105,85,137,finish(0,0,1.26,true))+tag(194,98,head,36,141)+read(454,107,65,205)+map(6,i=>group(215+i*15,128,1,line('M-2 -4L-5 4',paper,3))))
   }
   return true
  }
@@ -754,7 +751,7 @@ function render(c,d,t,u,helpers){
   const text=i=>f.measure==='Percent'?pct(i)+'%':f.measure==='Difference'?(behind(i)>0?'+':behind(i)<0?'−':'')+num(Math.abs(behind(i))):num(raw[i])
   const team=i=>pairs?teams[i]+' + '+teams[i+2]:teams[i]
   const pennant=(i,z=1)=>group(0,0,z,path('M-23 -22H24V11L0 29L-23 11Z',i?b:a,stroke(ink,1.5,.47))+padInk(0,9,String.fromCharCode(65+i),30,39,'middle',luminance(i?b:a)>.25?dark:white))
-  const divide=(x,y,w,h)=>group(x,y,1,panel(0,-h/2,w,h,b,2)+panel(0,-h/2,w*frac,h,a,2)+line('M0 0H'+w,paper,1,.42)+glint('M0 0h'+w,white,1.6)+group(w*frac,0,.66,P('press',gem(0,0,1.12))))
+  const divide=(x,y,w,h)=>group(x,y,1,panel(0,-h/2,w,h,b,2)+panel(0,-h/2,w*frac,h,a,2)+line('M0 0H'+w,paper,1,.42)+group(w*frac,0,.66,P('press',gem(0,0,1.12))))
   const towers=(rows,y)=>{
    const high=Math.max(1,...raw),step=rows.length===2?292:148
    return rows.map((s,i)=>{
@@ -850,7 +847,7 @@ function render(c,d,t,u,helpers){
     (amount?group(451,276,1,P('press',tab(-87,-28,174,55,a)+padInk(0,12,amount,36,145,'middle',punch))):'')+
     bed(92,330,456,70,true)+mid(320,376,title,39,349,safeType)+name(withFace?363:320,448,46,withFace?354:501)+initials(144,432))
   }else{
-   const slab=path('M-138 0H138L103 44H-103Z',steel,stroke(dark,3))+line('M-120 13H120',a,6)+oval(0,0,138,17,metallic,stroke(paper,3))+oval(0,0,124,13,paper)+glint('M-116 9Q0 20 116 9',white,4)
+   const slab=path('M-138 0H138L103 44H-103Z',steel,stroke(dark,3))+line('M-120 13H120',a,6)+oval(0,0,138,17,metallic,stroke(paper,3))+oval(0,0,124,13,paper)
    write(who?493:419,clear(320,51,head,46,542)+P('lustre',group(320,210,2.54,frond(0,0,.92)),4.7)+group(320,313,1,slab)+glow(320,197,1.74)+record(320,194,223)+
     (amount?P('press',bed(208,299,224,62,true)+mid(320,341,amount,34,164,safeType)):'')+
     clear(320,405,title,46,491)+name(withFace?366:320,469,48,withFace?368:515)+initials(143,453))
@@ -882,7 +879,7 @@ function render(c,d,t,u,helpers){
   const fill=`<clipPath id="${clip}">${path(route,paper)}</clipPath><g clip-path="url(#${clip})">`+panel(74,top,254,280,g(b+' '+a),0,.48)+map(Math.min(35,Math.ceil(z*35)),i=>{
    const wide=pig?6:4
    return group((pig?97:164)+i%wide*(pig?39:31),floor-11-Math.floor(i/wide)*(pig?25:26),pig?.87:.68,coin,7*i)
-  })+panel(pig?148:168,51,11,265,white,5,.33)+glint(route,white,3.6,5.5)+'</g>'
+  })+panel(pig?148:168,51,11,265,white,5,.33)+'</g>'
   const bank=pig?path('M110 181Q56 124 46 182Q42 213 73 202Q90 184 59 172', 'none',stroke(a,7))+map(2,i=>panel(123+i*121,259,39,44,steel,7))+path(route,glass,stroke(ringInk,5))+fill+
    path('M256 140Q262 94 297 106L282 151Z',a,stroke(dark,3))+line('M163 134L218 141',dark,8)+circle(282,188,7,dark)+oval(323,224,23,29,a,stroke(dark,3))+line('M316 218v8M331 218v8',punch,4):
    path(route,glass,stroke(dark,4))+fill+map(2,i=>panel(132,i?304:47,164,23,steel,4)+line('M147 '+(i?322:51)+'h132',primary,3.4))+map(9,i=>line('M269 '+(92+i*24)+'h-'+(i%4?14:27),ringInk,3))
@@ -925,7 +922,7 @@ function render(c,d,t,u,helpers){
   const symbol=face(f,0,person,0,0,72,a,b)||(f.aliasMark==='Initial'?mid(0,15,initial,43,74):f.aliasMark==='Star'?glyph('star',primary):sig(e,primary))
   const title=x=>tag(x,53,label,31,358)
   const burst=(x,y,z)=>group(x,y,z,map(10,i=>group(0,0,1,i%2?lit(0,-80,.74,i%3?a:b,-.23*i):P('step',line('M0 -65V-81',i%3?a:b,6)),36*i)))
-  const banner=(x,y)=>group(x,y,1,path('M-48 -62H48V19L0 64L-48 19Z',steel,stroke(dark,4))+path('M-42 -57H42V15L0 54L-42 15Z',paper)+group(0,-10,1,P('press',symbol))+glint('M-45 -58V15L0 58L45 15V-57'))
+  const banner=(x,y)=>group(x,y,1,path('M-48 -62H48V19L0 64L-48 19Z',steel,stroke(dark,4))+path('M-42 -57H42V15L0 54L-42 15Z',paper)+group(0,-10,1,P('press',symbol)))
   if(id==='spot'){
    const text=d.message||c.a||'Message',long=Array.from(text).length>15
    const quote=group(0,0,1,mirror(group(13,0,1,path('M-9 16V-1Q-9 -23 7 -23L9 -15Q0 -15 0 -3H9V16Z',primary))))
@@ -1126,7 +1123,7 @@ function render(c,d,t,u,helpers){
    write(80+n*84,intro+names.map((s,j)=>{
     const x=names.length===1?180:21+304*(j%2),y=65+84*Math.floor(j/2)
     return bed(x,y,290,75,true)+mid(x+144,y+50,s,37,203,safeType)
-   }).join('')+(names.length>1?P('gain',line('M318 90v'+Math.max(25,84*n-55),metallic,3,.76)):''))
+   }).join('')+(names.length>1?P('in',line('M318 90v'+Math.max(25,84*n-55),metallic,3,.76)):''))
   }else write(206,intro+strip(63,128)+seal(88,122,.72,group(0,0,.95,d.success?crown:mid(0,18,names.length,51,65,safeType)))+tag(175,117,names.length===1?names[0]:names.slice(0,3).join(' · '),43,367)+rail(173,147,354,11,names.length/12,12))
   return true
  }
@@ -1157,7 +1154,7 @@ function render(c,d,t,u,helpers){
   })
   const pts=[[320,off-34],...(d.path||[]).map((slot,j)=>[320+step*(slot-(j+1)/2),off+29+j*56])]
   const [x,y]=pts.at(-1)
-  const token=`<g transform="translate(${x} ${y})">`+(fire&&d.drops&&!matchMedia('(prefers-reduced-motion: reduce)').matches?`<animateTransform attributeName="transform" type="translate" values="${pts.map(p=>p.join(' ')).join(';')}" dur="${.84*pace}s" fill="freeze"/>`:'')+circle(0,0,19,coat,stroke(ringInk,3))+group(0,0,.54,glyph('star',punch))+'</g>'
+  const token=`<g transform="translate(${x} ${y})"${mx.drop(pts,fire&&d.drops)}>`+circle(0,0,19,coat,stroke(ringInk,3))+group(0,0,.54,glyph('star',punch))+'</g>'
   const inner=wide?bed(12,64,612,380,true)+group(320,off,1,mirror(line('M-43 -36L-254 178',primary,4,.42))):path(`M320 63L579 357H61Z`,paper,stroke(primary,3))
   write(off+327,clear(37,46,head,41,271,'start')+clear(598,44,d.drops?d.player+' +'+d.score:'!drop',35,253,'end')+inner+pegs+slots+token)
   return true
@@ -1190,7 +1187,7 @@ function render(c,d,t,u,helpers){
   if(id==='cameraSkin'){
    const clean=mode==='Corners'
    const trim=clean?(pix?'M0 83V28H12V12H26V0H111':'M0 80V22L22 0H128'):'M0 99V7L7 0H178'
-   const corner=frame(i=>path(trim,'none',stroke(paper,17))+path(trim,'none',stroke(i%2?a:b,7))+glint(trim,white,3,4.9)+
+   const corner=frame(i=>path(trim,'none',stroke(paper,17))+path(trim,'none',stroke(i%2?a:b,7))+
     (clean?line('M14 68V40L43 13H93',metallic,3):group(30,6,1,pins(0,0,6)))+
     (pix?panel(1,1,13,13,metallic):C?lit(12,11,.96):path('M-6 -5H19L-6 19Z',coat)))
    const caption=f.caption==='None'?'':group(320,f.caption==='Top'?32:h-32,1,bed(-154,-28,308,56,true)+mid(0,12,f.captionText,34,211))
@@ -1201,7 +1198,7 @@ function render(c,d,t,u,helpers){
    const shards=mode==='Prism',frost=g(white+' '+b+' '+a+' '+white)
    const icy=frame(i=>{
     const bed=shards?'M-7 -8H236L99 12L181 29L67 23L83 89L18 60L4 176L-7 218Z':'M-7 151V-8H228Q182 26 126 8Q110 16 102 50Q93 14 65 29Q21 20 26 80Q16 80 16 161Z'
-    return path(bed,frost,stroke(white,1,.77)+' opacity=".88"')+map(5,j=>group(8+j*35,0,.64+Math.sin(j*2.6)*.29,path('M0 0L24 6L10 71Z',metallic)+path('M11 6L24 6L10 71Z',a,'opacity=".5"')+lit(5,25,.54,white,-j*.6)))+glint(bed)+glint('M-5 148V-6H179')
+    return path(bed,frost,stroke(white,1,.77)+' opacity=".88"')+map(5,j=>group(8+j*35,0,.64+Math.sin(j*2.6)*.29,path('M0 0L24 6L10 71Z',metallic)+path('M11 6L24 6L10 71Z',a,'opacity=".5"')+lit(5,25,.54,white,-j*.6)))
    })
    const border=`M8 7H632V${h-8}H8Z`
    write(h,path(border,'none',stroke(frost,11,.76))+icy)
@@ -1247,7 +1244,7 @@ function render(c,d,t,u,helpers){
   })
   const corners=map(4,i=>{
    const route=pix?'M0 90V43H9V27H19V13H35V0H90':C?'M0 104V45Q0 0 50 0H116':'M0 86V34L34 0H122'
-   return group(i%2?625:15,i>1?h-15:15,1,`<g transform="scale(${i%2?-1:1} ${i>1?-1:1})">${line(route,paper,11)+line(route,coat,5)+glint(route,white,3.6,2.9)}</g>`)
+   return group(i%2?625:15,i>1?h-15:15,1,`<g transform="scale(${i%2?-1:1} ${i>1?-1:1})">${line(route,paper,11)+line(route,coat,5)}</g>`)
   })
   let art=bits+corners
   if(!local){
@@ -1262,7 +1259,7 @@ function render(c,d,t,u,helpers){
    }else if(fx==='Ribbon rush'){
     motifs=map(6,i=>{
      const route='M-280 24Q-206 -148 -107 -29T120 -35T280 -54'
-     return group(0,0,1,line(route,paper,14,.92)+line(route,i%2?a:b,7)+glint(route,white,5,2.3+i*.22),i*12-24)
+     return group(0,0,1,line(route,paper,14,.92)+line(route,i%2?a:b,7),i*12-24)
     })+wings(1.6)
    }else{
     motifs=P('lean',map(3,i=>group(0,0,1,oval(0,0,213,89,'none',1).replace('/>',' '+stroke(i%2?a:b,5)+'/>')+
@@ -1274,7 +1271,7 @@ function render(c,d,t,u,helpers){
   }
   const show=f.viewerFace==='On',w=portrait?486:417,z=portrait?1:.85
   const y=local?(portrait?999:304):(portrait?765:288)
-  const label=bed(-w/2,-62,w,124,true)+glint(`M${-w/2+36} -60h${w-76}`)+
+  const label=bed(-w/2,-62,w,124,true)+
     face(f,0,sender,-w/2+69,0,89,a,b)+
     mid(show?44:0,-2,sender,show?43:48,w-(show?150:60),safeType)+
     mid(show?44:0,38,name+'  ×'+num(qty),30,w-(show?150:60),ringInk)

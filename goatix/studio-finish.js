@@ -481,7 +481,6 @@ const finish140=(()=>{
   [data-look140="2-5"] .portrait144 > [data-face71] > path:nth-child(2){stroke-opacity:.18;stroke-width:2}
   [data-look140="2-5"] .portrait144 > [data-face71] > path:nth-child(3){stroke-dasharray:none;stroke-opacity:.34;stroke-width:2}
   [data-look140="2-5"] .portrait144 [data-initial71] text{font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif!important;font-weight:600!important}
-  [data-look140="2-5"] :is(.skim60,.glint71,.mnSweep,.vapor140){animation:none!important;opacity:0}
   [data-look140="2-5"] .gxDrift,[data-look140="2-5"]+.prizeBox.gxDrift{animation:none!important}
   [data-look140="2-5"][data-mx=Off] :is(.gxRise,.gxPop,.gxLift),.prizeStage.muted144{animation:none!important}
   [data-look140="2-5"][data-mx=Off].rxOut .rxPlay{animation:rxStill var(--time) both}
@@ -633,85 +632,7 @@ const finish140=(()=>{
    if(Number.isFinite(delta)&&Math.abs(delta)>1)scrollBy({top:delta,behavior:'instant'})
   }
  }
- // Type specific light signatures sit on the trim. No beam travels across text.
- function ambient(c,t,d,h,a){
-  const pi=mx.props(c)
-  if(!c.pack||pi.idle==='Off'||pi.intensity==='Off'||c.motion==='None'||t.id==='pet')return ''
-  const kind=t.kind,code=look(c)
-  if(['prize','jar','wall','hearts','burst','wheel'].includes(kind)||t.id==='giftAlert')return mx.ambient(c,t,d,h,a)
-  const ratio=Math.min(1,Math.max(0,(Number(d.value)||0)/Math.max(1,d.target||1)))
-  const b=c.branded?c.ink:code==='1-4'?'#ffc657':code==='4-3'?'#8cfff6':code==='1-2'?'#fff0d6':a
-  const rank=kind==='rank'||kind==='league'||kind==='chart'
-  const goal=kind==='goal'||kind==='challenge'
-  const pixel=code==='1-3'||code==='2-1'||code==='4-1'||c.pack===5
-  const sharp=c.pack===3||code==='4-4'
-  const blink=(x,y,j=0)=>at(x,y,dance(pixel?'bit':sharp?'lock':code==='1-2'?'puff':'strobe',
-    pixel?path('M-3 3v-6h6v6Z',a):sharp?path('M-7 3L-3 -3H6L2 3Z',a):dot(0,0,3.6,b),-j*.36))
-  // The cue sits at the measured end of a bar or in a clear gutter.
-  // Its silhouette and rhythm belong to this finish, never to the value itself.
-  function accent(){
-   switch(code){
-    case '1-0':return at(0,0,blossom(a),.22)
-    case '1-1':return dance('bit',line('M-7 1H0M3 1V-5H9V1Z',b,2))
-    case '1-2':return dance('puff',path('M-7 3C-12 3 -11 -3 -6 -3Q-2 -11 3 -4Q11 -6 9 2Q6 4 -7 3',b)+line('M-8 2Q-2 5 8 2',a,1.8))
-    case '1-3':return dance('bit',path('M-9 -4h3v-3h4v3h4v-3h4v3h3v6h-3v3H3v3H-3V5h-3V2h-3Z',a)+path('M-6 -3h3v2h-3Z','#fff'))
-    case '1-4':return star(0,0,10,b)
-    case '2-1':return dance('caret',path('M-6 1H6V4H-6Z',b))
-    case '2-2':return dance('lock',line('M-10 -4v8M10 -4v8M-6 0H6',b,2)+dot(0,0,3.4,a))
-    case '2-3':return blink(-5,0)+blink(5,0,2)
-    case '2-5':return ring(0,0,8,b,.9,.56)+dance('vapor',dot(0,0,4.5,a)+dot(-1,-1,1.8,'#fff'))
-    case '3-1':return dance('jewel',path('M-9 0L0 -7L9 0L0 7Z',a)+line('M-5 0L0 -4L5 0','#fff5d2',1.45))
-    case '3-2':return seq(3,i=>at(7*i-7,0,dance('charge',path('M-5 4L0 -4H5L0 4Z',a),-.2*i)))
-    case '3-3':return dance('lock',path('M-12 -3L4 -2L12 -6L3 4Z',a)+line('M-8 -3H3L10 -5','#f8faff',1.4))
-    case '3-4':return dance('bit',line('M-13 3H-6L-1 -2H9',b,2)+dot(10,-2,3,a))
-    case '4-1':return dance('bit',path('M-2 -7h4v5h5v4H2v5h-4V2h-5v-4h5Z',a)+dot(0,0,2,'#fff'))
-    case '4-2':return dance('wave',line('M-13 2Q-7 -5 0 0T13 -2',a,3))
-    case '4-3':return dance('reflect',line('M-10 2v-6h5M10 -2v6H5',b,1.7))+dot(0,0,2.5,a)
-    case '4-4':return dance('lock',path('M-16 4L6 -4H15L-4 4Z',a))
-    default:return blink(0,0)
-   }
-  }
-  const packLight=accent()
-  let v=''
-  if(kind==='roll'&&h>300){
-   // Reflected light beside the die. The number and faces never tumble on idle.
-   v=star(158,146,13,b,-1.4)+star(458,60,10,a,-.4)+star(483,190,8,b,-.9)
-  }else if(t.id==='compass'&&h>245){
-   const position=at(320,96,dance('bearing',path('M-6 -80L0 -86L6 -80L0 -77Z',a)+line('M-8 80Q0 82 8 80',b,3)))
-   v=position+at(157,99,packLight)+at(483,99,packLight)
-  }else if(kind==='keys'){
-   // An idle rim reflection avoids illuminating or depressing a key.
-   const y=h>210?72:h-10
-   v=seq(2,j=>at(j?592:48,y,dance('vapor',line('M-16 0H16',a,3)+dot(0,0,3.8,b),-j*.84)))
-  }else if(kind==='arena'||kind==='survivor'){
-   v=seq(2,i=>at(i?592:48,h-11,packLight))
-  }else if(t.id==='disc'&&h>285){
-   v=at(37,104,packLight)+at(603,104,packLight)
-  }else if(kind==='pitch'||kind==='queue'||kind==='requests'){
-   v=seq(3,i=>blink(16,25+i*11,i))
-  }else if((kind==='trio'||kind==='vip')&&h>218){
-   v=at(38,h-14,packLight)+at(602,h-14,packLight)
-  }else if(kind==='chain'||kind==='odd'){
-   v=seq(3,j=>at(292+j*28,h-9,dance('bit',line('M-7 0H7',a,3),-.39*j)))
-  }else if(t.id==='giftCinema'&&!d.hidden&&d.n){
-   v=seq(6,j=>star(j%2?602:38,h*(.28+.19*Math.floor(j/2)),12,j%2?a:b,-.59*j))
-  }else if(goal&&h<178){
-   const x=61+(640-122)*ratio
-   v=at(x,h-9,packLight)+line(`M${x-13} ${h-9}h26`,b,2,.67)
-  }else if(rank||kind==='feed'){
-   const n=rank?3:4
-   v=seq(n,i=>blink(15,Math.min(h*.45,28)+i*Math.min(15,h*.13),i))
-  }else if(kind==='stats'||kind==='duel'){
-   v=seq(kind==='duel'?2:3,i=>at((i+.5)*640/(kind==='duel'?2:3),h-8,dance('lock',line('M-16 0H16',a,2.6,.86),-.75*i)))
-  }else if(kind==='timer'){
-   v=at(607,18,dance('tick',line('M0 6V-6M6 0H-6',a,2)))+ring(607,18,9,b,1.3)
-  }else if(['likes','song','nowPlaying','chat','pulse','count'].includes(t.id)||kind==='level'){
-   v=seq(4,j=>at(565+j*9,h-9,dance('meter',path('M-2 0V-9H2V0Z',a),-.2*j)))
-  }else if(!['frame','film','game','opening','camera'].includes(kind)&&h<=230){
-   v=at(c.pack===1?36:596,h-10,packLight)
-  }
-  return v?`<g aria-hidden="true" opacity="${pi.intensity==='Subtle'?.52:.9}" data-signature="${kind}">${v}</g>`:''
- }
+
  const css=notice.css+`
  @media(prefers-reduced-motion:no-preference){
   @keyframes bearing140{0%,100%{transform:rotate(-13deg)}45%{transform:rotate(16deg)}84%{transform:rotate(-8deg)}}
@@ -751,5 +672,5 @@ const finish140=(()=>{
  }`
  const style=document.createElement('style')
  style.textContent=css;document.head.appendChild(style)
- return {notice,skin,ornaments,blossom,pet,css,ambient,look,next,controls,change,title,sample,count:liveLooks.length}
+ return {notice,skin,ornaments,blossom,pet,css,look,next,controls,change,title,sample,count:liveLooks.length}
 })()

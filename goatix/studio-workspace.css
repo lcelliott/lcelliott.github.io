@@ -591,10 +591,10 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
 
 
 /* Viewer entrances. Scoped to the optional Join family and its Browse tile. */
-#app #alertGrid29 .unit60[data-id=a7]{display:flex;flex-direction:column}
-#app #alertGrid29:has([data-id=a7]) .unit60:not([data-id=a7]) .thumb{flex:1 0 auto}
-#app #alertGrid29 .unit60[data-id=a7] .toRule60{bottom:56px}
-#app #alertGrid29 .unit60[data-id=a7] .tileText{min-height:66px}
+#app #alertGrid29 .unit60:has(.tierSteps145){display:flex;flex-direction:column}
+#app #alertGrid29:has(.tierSteps145) .unit60:not(:has(.tierSteps145)) .thumb{flex:1 0 auto}
+#app #alertGrid29 .unit60:has(.tierSteps145) .toRule60{bottom:56px}
+#app #alertGrid29 .unit60:has(.tierSteps145) .tileText{min-height:66px}
 #app .tierSteps145{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:#111e30;border-top:1px solid #27384f;min-height:45px}
 #app .tierSteps145 span{font:600 12px/1.2 var(--ui60);text-align:center;color:#a0f4fc}
 #app .tierSteps145 button{padding:0;display:grid;place-items:center;min-width:44px;height:44px;min-height:44px;border:0;border-radius:8px;color:#9feafa;background:transparent}
@@ -635,6 +635,9 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
  #app #gates145 .tiers145 label{font-size:clamp(11px,3vw,13px);min-height:60px}
  #app #ruleShelf>.ruleTitle h2{width:100%}
  #app #ruleShelf .ruleTitle button{flex:1;white-space:nowrap}
+ #app .ruleTitle:has(#newFanClub146){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ #app .ruleTitle:has(#newFanClub146) :is(h2,.primary){grid-column:1/-1}
+ #app .ruleTitle:has(#newFanClub146) :is(#newGifter145,#newFanClub146){padding-inline:4px;font-size:clamp(11px,3.2vw,14px);min-height:44px;white-space:normal;line-height:1.25}
  #app #ruleShelf .direct145 label{width:100%;display:flex;max-width:none;align-items:center;justify-content:space-between}
  #app #ruleShelf .direct145 select{max-width:54%}
 }

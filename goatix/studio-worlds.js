@@ -112,7 +112,7 @@ const gxWorld=(()=>{
    square(x0-6*unit,y0-6*unit,640+12*unit,h+12*unit,c.panel,5,.94)+
    g(x0,y0,wrap('wcReadout',inner))+
    square(x0-4*unit,y0-4*unit,640+8*unit,h+8*unit,`url(#${lcd})`,4,.82)+
-   wrap('wcRefresh',square(x0-5,y0-6,651,5,'#f8ffb8',0,.25))+
+   wrap('wcRefresh',Array.from({length:3},(_,i)=>square(x0+612+i*8,y0-2.8,5,2.4,'#ecff88',.3,.85)).join(''))+
    p(`M${x0-13} ${y0-9}H${x0+270}L${x0+46} ${y0+h}H${x0-13}Z`,'#faffd9','none',0,.044)+
    ray(`M${x0+5} ${y0-3*unit}H${x0+635}`,ink,3,.18)+
    (c.edge.border!=='Off'?edges.rim(c.edge,edges.path(c.edge,637,h-3,x0+1.5,y0+1.5)):'')+
@@ -287,7 +287,7 @@ const css=`
  @keyframes wcExo{0%,22%,100%{transform:none}34%,48%{transform:translate(2%,-3%) rotate(2.4deg)}61%{transform:translateY(-1.7%)}}
  @keyframes wcWave{0%,100%{opacity:1}46%{opacity:.36}}
  @keyframes wcCircuit{0%,63%,100%{opacity:.22}68%,76%{opacity:.98}82%,94%{opacity:.4}}
- @keyframes wcConstellation{0%,100%{opacity:.34;stroke-dashoffset:0}45%{opacity:.88;stroke-dashoffset:7}}
+ @keyframes wcConstellation{0%,100%{opacity:.42}45%{opacity:.84}}
  @keyframes wcStitches{0%,100%{opacity:.36}46%{opacity:.9}}
  @keyframes wcLustre{0%,64%,100%{opacity:.18;stroke-width:1.5}78%{opacity:.9;stroke-width:3.4}}
  @keyframes wcOrbit{to{transform:rotate(360deg)}}
@@ -296,7 +296,7 @@ const css=`
  @keyframes wcCharm{0%,100%{transform:rotate(-10deg) translateY(2%)}54%{transform:rotate(10deg) translateY(-6%)}}
  @keyframes wcGlint{0%,100%{transform:rotate(-10deg) scale(.4);opacity:.29}55%{transform:rotate(32deg) scale(1.03);opacity:1}}
  @keyframes wcQueen{0%,36%,100%{transform:none}64%{transform:translateY(-3%) rotate(3deg)}}
- @keyframes wcDisplay{0%{transform:translateY(0);opacity:0}10%{opacity:1}63%,100%{transform:translateY(var(--drop100,155px));opacity:0}}
+ @keyframes wcDisplay{0%,56%,100%{opacity:.28}65%,78%{opacity:1}}
  @keyframes wcPixel{25%{transform:translateX(10%)}50%{transform:translate(15%,-11%)}76%{transform:translate(0,3%)}}
  @keyframes wcBloom{0%{transform:scale(.35);opacity:.94}53%{opacity:.79}to{transform:scale(1.36);opacity:0}}
  @keyframes wcSqueeze{0%{transform:none}24%{transform:scale(1.08,.87)}62%{transform:scale(.97,1.03) translateY(-4%)}86%{transform:scale(1.03,.98)}}

@@ -195,7 +195,7 @@ body[data-studio-route] .layout main>.top{gap:5px;padding-inline:12px}
 .layout #app button.primary:not([disabled]):hover{background:linear-gradient(110deg,#fff,#c0fcff) padding-box,linear-gradient(100deg,#74fcff,#ff5797) border-box}
 }
 @media(prefers-reduced-motion:no-preference){
-html:not([data-still]) #app .glint60{animation:routeTrace60 7s ease-in-out infinite}
+html:not([data-still]) #app .flow60 .glint60{animation:routeTrace60 7s ease-in-out infinite}
 @keyframes routeTrace60{0%{stroke-dashoffset:46;opacity:0}15%{opacity:.8}65%,100%{stroke-dashoffset:-1150;opacity:0}}
 body[data-studio-route] .layout button:not([disabled]):active{transform:translateY(1px)}
 .layout #app .go60>svg:last-child,.layout #app .jump60>svg:last-child{transition:transform .2s ease}
