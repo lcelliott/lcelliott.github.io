@@ -4,7 +4,7 @@
 const dialogue140=(()=>{
  const bridge=gixBridge140,{uid,roles}=bridge,key='goatix-role-chats-v1'
  const up=()=>$('dialogue140'),box=()=>$('gBox'),image=r=>'gix-'+guides140.art[r]+'.webp',word=()=>studioName24('GIX')
- const allowedActions=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,'manage','profile','design','overlay']
+ const allowedActions=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,'manage','profile','design','overlay','deck']
  const memory=new Map(),drafts=new Map(),uploads=new Map(),takes=new Map(),active=new Map(),pending=new Map()
  const current=()=>active.get(role),mine=m=>m&&m.creatorId===gix140.id()&&m.role===role
  const selected=()=>[...memory.values()].filter(m=>mine(m)&&m.conversationId===current())
@@ -21,7 +21,7 @@ const dialogue140=(()=>{
     if(!item||item.creatorId!==gix140.id()||item.enabled!==true||!Array.isArray(item.records))return
     saveHistory=true
     for(const m of item.records){
-     if(!m||typeof m!=='object'||m.version!==1||m.creatorId!==item.creatorId||!roles.includes(m.role)||![m.messageId,m.conversationId,m.taskId].every(guid)||!Number.isFinite(Date.parse(m.at)))continue
+     if(!m||m.remote||typeof m!=='object'||m.version!==1||m.creatorId!==item.creatorId||!roles.includes(m.role)||![m.messageId,m.conversationId,m.taskId].every(guid)||!Number.isFinite(Date.parse(m.at)))continue
      if(typeof m.q!=='string'||typeof m.text!=='string'||m.q.length>800||m.text.length>32000)continue
      if(m.status==='running'){m.status='interrupted';m.text='The page closed before a confirmed result.'}
      memory.set(m.messageId,m);active.set(m.role,m.conversationId)
@@ -171,6 +171,59 @@ const dialogue140=(()=>{
     lastError=file;status(err.message?.slice(0,90)||'Choose another file.')
    }finally{if(validating===ticket){validating=null;queued()}}
  }
+ // Service-only delivery trail. Every timestamp below comes from a validated
+ // event except the explicitly labelled time of the local request.
+ const auditLabels={'message.accepted':'Request accepted','message.received':'Delivery confirmed','message.processing':'Processing started',
+    'task.queued':'Task queued','task.started':'Task started','task.completed':'Task finished','task.failed':'Task failed','task.cancelled':'Task cancelled',
+    'message.completed':'Reply complete','message.cancelled':'Reply cancelled','message.failed':'Reply failed','message.read':'You marked this reply read'}
+ const activeTurn=m=>m.status==='running'||m.confirming
+ function receiptTrail(m){
+   if(!m.remote)return ''
+   const entries=Object.entries(m.receipts||{}).filter(([k])=>Object.hasOwn(auditLabels,k))
+   if(!entries.length)return ''
+   const label=m.receipts['message.read']?'Read confirmed':m.receipts['message.received']?'Received':m.receipts['message.accepted']?'Accepted':'Delivery'
+   return '<details class="trail140"><summary>'+label+' · Activity</summary><ol>'+entries.map(([type,time])=>{
+     const clock=new Date(time).toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit',second:'2-digit'})
+     return '<li>'+auditLabels[type]+' <time title="'+esc(time)+'" datetime="'+esc(time)+'">'+esc(clock)+'</time></li>'
+   }).join('')+'</ol></details>'
+ }
+ function canMark(m){
+   return m?.remote&&m.status==='done'&&!m.jobActive&&m.answerId&&m.revisionId&&!m.receipts?.['message.read']&&getHost(m)?.supported('message.ack')
+ }
+ async function markRead(id,b,event){
+   const m=row(id)
+   if(!canMark(m)||!up()||!event?.isTrusted||event.currentTarget!==b||document.visibilityState!=='visible'||!b?.isConnected||
+      b.closest('[data-message]')?.dataset.message!==id)return
+   const r=b.getBoundingClientRect(),frame=$('scroll140').getBoundingClientRect()
+   if(!r.width||!r.height||r.bottom<=Math.max(frame.top,0)||r.top>=Math.min(frame.bottom,innerHeight)||r.right<=0||r.left>=innerWidth)return
+   if(selected().some(activeTurn))return status('Wait for the current request.')
+   const client=getHost(m),control=new AbortController()
+   if(!client)return
+   let clock
+   m.confirming=true;pending.set(m.taskId,control)
+   b.disabled=true;b.textContent='Confirming…'
+   try{
+    const r=client.request('message.ack',m,{messageId:m.answerId,receipt:'read'})
+    const e=await Promise.race([client.observe(r,()=>{},control.signal),new Promise((_,reject)=>{clock=setTimeout(()=>{control.abort();reject(Error('Receipt timeout'))},12000)})])
+    if(!control.signal.aborted&&memory.get(id)===m&&m.creatorId===gix140.id()&&e.type==='message.read'&&e.requestId===r.requestId&&e.messageId===m.answerId){
+      (m.receipts??={})[e.type]=e.at
+    }
+   }catch{}finally{
+    clearTimeout(clock);pending.delete(m.taskId);delete m.confirming
+    if(up()&&row(id)===m){
+     const confirmed=!!m.receipts?.['message.read']
+     const focus=!!b.isConnected&&(!document.activeElement||document.activeElement===b||document.activeElement===document.body)
+     refresh(false);status(confirmed?'Reply marked read.':'Read receipt unconfirmed.')
+     if(focus)$('flow140').querySelector('[data-message="'+id+'"] '+(confirmed?'.trail140 summary':'.markRead140'))?.focus({preventScroll:true})
+    }
+   }
+ }
+ function activity(m){
+   const dots=m.generating?'<span class="dots140" aria-hidden="true"><i></i><i></i><i></i></span>':''
+   const counts=m.progress
+   const bar=counts?'<progress aria-label="'+esc(counts.stage)+'" max="'+counts.total+'" value="'+counts.completed+'"></progress>':''
+   return dots+esc(m.activity||'Waiting for a receipt…')+bar
+ }
  function turn(m){
   const id=m.messageId,ref=m.reply&&row(m.reply),f=uploads.get(id),stamp=esc(shortDate(m.at))
   const tool=(code,label,pressed='')=>`<button type="button" onclick="dialogue140.${code}('${id}',this)" ${pressed}>${label}</button>`
@@ -181,13 +234,15 @@ const dialogue140=(()=>{
   const err=['interrupted','error'].includes(m.status)&&(!m.remote||m.retryable&&m.status==='error')
   return `<article class="turnChat140" data-message="${id}">
    <div class="question140">${ref?'<blockquote>'+esc(ref.text.slice(0,108))+'</blockquote>':''}${file}<div>${esc(m.q)}</div>
-   <small>${stamp} ${m.edited?'· edited':''}</small></div>
+   <small>${m.remote?'Requested · ':''}${stamp} ${m.edited?'· edited':''}</small></div>
    <div class="endTools140">${tool('edit','Edit')+tool('copyQ','Copy')}</div>
    <div class="answer140">
     <img src="${image(m.role)}" alt="" width="49" height="49">
     <div><div class="answerHead140">${word()} ${esc(guides140.names[m.role])} <small>${m.remote?(m.sample?'Sample · ':'Service · ')+esc(m.status)+(m.durable===false?' · session only':''):'Local'}</small></div>
     <p data-copy140>${esc(m.text)}</p>
-    ${m.status==='running'?'<div class="run140" role="status">'+esc(m.activity||'Waiting for a receipt…')+'</div>'+(m.jobActive&&clients.get(m.taskId)?.supported('task.cancel')?tool('cancel','Cancel'):(!m.jobActive&&m.requestId&&clients.get(m.taskId)?.supported('message.cancel')?tool('cancel','Stop'):'')):''}
+    ${m.status==='running'?'<div class="run140" role="status">'+activity(m)+'</div>'+(m.jobActive&&clients.get(m.taskId)?.supported('task.cancel')?tool('cancel','Cancel'):(!m.jobActive&&m.requestId&&clients.get(m.taskId)?.supported('message.cancel')?tool('cancel','Stop'):'')):''}
+    ${m.remote?'<div class="trailHost140">'+receiptTrail(m)+'</div>':''}
+    ${canMark(m)?`<button class="markRead140" type="button" onclick="dialogue140.markRead('${id}',this,event)" ${m.confirming?'disabled':''}>${m.confirming?'Confirming…':'Mark reply read'}</button>`:''}
     ${preview?'<div class="deliver140"></div>':''}
     ${act?'<div class="act140">'+act+'</div>':''}
     ${err?tool('retry','Retry'):''}
@@ -250,6 +305,7 @@ const dialogue140=(()=>{
  function perform(id){
   const m=row(id)
   if(!m||!allowedActions.includes(m.action))return
+  if(m.action==='deck')return compass140.shortcuts()
   if(m.action==='manage')return gix140.manage()
   if(m.action==='profile')return gix140.profile()
   if(m.action==='overlay'){
@@ -307,7 +363,7 @@ const dialogue140=(()=>{
  }
  function send(q){
   if(!up()||validating)return
-  if(selected().some(m=>m.status==='running'))return status('Wait for the current task or cancel it.')
+  if(selected().some(activeTurn))return status('Wait for the current request to finish.')
   const text=String(q??box().value).trim()||(uploads.has(current())?'Attached file':'')
   if(!text)return
   if(text.length>800||privateText(text)||/[<>\u0000-\u0008]/.test(text))return status('Use plain text. Leave out links, handles and secrets.')
@@ -342,7 +398,7 @@ const dialogue140=(()=>{
   if(m.remote){
    const client=getHost(m)
    if(!client)return status('An authenticated backend is required to retry.')
-   if(selected().some(m=>m.status==='running'))return status('Wait for the current task.')
+   if(selected().some(activeTurn))return status('Wait for the current task.')
    const failed=['interrupted','error'].includes(m.status)
    if(m.status==='error'&&m.retryable&&!m.jobId&&!m.jobActive&&client.supported('message.send'))return remote(client,{...make(m.q),remote:true,attemptOf:m.taskId},'message.send')
    if(failed&&(!m.retryable||!m.jobId)||!failed&&!m.revisionId)return status('Check task status before continuing.')
@@ -381,17 +437,20 @@ const dialogue140=(()=>{
  function applyEvent(m,e){
    if(!m.remote||m.requestId!==e.requestId||memory.get(m.messageId)!==m)return
    m.lastStatus=e.type;m.statusAt=e.at
-   if(['message.accepted','message.received','message.read','message.processing'].includes(e.type)){
+   if(Object.hasOwn(auditLabels,e.type)&&e.type!=='message.read'){
     (m.receipts??={})[e.type]=e.at
-    if(e.type==='message.accepted'){m.durable=e.durable;m.acceptedId=e.messageId}
+    if(e.type==='message.accepted'){m.durable=e.durable;m.acceptedId=e.messageId;m.answerId=e.assistantMessageId||e.messageId}
    }
    if(e.type==='message.delta')m.text+=e.text
+   if(e.type==='message.processing'||e.type==='message.delta')m.generating=true
+   else if(e.type!=='message.received')m.generating=false
+   if(e.type.startsWith('task.'))m.progress=e.total?{stage:e.stage,total:e.total,completed:e.completed,unit:e.unit}:null
    if(e.type==='preview.ready')m.preview=e.preview
    if(e.type.startsWith('task.')){m.jobId=e.jobId;m.stage=e.stage}
    if(e.type==='task.queued'||e.type==='task.started')m.jobActive=true
    if(['task.failed','task.completed','task.cancelled'].includes(e.type))m.jobActive=false
    if(e.type==='message.completed'){
-    m.revisionId=e.revisionId;m.text=e.text;m.sample=e.sample;m.provider=e.provider
+    m.answerId=e.messageId;m.revisionId=e.revisionId;m.text=e.text;m.sample=e.sample;m.provider=e.provider
     if(e.proposals?.length)m.preview=e.proposals[0]
     if(!m.jobActive)m.status='done'
    }
@@ -402,7 +461,7 @@ const dialogue140=(()=>{
    }
    if(e.type==='task.cancelled'||e.type==='message.cancelled'){m.status='cancelled';m.text='Cancelled by the service.'}
    m.activity=(e.stage||stateLabels[e.type]||'')+(e.total?' · '+e.completed+' / '+e.total+' '+e.unit:'')
-   if(!up()||m.conversationId!==current())return
+   if(!up()||!mine(m)||m.conversationId!==current())return
    const el=$('flow140').querySelector('[data-message="'+m.messageId+'"]')
    if(!el)return
    if(m.status!=='running'||['preview.ready','task.queued','task.started'].includes(e.type)){
@@ -414,8 +473,13 @@ const dialogue140=(()=>{
    const bottom=well.scrollHeight-well.scrollTop-well.clientHeight<60
    el.querySelector('[data-copy140]').textContent=m.text
    if(running){
-    running.textContent=m.activity
-    if(e.total){const bar=document.createElement('progress');bar.max=e.total;bar.value=e.completed;bar.setAttribute('aria-label',e.stage);running.append(bar)}
+    if(e.type!=='message.delta'||running.dataset.activity!==m.activity){
+     running.innerHTML=activity(m);running.dataset.activity=m.activity
+    }
+   }
+   if(Object.hasOwn(auditLabels,e.type)){
+    const box=el.querySelector('.trailHost140')
+    if(box){const open=box.firstElementChild?.open;box.innerHTML=receiptTrail(m);if(open&&box.firstElementChild)box.firstElementChild.open=true}
    }
    if(bottom)well.scrollTop=well.scrollHeight
    up().dataset.mood=e.type==='message.delta'?'responding':e.type
@@ -517,5 +581,5 @@ const dialogue140=(()=>{
   restore()
   return ()=>{remember();endMedia();window.visualViewport?.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('scroll',resize)}
  }
- return {page,start,tools,prepare,open,back,restore,switchRole,search,side,create,choose,drop,remember,send,startPrompt,edit,again,retry:again,respond,copy,copyQ:(id,b)=>copy(id,b,true),down:id=>rate(id,-1),up:id=>rate(id,1),correct,saveNote,speak,dictate,fit,clearContext,contextOff,cancel,attach,detach,retryFile,cancelFile,useFile,removeFile,perform,variant,showPreview,refreshProfile,notify,clearAll,retain,retains:()=>saveHistory,exportLocal}
+ return {page,start,tools,prepare,open,back,restore,switchRole,search,side,create,choose,drop,remember,send,startPrompt,edit,again,markRead,retry:again,respond,copy,copyQ:(id,b)=>copy(id,b,true),down:id=>rate(id,-1),up:id=>rate(id,1),correct,saveNote,speak,dictate,fit,clearContext,contextOff,cancel,attach,detach,retryFile,cancelFile,useFile,removeFile,perform,variant,showPreview,refreshProfile,notify,clearAll,retain,retains:()=>saveHistory,exportLocal}
 })()

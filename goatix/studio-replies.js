@@ -55,6 +55,7 @@ const guides140=(()=>{
    if(/briefing|today|where do i start/.test(key)){
      return out((p.goals?'Goal · '+p.goals+'\n':'')+(p.schedule?'Schedule · '+p.schedule+'\n':'')+widgetPresets.length+' saved presets, '+rules.filter(x=>x.on).length+' enabled practice rules and '+state.sessions.length+' stream reports on this device.'+(suggest?' Start with a rehearsal in Live Dashboard.':''),1,'Open dashboard')
    }
+   if(/\b(stream\s*deck|elgato|hotkeys?)\b/.test(composed))return out('In Windows Desktop 0.1.3, choose Stream Deck at the bottom and start with Check status. Map System → Hotkey to the F1 shortcut shown. Test it before enabling. The browser can show the guide but cannot register keys.','deck','Set up Stream Deck')
    if(/points|loyalty/.test(composed))return out('You can recognise regulars with local points. Try adding a sample alias. Optional chat scoring is limited to once a minute. Points never buy entry or prizes.',18,'Loyalty Points')
    if(/giveaway|free draw/.test(composed))return out('Add a different alias for each turn or test !join. One place per alias. Pick once to close a free round.',17,'Open Giveaways')
    if(/chatbot|chat command|my replies|try a command/.test(composed))return out('Try a command fills in a draft for !clip. Save the reply and test it as Nova. Nothing posts to real chat.',14,'Open Chatbot')

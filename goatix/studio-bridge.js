@@ -96,6 +96,7 @@ const gixBridge140=(()=>{
      const r=requests.get(e.requestId)
      need(r,'Unknown request')
      const original=r.request,op=original.operation
+     if(op==='message.ack')need(s==='capability.unavailable'||s==='message.'+original.payload.receipt,'Receipt operation cannot generate a response')
      const clean={type:s,at:e.at,seq:e.seq,eventId:e.eventId,requestId:e.requestId,messageId:e.messageId,conversationId}
      if(r.messageId)need(r.messageId===e.messageId||(['message.read','message.received'].includes(s)&&r.userMessageId===e.messageId),'Wrong message')
      if(p.replyToMessageId!==undefined&&r.userMessageId)need(p.replyToMessageId===r.userMessageId,'Wrong reply target')
@@ -117,6 +118,7 @@ const gixBridge140=(()=>{
          need(!r[receipt]&&(op==='message.ack'?original.payload.receipt===receipt&&original.payload.messageId===e.messageId:r.phase>=1))
          if(s==='message.read')need(op==='message.ack','Read requires an explicit visible acknowledgement')
          r[receipt]=true
+         if(op==='message.ack')r.closed=true
        }else if(s==='message.processing'){
          need(r.phase===1);r.phase=2
        }else if(s==='message.delta'){

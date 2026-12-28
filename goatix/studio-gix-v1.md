@@ -41,3 +41,11 @@ The receiver accepts either one stable message ID or the proposed split identity
 Use an explicit cancelChat capability plus a message.cancel grant for text cancellation. A request acknowledgement is pending. Only message.cancelled on the original request confirms a stop. Completed may win the race. The proposed memory.rejected event closes a rejected review without exposing the pending content. Non-streaming deterministic tools may complete without a delta. A session capability never turns on real media uploads, inference or publication implicitly.
 
 These changes reflect the private interoperability review. The baseline remains offline. The full protocol and production authentication still require a joint decision.
+
+## Receipt controls in the Studio client
+
+The public and sanitized builds still have no service binding. Local guide replies never display service receipts. In a reviewed host, provide one authorized client per creator, role and conversation, with a stable ordered event cursor. Grant `message.ack` explicitly only when the receiver supports it. Check the target's ownership, visibility authorization and reply revision on the service.
+
+- The compact delivery history uses each validated event's UTC time. The device request time stays separate. Received requires a distinct `message.received` event. The three dots begin at actual processing or answer deltas. Measured job progress displays its own stage and counts.
+- A user may explicitly choose **Mark reply read** on a visible completed reply. Its request has a fresh request ID and idempotency key, operation `message.ack`, and payload `{"messageId":"accepted-assistant-id","receipt":"read"}`. For a single-ID turn, use that turn ID. A different message, ordinary completion, a successful request return or an automatic visibility change cannot count as a read. A matching `message.read` event confirms the user's acknowledgement of the assistant reply. This says nothing about whether a person read the original request.
+- A lost acknowledgement stays unconfirmed. Store the actor/target association and make retries idempotent on the service. No silent retry, message forwarding or cross-role updates. Remote text and receipts stay outside the optional browser history.

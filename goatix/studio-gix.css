@@ -217,3 +217,22 @@ body:has(#me140[open]) {overflow:hidden}
 @media(prefers-reduced-motion:no-preference){
  html:not(.calmStudio) #dialogue140[data-mood=responding] .turnChat140:last-child .answer140>img{animation:ready140 2s ease-in-out infinite}
 }
+
+/* Service events only. The local guide has no generated typing delay or receipt. */
+#dialogue140 .trailHost140:empty{display:none}
+#dialogue140 details.trail140{padding:0;margin:6px 0;border:0;background:none;color:#bbcee0;font-size:13px}
+#dialogue140 .trail140 summary{min-height:36px;line-height:1.4;padding:8px 0;width:fit-content;cursor:pointer;color:#acceef}
+#dialogue140 .trail140 ol{font-variant-numeric:tabular-nums;max-width:26rem;margin:0 0 6px;padding:0 0 0 12px;border-left:2px solid #385366}
+#dialogue140 .trail140 li{display:flex;align-items:baseline;justify-content:space-between;gap:4px 12px;padding:4px 0;flex-wrap:wrap}
+#dialogue140 .trail140 time{color:#d0e5f6}
+#app #dialogue140 .markRead140{background:none;border:1px solid #537486;color:#cef4ff;font-size:13px;min-height:38px}
+#dialogue140 .dots140{display:inline-flex;gap:4px;align-items:center;margin-right:10px;vertical-align:middle}
+#dialogue140 .dots140 i{display:block;width:5px;height:5px;border-radius:50%;background:#96efff}
+#dialogue140 .dots140 i:last-child{background:#ffa7d0}
+@media(prefers-reduced-motion:no-preference){
+ html:not(.calmStudio) #dialogue140 .dots140 i{animation:dot142 1.2s ease-in-out infinite both}
+ html:not(.calmStudio) #dialogue140 .dots140 i:nth-child(2){animation-delay:.14s}
+ html:not(.calmStudio) #dialogue140 .dots140 i:last-child{animation-delay:.28s}
+ @keyframes dot142{0%,60%,100%{opacity:.68;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+}
+@media(pointer:coarse){#dialogue140 .trail140 summary,#app #dialogue140 .markRead140{min-height:44px}}

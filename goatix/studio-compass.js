@@ -76,12 +76,25 @@ const compass140=(()=>{
   ['Review two streams',7,'Coaching',[
    'Log the metrics you know or use sample reports.',
    'Compare comments and shares per 100 views. Missing numbers stay unknown.',
-   'Pick one change to try next time. The advice is based on local rules.']]
+   'Pick one change to try next time. The advice is based on local rules.']],
+  ['Set up Stream Deck',1,'Windows desktop · 0.1.3',[
+   'In Desktop 0.1.3, open Stream Deck at the foot of the window. Select Check status. The browser has no receiver.',
+   'In Elgato Stream Deck, add System → Hotkey. Assign the modifiers shown in GOATIX plus F1. Enter them one at a time if needed.',
+   'Choose Test keys and press your key. The test checks the shortcut without running it. Once all selected keys show OK, choose Enable for session.',
+   'Press it again to see automation and practice status. Shortcuts work system-wide, including on a keyboard. Use Turn off to release them.']]
  ]
  let lesson=0
  const completed=()=>new Set((Array.isArray(read54('lessons',[]))?read54('lessons',[]):[]).filter(i=>lessons[i]))
  function academy(){
   return `<section class="work140 academy140"><div class="head140"><div><h1>Academy</h1><p>Pick a walkthrough, then try it in your studio.</p></div><output id="done140"></output></div><div class="learn140"><div id="chapters140" role="group" aria-label="Walkthroughs"></div><section id="lesson140" aria-live="polite"></section></div></section>`
+ }
+ function keyMap(){
+  const labels=['Check status','Pause automation and clear cues','Resume automation','Stop speech','Clear cues','Pause practice','Play pad 1','Play pad 2','Play pad 3','Stop current pad']
+  return `<details id="map142"><summary>Key map &amp; sound pads</summary>
+   <p>Choose only the controls you need. Each F-key uses the same modifiers.</p>
+   <dl>${labels.map((x,n)=>'<div><dt><kbd>F'+(n+1)+'</kbd></dt><dd>'+x+'</dd></div>').join('')}</dl>
+   <p>Start practice in Live Dashboard. Open Simulator, queue &amp; event history, then Soundboard. Attach your own short effect for this session. Keep automation on to test pads.</p>
+   <small>Local shortcuts only. No outbound device cues, plugin or OBS controls.</small></details>`
  }
  function learn(i=lesson,select=false){
   if(!lessons[i]||!$('lesson140'))return
@@ -89,8 +102,17 @@ const compass140=(()=>{
   const [title,idx,kicker,steps]=lessons[i],done=completed()
   $('done140').textContent=done.size+' of '+lessons.length+' complete'
   $('chapters140').innerHTML=lessons.map(([t,k],j)=>`<button onclick="compass140.learn(${j},true)" aria-pressed="${j===i}"><span>${done.has(j)?'✓':('0'+(j+1)).slice(-2)}</span>${t}</button>`).join('')
-  $('lesson140').innerHTML=`<div class="lessonHead140">${shell60.routeIcon(routes53[idx])} ${kicker}</div><h2>${title}</h2><ol>${steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol><div class="row"><button class="primary" onclick="select53(${idx})">Open ${studioName24(routes53[idx].label)} ↗︎</button><button onclick="compass140.complete()">${done.has(i)?'Mark unfinished':'Mark complete'}</button>${i<lessons.length-1?' <button onclick="compass140.learn('+(i+1)+',true)">Next →</button>':''}</div>`
+  $('lesson140').innerHTML=`<div class="lessonHead140">${shell60.routeIcon(routes53[idx])} ${kicker}</div><h2>${title}</h2><ol>${steps.map(s=>'<li>'+esc(s)+'</li>').join('')}</ol>${i===lessons.length-1?keyMap():''}<div class="row"><button class="primary" onclick="select53(${idx})">Open ${studioName24(routes53[idx].label)} ↗︎</button><button onclick="compass140.complete()">${done.has(i)?'Mark unfinished':'Mark complete'}</button>${i<lessons.length-1?' <button onclick="compass140.learn('+(i+1)+',true)">Next →</button>':''}</div>`
   if(select){const b=$('chapters140').children[i];b.focus({preventScroll:true});if(innerWidth<=820)b.scrollIntoView({inline:'center',block:'nearest'})}
+ }
+ function shortcuts(){
+  const i=lessons.length-1
+  lesson=i;select53(16)
+  requestAnimationFrame(()=>{
+   if(!$('lesson140'))return
+   learn(i,true)
+   $('lesson140').scrollIntoView({block:'nearest'})
+  })
  }
  function complete(){
    const s=completed();if(s.has(lesson))s.delete(lesson);else s.add(lesson)
@@ -221,5 +243,5 @@ const compass140=(()=>{
   select53(2)
   typeLoad.then(()=>{if(target53()===routes53[2]&&$('widgetHub'))step30('style')})
  }
- return {styles,choose,nav,refresh,academy,learn,complete,drawPage,enter,drop,pick,clearDraw,pointsPage,adjust,configure,resetPoints,deleteBalance,loyalty,board,botExample}
+ return {styles,choose,nav,refresh,academy,learn,shortcuts,complete,drawPage,enter,drop,pick,clearDraw,pointsPage,adjust,configure,resetPoints,deleteBalance,loyalty,board,botExample}
 })()

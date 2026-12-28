@@ -156,3 +156,12 @@ body[data-studio-route] :is(.layout,dialog) :is(button,summary,a):active:not([di
 @container(max-width:320px){.stepLook140{grid-template-columns:42px minmax(65px,1fr) 42px;padding-left:5px}.stepLook140 small{display:none}}
 
 #app .sampleCues60 button{flex:1 0 96px;min-inline-size:max-content}
+
+#app #map142{margin:0 0 22px;padding:0 0 12px;border:none;border-block:1px solid #314153;background:none}
+#app #map142 summary{padding:14px 0 4px;color:#b2f2fc;min-height:44px;cursor:pointer}
+#app #map142 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(226px,100%),1fr));gap:4px 16px;margin:16px 0}
+#app #map142 dl>div{display:flex;gap:12px;align-items:center;font-size:14px;min-height:36px}
+#app #map142 kbd{display:inline-block;border:1px solid #47647a;box-shadow:0 2px #344859;border-radius:6px;padding:4px;color:white;background:#152737;font-weight:700;width:42px;text-align:center}
+#app #map142 dd{margin:0;color:#e0effc}
+#app #map142 p{font-size:14px;color:#b9ccdb;margin:10px 0 12px;line-height:1.55}
+#app #map142 small{display:block;color:#b9ccdb;font-size:13px}
