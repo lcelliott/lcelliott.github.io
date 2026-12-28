@@ -172,6 +172,77 @@ const studio60=(()=>{
   listing?.disconnect();observer?.disconnect();listing=observer=undefined
   clearTimeout(currentPanel)
  }
+ // One layout selector per catalogue item. The editor defines the available
+ // values and order. Do not derive them from the list of packs or saved presets.
+ const layoutCache=new Map(),layoutStorage='goatix-browse-layouts-v1'
+ let layoutPicks
+ function cardLayout(t){
+  if(!layoutCache.has(t.id)){
+   // Reading field metadata keeps config construction and art off the search path.
+   const c=broadcast71.defaults({type:t.id})
+   const key=broadcast71.keyFor(c)||(gxGallery.ids.has(t.id)?(t.id==='giftGallery'?'albumLayout':'line'):null)
+   const field=key&&atlas60.fields(c).find(x=>x.key===key)
+   const values=[...new Set(field?.values||[])]
+   const first=c.studio60?.[key]??field?.init
+   layoutCache.set(t.id,values.length>1&&values.includes(first)?{key,values,first}:null)
+  }
+  if(!layoutPicks){
+   layoutPicks=new Map()
+   try{
+    const saved=JSON.parse(sessionStorage.getItem(layoutStorage))
+    if(saved&&typeof saved==='object')layoutPicks=new Map(Object.entries(saved).filter(([id,value])=>typeof value==='string'&&widgetTypes.some(w=>w.id===id)))
+   }catch{} // Private windows can keep the choices in memory.
+  }
+  const spec=layoutCache.get(t.id)
+  if(!spec)return null
+  const picked=layoutPicks.get(t.id)
+  const name=spec.values.includes(picked)?picked:spec.first
+  return {...spec,name,index:spec.values.indexOf(name)}
+ }
+ function cardConfig(t){
+  const c=browseWidget29(t),spec=cardLayout(t)
+  if(spec&&spec.name!==spec.first)c.studio60={...c.studio60,[spec.key]:spec.name}
+  return c
+ }
+ const cardArt=(t,index)=>thumb(cardConfig(t),t,'tile'+index)
+ function countMarkup(spec){
+  const label=spec.name==='Pack original'?'Original':spec.name
+  return `<span class="name143">${esc(label)}</span><span class="count143"><b>${spec.index+1}</b> / ${spec.values.length}</span>`
+ }
+ function cardStepper(t,spec){
+  const arrow=d=>{
+   const direction=d===1?'Next':'Previous'
+   return `<button type="button" data-shift143="${d}" aria-label="${direction} layout for ${esc(t.name)}" aria-describedby="position143-${t.i}"
+      title="${direction} layout" onclick="studio60.shiftCard(this,${d})"><svg class="glyph60" aria-hidden="true" width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${d===1?'m7.5 4.5 5.5 5.5-5.5 5.5':'m12.5 4.5-5.5 5.5 5.5 5.5'}"/></svg></button>`
+  }
+  return `<div class="layouts143" role="group" aria-label="${esc(t.name)} layouts" onkeydown="studio60.cardKey(event)">
+   ${arrow(-1)}<span class="position143" id="position143-${t.i}" title="${esc(spec.name)}" aria-live="polite" aria-atomic="true">${countMarkup(spec)}</span>${arrow(1)}
+  </div>`
+ }
+ function cardKey(e){
+  if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||!['ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  shiftCard(e.target,e.key==='ArrowRight'?1:-1)
+ }
+ function shiftCard(button,dir){
+  const el=button.closest('article.unit60'),t=widgetTypes.find(x=>x.id===el?.dataset.type)
+  const spec=t&&cardLayout(t),n=el?.querySelector('[data-thumb]'),caption=el?.querySelector('.position143')
+  if(!spec||!n||!caption||!(dir===1||dir===-1))return
+  const count=spec.values.length,next=spec.values[(spec.index+dir+count)%count]
+  if(next===spec.first)layoutPicks.delete(t.id)
+  else layoutPicks.set(t.id,next)
+  try{
+   if(layoutPicks.size)sessionStorage.setItem(layoutStorage,JSON.stringify(Object.fromEntries(layoutPicks)))
+   else sessionStorage.removeItem(layoutStorage)
+  }catch{}
+  // Keep focus, search results, scroll and all other visible SVGs in place.
+  n.innerHTML=gxWorld.tile(cardArt(t,+n.dataset.thumb))
+  n.dataset.ready='1';n.classList.remove('rest60')
+  caption.innerHTML=countMarkup(cardLayout(t));caption.title=next
+  if(!document.documentElement.classList.contains('calmStudio')&&matchMedia('(prefers-reduced-motion:no-preference)').matches){
+   n.firstElementChild?.animate?.([{transform:'translateX('+(dir*5)+'px)',opacity:.68},{transform:'none',opacity:1}],{duration:155,easing:'ease-out'})
+  }
+ }
  function gallery(){
   if(!$('widgetResults'))return
   giftIcons.preload()
@@ -202,6 +273,20 @@ const studio60=(()=>{
    let link=isRule?`<button class="toRule60" aria-label="Create ${title} rule" title="Create rule" onclick="${action}">${icon('launch')}</button>`:
     !saved||p.pack?`<button class="add30" aria-label="Customise ${title}" title="Edit before adding" onclick="${action}">${icon('edit')}</button>`:''
    let caption=t?.kind==='prize'?`<small class="media60">${esc(giftIcons.medium(winner(browseWidget29(t))).replace('Placeholder','Sample art').replace('Static TikTok icon','TikTok icon'))}</small>`:''
+   const layouts=!saved&&!isRule&&cardLayout(t)
+   if(layouts){
+    const open=`openWidget(${t.i},-1,null,true)`
+    return `<article class="widgetTile unit60 hasLayouts143" data-type="${id}" data-id="${key}">
+     <button type="button" class="pickWidget" aria-label="Edit ${title}" aria-describedby="position143-${t.i}" onclick="${open}">
+      <span class="thumb" aria-hidden="true" data-thumb="${index}"></span>
+     </button>
+     ${cardStepper(t,layouts)}
+     <button type="button" class="add30" aria-label="Customise ${title}" title="Edit before adding" onclick="${open}">
+      <span class="tileText"><b>${title}</b>${caption||`<small>${sub}</small>`}</span><span class="pencil143">${icon('edit')}</span>
+     </button>
+     <button type="button" title="${stars.has(key)?'Unstar':'Star'}" class="fav60" aria-label="Favourite ${title}" aria-pressed="${stars.has(key)}" onclick="studio60.star(this,'${key}')">${icon('star')}</button>
+    </article>`
+   }
    return `<article class="widgetTile unit60" data-type="${id}" data-id="${key}">
      <button class="pickWidget" aria-label="${isRule?'Create a rule for':'Edit'} ${title}" onclick="${action}">
      <span class="thumb" aria-hidden="true" data-thumb="${index}"></span>${caption}
@@ -217,7 +302,8 @@ const studio60=(()=>{
   listing=tiles(area,index=>{
    const {p,rule,t}=matches[index]
    if(rule!=null)return rx.starterArt(rule,starter29())
-   let c=p?(p.pack?packBrand.apply(gxDesign(p),true):gxDesign(p)):browseWidget29(t)
+   if(!p)return cardArt(t,index)
+   const c=p.pack?packBrand.apply(gxDesign(p),true):gxDesign(p)
    return thumb(c,t,'tile'+index)
   })
   // Index once per library/pack. Incremental searches keep the exact same
@@ -587,5 +673,5 @@ function handheld(){
  }
 
 // end studio60
-return {icon,star,filter,tools,pick,chooseCurrent,gallery,styleBoard,showStyle,tryStyle,studioScene,stop,tiles,thumb,bucket,human,filterOrder,layerRail,inspectLayer,editorShell,beforeEditor,release,toScene,pinScene,localHint,localOpen,localClear,localStatus,localPulse,localSend,resetSlot,sessionID,tagSaved,fileTimer,sceneClock,chosenName,draftIdentity,focusScene,handheld,matchesID,cueClock,query}
+return {icon,star,filter,tools,cardConfig,shiftCard,cardKey,pick,chooseCurrent,gallery,styleBoard,showStyle,tryStyle,studioScene,stop,tiles,thumb,bucket,human,filterOrder,layerRail,inspectLayer,editorShell,beforeEditor,release,toScene,pinScene,localHint,localOpen,localClear,localStatus,localPulse,localSend,resetSlot,sessionID,tagSaved,fileTimer,sceneClock,chosenName,draftIdentity,focusScene,handheld,matchesID,cueClock,query}
 })()

@@ -530,3 +530,61 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
 #app #widgetHub .albumTry small{margin-top:9px;display:block;line-height:1.45}
 #app #widgetHub .stagePanel .testLine button:focus-visible,#photoLayer summary:focus-visible,#tags110 button:focus-visible{outline:2px solid #95eeff;outline-offset:2px}
 @media(max-width:480px){#app #widgetHub .stagePanel.inspect114 .testLine button{flex-basis:92px;min-height:42px}}
+
+/* Browse keeps the preview and pencil as separate edit targets. The layout keys
+   occupy their own row, outside the artwork and clear of the favourite. */
+#app #widgetResults .hasLayouts143{flex-direction:column;container-type:inline-size;contain-intrinsic-size:auto 232px}
+#app #widgetResults .hasLayouts143 .pickWidget{flex:none;min-height:0;overflow:hidden;border-radius:12px 12px 0 0}
+#app #widgetResults .hasLayouts143 .layouts143{
+ display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;
+ min-height:44px;color:#f1f6ff;background:#111c2b;
+ box-shadow:inset 0 1px #344055,inset 0 -1px #243148
+}
+#app .layouts143 button{
+ display:grid;place-items:center;min-width:0;width:44px;height:44px;min-height:44px;padding:0;
+ position:relative;border:none;border-radius:9px;background:none;color:#96efff;
+ touch-action:manipulation;transition:color .14s ease
+}
+#app .layouts143 button:before{
+ content:"";position:absolute;inset:6px;border-radius:9px;
+ border:1px solid #34495e;background:#1b2d40;transition:background .14s,border-color .14s
+}
+#app .layouts143 button svg{position:relative;width:18px;height:18px}
+#app .layouts143 button:focus-visible,#app .hasLayouts143 .add30:focus-visible{outline:2px solid #92edff;outline-offset:-3px}
+#app .position143{
+ display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;color:#d8e6f5;
+ font:600 12px/1.2 var(--ui60);text-align:center;letter-spacing:0
+}
+#app .name143{white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+#app .count143{color:#b1c4d8;white-space:nowrap;font:500 12px/1.2 var(--ui60);font-variant-numeric:tabular-nums}
+#app .count143 b{color:#78edff;font-weight:700}
+#app #widgetResults .hasLayouts143 .add30{
+ display:flex;flex:auto;align-items:center;justify-content:space-between;width:100%;height:auto;min-height:60px;
+ border:0;background:none;color:inherit;position:static;padding:8px 9px 8px 12px;
+ border-radius:0 0 12px 12px;text-align:left;gap:5px
+}
+#app #widgetResults .hasLayouts143 .tileText{min-height:0;padding:0;min-width:0;width:auto}
+#app #widgetResults .hasLayouts143 .tileText small{visibility:visible;height:auto;padding:0;transform:none;line-height:1.2}
+#app .pencil143{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:10px;background:#1e3040;color:var(--lit60)}
+@container (max-width:238px){
+ #app .position143{flex-direction:column;gap:2px;font-size:11px}
+ #app .name143{max-width:100%}
+ #app .count143{font-size:11px}
+}
+@container (max-width:185px){
+ #app #widgetResults .hasLayouts143 .add30{padding:8px 6px 8px 9px;min-height:56px}
+ #app .pencil143{width:31px;height:33px}
+}
+@container (max-width:146px){
+ #app .position143 .name143{position:absolute;clip-path:inset(50%);width:1px;height:1px;white-space:nowrap}
+ #app .count143{font-size:12px}
+}
+@media(hover:hover){
+ #app .layouts143 button:hover:before{border-color:#67dae8;background:#203e50}
+ #app #widgetResults .hasLayouts143 .add30:hover .pencil143{background:var(--lit60);color:#08121b}
+}
+#app .layouts143 button:active:before{background:#7ee6fa;border-color:#7ee6fa}
+#app .layouts143 button:active{color:#07131c}
+@media(prefers-reduced-motion:reduce){
+ #app .layouts143 button,#app .layouts143 button:before{transition:none}
+}
