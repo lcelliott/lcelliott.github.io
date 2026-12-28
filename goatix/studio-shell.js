@@ -47,13 +47,13 @@ const shell60=(()=>{
     <div class="resume60">
       <div class="bar60"><h2>${right.length?'Your presets':'Style packs'}</h2><button onclick="shell60.openDesk('style')">Browse packs ${i('launch')}</button></div>
       ${chooser?'<div class="presets60">'+chooser+'</div>':`<button type="button" class="packsShot60" onclick="shell60.openDesk('style')">
-        <span class="looksHome60" id="looks60" aria-hidden="true"></span><span class="packInfo60">Find your look <small>16 styles · 4 collections</small></span></button>`}
+        <span class="looksHome60" id="looks60" aria-hidden="true"></span><span class="packInfo60">Find your look <small>21 styles · 5 collections</small></span></button>`}
     </div>
    </div>
    <div class="lower60">
     <div><h2>Stream tools</h2>${link(4,'','Voice and access')+link(13,'',metric(lab.sounds,'effect')+' · '+name())+link(14,'',metric(lab.bot,'reply','replies')+' · '+name())+link(11,'','Review requests')}</div>
-    <div><h2><img class="gxWord24" alt="GIX" src="gix24.svg"></h2>${link(5,'','Get help with setup')+link(6,'','Trim and review a clip')+link(7,'','Review a past stream')}</div>
-    <div><h2>Workspace</h2>${link(8,'',b?'Change colours and logo':'Set your colours and logo')+link(12,'','Profiles and free games')+link(9,'','Review an import')+link(10,'','Profile, data and display')}</div>
+    <div><h2><img class="gxWord24" alt="GIX" src="gix24.svg"></h2>${link(5,'','Get help with setup')+link(6,'','Trim and review a clip')+link(7,'','Review a past stream')+link(15,'','Make a banner or emote')}</div>
+    <div><h2>Workspace</h2>${link(8,'',b?'Change colours and logo':'Set your colours and logo')+link(16,'','Learn the tools')+link(9,'','Review an import')+link(10,'','Profile, data and display')}</div>
    </div>
    <details class="overviewFold"><summary>Quick controls, saved clips &amp; reports</summary>${overview()}</details>
   </section>`
@@ -89,8 +89,8 @@ const shell60=(()=>{
  }
  function routes(){
   return [
-   ['Scene editor','shell60.openDesk(`edit`)','overlay studio layers resize'],
-   ['Style packs','shell60.openDesk(`style`)','stream packs cute minimal gamer other'],
+   ['Get to Know Me','close53();gix140.profile()','personalise GIX profile preferences memory'],['Scene editor','shell60.openDesk(`edit`)','overlay studio layers resize'],
+   ['Style packs','shell60.openDesk(`style`)','stream packs cute minimal gamer other 3d'],
    ['Saved presets','shell60.openDesk(`presets`)','overlays'],
    ['Browser screens','shell60.tool(3,`screens31`)','test alert copy link'],
    ['Rehearsal profiles','shell60.profileEditor()','stream lab gaming talk backup'],
@@ -115,9 +115,9 @@ const shell60=(()=>{
   if(which==='presets')studio60.filter('Saved')
   return true
  }
- async function gotoOverlay(idx,preset=-1){
+ async function gotoOverlay(idx,preset=-1,sample140=null){
   if(!widgetTypes[idx])return
-  if(await openDesk('browse'))openWidget(idx,preset)
+  if(await openDesk('browse'))openWidget(idx,preset,sample140)
  }
  function spark(counts){
   pulse();const root=$('spark60')
@@ -397,9 +397,9 @@ const shell60=(()=>{
  function quickVoices(){
    const total=localVoices().length
    return `<div class="voicer60" id="voicer60"><span>${i('mic')}<b id="localN60">${metric(total,'device voice')}</b></span>
-    <button type="button" onclick="shell60.disclose('permitted')">Who can speak</button>
-    <button type="button" onclick="shell60.disclose('handle31')">Viewer voices</button>
-    <button type="button" onclick="shell60.disclose('speakerName')">Test message</button></div>`
+    <button type="button" onclick="voice140.to(0,'systemVoice')">Voice &amp; rules</button>
+    <button type="button" onclick="voice140.to(1,'handle31')">Viewer voices</button>
+    <button type="button" onclick="voice140.to(2,'speakerName')">Testing station</button></div>`
  }
 
 

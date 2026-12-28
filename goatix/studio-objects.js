@@ -56,7 +56,7 @@ giftEntry|Supporter entrance|Recognition|Join|badge|Top supporter|1|1|Announce t
 subEntry|Subscriber entrance|Recognition|Join|badge|Subscriber|1|1|Show an arrival only for a subscriber sample.|sub entrance
 subRank|Subscriber milestone|Recognition|Level|badge|Sub milestone|6|1|Celebrate a confirmed subscriber level increase. Set the starting level below.|sub level up
 cameraSkin|Camera trim|Tools|Next|trim|On camera|0|1|A transparent frame with room inside for your camera. Choose its proportions.|graphic overlays webcam border
-pet|Studio pet|Effects|Any|pet|Pip|4|10|An original little companion. Each free interaction recharges its battery.|stream pet
+pet|Studio pet|Effects|Any|pet|GIX|4|10|Choose your GIX companion. Free likes, chat, follows and shares recharge the battery.|stream pet GIX companion Pip
 keys|Input display|Tools|Press|keys|Inputs|0|1|Try the pads or a focused keyboard test. No system key capture or typing history.|keyboard controller
 profile|Creator card|Tools|Next|profile|Find me here|0|1|Show an alias and a short line you supply. No profile lookup.|tiktok card follow social
 playerCard|Player card|Tools|Next|player|Party open|0|1|Display a player alias and game name. No account connection.|roblox card gamer
@@ -143,7 +143,7 @@ function fields(c){
  if(id==='cameraSkin'){sel('caption','Nameplate',['Bottom','Top','None']);str('captionText','On-screen label','NOVA')}
  if(['profile','playerCard'].includes(id)){str('handle','Alias','@nova');str('line',id==='profile'?'Tagline':'Game',id==='profile'?'Weekends • 7pm':'Night Circuit',32)}
  if(id==='keys')sel('keys','Layout',['W A S D','Arrows','Pad'])
- if(id==='pet')sel('finish','Personality',['Orbit','Luna','Spark'])
+ if(id==='pet')sel('finish','GIX companion',['Orbit','Luna','Spark','Muse'])
  if(['compass','cipher','scramble','missing','odd'].includes(id))num('puzzle','Puzzle number',1,1,id==='odd'?quizzes.length:words.length)
  if(id==='relayWord')str('start','First word','Orbit',12)
  if(id==='raid')num('growth','Difficulty increase (%)',20,0,100)
@@ -565,7 +565,7 @@ function options(c){
  if(!fs.length)return ''
  const field=x=>{
   const key='data-setting="'+x.key+'" onchange="atlas60.edit(this)"',val=f[x.key]
-  return '<label>'+x.label+(x.values?'<select '+key+'>'+x.values.map(v=>'<option '+(v===val?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>':'<input '+(x.key==='additional'?'':'required ')+key+(x.cap?' maxlength="'+x.cap+'"':' type="number" min="'+x.min+'" max="'+x.max+'"')+' value="'+esc(String(val))+'">')+'</label>'
+  return '<label>'+x.label+(x.values?'<select '+key+'>'+x.values.map(v=>'<option value="'+esc(v)+'" '+(v===val?'selected':'')+'>'+esc(c.type==='pet'&&x.key==='finish'?({Orbit:'GIX Assistant',Luna:'Coach GIX',Spark:'GIX Editor',Muse:'GIX Artist'})[v]||v:v)+'</option>').join('')+'</select>':'<input '+(x.key==='additional'?'':'required ')+key+(x.cap?' maxlength="'+x.cap+'"':' type="number" min="'+x.min+'" max="'+x.max+'"')+' value="'+esc(String(val))+'">')+'</label>'
  }
  if(gxGallery.ids.has(c.type))return '<div class="opts60">'+fs.map(field).join('')+'</div><small>'+gxGallery.note(c)+'</small>'
  return broadcast71.optionPanel(c,f,fs,field)||`<div class="opts60">${fs.map(field).join('')}</div>`

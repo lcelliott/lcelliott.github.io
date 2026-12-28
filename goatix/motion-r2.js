@@ -16,9 +16,26 @@ function inkMotion(root){
   }
   const pop=(el,i=0,amp=1)=>{
    const n=(big?1:.43)*amp
-   const poses=[[],['translateY('+20*n+'px) scale('+(1-.26*n)+') rotate(-4deg)','translateY(-3px) scale(1.035)'],['translateY('+14*n+'px)','none'],['translateX('+(-63*n)+'px) skewX(-8deg)','translateX(3px)'],['scale('+(1+.12*n)+')','scale(.99)'],['scaleY(.1)','scaleY(1.02)']][k]
-   play(el,[{opacity:0,transform:poses[0]},{opacity:1,transform:poses[1],offset:.74},{opacity:1,transform:'none'}],[0,580,440,335,485,400][k],i,k===5?'steps(8,end)':'cubic-bezier(.18,.68,.29,1)')
+   const key=svg.dataset.look140
+   const dy=(px)=>'translateY('+px*n+'px)',dx=px=>'translateX('+px*n+'px)',scale=z=>'scale('+(1+z*n)+')'
+   const spring=(rise,overshoot,deg=0)=>[dy(rise)+' '+scale(-.12)+' rotate('+(deg*n)+'deg)',dy(-overshoot)+' '+scale(.025)]
+   const species={
+    '1-0':spring(12,2,-2.2),'1-1':[dy(5)+' '+scale(-.21),scale(.02)],
+    '1-2':spring(20,4,1.5),'1-3':[dy(10),dy(-1)],'1-4':[scale(-.17)+' rotate(-2deg)',scale(.024)],
+    '2-1':[dy(-4),'none'],'2-2':[dy(7),'none'],'2-3':[scale(-.044),'none'],'2-5':[dy(-19)+' '+scale(-.04),dy(1.5)],
+    '3-1':[dy(-16)+' '+scale(.055),dy(1)],'3-2':[dx(-23)+' skewX(4deg)',dx(1)],
+    '3-3':[dy(15)+' skewX(-6deg)','none'],'3-4':[scale(-.085),'none'],
+    '4-1':[dy(-7),dy(1)],'4-2':spring(11,2,2),'4-3':[dy(10)+' '+scale(.035),'none'],'4-4':[dx(-18)+' skewX(-6deg)','none'],
+    '6-0':[dy(-12),dy(1)],'6-1':[scale(-.16),scale(.018)],'6-2':spring(18,4,-3),'6-3':[dy(14),dy(-2)],'6-4':[dy(4),'none']
+   }
+   const timed=kind==='timer'||svg.dataset.mi==='likeCount',tilt=kind==='duel'||kind==='stats'
+   const poses=timed?[dy(-7),'none']:tilt?[scale(-.04),scale(.008)]:species[key]||[dy(12),'none']
+   const retro=k===5||['1-3','2-1','4-1','6-4'].includes(key)
+   play(el,[{opacity:0,transform:poses[0]},{opacity:1,transform:poses[1],offset:.74},{opacity:1,transform:'none'}],timed?240:[0,530,395,340,415,350][k]||390,i,retro?'steps(7,end)':'cubic-bezier(.18,.68,.29,1)')
   }
+  // Animate the model mount on event entry independently from its quiet breathing loop.
+  const buddy=svg.querySelector('.companion140 > image')
+  if(buddy&&+mv!==+mo)play(buddy,[{translate:'0 3px'},{translate:big?'0 -19px':'0 -6px',offset:.32},{translate:'0 1px',offset:.76},{translate:'0 0'}],610)
   if(kind==='cast'){
    if(!svg.querySelector('.rxPlay'))return
    const dur=parseFloat(svg.style.getPropertyValue('--time'))*1000
@@ -148,7 +165,7 @@ const mx=(()=>{
  inkMotion(document)
  function offline(s){
  if(!s.includes('data-mx='))return s
- const src='('+inkMotion.toString()+')(document)',hash="'sha256-4f8Y7tt5T5i/eEgWjL6oTOGG2L/rpYGY8I+vrlO7mkU='"
+ const src='('+inkMotion.toString()+')(document)',hash="'sha256-KVUoNlQP++PVlVF4efIIQTAduS2pPunPWe9z1nXtXUo='"
  return s.replace(/script-src 'none'|default-src 'none';(?![^"]*script-src)/,m=>(m.startsWith('default')?m:'')+'script-src '+hash+';').replace('</style>',()=>style+'</style>').replace(/(<\/body>[^]*)?$/,m=>'<script>'+src+'</script>'+m)
  }
  function ambient(c,t,d,h,a){

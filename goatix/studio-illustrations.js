@@ -46,7 +46,7 @@ function draw(c,d,t,u){
  const {sid,tightNumber,T,unboxed,group,map,path,circle,oval,panel,line,mirror,shine,a,b,ink,paper,scoreInk,detail,bed,badgeFace,on,paint,gold,foil,cv,mv,gv,ov,C,M,G,N,R,mini,grad,luminance,contrast,emblemAt,hair}=u
  const k=t.kind,id=t.id,f=atlas60.pref(c),p=mx.props(c),run=p.idle==='On'&&p.intensity!=='Off'&&c.motion!=='None'&&!mini
  const fire=p.intensity!=='Off'&&c.motion!=='None'&&!mini&&d.n,pace={Fast:.8,Slow:1.35}[p.pace]||(+p.pace>0&&+p.pace<4?+p.pace:1)
- const pix=cv===3||mv===1||ov===1||R,angle=G||ov===3||ov===4||mv===2||mv===4
+ const pix=cv===3||mv===1||ov===1||R,angle=G||ov===3||ov===4||mv===4&&c.minimal!==5
  const scale=gv===1?15:gv===2?22:gv===3?11:gv===4?30:ov===1?15:ov===2?7:ov===4?18:cv===3?20:cv===2?10:mv===1?19:0
  const colour=contrast(a,paper)>2?a:scoreInk
  const back=luminance(paper)>.6?'#141524':'#f6f9ff'
@@ -288,14 +288,7 @@ function draw(c,d,t,u){
  }else if(k==='vip'){
   write(178,cap(head,28,409)+clear(585,50,d.fans.length,39,94,'end')+strip(75,89)+(d.fans.length?d.fans.slice(0,3).map((p,i)=>group(119+177*i,119,1,(broadcast71.face(f,i,p,-52,-1,42,a,b)||gem(-49,-2,.61))+mid(18,11,p,33,95,scoreInk))).join(''):mid(320,130,'No arrivals yet',36,447)))
  }else if(k==='pet'){
-  const blue=grad('pod',white+' '+b+' '+a+' '+paper),glass=grad('petglass','#313158 #100f20 #030712','r')
-  const helmet=path('M-143 6Q-143 -86 -59 -90L58 -90Q144 -85 143 7Q143 99 43 100H-41Q-143 99 -143 6Z',blue,stroke(dark,8))+path('M-115 4Q-115 -59 -55 -58H55Q116 -58 116 4Q116 65 41 66H-41Q-115 65 -115 4Z',glass,stroke(white,4,.6))+line('M-115 -28Q-102 -73 -34 -72',white,6,.78)
-  const ears=mirror(f.finish==='Luna'?path('M63 -65Q139 -231 104 -31Z',blue,stroke(dark,6)):f.finish==='Spark'?path('M31 -52L103 -123L116 -30Z',blue,stroke(dark,6)):group(140,0,1,oval(0,4,40,51,blue)+oval(8,4,23,34,paper)+line('M16 -17V23',a,8)))
-  const eyes=P('eye',mirror(d.success?line('M35 6Q53 -23 70 6',a,10):oval(52,-4,15,27,a)+oval(47,-14,5,6,white,.93)),7.8)+line('M-15 24Q0 40 15 24',white,5)
-  const antenna=f.finish==='Orbit'?line('M0 -84L21 -120',ink,7)+P('dim',gem(21,-131,.87)):''
-  const base=path('M-79 69Q0 34 79 69L62 153Q0 209 -62 153Z',blue,stroke(dark,7))+group(0,131,1,gem(0,0,1.18))
-  const art=group(320,197,1.1,base+P('sway',ears+antenna+helmet+eyes,5.8))
-  write(531,oval(320,402,149,14,dark,.36)+P('wave',art,4.4)+clear(320,468,head,59,450)+rail(163,490,314,18,r,10))
+  write(505,finish140.pet(f,d,'Orbit',a,b,head,r,clear,rail))
  }else if(k==='keys'){
   write(165,strip(8,149)+atlas60.padLabels(f).map((v,i)=>{
    const x=68+i*130,y=30,sel=i===d.key
@@ -311,7 +304,7 @@ function draw(c,d,t,u){
   const diam=map(3,j=>group(128+192*j,127,1,(j<=0&&r>=1?gem(-60,0,.58):circle(-59,0,9,j?b:a,stroke(ink,1.5,.55)))+mid(8,10,num(target+step*j),30,104)))
   const track=map(12,j=>group(54+j*43,92,1,(pix||!angle?tab(0,0,37,21,(j<12*r?a:ink),j<12*r?1:.14):path('M-3 0H28L40 10L28 21H-3L9 10Z',j<12*r?a:ink,'opacity="'+(j<12*r?1:.17)+'"'))))
   const crestArt=train?path('M6 -34L-18 4H-3L-11 32L21 -9H4Z',a,stroke(ink,1.8,.45)):path('M-23 26V-30Q-14 -35 2 -29T24 -30V1Q11 10 -2 2T-23 1M-31 26H-15','none',stroke(scoreInk,4))
-  write(train?144:173,strip(5,train?132:161)+P('dim',group(73,53,.82,crestArt))+tag(118,65,head,39,263)+tag(572,66,num(v)+' / '+num(target),44,176,'end',scoreInk)+(train?track+shinePath('M53 97H564',white,1.5):rail(52,83,521,11,r,0)+diam))
+  write(train?144:173,strip(5,train?132:161)+P('dim',group(73,53,.82,crestArt))+tag(118,65,head,c.pack===2&&c.minimal===1&&!train?31:39,263)+tag(572,66,num(v)+' / '+num(target),44,176,'end',scoreInk)+(train?track+shinePath('M53 97H564',white,1.5):rail(52,83,521,11,r,0)+diam))
  }else if(id==='timer'&&f.clock!=='Stopwatch'){
   const clock=String(Math.floor(v/60)).padStart(2,'0')+':'+String(v%60).padStart(2,'0')
   const remaining=Math.min(1,v/Math.max(1,c.value+(d.extra||0)))

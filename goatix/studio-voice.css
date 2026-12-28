@@ -1,0 +1,27 @@
+#app #bay140{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+#app #bay140>* {min-width:0}
+#app #bay140 #testDock140 {display:grid;gap:12px;grid-column:2;grid-row:1}
+#app #bay140 #viewerPane140{display:grid;gap:12px;grid-column:1;grid-row:1;grid-template-columns:minmax(0,1fr)}
+#app #bay140 #rulePane140{grid-column:1;grid-row:1}
+#app #bay140[data-pane='1'] #rulePane140,#app #bay140:not([data-pane='1']) #viewerPane140 {display:none}
+#app #voicer60 button[aria-pressed=true]{background:#163440;color:#91f8ff;border-color:#396471}
+#app #bay140 :is(.card,#station140) {margin:0;min-width:0;border:1px solid #28364c;border-radius:17px;padding:clamp(16px,1.7vw,27px);background:#0c131f}
+#app #bay140 #station140 {background:linear-gradient(160deg,#132838,#0a111e 50%);border-color:#28465a}
+#app #audience140{color:var(--sea140);font-size:13px;font-weight:600;line-height:1.5;margin-bottom:12px;overflow-wrap:anywhere}
+#app #bay140 .voicePair140,#app #bay140 .personal140{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;align-items:end}
+#app .voicePair140>div:first-child{grid-column:1/-1}
+#app #bay140 :is(label,small,p) {line-height:1.45;overflow-wrap:anywhere}
+#app #bay140 :is(input:not([type=checkbox]),select) {width:100%;min-width:0;min-height:43px;padding:10px 9px;margin-top:4px}
+#app #bay140 .seat140 {border-top:1px solid #2e3a4c;margin-top:18px;padding-top:18px;overflow-wrap:anywhere}
+#app #bay140 .seat140 small, #app #viewerHelp140 {display:block;margin:7px 0 12px;color:#bccce1}
+#app #bay140 .row {display:flex;flex-wrap:wrap;margin-top:13px;gap:7px}
+#app #bay140 :is(button,summary) {font-size:14px;min-height:40px}
+#app #voiceResult{overflow-wrap:anywhere;margin-bottom:0;line-height:1.55;color:#a5f9f9}
+#app #bay140 #assigned31 {max-height:540px;overflow:auto}
+#app #log52 {max-height:240px;overflow:auto}
+@media(max-width:1110px){
+ #app #bay140{display:block}
+ #app #bay140:not([data-pane='2']) #testDock140,#app #bay140[data-pane='2'] :is(#viewerPane140,#rulePane140){display:none}
+ #app #bay140 :is(input,select){font-size:16px}
+ #app #bay140 :is(button,summary) {min-height:44px}
+}

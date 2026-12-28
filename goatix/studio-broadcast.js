@@ -1227,16 +1227,7 @@ function render(c,d,t,u,helpers){
   return true
  }
  if(id==='pet'){
-  const jet=mode==='Jet pack'
-  const pod=g(white+' '+a+' '+paper+' '+b+' '+white)
-  const glass=g('#3b4965 #131a29 #070814','r')
-  const ear=f.finish==='Spark'?path('M32 -50L87 -111L103 -28Z',pod,stroke(dark,5)):f.finish==='Luna'?path('M57 -51Q125 -184 89 -17Z',pod,stroke(dark,5)):panel(85,-33,34,75,metallic,17)+line('M106 -17V19',a,7)
-  const helmet=mirror(ear)+panel(-99,-64,198,134,pod,52)+panel(-83,-43,166,94,glass,38)+line('M-62 -24Q-40 -38 -13 -34',white,5,.56)+P('eye',mirror(d.success?line('M21 3Q34 -13 49 3',a,8):oval(37,1,11,18,a)+oval(34,-5,4,6,white,.9)),7.3)+line('M-11 24Q0 33 13 24',white,4)
-  const unit=oval(0,93,65,52,pod)+group(0,98,.93,gem(0,0,1.1))+mirror(group(68,85,1,panel(-13,-26,29,61,metallic,14),-28))+P('sway',helmet,5.5)
-  const thrusters=mirror(group(62,133,1,P('live',path('M-17 0L1 68L17 0Z',coat)+path('M-10 2L0 42L11 2Z',white))+panel(-19,-14,38,19,steel,4)))
-  const dock=panel(-121,121,242,48,steel,16)+panel(-109,131,218,25,paper,6)+rail(-99,136,198,15,r,10)
-  const node=group(320,145,1.12,(jet?thrusters:'')+unit+(jet?'':dock))
-  write(458,oval(320,365,138,12,dark,.42)+P(jet?'wave':'soft',node,4.52)+clear(321,423,head,46,435)+(jet?rail(171,437,298,10,r,10):''))
+  write(mode==='Charging dock'?478:505,finish140.pet(f,d,mode,a,b,head,r,clear,rail))
   return true
  }
  // Gift Cinema is intentionally transparent around the sender and edge effects.

@@ -185,7 +185,9 @@ const gxWorld=(()=>{
     rail+=g(x,y+size*.25,repeat(7,j=>g((j-3)*37,j%2?3:10,circle(0,0,21+j%2*4,j%2?a:b)+circle(-3,-3,16+j%2*4,'#ffd5b8',.32)+ovalBall())))
     over+=wrap('wcMinor',img('charm',x-110,y+5,55,-10))+wrap('wcMinor',img('charm',x+95,y-2,43,35))
    }else rail+=circle(x,y,size*.404,b)+circle(x,y,size*.374,'#ffeac3')
-   over+=g(x,y,wrap('wcSoft',img('poppet',0,0,size)))+wrap('wcCandy',img('charm',x0+620,y0+9,45,18))
+   const stitches=`<path d="${lace}" fill="none" stroke="#6f342b" stroke-width="7" opacity=".77"/><path d="${lace}" fill="none" stroke="#fff0d6" stroke-width="3.3" stroke-linecap="round" stroke-dasharray="8 8"/>`
+   rail+=stitches
+   over+=g(x,y,wrap('wcSoft',img(t?.id==='pet'?'charm':'poppet',0,0,t?.id==='pet'?size*.78:size*1.12)))+wrap('wcCandy',img('charm',x0+620,y0+9,43,18))
    over+=light(x-size*.4,y-size*.22,10,'#fff4c4')+light(x+size*.34,y+size*.28,9)
   }
   if(k===3){
@@ -284,7 +286,10 @@ const css=`
  @keyframes wcSlideIn{from{transform:translateX(19px) scaleX(.48);opacity:.4}68%{transform:translateX(-1px) scaleX(1.01)}}
  @keyframes wcExo{0%,22%,100%{transform:none}34%,48%{transform:translate(2%,-3%) rotate(2.4deg)}61%{transform:translateY(-1.7%)}}
  @keyframes wcWave{0%,100%{opacity:1}46%{opacity:.36}}
- @keyframes wcScan{0%,10%{stroke-dashoffset:11;opacity:0}24%,52%{opacity:1}69%,100%{stroke-dashoffset:-100;opacity:0}}
+ @keyframes wcCircuit{0%,63%,100%{opacity:.22}68%,76%{opacity:.98}82%,94%{opacity:.4}}
+ @keyframes wcConstellation{0%,100%{opacity:.34;stroke-dashoffset:0}45%{opacity:.88;stroke-dashoffset:7}}
+ @keyframes wcStitches{0%,100%{opacity:.36}46%{opacity:.9}}
+ @keyframes wcLustre{0%,64%,100%{opacity:.18;stroke-width:1.5}78%{opacity:.9;stroke-width:3.4}}
  @keyframes wcOrbit{to{transform:rotate(360deg)}}
  @keyframes wcCrystalline{0%,100%{transform:translateY(3%) rotate(-4deg)}51%{transform:translateY(-4%) rotate(4deg)}}
  @keyframes wcPop{0%,100%{transform:translateY(0) rotate(0)}28%{transform:translateY(-3%) rotate(-4deg)}55%{transform:translateY(1%) rotate(0)}74%{transform:translateY(-3%) rotate(4deg)}}
@@ -299,10 +304,15 @@ const css=`
  @keyframes wcAward{0%{transform:translateY(18%) scale(.78);opacity:.15}65%{transform:translateY(-4%) scale(1.035);opacity:1}}
  @keyframes wcDrive{0%{transform:perspective(1260px) rotateX(-19deg) rotateY(19deg) rotateZ(-7deg) translateY(6%) scale(.79)}67%{transform:perspective(1260px) rotateX(1deg) rotateY(-2deg) rotateZ(.5deg) scale(.981)}100%{transform:perspective(1260px) rotateX(0) rotateY(0) rotateZ(0) scale(1)}}
  @keyframes wcBoot{0%{transform:scaleY(.1);opacity:.12}60%{transform:scaleY(.12);opacity:.47}85%{transform:scaleY(1);opacity:1}}
+ @keyframes wcPixelAck{0%,100%{transform:none}32%{transform:translateY(4%) scale(.92)}58%{transform:translateY(-3%) scale(1.03)}}
+ [data-wc-scene="stage"][data-wc-cue="1"] .wcConsole image{animation:wcPixelAck calc(.41s * var(--speedWC)) steps(6,end)}
  @keyframes wcDigit{0%,100%{transform:none}50%{transform:translateY(-1.4%);opacity:.82}}
  @keyframes wcTap{0%{opacity:.05}60%{opacity:.92;transform:scale(.84)}100%{opacity:.4}}
  [data-wc-idle="1"] .wcUnit{animation:wcExo calc(5s * var(--speedWC)) ease-in-out infinite}
- [data-wc-idle="1"] .wcPulse path{animation:wcScan calc(4.4s * var(--speedWC)) ease-in-out infinite}
+ [data-3d=EXO][data-wc-idle="1"] .wcPulse path{stroke-dasharray:2 1 2 1 2 16;animation:wcCircuit calc(3.3s * var(--speedWC)) steps(6,end) infinite}
+ [data-3d=NOVA][data-wc-idle="1"] .wcPulse path{stroke-dasharray:.5 7;animation:wcConstellation calc(7s * var(--speedWC)) ease-in-out infinite}
+ [data-3d=POPPET][data-wc-idle="1"] .wcPulse path{stroke-dasharray:.32 3;animation:wcStitches calc(4.5s * var(--speedWC)) ease-in-out infinite}
+ [data-3d=CROWN][data-wc-idle="1"] .wcPulse path{stroke-dasharray:3 7 17 28;animation:wcLustre calc(6s * var(--speedWC)) ease-in-out infinite}
  [data-wc-idle="1"] .wcRotor{animation:wcOrbit calc(16s * var(--speedWC)) linear infinite}
  [data-wc-idle="1"] .wcData,[data-wc-idle="1"] .wcPower{animation:wcWave calc(2.9s * var(--speedWC)) ease-in-out infinite}
  [data-wc-idle="1"] .wcOrbit{animation:wcOrbit calc(14s * var(--speedWC)) linear infinite}
@@ -335,7 +345,7 @@ const css=`
  const tileURL=new Map()
  let rendered
  function tile(markup){
-  if(!markup?.includes('data-3d=')||typeof URL.createObjectURL!=='function')return markup
+  if((!markup?.includes('data-3d=')&&!markup?.includes('data-inlay='))||typeof URL.createObjectURL!=='function')return markup
   if(!rendered)rendered=new Set(Object.values(gxHardware))
   return markup.replace(/data:image\/webp;base64,[A-Za-z0-9+/=]+/g,s=>{
    if(!rendered.has(s))return s
