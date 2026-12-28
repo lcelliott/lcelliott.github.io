@@ -226,7 +226,116 @@ const ownerData93=(()=>{
   return {receive,observe,render,forget,cancel,end(){observed.clear()}}
  })()
 
+ // An authenticated parent can provide bounded display data. A locally
+ // remembered username never opens a connection or grants any permissions.
+ const scope147=(()=>{
+   const profile=()=>Math.max(0,Math.min(2,lab54.profile()|0))
+   const pref=()=> 'goatix-local-handle-147-'+profile()
+   const name=x=>typeof x==='string'&&x.length<49&&/^@?(?!\.)(?!.*\.\.)[\w.]{2,24}$/i.test(x.trim())&&!x.trim().endsWith('.')?x.trim().replace(/^@/,'').toLowerCase():''
+   const stored=()=>{try{return name(localStorage.getItem(pref()))}catch{return ''}}
+   const clock=x=>new Date(x).toISOString().slice(11,19)+' UTC'
+   const labels={connecting:'Checking creator',connected:'Connected · read only',reconnecting:'Reconnecting',waiting:'Waiting for LIVE',offline:'Offline',ended:'Stream ended',error:'Connection error',expired:'Approval expired',unavailable:'Cannot verify this room',quota:'Quota reached',denied:'Permission required',mismatch:'Creator changed',budget:'Session limit reached',disconnected:'Disconnected'}
+   let phase='disconnected',snap=null,fresh='unavailable',active=false,cycle=0,latest=0,rev=0,stamp=0,sequence=0,expiry,pulse
+   const reading=()=>phase==='connected'&&active&&fresh==='fresh'&&snap&&Date.now()>=snap.checked-8000&&Date.now()-snap.checked<150000?snap:null
+   function status(){
+    const live=reading()
+    const status=phase==='disconnected'&&port?'Paired · idle':labels[phase]
+    const note=live?'Euler profile · checked '+clock(live.checked):fresh==='stale'?'Previous reading expired':active?'Waiting for a verified profile':'Requires an approved account session'
+    for(const node of document.querySelectorAll('[data-account147]')){
+     node.dataset.phase=phase
+     const set=(q,x)=>{const el=node.querySelector(q);if(el&&el.textContent!==x)el.textContent=x}
+     set('.status147',status);set('.value147',live?live.value.toLocaleString('en-GB'):'—');set('.checked147',note)
+     const b=node.querySelector('.stop147');if(b)b.hidden=!active
+    }
+   }
+   const profileBox=()=>'<div class="profile147"><span>Account followers</span><b class="value147">—</b><small class="checked147">No verified reading</small></div>'
+   const actions=()=>port?'<button type="button" onclick="ownerData93.connection147(\'watch-settings\')">Owner setup ↑</button><button type="button" class="stop147" onclick="ownerData93.connection147(\'watch-stop\')" hidden>Disconnect</button>':'<button type="button" onclick="ownerData93.copy()">Copy setup address</button>'
+   function dashboard(settings=false){
+    const n=stored(),handle=n?'@'+n:''
+    const tracked=port?'Paired monitor':handle||'Save a creator handle'
+    return `<details class="connect147" data-account147 data-phase="disconnected" ${settings?'open':''}>
+      <summary><span class="pulse147" aria-hidden="true"></span><span class="title147">TikTok LIVE<small class="who147">${tracked}</small></span><span class="status147">Disconnected</span></summary>
+      <div class="desk147">
+       <div>${port?'':`<form onsubmit="event.preventDefault();ownerData93.handle147(this)" class="save147">
+        <label>TikTok username<input type="text" name="creatorHandle" value="${handle}" placeholder="@username" aria-label="TikTok username" maxlength="25" autocomplete="off" spellcheck="false" autocapitalize="none"></label>
+        <button type="submit">Save handle</button><button type="button" class="clear147" ${n?'':'hidden'} onclick="ownerData93.handle147(this.form,true)">Clear</button>
+       </form><small class="notice147" role="status">Saved only for this practice profile in this browser. Saving does not sign you in to TikTok.</small>`}
+       <p>${port?'Approved owners can start a read-only check in the parent window. Your practice session stays separate.':'Public Studio runs locally. Live events and auto-connect need a paired, approved owner session.'}</p>
+       <div class="row">${port?'':`<a href="${hq}/euler" target="_blank" rel="noreferrer noopener">Private owner setup ↗</a>`}${actions()}</div></div>
+       <div>${profileBox()}<small>Session follows are separate. Totals can go down. Unfollows appear on a later profile check.</small></div>
+      </div>
+     </details>`
+   }
+   function choose(form,clear=false){
+    const input=form.elements.creatorHandle,handle=clear?'':name(input.value)
+    const root=form.closest('[data-account147]'),note=root.querySelector('.notice147')
+    if(!clear&&!handle){input.setAttribute('aria-invalid','true');input.focus();note.textContent='Use 2–24 letters, numbers, underscores or full stops. Add one optional @.';return}
+    input.removeAttribute('aria-invalid')
+    try{if(handle)localStorage.setItem(pref(),handle);else localStorage.removeItem(pref())}catch{note.textContent='Browser storage unavailable. Nothing changed.';return}
+    form.querySelector('.clear147').hidden=!handle
+    input.value=handle?'@'+handle:''
+    root.querySelector('.who147').textContent=handle?'@'+handle:'Save a creator handle'
+    note.textContent=handle?'Saved locally. An approved owner must pair before connecting.':'Local handle cleared. No change to a signed-in account.'
+   }
+   function reset(clearEpoch=false){
+    clearTimeout(expiry);clearTimeout(pulse)
+    phase='disconnected';snap=null;fresh='unavailable';active=false;cycle=rev=stamp=sequence=0
+    if(clearEpoch)latest=0
+    status()
+   }
+   function clearWatch(){reset();clear()}
+   function accept(m){
+    if(!m||!Object.hasOwn(labels,m.phase)||typeof m.active!=='boolean')return clearWatch()
+    if(m.phase!=='connected'){
+     reset();clear();active=m.active;phase=m.phase;status()
+     if(active&&['waiting','reconnecting','connecting'].includes(phase)){
+      const wait=Number.isSafeInteger(m.next)&&m.next>Date.now()?Math.min(620000,m.next-Date.now()):0
+      pulse=setTimeout(clearWatch,wait+46000)
+     }
+     return
+    }
+    if(!active||!m.active||!Number.isSafeInteger(m.cycle)||m.cycle<=0||m.cycle<Date.now()-1800000||m.cycle>Date.now()+8000||m.cycle<latest||!cycle&&m.cycle===latest)return
+    if(!cycle){cycle=latest=m.cycle;rev=stamp=sequence=0}
+    if(m.cycle!==cycle)return
+    clearTimeout(closing);clearTimeout(expiry);clearTimeout(pulse)
+    pulse=setTimeout(clearWatch,18000)
+    const a=m.account
+    phase=m.phase
+    if(a&&m.freshness==='fresh'){
+     if(!number(a.value)||!Number.isSafeInteger(a.revision)||a.revision<=0||!Number.isSafeInteger(a.checked)||a.checked<cycle-1000||a.checked>Date.now()+8000)return clearWatch()
+     if(a.revision<rev||a.checked<stamp){if(!reading())clearWatch();else expiry=setTimeout(()=>{snap=null;fresh='stale';status();refresh(true)},Math.max(0,stamp+150000-Date.now()));return}
+     if(a.revision===rev&&(a.checked!==stamp||snap&&snap.value!==a.value))return clearWatch()
+     rev=a.revision;stamp=a.checked
+     snap=Date.now()-stamp<150000?{value:a.value,checked:stamp,revision:rev}:null
+     fresh=snap?'fresh':'stale'
+     if(snap)expiry=setTimeout(()=>{snap=null;fresh='stale';status();refresh(true)},Math.max(0,stamp+150000-Date.now()))
+    }else{snap=null;fresh=['pending','stale'].includes(m.freshness)?m.freshness:'unavailable'}
+    if(m.counts&&(!okay(m.counts)||m.counts.reachedLimit||m.counts.seq<sequence))return clearWatch()
+    data=m.counts||null;sequence=data?.seq||sequence
+    source=data?.confirmed?'room':'waiting'
+    if(source==='room')album93.observe(data.last)
+    status();refresh()
+   }
+   function picture(out,cfg){
+    const s=reading()
+    if(!s)return empty(out,fresh==='stale'?'Reading expired. Display cleared.':'No verified profile count. Practice events cannot change this total.')
+    const signature='account/'+s.value+'/'+cfg.type
+    get('explain93').textContent='Account total · '+s.value.toLocaleString('en-GB')+' · Euler profile checked '+clock(s.checked)
+    if(currentFrame===signature&&!out.hidden)return
+    const old=out.dataset.cycle===String(cycle)?Number(out.dataset.now):NaN
+    const c=structuredClone(cfg)
+    c.privateCheck93=true;c.vertical=true;c.position='Centre';c.size=88;c.value=s.value;c.person=''
+    const d=widgetModel(c)
+    Object.assign(d,{value:s.value,previous:Number.isSafeInteger(old)?old:s.value,n:Number.isSafeInteger(old)&&old!==s.value?1:0,hidden:false,person:'',sample:false})
+    out.innerHTML=widgetArt(c,d,'profile147',false,true);targetRows=[]
+    const vb=out.querySelector('svg[data-graphic]')?.viewBox?.baseVal
+    if(vb?.height&&vb.width)out.firstElementChild.style.maxWidth=(238*vb.width/vb.height)+'px'
+    out.dataset.cycle=String(cycle);out.dataset.now=String(s.value);out.hidden=false;currentFrame=signature
+   }
+   return {dashboard,choose,status,accept,reset,picture,active:()=>active,actions,profileBox}
+ })()
  const specs={
+  currentFollowers:['Current Followers','account'],follow:['Follow goal · account','account'],
   giftGallery:['Creator gift gallery','gallery'],
   topStreak:['Top Streak','combo'],topGift:['Top Gift','top'],ranks:['Top gifters · coins','supporters'],streaks:['Top streakers','streakers','ranks'],
   likesBoard:['Top likes','likers'],talkers:['Top comments','comments','ranks'],giftAlert:['Gift alert','last'],
@@ -234,7 +343,7 @@ const ownerData93=(()=>{
   commentCount:['Comments','chat'],shareCount:['Shares','shares'],stats:['Room stats','viewers'],
   league:['League tracker',''],place:['Official rank',''],battle:['Battle score','']
  }
- function empty(el,note){currentFrame='';targetRows=[];el.replaceChildren();get('explain93').textContent=note;el.hidden=true}
+ function empty(el,note){currentFrame='';targetRows=[];delete el.dataset.cycle;delete el.dataset.now;el.replaceChildren();get('explain93').textContent=note;el.hidden=true}
  function updateFaces(){
   get('picture93')?.querySelectorAll('[data-face71]').forEach(el=>{
    if(seenPhotos.has(el))return
@@ -254,6 +363,11 @@ const ownerData93=(()=>{
   if(selected==='giftGallery')return album93.render(out)
   album93.cancel();get('stepGallery93').hidden=true
   const [title,field,alias]=specs[selected],type=alias||selected
+  if(field==='account'||currentStyle&&selected===currentStyle.type&&atlas60.account(currentStyle)){
+   if(!typesReady)return empty(out,'Loading Studio…')
+   const cfg=currentStyle&&currentStyle.type===type?currentStyle:browseWidget29(widgetTypes.find(t=>t.id===type))
+   return scope147.picture(out,{...cfg,studio60:{...cfg.studio60,basis147:'Account total'}})
+  }
   if(!field)return empty(out,selected==='battle'?'No verified battle score in this check. No sample is shown.':'The official host division, rank, score, fragments and promotion target are unavailable. Regional ranks require Business or Enterprise. No paid lookup is run.')
   if(!['room','sample'].includes(source)||!data?.confirmed)return empty(out,'No room data. Use Try sample events or start a private check in Founders HQ.')
   const item=data[field],t=widgetTypes.find(w=>w.id===type)
@@ -297,6 +411,7 @@ const ownerData93=(()=>{
   get('explain93').textContent=note
  }
  function refresh(force=false){
+  scope147.status()
   const panel=get('panel93')
   if(!panel)return
   const active=source==='sample'||source==='room'
@@ -327,19 +442,21 @@ const ownerData93=(()=>{
   if(!port||!get('panel93')||!widgetConfig)return
   const c=widgetConfig
   const kind=c.type==='ranks'&&c.studio60?.rankingBy==='Best streak'?'streaks':c.type
+  if(c.type==='follow'&&!atlas60.account(c))return
   if(!Object.hasOwn(specs,kind))return
   currentFrame="";currentStyle=structuredClone(c);selected=kind
   get('type93').value=selected;get('panel93').open=true
   refresh(true);get('panel93').scrollIntoView({block:'start'});get('type93').focus({preventScroll:true})
  }
  function button(c){
-  return port&&Object.hasOwn(specs,c.type)?'<button type="button" id="inspect93" onclick="ownerData93.focus()" >'+(c.type==='giftGallery'?'Check creator gallery':'Check room data')+'</button>':''
+  return port&&(c.type!=='follow'||atlas60.account(c))&&Object.hasOwn(specs,c.type)?'<button type="button" id="inspect93" onclick="ownerData93.focus()" >'+(atlas60.account(c)?'Check account total':c.type==='giftGallery'?'Check creator gallery':'Check room data')+'</button>':''
  }
  function clear(state='offline'){
   clearTimeout(closing);imageStore.clear();source=state;previous=0;data=null;currentFrame='';targetRows=[]
   refresh(true)
  }
  function close(){
+  scope147.reset(true)
   album93.forget()
   clear();country=null;port?.close();port=null
   get('panel93')?.remove()
@@ -350,7 +467,7 @@ const ownerData93=(()=>{
   const box=document.createElement('details')
   box.id='panel93';box.open=true
   box.innerHTML='<summary><b>Room monitor</b><span id="connection93"></span></summary><div class="monitor93">'+
-  '<div><div id="readings93"></div><p id="match93"></p><div class="entry93"><button id="openList93" type="button">Gift library</button><button type="button" id="browse93">Overlay Studio</button></div><small>Only this monitor uses the private check. The tools below are local rehearsals. No OBS delivery.</small></div>'+
+  '<div><div class="mini147" data-account147><div><strong>TikTok LIVE</strong> <span class="status147"></span></div>'+scope147.profileBox()+'<div class="row">'+scope147.actions()+'</div></div><div id="readings93"></div><p id="match93"></p><div class="entry93"><button id="openList93" type="button">Gift library</button><button type="button" id="browse93">Overlay Studio</button></div><small>Only this monitor uses the private check. The tools below are local rehearsals. No OBS delivery.</small></div>'+
   '<div><label>Room overlay<select id="type93">'+Object.entries(specs).map(([id,[name]])=>'<option value="'+id+'">'+name+'</option>').join('')+'</select></label>'+
   '<div id="picture93" hidden></div><button hidden type="button" id="stepGallery93">Next gift</button><p id="explain93"></p></div></div>'
   get('app').before(box)
@@ -365,9 +482,12 @@ const ownerData93=(()=>{
  function consume(evt){
   if(!port||evt.target!==port)return
   const packet=evt.data
+  if(packet?.kind==='watch-end'){const had=scope147.active();scope147.reset();if(had)clear();return}
+  if(packet?.kind==='watch-v1')return scope147.accept(packet.watch)
+  if(scope147.active()&&(packet?.kind==='status'||packet?.kind==='photo'))return
   if(packet?.kind==='creator-gallery'){album93.receive(packet);if(selected==='giftGallery')refresh();return}
   if(packet?.kind==='library')return receiveLibrary(packet)
-  if(packet?.kind==='end'){album93.end();return clear()}
+  if(packet?.kind==='end'){scope147.reset();album93.end();return clear()}
   if(packet?.kind==='photo')return photo(packet.portrait)
   if(packet?.kind!=='status'||!['waiting','offline','sample','room'].includes(packet.source))return
   if(!['sample','room'].includes(packet.source))return clear(packet.source)
@@ -399,5 +519,10 @@ const ownerData93=(()=>{
   window.addEventListener('pagehide',close)
  }
  function ready(){if(port&&get('panel93')?.open)refresh()}
- return {ready,setup,copy,card,entries,bookStart,bookBar,byID,details,toggle,market,button,matches,isStale,focus}
+ function connection147(op){
+  if(!port||!['watch-settings','watch-stop'].includes(op))return
+  port.postMessage(op)
+  if(op==='watch-stop'){scope147.reset();clear()}
+ }
+ return {ready,connection147,dashboard147:scope147.dashboard,handle147:scope147.choose,setup,copy,card,entries,bookStart,bookBar,byID,details,toggle,market,button,matches,isStale,focus}
 })()

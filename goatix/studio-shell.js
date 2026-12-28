@@ -537,7 +537,7 @@ const shell60=(()=>{
    return `<h1 class="pageTitle60">Settings</h1><section class="card myAccount60">${lines()}<div class="bar60"><div class="who60">
    ${safeLogo(creator.identity?.logo)?'<img alt="" src="'+safeLogo(creator.identity.logo)+'">':'<span aria-hidden="true">'+esc(Array.from(key)[0].toUpperCase())+'</span>'}
    <div><h2>${esc(key)}</h2><small>${esc(plan35)} · Demo plan</small></div></div><button onclick="plansDialog35()">Preview plans</button></div>
-   <div class="row"><button onclick="go(pages[11])">Identity &amp; avatar</button><button onclick="quickStudio(1)">Sound &amp; voice</button><button onclick="gFull()">Ask <img class="gxWord24" alt="GIX" src="gix24.svg"></button></div></section>`
+   <div class="row"><button onclick="go(pages[11])">Identity &amp; avatar</button><button onclick="quickStudio(1)">Sound &amp; voice</button><button onclick="gFull()">Ask <img class="gxWord24" alt="GIX" src="gix24.svg"></button></div></section>${ownerData93.dashboard147?.(true)||''}`
  }
  function storagePanel(){
    const n=widgetPresets.length

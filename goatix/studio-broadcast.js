@@ -23,6 +23,7 @@ register('battle roomScore','Versus|Duel towers|Breakdown',true)
 register('poll prediction','Vote lanes|Split vote|Duel towers',true)
 register('chat ticker chatDock giftFeed','Bubbles|Side rail|Latest only',true)
 register('count watch likeCount giftCount commentCount shareCount','Counter seal|Score tape|Digits')
+register('currentFollowers','Counter seal|Score tape|Digits',true)
 register('stats','Pulse trio|Stat tower',true)
 register('statLoop lastCycle actionStrip','Flip index|Lower third',true)
 register('lastRail','Event list|Ribbon tags')
@@ -195,7 +196,7 @@ function fields(c,list,sel,num,str){
   sel('author','Sender',['Name and initial','Name only','Anonymous'])
  }
  if(['poll','prediction','roomScore','battle'].includes(id))sel('measure','Display',['Score','Percent','Difference'])
- if(['stats','count','watch','likeCount','commentCount','shareCount','giftCount'].includes(id))sel('digits','Numbers',['Short','Exact'])
+ if(!atlas60.account(c)&&['stats','count','watch','likeCount','commentCount','shareCount','giftCount'].includes(id))sel('digits','Numbers',['Short','Exact'])
  if(['playing','songQueue'].includes(id))sel('credit','Requested by',['Show','Hide'])
  if(['news','social','profile','playerCard'].includes(id))sel('anchor','Graphic side',['Left','Right'])
  if(['last','lastFollow','lastGift','lastSub','lastLike','lastShare','entrance','subAlert','shareAlert','welcome','spot'].includes(id))sel('aliasMark','Badge',['Event icon','Initial','Star'])
@@ -289,7 +290,7 @@ function optionPanel(c,f,fs,field){
   return `<button type="button" class="sample71" aria-pressed="${i===n}" aria-label="Layout · ${esc(name)}" data-look71="${n}" onclick="broadcast71.choose(${n})"><span class="art71" aria-hidden="true">${html}</span><span>${esc(name)}</span></button>`
  }).join('')
  const group=(title,keys,compact=false)=>`<details class="controls71" id="opt71_${keys[0]}"><summary>${title}</summary><div class="text71">${(compact?core.filter(a=>keys.includes(a.key)):keys.map(take).filter(Boolean)).map(field).join('')}</div></details>`
- const note=originalArt?'Original pack layout. Pick a new composition for its extra controls.':rank?c.type==='league'?'Sample data only. Rehearse a promotion by filling the fragments. The clock starts when a preview or source opens.':'Sample data only. Each position uses the same points gap, so distance to first is an estimate.':''
+ const note=atlas60.account(c)?'Profile total · samples in this editor. A follow is a refresh hint only. No count appears on an unpaired source.':originalArt?'Original pack layout. Pick a new composition for its extra controls.':rank?c.type==='league'?'Sample data only. Rehearse a promotion by filling the fragments. The clock starts when a preview or source opens.':'Sample data only. Each position uses the same points gap, so distance to first is an estimate.':''
  let controls=''
  const extraVisible=x=>x.key==='anchor'&&current==='Badge stack'||x.key==='aliasMark'&&current==='Quote card'||x.key==='credit'&&c.type==='playing'&&!['Turntable','Now & next'].includes(current)?false:x.key==='flagCount'?current==='Flag posts':x.key==='scoreStyle'?['Finish line','Liquid tube','Flag posts'].includes(current):true
  if(rank&&!originalArt){
@@ -299,7 +300,7 @@ function optionPanel(c,f,fs,field){
    group('Text & motion',['badgeSize','badgeMotion','timeSize','timeMotion','gapSize','gapMotion','pipsMotion'])
  }else {
   const extensions=['digits','measure','trimTitle','numbers','scoreMode','author','flow','anchor','credit','aliasMark','drift']
-  controls=core.filter(extraVisible).filter(x=>rank?x.key==='step':!originalArt||!extensions.includes(x.key)).map(field).join('')
+  controls=core.filter(extraVisible).filter(x=>rank?x.key==='step':!originalArt||x.key==='digits'&&atlas60.account(c)||!extensions.includes(x.key)).map(field).join('')
  }
  return `<div class="opts60" data-reel71="${key}">
   <div class="picker71"><div class="head71">${field(take(key))}<div><button type="button" class="arrange71" aria-haspopup="dialog" aria-label="Compare all ${values.length} layouts" onclick="broadcast71.sheet(this)">All ${values.length}</button><button type="button" title="Previous layout" aria-label="Previous layout" onclick="broadcast71.turn(-1)">‹</button><button type="button" title="Next layout" aria-label="Next layout" onclick="broadcast71.turn(1)">›</button></div></div>

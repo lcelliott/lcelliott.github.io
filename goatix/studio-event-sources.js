@@ -5,9 +5,9 @@
 const sources71=(()=>{
 'use strict'
 const blank='<!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src \'none\';style-src \'unsafe-inline\'"><style>html,body{margin:0;overflow:hidden;background:transparent}</style><body></body></html>'
-const waiting=new Set(('place league count watch stats statLoop giftCount commentCount shareCount likeCount battle actionStrip hearts wall burst giftTrio giftLoop firework giftCinema giftGallery jar train raid').split(' '))
+const waiting=new Set(('currentFollowers place league count watch stats statLoop giftCount commentCount shareCount likeCount battle actionStrip hearts wall burst giftTrio giftLoop firework giftCinema giftGallery jar train raid').split(' '))
 const needs=id=>waiting.has(id)||broadcast71.profileLayer({type:id})
-const graphics=doc=>Array.from(String(doc).matchAll(/\bdata-graphic=["'](\w+)["']/g),a=>a[1])
+const graphics=doc=>Array.from(String(doc).replace(/data-graphic="(?:count|follow)" data-basis147="account"/g,'data-graphic="currentFollowers"').matchAll(/\bdata-graphic=["'](\w+)["']/g),a=>a[1])
 function armed(doc){
  if(typeof doc!=='string')return {doc:blank,ids:[]}
  const ids=graphics(doc).filter(needs)
@@ -22,8 +22,9 @@ function armed(doc){
 }
 const practice=()=>new URLSearchParams(location.search).get('practice')==='1'
 const safeOutput=data=>armed(data).doc
-const sampleLabel=id=>id==='giftGallery'?'Unlock next sample':id==='topGift'?'Test Lion':id==='topStreak'?'Test Rose ×12':id==='ranks'?'Test gift ranking':id==='giftCinema'?'Test gift animation':'Show rehearsal'
+const sampleLabel=id=>id==='currentFollowers'?'Show sample total':id==='giftGallery'?'Unlock next sample':id==='topGift'?'Test Lion':id==='topStreak'?'Test Rose ×12':id==='ranks'?'Test gift ranking':id==='giftCinema'?'Test gift animation':'Show rehearsal'
 function intro(ids){
+ if(ids.includes('currentFollowers'))return 'Account layers are transparent on this link. Profile readings stay private in the paired Studio monitor. Use the test screen for a sample.'
  return ids.length?'Event layers start transparent. This profile has no connected TikTok feed. The copied link never shows a practice event. Other scene layers keep their positions.':'Copies a transparent snapshot in this browser profile.'
 }
 function trialPanel(url,ids){
