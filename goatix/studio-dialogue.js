@@ -265,16 +265,22 @@ const dialogue140=(()=>{
     return goSample()
    }
   }
-  if(m.action==='design')return into(15,()=>artist140.pick(m.preview?.type))
+  if(m.action==='design'){
+   const kind=m.preview?.type
+   if(!artist140.allowFormat(kind))return
+   return into(15,()=>artist140.pick(kind))
+  }
   select53(m.action)
  }
  function into(k,fn){
-   const dest=routes53[k].page
-   if(gOrigin?.page===dest){
-     window.addEventListener('gxpage',()=>requestAnimationFrame(()=>{if(page===dest)fn()}),{once:true})
+   // Looking up the route avoids shadowing Studio's page variable with our page renderer.
+   const destination=routes53[k]
+   const apply=()=>{if(target53()===destination)fn()}
+   if(gOrigin?.page===destination.page){
+     window.addEventListener('gxpage',()=>requestAnimationFrame(apply),{once:true})
      gReturn();return
    }
-   select53(k);if(page===dest)fn()
+   select53(k);apply()
  }
  function useFile(id){
    const f=uploads.get(id)

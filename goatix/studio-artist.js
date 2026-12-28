@@ -297,6 +297,10 @@ const artist140=(()=>{
   if(!confirm('Delete this saved design? The open canvas stays intact.'))return
   try{await store('delete',id);await gallery();alert('Library copy removed.')}catch{alert('Delete failed. Please try again.')}
  }
+ function allowFormat(kind){
+  if(!shapes[kind]||draft.kind===kind)return true
+  return !dirty||confirm('Switch your unsaved canvas to '+shapes[kind][0]+'? This resets placement and scale. Cancel to keep your current layout.')
+ }
  function pick(kind){
   if(!shapes[kind]||draft.kind===kind)return
   const old=draft,empty=base(kind)
@@ -333,5 +337,5 @@ const artist140=(()=>{
    }finally{draft=old}
   })
  }
- return {page,mount,leave,pick,load,stock,sample,centre,reset,brand,save,png,remove,reuse,preview,store,flood}
+ return {page,mount,leave,pick,allowFormat,load,stock,sample,centre,reset,brand,save,png,remove,reuse,preview,store,flood}
 })()
