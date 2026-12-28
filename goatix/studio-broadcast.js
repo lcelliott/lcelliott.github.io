@@ -300,7 +300,7 @@ function optionPanel(c,f,fs,field){
    group('Text & motion',['badgeSize','badgeMotion','timeSize','timeMotion','gapSize','gapMotion','pipsMotion'])
  }else {
   const extensions=['digits','measure','trimTitle','numbers','scoreMode','author','flow','anchor','credit','aliasMark','drift']
-  controls=core.filter(extraVisible).filter(x=>rank?x.key==='step':!originalArt||x.key==='digits'&&atlas60.account(c)||!extensions.includes(x.key)).map(field).join('')
+  controls=core.filter(x=>c.type!=='randomRank'||gxLadder.view(f,x)).filter(extraVisible).filter(x=>rank?x.key==='step':!originalArt||x.key==='digits'&&atlas60.account(c)||!extensions.includes(x.key)).map(field).join('')
  }
  return `<div class="opts60" data-reel71="${key}">
   <div class="picker71"><div class="head71">${field(take(key))}<div><button type="button" class="arrange71" aria-haspopup="dialog" aria-label="Compare all ${values.length} layouts" onclick="broadcast71.sheet(this)">All ${values.length}</button><button type="button" title="Previous layout" aria-label="Previous layout" onclick="broadcast71.turn(-1)">‹</button><button type="button" title="Next layout" aria-label="Next layout" onclick="broadcast71.turn(1)">›</button></div></div>
@@ -468,17 +468,20 @@ function render(c,d,t,u,helpers){
  const lineTile=(i,selected)=>group(0,0,1,tab(-20,-20,40,40,selected?a:paper)+mid(0,10,i+1,29,34,selected?punch:ringInk))
  // The four studios have different silhouettes, not a single recoloured shield.
  function profile(s=style){
+  if(c.pack===7)return gxArena.escutcheons[gxArena.id(c.arena)]
   if(C)return ['','M-59 -38Q-59 -59 -35 -59H36Q59 -59 59 -38V5Q59 39 0 64Q-59 39 -59 5Z','M0 -48C20 -72 64 -56 57 -26C81 -5 60 27 43 28C36 55 12 53 0 63C-12 53 -36 55 -43 28C-60 27 -81 -5 -57 -26C-64 -56 -20 -72 0 -48Z','M-60 -39H-48V-51H-23V-60H23V-51H48V-39H60V23H48V37H34V49H15V60H-15V49H-34V37H-48V23H-60Z','M0 -66L20 -46L55 -44L61 -12L48 25L0 65L-48 25L-61 -12L-55 -44L-20 -46Z'][s]
   if(M)return ['','M-56 -45H-41V-54H41V-45H56V36H32V50H9V61H-9V50H-32V36H-56Z','M-55 -32L-28 -56H53V27L18 58H-55Z','M0 -57A57 57 0 1 1 0 57A57 57 0 1 1 0 -57','M-51 -51H57L45 31L-14 59L-57 34Z'][s]
   if(G)return ['','M0 -64L23 -50L62 -45L53 24L0 67L-53 24L-62 -45L-23 -50Z','M-65 -13L-33 -54H57L49 17L8 59H-25L-53 25Z','M-64 -33L-17 -57H52L63 -35L45 23L0 62L-39 34Z','M-54 -28L0 -61L54 -28V32L0 64L-54 32Z'][s]
   return ['','M-58 -34H-46V-47H-28V-58H28V-47H46V-34H58V28H45V43H23V57H-23V43H-45V28H-58Z','M-57 20Q-80 -33 -27 -53Q33 -71 59 -21Q78 28 18 52Q-31 73 -57 20Z','M-60 -23L-29 -55H32L60 -27V22L20 58H-22L-60 22Z','M-57 -32L11 -60H61L42 21L-10 60L-51 29Z'][s]
  }
  function frond(x,y,z=1,accent=metallic){
+  if(c.pack===7)return group(x,y,z,gxArena.herald(gxArena.id(c.arena),false,a,b,paper,ink))
   const branch=line('M-8 53Q-69 30 -58 -28',accent,2.5)
   const leaf=path('M0 0Q-16 -3 -19 -25Q-1 -19 0 0Z',accent)+path('M0 0Q9 -9 8 -19Q-6 -12 0 0Z',accent)
   return group(x,y,z,mirror(branch+[[-18,48,-48],[-32,37,-36],[-44,23,-23],[-53,6,-10],[-57,-11,3],[-58,-26,15]].map(([i,j,a],n)=>group(i,j,.87-n*.033,leaf,a)).join('')))
  }
  function wings(s=1){
+  if(c.pack===7)return group(0,0,s,gxArena.herald(gxArena.id(c.arena),true,a,b,paper,ink))
   const lineA=pix?'M31 -23H92V-7H83V4H69V15H57V26H33Z':C?'M26 -16C70 -10 82 -45 96 -23Q104 -3 81 0Q83 17 62 18Q58 30 30 27Z':M?'M20 -19L91 -25L51 25L16 19Z':'M23 -29H64L103 -41L77 -5L81 -4L63 16H65L47 33H23Z'
   const detail=pix?'M43 -11H76M41 0H63M41 11H52':C?'M48 -1Q69 -4 78 -15M44 13L65 6':'M41 -15L79 -21L58 -2L48 2M42 16L64 4'
   return group(0,0,s,mirror(path(lineA,paper,stroke(dark,5,.8))+path(lineA,metallic,stroke(white,1.4,.92))+line(detail,a,4.5)+path(detail,'none',stroke(dark,1.1,.5))))

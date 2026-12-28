@@ -490,7 +490,13 @@ const entry145=(()=>{
   '6-1':['nova','M0-48L29-35L48-11L40 23L15 42L0 48L-15 42L-40 23L-48-11L-29-35Z','crystal','gem'],
   '6-2':['poppet','M-44 0C-56-44-17-42 0-41Q52-45 45 1C48 41 30 43 0 43Q-51 48-44 0Z','ears','paw'],
   '6-3':['crown','M-41-41H41Q49-19 40 14Q33 32 0 47Q-33 32-40 14Q-49-19-41-41Z','handles','crown'],
-  '6-4':['pocket','M-47-34H-41V-40H41V-34H47V25H41V33H33V40H-41V34H-47Z','game','bits']
+  '6-4':['pocket','M-47-34H-41V-40H41V-34H47V25H41V33H33V40H-41V34H-47Z','game','bits'],
+  '7-0':['ranger','M-45-35L-31-42H46V17L28 36L-6 43L-45 27Z','clamp','signal'],
+  '7-1':['prism','M-51-22L-21-42L40-36L50 19L6 43L-34 36Z','shard','gem'],
+  '7-2':['arena','M-44-43H44V20Q41 34 0 44Q-41 34-44 20Z','laurel','wedge'],
+  '7-3':['pop','M-45-28L-15-26L-8-43L39-36L51-10L45 32L21 31L15 44L-38 37L-48 16Z','bolt','bolt'],
+  '7-4':['gravity','M0-44Q49-44 48 1Q48 37 0 44Q-48 37-48 1Q-49-44 0-44Z','orbit','moon'],
+  '7-5':['tach','M-35-37H39Q51-37 47-15L38 26L16 41H-43Q-55 41-51 23Z','ticks','flame']
  }
  const archive={'1-0':'1-2','2-0':'2-3','2-4':'2-2','3-0':'3-3','4-0':'4-3','5-0':'6-4'}
  const path=(d,paint,pen='none',n=0,alpha=1)=>`<path d="${d}" fill="${paint}" stroke="${pen}" stroke-width="${n}" stroke-linejoin="round" opacity="${alpha}"/>`
@@ -638,6 +644,7 @@ const entry145=(()=>{
  function plate(c,h,id){
   const {pack:k,primary:p,secondary:s,accent:a,ink,edge:ed}=c
   if(k===6)return at(4,2,gxWorld.surface(c,632,h-4,id,p,a))
+  if(k===7)return at(4,2,gxArena.surface(c,632,h-4,id,p,a))
   const b=9,w=640-2*b,H=h-2*b
   const fabric=gxTexture({...c,branded:true},w,H,id+'tex',p,a)
   const kit=k===1&&c.cute?candyKit(c.cute,p,a):k===2&&c.minimal?minimalKit(c.minimal,p,s,a,ink):
@@ -649,7 +656,7 @@ const entry145=(()=>{
  function artwork(r,e,source,pack,tokens){
   if(!known(e,r))return {svg:'',h:160}
   const n=level(r,e),isClub=club(r)
-  const c={...[null,sweetPalette,mineral,suit,toneOther,o=>o,gxWorld.palette][pack](source),pack}
+  const c={...[null,sweetPalette,mineral,suit,toneOther,o=>o,gxWorld.palette,gxArena.palette][pack](source),pack}
   c.color=c.primary;c.panel=c.secondary
   const key=finish140.look(c),id='arrival145x'+(++serial)+'x'
   const glass=key==='2-5',s=c.secondary,ink=contrast(c.ink,s),t=tier(n)/10
@@ -692,7 +699,7 @@ const entry145=(()=>{
    at(34,30,path(pixel,c.primary,s,1),.8):disc(-34,-36,12,s)+gleam(-34,-36,12,sparkle)+disc(34,35,9,s)+gleam(34,35,9,sparkle))),avatar/88):''
   const art=loop('castPanel',plate(c,h,id+'p'))+`<g data-visitor145="${key}">${pic+people+salute+titleArt+copy+badge}</g>`
   const result=gxWorld.frameAlert(c,art,h,id,c.primary,c.accent)
-  result.svg=result.svg.replace('role="img" aria-label="'+(gxWorld.names[c.world]||'Creator')+' alert"',`role="img" aria-label="${badgeTitle(r)} level ${n} · ${esc(String(e.user)).replaceAll('"','&quot;')}" data-entrance145="${key}"`)
+  result.svg=result.svg.replace('role="img" aria-label="'+(pack===7?gxArena.names[c.arena]:gxWorld.names[c.world]||'Creator')+' alert"',`role="img" aria-label="${badgeTitle(r)} level ${n} · ${esc(String(e.user)).replaceAll('"','&quot;')}" data-entrance145="${key}"`)
   return result
  }
 

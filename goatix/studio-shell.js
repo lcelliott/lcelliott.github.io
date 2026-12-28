@@ -47,7 +47,7 @@ const shell60=(()=>{
     <div class="resume60">
       <div class="bar60"><h2>${right.length?'Your presets':'Style packs'}</h2><button onclick="shell60.openDesk('style')">Browse packs ${i('launch')}</button></div>
       ${chooser?'<div class="presets60">'+chooser+'</div>':`<button type="button" class="packsShot60" onclick="shell60.openDesk('style')">
-        <span class="looksHome60" id="looks60" aria-hidden="true"></span><span class="packInfo60">Find your look <small>21 styles · 5 collections</small></span></button>`}
+        <span class="looksHome60" id="looks60" aria-hidden="true"></span><span class="packInfo60">Find your look <small>27 styles · 6 collections</small></span></button>`}
     </div>
    </div>
    <div class="lower60">

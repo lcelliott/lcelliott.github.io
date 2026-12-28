@@ -577,9 +577,9 @@ const finish140=(()=>{
   const loc=at(320,jet?172:dock?190:183,dance('companion',gem(key,size)))
   return shadows+(jet?orbit:dock?dockBase:'')+sparkles+tick+loc+clear(320,dock?450:441,label,49,465)+nameTag
  }
- const styleKeys=['','cute','minimal','gamer','other','','world']
+ const styleKeys=['','cute','minimal','gamer','other','','world','arena']
  const look=c=>String(c.pack||0)+'-'+(Number(c[styleKeys[c.pack]])||0)
- const liveLooks=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,5],[3,1],[3,2],[3,3],[3,4],[4,1],[4,2],[4,3],[4,4],[6,0],[6,1],[6,2],[6,3],[6,4]]
+ const liveLooks=[[1,1],[1,2],[1,3],[1,4],[2,1],[2,2],[2,3],[2,5],[3,1],[3,2],[3,3],[3,4],[4,1],[4,2],[4,3],[4,4],[6,0],[6,1],[6,2],[6,3],[6,4],[7,0],[7,1],[7,2],[7,3],[7,4],[7,5]]
  // Demo picks span the same active looks as the editor without changing a scene.
  function sample(t,offset){
   const pick=Number.isSafeInteger(offset)&&liveLooks[offset]?offset:0
@@ -602,7 +602,7 @@ const finish140=(()=>{
  }
  function title(c){
   const i=c.pack,s=i===5?5:c[styleKeys[i]]||0
-  const book=[[],confection,minimalNames,gamerNames,otherNames,otherNames,gxWorld.names]
+  const book=[[],confection,minimalNames,gamerNames,otherNames,otherNames,gxWorld.names,gxArena.names]
   return book[i]?.[s]||'Original'
  }
  function controls(c,scene=false){

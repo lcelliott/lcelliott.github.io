@@ -507,7 +507,7 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
 .family60 button[data-family="6"]{--sw1:#32f4ec;--sw2:#e6e5ff}
 .family60 button[data-family="6"] i{width:16px;height:17px;background:linear-gradient(140deg,#dbfafe,#52e1ff 50%,#9465fe 50%);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0% 75%,0% 25%);transform:none}
 .family60 button[data-family="6"] i:before,.family60 button[data-family="6"] i:after{display:none}
-#app #widgetHub #streamShop .packRow,#app #rxLooks{grid-template-columns:repeat(5,minmax(0,1fr))}
+#app #widgetHub #streamShop .packRow,#app #rxLooks{grid-template-columns:repeat(6,minmax(0,1fr))}
 #app #rxLooks>button{min-width:0}
 #app #customWidget .packPicks{grid-template-columns:repeat(auto-fit,minmax(min(90px,100%),1fr))}
 #app .family60 button{min-width:0}
@@ -516,6 +516,27 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
 @media(max-width:1230px){#app .family60 button{padding:7px 8px;gap:6px}#app #pickStyle60 .looks60[data-series="6"]{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:900px){#app #styleRail60 .family60 button{padding:7px 4px;gap:3px}#app #pickStyle60 .looks60[data-series="6"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:580px){#app #styleRail60 .family60 button,#app #streamShop .packRow button,#app #rxLooks button{min-height:42px;padding:6px 3px;font-size:12px}#app #styleRail60 .family60 button[data-family="6"]{flex:.7}#app #rxLooks{gap:3px}#app #rxLooks>button span{font-size:11px;letter-spacing:0}#app #rxLooks button{letter-spacing:0;overflow-wrap:normal}}
+/* Six short, stable targets. Keep every collection in sight. */
+#app .family60 button[data-family="7"]{--sw1:#f8ba52;--sw2:#fc7570}
+#app #pickStyle60 .looks60[data-series="7"]{grid-template-columns:repeat(3,minmax(0,1fr))}
+#app #styleRail60 .family60{min-width:0}
+#app #rxStage #rxLooks{grid-template-columns:repeat(6,minmax(0,1fr))}
+@media(max-width:1330px){#app #styleRail60 .family60 button i{display:none}}
+@media(max-width:900px){#app #pickStyle60 .looks60[data-series="7"]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){
+ #app #styleRail60 .family60{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+ #app #styleRail60 .family60 button{min-height:44px;font-size:13px}
+ #app #widgetHub #streamShop .packRow,#app #rxStage #rxLooks{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+.rankTry148{display:grid;gap:10px}
+.rankTry148 small{display:block;color:#b9c7d7;text-wrap:pretty}
+.rankShelf148{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;width:100%}
+#app .rankShelf148 button{display:flex;flex-direction:column;gap:3px;background:linear-gradient(147deg,#151d2a,#12121e);color:#f7f9fd;min-width:0;height:auto;align-items:center;justify-content:flex-start;padding:6px;border-radius:10px;white-space:normal;overflow-wrap:anywhere}
+#app .rankShelf148 button:is(:focus-visible,:hover){border-color:var(--cyan,#66efff);background:#182939}
+#app .rankShelf148 strong{font-size:13px;line-height:1.18;width:100%}
+#app .rankShelf148 small{margin-top:auto;font-size:12px}
+#app .rankShelf148 svg{width:clamp(60px,86%,90px);height:auto;max-width:100%;background:transparent;flex:none;overflow:visible;aspect-ratio:1}
+@media(max-width:600px){#app .rankShelf148{grid-template-columns:repeat(3,minmax(0,1fr))}}
 
 /* Full-width proof of the selected layer. This view never changes the placement. */
 #app #widgetHub .stagePanel.inspect114{display:block}

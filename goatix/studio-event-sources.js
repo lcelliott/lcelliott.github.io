@@ -22,7 +22,7 @@ function armed(doc){
 }
 const practice=()=>new URLSearchParams(location.search).get('practice')==='1'
 const safeOutput=data=>armed(data).doc
-const sampleLabel=id=>id==='currentFollowers'?'Show sample total':id==='giftGallery'?'Unlock next sample':id==='topGift'?'Test Lion':id==='topStreak'?'Test Rose ×12':id==='ranks'?'Test gift ranking':id==='giftCinema'?'Test gift animation':'Show rehearsal'
+const sampleLabel=id=>id==='randomRank'?'Test follow':id==='currentFollowers'?'Show sample total':id==='giftGallery'?'Unlock next sample':id==='topGift'?'Test Lion':id==='topStreak'?'Test Rose ×12':id==='ranks'?'Test gift ranking':id==='giftCinema'?'Test gift animation':'Show rehearsal'
 function intro(ids){
  if(ids.includes('currentFollowers'))return 'Account layers are transparent on this link. Profile readings stay private in the paired Studio monitor. Use the test screen for a sample.'
  return ids.length?'Event layers start transparent. This profile has no connected TikTok feed. The copied link never shows a practice event. Other scene layers keep their positions.':'Copies a transparent snapshot in this browser profile.'
@@ -106,6 +106,18 @@ function embedded(src){
   r.readAsDataURL(src.asset.blob)
  })
 }
+function rankRun(slot,key,original){
+ const doc=mixer.rankTrial148(slot,key,original)
+ if(!doc)throw Error('No current rank layer')
+ const expiry=()=>{
+  for(const el of document.querySelectorAll('[data-test-rank]')){
+   const s=+el.getAttribute('data-test-rank')
+   if(Number.isInteger(s)&&s>=2&&s<=12)setTimeout(()=>{el.replaceChildren();el.hidden=true},s*1000)
+   else el.remove()
+  }
+ }
+ return doc.replace('</html>',()=>'<script>('+expiry.toString()+')()<'+ '/script></html>')
+}
 function start(id,ids,original,slot){
  if(active)active()
  if(!ids.length||!$('sendTest71'))return
@@ -117,12 +129,13 @@ function start(id,ids,original,slot){
  if(liveSample)note.parentElement.insertAdjacentHTML('beforeend',roomPanel())
  const demo=roomDemo(post,id,t)
  if(liveSample)$('changeRoom71').onclick=()=>{reset();ready=false;demo.fresh();note.textContent='New room · open the test screen to begin.'}
- const f=t?atlas60.pref(t):{},seconds=t?.type==='giftCinema'?f.duration71:0,queue=[]
+ const f=t?atlas60.pref(t):{},rank=t?.type==='randomRank'?widgetModel(t):null,seconds=rank?f.hold148:t?.type==='giftCinema'?f.duration71:0,queue=[]
  let last='',version=0,timer,ack,busy=false,ready=false,pulse,lastAt=0,closed=false
  let album=t?.type==='giftGallery'?widgetModel(t):null
  function reset(){
   version++;lastAt=0;last='';busy=false;queue.length=0;repeat.disabled=true;clearTimeout(ack);clearTimeout(timer)
   if(album)album=widgetModel(t)
+  if(rank)gxLadder.init(f,rank)
   post('reset');demo.reset(closed);note.textContent='Rehearsal cleared.'
  }
  function cleanup(){
@@ -142,7 +155,12 @@ function start(id,ids,original,slot){
     }
     gxGallery.play(t,album,null,'')
    }
-   const doc=album?prepare60(render60(t,album)):liveSample?await embedded(testFrame(t,sampleEvent(t,key))):original
+   if(rank&&!gxLadder.trial(t,rank,-1,key)){busy=false;note.textContent=rank.note;return}
+   if(rank&&widgetConfig?.type==='randomRank'&&JSON.stringify(atlas60.pref(widgetConfig))===JSON.stringify(f)){
+    gxLadder.trial(widgetConfig,widgetData,-1,key)
+    paintWidget();if($('widgetNotice'))$('widgetNotice').textContent=widgetData.note
+   }
+   const doc=rank?prepare60(render60(t,rank)):!t&&ids.includes('randomRank')?rankRun(slot,key,original):album?prepare60(render60(t,album)):liveSample?await embedded(testFrame(t,sampleEvent(t,key))):original
    if(epoch!==version||closed)return
    if(doc.length>24000000)throw Error('Use a smaller test file.')
    last=key;repeat.disabled=false;post('sample',{id:key,doc,seconds});if(!seconds&&liveSample)demo.remember({id:key,doc})
@@ -150,17 +168,17 @@ function start(id,ids,original,slot){
    clearTimeout(ack)
    ack=setTimeout(()=>{ready=false;note.textContent='No response. Open the test screen first.'},2000)
    timer=setTimeout(()=>{busy=false;next()},seconds*1000)
-  }catch(e){if(!closed&&epoch===version){busy=false;note.textContent='Could not show sample. Check the chosen gift, minimum and local file.'}}
+  }catch(e){if(!closed&&epoch===version){busy=false;note.textContent=ids.includes('randomRank')?'Recopy the current layer or scene to test its ranks.':'Could not show sample. Check the chosen gift, minimum and local file.'}}
  }
  pipe.onmessage=({data:m})=>{
   if(m?.ready&&m.room===demo.token()){ready=true;note.textContent='Connected to the test screen.';demo.redraw(m.ready)}
   if(m?.duplicate===last)note.textContent='Duplicate ignored · same event ID.'
   if(m?.ack&&m.ack!==last&&m.room===demo.token())note.textContent='Room updated · rehearsal only.'
-  if(m?.ack===last){clearTimeout(ack);note.textContent='Rehearsal received · '+(seconds?seconds+'s':'reset to clear')}
+  if(m?.ack===last){clearTimeout(ack);note.textContent=(rank?'Sample follow · '+rank.badge+' · ':'Rehearsal received · ')+(seconds?seconds+'s':'reset to clear')}
  }
  send.onclick=()=>{
   if(!ready){post('knock');note.textContent='Open the test screen first.';return}
-  if(seconds&&Date.now()-lastAt<f.cooldown71*1000){note.textContent='Cooldown active.';return}
+  if(seconds&&Date.now()-lastAt<(rank?1:f.cooldown71)*1000){note.textContent='Cooldown active.';return}
   if(seconds&&busy&&f.backlog71==='Skip new'){note.textContent='Animation in progress. Skipped.';return}
   if(queue.length>=12){note.textContent='Rehearsal queue full.';return}
   lastAt=Date.now();queue.push(crypto.randomUUID());if(busy)note.textContent='Queued · '+queue.length;next()

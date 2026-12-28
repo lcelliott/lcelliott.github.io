@@ -100,7 +100,7 @@ function draw(c,d,t,u){
  const indicator=(x,y)=>P('dim',circle(x,y,6,a)+circle(x,y,10,'none',stroke(a,1,.6)),3.14)
  const dial=(x,y,w,n)=>lens(x,y,w,n)+map(24,i=>group(x,y,1,line(`M0 -${w+11}v${i%6===0?-13:-6}`,i<24*n?a:ink,i%6?2:4,i<24*n?.9:.47),15*i))
  const helpers={k,id,f,p,run,fire,pace,pix,angle,scale,colour,back,dark,white,ringInk,num,head,v,target,r,pct,person,P,tag,mid,clear,stroke,arc,lens,tab,strip,cap,capValue,pip,rail,dot,gem,stamp,symbols,icon,crest,round,tile,write,indicator,dial}
- const rendered=(finish140.notice.active(c)&&finish140.notice.draw(c,d,t,u,helpers))||broadcast71.render(c,d,t,u,helpers)
+ const rendered=id==='randomRank'?gxLadder.draw(c,d,t,u,helpers):(finish140.notice.active(c)&&finish140.notice.draw(c,d,t,u,helpers))||broadcast71.render(c,d,t,u,helpers)
  if(rendered){ /* Composition wrote the art and its own intrinsic height. */ }
  else if((k==='goal'||k==='challenge')&&f.shape&&f.shape!=='Bar'||id==='downGoal'){
   const left=id==='downGoal',count=left?Math.max(0,target-v):v,frac=left?1-r:r,score=num(count)+(left?' left':' / '+num(target)),title=left?f.metric+' · '+head:head

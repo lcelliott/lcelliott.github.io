@@ -15,7 +15,7 @@ activeBoard|Top engagement|Rankings|Any|rank|Most active|0|1|One point per accep
 boardCycle|Leaderboard rotation|Rankings|Any|boards|Room leaders|0|1|Cycle between gifts, likes, shares, activity and points. Set the dwell time below.|leaderboard rotator top gifters sharers likers engagers points
 place|Live rank|Rankings|Climb|place|Gaming|31|430|Set your starting place and test a climb locally. No rankings are fetched.|room rank gap chart movement position
 league|League tracker|Rankings|Climb|league|Division B|64|100|Choose a division and test promotion locally. No platform data is connected.|level fragments league tracker movement tournament division time left crest badge
-randomRank|Rank drop|Recognition|Follow|badge|Welcome rank|1|1|Award a playful fictional title on follow. No prizes or paid entry.|random rank
+randomRank|Rank Reveal|Recognition|Follow|badge|Community rank|1|1|Give a new follower a random community title. Cosmetic only, with no game rating or prizes. Use Trigger to opt in.|rank drop random community rank ladder badge new follower
 roomScore|Battle record|Rankings|Score|arena|Match score|32|27|Edit team names. Add points to either side, finish a round or reset for a new opponent.|tiktok live battle score wins losses
 summit|Time on top|Games|Chat|summit|On the summit|0|20|Free challenge. A new player can claim the lead with !claim before time expires.|throne king hill
 pitch|Pitch podium|Games|Chat|pitch|Chat pitches|0|1|A free alternative to auctions. Submit !pitch and a short idea. Each alias gets one !pick vote by number.|live auction non bidding
@@ -72,7 +72,6 @@ currentFollowers|Current Followers|Counters|Follow|counter|Followers|24000|1|Pre
 })
 const extra=new Map(additions.map(t=>[t.id,t]))
 const register=list=>additions.forEach(t=>list.push({...t,i:list.length}))
-const levels=['Sparrow','Comet','Pulsar','Quasar','Supernova']
 const names=['Nova','Echo','Sol','Rune','Kai','Mika','Juno','Sky']
 const metrics=['Viewers','Likes','Comments','Shares','Followers','Gifts']
 const bands=['Gift','Like','Share','Activity','Points']
@@ -138,7 +137,7 @@ function fields(c){
  if(id==='spotShow'){sel('mode','Cue',['Follow','Gift','Like','Subscribe','Share','Chat','Join']);sel('display','After the cue',['Hold for layout','Clear after 4s']);str('line','Second line','Glad you’re here',32)}
  if(id==='subRank')num('level','Initial level',6,1,100)
  if(id==='pointCard'){num('points','Initial points',240,0,999999);num('every','Points per level',500,1,999999)}
- if(id==='randomRank'){str('list','Titles · comma-separated',levels.join(', '),100);str('odds','Relative weights · one per title','50, 24, 16, 8, 2',48)}
+ if(id==='randomRank')gxLadder.fields(sel,num,str)
  if(id==='giftCount')sel('selected','Count',['Any gift',...available])
  if(['giftTrio','giftLoop'].includes(id))for(let j=0;j<3;j++)sel('item'+j,'Gift '+(j+1),available,['Rose','Heart Me','Lion'][j])
  if(id==='actionStrip'){sel('source','Show',['Your prompts','Enabled chat rules']);str('list','Prompts · comma-separated','!points, !join, !vote a, !roll',140)}
@@ -248,7 +247,7 @@ function seed(c,d){
  if(id==='relayWord')d.chain=[f.start.toUpperCase().replace(/[^A-Z]/g,'')||'ORBIT']
  if(id==='survival')d.roster=unique(listOf(f.list,12))
  if(id==='pitch'){d.ideas=unique(listOf(f.list,4)).map(s=>[s,0]);d.voters=new Set()}
- if(id==='randomRank'){d.titles=listOf(f.list);d.badge=d.titles[0]||'Nova'}
+ if(id==='randomRank')gxLadder.init(f,d)
  if(id==='keys')d.key=-1
  if(t.kind==='rank'&&['shareBoard','activeBoard','ranks'].includes(id)){
   let b=score(q,id==='shareBoard'?'Share':id==='ranks'?'Gift':'Activity')
@@ -289,12 +288,7 @@ function giftEq(n,e){
  return wanted&&rec?wanted===rec:String(e.gift||'').toLowerCase()===n.toLowerCase()||!!wanted&&wanted===String(e.gift)
 }
 function coinValue(e){return number(e.coins??e.diamondCount??e.diamond_count??gifts[available.find(n=>giftEq(n,e))]?.[1],0,999999,0)}
-function weighted(f,len){
- const weights=listOf(f.odds).map(s=>number(s,0,99999,1))
- if(weights.length!==len||!weights.some(Boolean))return Math.floor(Math.random()*len)
- let cursor=Math.random()*weights.reduce((s,n)=>s+n,0)
- return Math.max(0,weights.findIndex(w=>(cursor-=w)<0))
-}
+
 function tally(d,f){
  const sums=d.totals.slice()
  if(f.teams==='2 v 2')return [sums[0]+sums[2],sums[1]+sums[3]]
@@ -353,6 +347,7 @@ function play(c,d,e,side=0,op=''){
   d.note='Sample profile · '+value.toLocaleString('en-GB')+' followers'
   return true
  }
+ if(id==='randomRank')return gxLadder.play(c,d,e)
  if(gxGallery.play(c,d,e,op))return true
  const goal=k==='goal'&&!['milestone','campaign','train'].includes(id)||id==='challenge'
  const activity=['feed','rank'].includes(k)&&!['collection','pointsBoard','likesBoard'].includes(id)
@@ -513,7 +508,6 @@ function play(c,d,e,side=0,op=''){
  case 'pointCard':
   if(raw&&!same(raw,'!points'))return stop('Use !points')
   d.value=raw?desk.snapshot54().points.get(key)||0:d.value+amount;d.person=user;break
- case 'randomRank':d.badge=d.titles[weighted(f,d.titles.length)]||'Nova';d.person=user;break
  case 'lastCycle':case 'lastRail':
   d.focus=events.indexOf(event);d.last[d.focus][1]=user;return next(event+' · '+user)
  case 'statLoop':
@@ -552,7 +546,7 @@ const legacyHints={
  follow:'Use follows during this session or the last verified account total. The editor uses samples.',likes:'Count the likes in each sample, not just the number of events.',shares:'Celebrate a share target.',gifts:'Count completed gift units. Choose a specific gift in the library.',timer:'Start, pause or adjust your countdown. Extensions are capped per session.',ranks:'Rank by gift count and animate new positions.',battle:'Practise both scores here. Stream Lab accepts !team a and !team b.',chat:'A short, readable list of chat messages.',hearts:'Send a stream of hearts on likes.',jar:'Drop gifts into a transparent jar. Set its capacity.',count:'Switch between new follows this session and the verified account total. Samples never overwrite a profile.',watch:'Set the starting audience reading.',stats:'Show viewers, likes and activity together.',last:'Display the newest interaction.',lastFollow:'Recognise the newest follower.',lastGift:'Display your latest supporter.',welcome:'A follower thank-you. Use Actions for automatic cues.',entrance:'A welcome when a viewer joins.',level:'Show a sample gifter level increase.',challenge:'Track one gift challenge.',poll:'Two choices. Practise a vote here or use Stream Lab for one vote per alias.',wall:'React to chat with animated emblems.',burst:'Use the gift library to replace the star with a matching icon.',news:'Alternate two messages on cue.',social:'Display your social handles one at a time.',ticker:'Mix events or filter by audience and event type.',spot:'Bring a single message on screen.',topGift:'Highest single gift value. Counts are shown separately.',topStreak:'Best consecutive gift count. Rose is the sample. No native gift video is bundled.',wheel:'Rotate through eight free activity prompts.',train:'Build a 30-second chain of activity.',milestone:'Show successive follower targets.',collection:'See the most collected gifts, ranked by units.',likesBoard:'Rank by total likes.',pointsBoard:'Compare points in this local rehearsal.',fanBadge:'Greet a fan and display their fan club level.',playing:'Uses the title marked on air. No audio or service is connected.',guess:'Practise !guess in Stream Lab.',disc:'Try !drop in Stream Lab. Points are for practice only.',draw:'Use !join in Stream Lab. Free draws with no prizes.',campaign:'Count a set of gifts over a campaign.',giftAlert:'Welcome a gift on screen. Use Actions for automatic cues.'
 }
 const help=t=>t.help||legacyHints[t.id]||''
-const labels={giftGallery:'Unlock next gift',followEquals:'Test follow',likeEquals:'Test like',giftCinema:'Test gift animation',tapRun:'Send taps',place:'Add points',league:'Add progress',boardCycle:'Next table',roomScore:'Point A',prediction:'Vote A',summit:'Take lead',pitch:'Try a vote',survival:'Eliminate one',roll:'Roll',compass:'Try answer',cipher:'Try word',missing:'Try letter',scramble:'Try answer',relayWord:'Add word',odd:'Try a pick',raid:'Send likes',queue:'Join queue',pointCard:'Show points',giftLoop:'Next gift',giftTrio:'Add gift',songQueue:'Refresh queue',snow:'Stir flakes',ice:'Freeze',cameraSkin:'Run lights',pet:'Recharge',keys:'Tap pad',actionStrip:'Next prompt',spotShow:'Play alert',statLoop:'Next stat',lastCycle:'Next event',randomRank:'Reveal rank',firework:'Launch',downGoal:'Add progress',customGoal:'Add step'}
+const labels={giftGallery:'Unlock next gift',followEquals:'Test follow',likeEquals:'Test like',giftCinema:'Test gift animation',tapRun:'Send taps',place:'Add points',league:'Add progress',boardCycle:'Next table',roomScore:'Point A',prediction:'Vote A',summit:'Take lead',pitch:'Try a vote',survival:'Eliminate one',roll:'Roll',compass:'Try answer',cipher:'Try word',missing:'Try letter',scramble:'Try answer',relayWord:'Add word',odd:'Try a pick',raid:'Send likes',queue:'Join queue',pointCard:'Show points',giftLoop:'Next gift',giftTrio:'Add gift',songQueue:'Refresh queue',snow:'Stir flakes',ice:'Freeze',cameraSkin:'Run lights',pet:'Recharge',keys:'Tap pad',actionStrip:'Next prompt',spotShow:'Play alert',statLoop:'Next stat',lastCycle:'Next event',randomRank:'Test random rank',firework:'Launch',downGoal:'Add progress',customGoal:'Add step'}
 const typed={summit:'!claim',pitch:'!pick 1',survival:'!in',roll:'!roll',compass:'Answer',cipher:'Five letters',missing:'A letter',scramble:'Answer',relayWord:'Next word',odd:'1–4',queue:'!join',pointCard:'!points',prediction:'!vote b'}
 const extras={
  pitch:[['close','End voting']],roomScore:[['b+','Point B'],['close','Final'],['again','Rematch']],
@@ -565,6 +559,7 @@ const padLabels=f=>f.keys==='Arrows'?['↑','←','↓','→']:f.keys==='Pad'?['
 function testBar(c){
  const f=pref(c),id=c.type
  if(id==='giftGallery')return gxGallery.testBar(c)
+ if(id==='randomRank')return gxLadder.controls(f)
  let options=[...broadcast71.tryButtons(c),...(extras[id]||[])]
  if(id==='roomScore'&&f.teams!=='1 v 1')options.splice(1,0,['c+','Point C'],['d+','Point D'])
  const bar=options.map(([key,title])=>`<button type="button" data-atlas="${key}" onclick="atlas60.operate('${key}')">${title}</button>`).join('')
@@ -666,14 +661,14 @@ function edit(el){
   const other=Object.keys(f).find(key=>key!==name&&key.startsWith('item')&&f[key]===f[name])
   if(other){f[other]=old;document.querySelector('[data-setting='+other+']').value=old}
  }
- if(name==='odds'){
-  const a=listOf(f.odds,12)
-  if(a.length!==listOf(f.list).length||a.some(x=>!/^\d{1,5}$/.test(x))||!a.some(x=>Number(x)>0)){el.value=old;return toast('Use a whole number per title, at least one greater than zero.')}
+ if(c.type==='randomRank'&&(name==='odds'||name.startsWith('weights148_'))){
+  const n=name==='odds'?listOf(f.list).length:6
+  if(!gxLadder.parsed(f[name],n)){el.value=old;return toast('Use '+n+' comma-separated weights, 0–99999. At least one must be positive.')}
  }
  if(name==='list'){
   const arr=listOf(f.list,12)
   if(c.type==='randomRank'){
-   if(arr.length>6||arr.length<2||unique(arr).length!==arr.length){el.value=old;return toast('Enter two to six different titles')}
+   if(arr.length>6||arr.length<2||arr.length!==f.list.split(',').length||unique(arr).length!==arr.length){el.value=old;return toast('Enter two to six different titles')}
    if(arr.length!==listOf(f.odds).length){f.odds=arr.map(()=>1).join(', ');document.querySelector('[data-setting="odds"]').value=f.odds}
   }
   if(c.type==='statLoop'&&(arr.length!==6||arr.some(x=>!/^\d{1,6}$/.test(x)))||!arr.length||c.type==='survival'&&unique(arr).length<2){el.value=old;return toast(c.type==='statLoop'?'Use six numbers, separated by commas.':'Check your list. At least two names for knockout.')}
@@ -683,6 +678,9 @@ function edit(el){
   else c.sessionDigits147=c.studio60?.digits||'Short'
  }
  c.studio60={...c.studio60,...f};widgetDirty=true
+ if(c.type==='randomRank'&&(name==='ladder148'||name==='join148'||name==='list'||name==='alias'||name==='odds'||name.startsWith('weights148_'))){
+  widgetData=widgetModel(c);drawEditor();document.querySelector('[data-setting="'+name+'"]')?.focus({preventScroll:true});return
+ }
  if(name==='basis147'){
   if(f[name]==='Account total')c.studio60.digits=c.digits147||'Exact'
   else c.studio60.digits=c.sessionDigits147||'Short'

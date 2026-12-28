@@ -35,7 +35,7 @@ function inkMotion(root){
   const body=cast?playback:node.querySelector('[data-content]')
   const one=s=>body.querySelector(s),pick=s=>Array.from(body.querySelectorAll(s))
   const big=mode==='Expressive',speed=ms==='Fast'?.76:ms==='Slow'?1.32:1
-  const glass=finish==='2-5',world=finish?.startsWith('6-'),pixel=['1-3','2-1','4-1','5-0','6-4'].includes(finish)
+  const glass=finish==='2-5',world=finish?.startsWith('6-')||finish?.startsWith('7-'),pixel=['1-3','2-1','4-1','5-0','6-4'].includes(finish)
   const priority={
    fill:'[data-fill146],.liquidIn,.app144,[data-beat],.gain60,.draw60',
    heart:'.heartBeat,[data-fill146],.live60,.app144',
@@ -266,7 +266,7 @@ const mx=(()=>{
  inkMotion(document)
  function offline(s){
  if(!s.includes('data-mx='))return s
- const src='('+inkMotion.toString()+')(document)',hash="'sha256-GgHoZNnn4AYFStPumf0by25K+ZvSciUOG22v6/F7rjM='"
+ const src='('+inkMotion.toString()+')(document)',hash="'sha256-07+FF4JjMG+ZqTsJQGzl15TdK6Ohdg3kCmvTGmP2FG8='"
  return s.replace(/script-src 'none'|default-src 'none';(?![^"]*script-src)/,m=>(m.startsWith('default')?m:'')+'script-src '+hash+';').replace('</style>',()=>style+'</style>').replace(/(<\/body>[^]*)?$/,m=>'<script>'+src+'</script>'+m)
  }
 
