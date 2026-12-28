@@ -220,7 +220,7 @@ const shell60=(()=>{
    const panel=$('checklist60')
    if(!panel||wiz31!==6)return
    const r=draftRule()
-   const conditions=[r.event,r.role,r.event==='Chat'?'Contains '+r.word:'',r.event==='Gift'?[r.gift||'All gifts','At least '+r.amount,r.minCoin?r.minCoin+'+ coins':''].filter(Boolean).join(' · '):''].filter(Boolean)
+   const conditions=[r.event,r.role,entry145.describe(r),r.event==='Chat'?'Contains '+r.word:'',r.event==='Gift'?[r.gift||'All gifts','At least '+r.amount,r.minCoin?r.minCoin+'+ coins':''].filter(Boolean).join(' · '):''].filter(Boolean)
    panel.innerHTML=`<dl>
     <dt>When</dt><dd>${esc(conditions.join(' · '))}</dd>
     <dt>Then</dt><dd class="order60">${r.acts.map((a,j)=>'<span><i>'+(j+1)+'</i>'+esc(effects[a])+'</span>').join('')}</dd>

@@ -588,3 +588,53 @@ body:has(#widgetHub .sheets71[open]){overflow:hidden}
 @media(prefers-reduced-motion:reduce){
  #app .layouts143 button,#app .layouts143 button:before{transition:none}
 }
+
+
+/* Viewer entrances. Scoped to the optional Join family and its Browse tile. */
+#app #alertGrid29 .unit60[data-id=a7]{display:flex;flex-direction:column}
+#app #alertGrid29:has([data-id=a7]) .unit60:not([data-id=a7]) .thumb{flex:1 0 auto}
+#app #alertGrid29 .unit60[data-id=a7] .toRule60{bottom:56px}
+#app #alertGrid29 .unit60[data-id=a7] .tileText{min-height:66px}
+#app .tierSteps145{display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;background:#111e30;border-top:1px solid #27384f;min-height:45px}
+#app .tierSteps145 span{font:600 12px/1.2 var(--ui60);text-align:center;color:#a0f4fc}
+#app .tierSteps145 button{padding:0;display:grid;place-items:center;min-width:44px;height:44px;min-height:44px;border:0;border-radius:8px;color:#9feafa;background:transparent}
+#app .tierSteps145 button svg{stroke:currentColor;background:#1b2d40;border-radius:7px;outline:1px solid #34495e;box-sizing:content-box;padding:6px}
+#app .tierSteps145 button:active svg{color:#0c1d2c;background:#a6f6fb}
+#app #visualRules #joinOptions145{margin:14px 0;border:1px solid #2d4156;padding:14px;border-radius:14px;background:#0c1624}
+#app #joinOptions145 label.opt145{display:flex;align-items:center;gap:11px;font:600 15px/1.4 var(--ui60);color:#f7f9ff;margin:0;min-height:44px;cursor:pointer}
+#app #joinOptions145 input[type=checkbox]{margin:0;width:19px;height:19px;flex-shrink:0;min-height:0;padding:0;accent-color:#77ecfa}
+#app #joinOptions145 small,#app #joinOptions145 p,#app #entryDeck145 small,#app .entryRule145 small{display:block;font:480 13px/1.45 var(--ui60);color:#bacbdf;margin:4px 0}
+#app #gates145{margin-top:14px;border-top:1px solid #233748;padding-top:2px}
+#app #gates145 .tiers145{margin:14px 0 10px;border:0;padding:0;min-inline-size:0}
+#app #gates145 legend{font:600 14px/1.5 var(--ui60);color:#d4e5fa;margin-bottom:6px}
+#app #gates145 .tiers145>div,#app #tierRail145{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}
+#app #gates145 .tiers145 label,#app #entryDeck145 #tierRail145 button{border:1px solid #35455c;border-radius:10px;background:#131f30;color:#f2f9ff;line-height:1.3;min-width:0;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;margin:0;padding:5px 1px;gap:5px;display:flex;align-items:center;justify-content:center;flex-direction:column;letter-spacing:-.015em}
+#app #gates145 .tiers145 label:has(:checked),#app #entryDeck145 #tierRail145 button[aria-pressed=true]{border-color:#5ee9fb;background:#0c3540;color:#b5fafc}
+#app #gates145 .tiers145 label:has(:disabled){opacity:.6;background:#121b29;border-color:#3a4759;cursor:default}
+#app #gates145 .tiers145 label:has(:disabled) input{opacity:.35}
+#app #entryDeck145 #tierRail145 button[data-muted=true]{border-style:dashed;color:#acbfd1}
+#app #entryDeck145{padding:0 1px 10px}
+#app #entryDeck145 .tierHead145{display:flex;align-items:center;justify-content:space-between;gap:6px}
+#app #entryDeck145 .tierHead145 b{color:#f3fbff;font:600 14px/1.2 var(--ui60)}
+#app #entryDeck145 .tierHead145 button{background:none;color:#84edff;border:0;min-height:44px;padding:4px 2px;font-weight:600}
+#app #gates145 #summary145,#app #entryDeck145 #explain145{color:#8af1ff}
+#app #ruleShelf .ruleTitle{flex-wrap:wrap}
+#app #ruleShelf .ruleTitle button{font-size:14px;padding:10px 12px}
+#app #ruleShelf .entryRule145{border-top:1px solid #273a50;margin:10px 0 2px;padding-top:10px}
+#app #ruleShelf .direct145{display:flex;flex-wrap:wrap;align-items:end;gap:8px}
+#app #ruleShelf .direct145 label{font-size:13px;margin:0;min-width:92px;max-width:130px}
+#app #ruleShelf .direct145 :is(select,button,a){padding:9px 12px;min-height:44px;display:inline-flex;align-items:center;font-size:13px;line-height:1.26;margin:0}
+#app #ruleShelf .direct145 a{color:#8cf2ff;text-underline-offset:4px}
+#app #ruleShelf .receipt145{margin:6px auto 10px;max-width:480px}
+#app #ruleShelf .receipt145 .rxOut{transform:none!important;position:static!important;width:100%!important;height:auto!important}
+#app #visualRules #levelToken145:not([hidden]){display:inline-flex}
+#app :is(.tierSteps145 button,#entryDeck145 button,.direct145 a,.direct145 button):focus-visible{outline:2px solid #a2f1ff;outline-offset:-3px}
+@media(max-width:480px){
+ #app #visualRules #joinOptions145{padding:11px}
+ #app #gates145 .tiers145>div{gap:4px}
+ #app #gates145 .tiers145 label{font-size:clamp(11px,3vw,13px);min-height:60px}
+ #app #ruleShelf>.ruleTitle h2{width:100%}
+ #app #ruleShelf .ruleTitle button{flex:1;white-space:nowrap}
+ #app #ruleShelf .direct145 label{width:100%;display:flex;max-width:none;align-items:center;justify-content:space-between}
+ #app #ruleShelf .direct145 select{max-width:54%}
+}

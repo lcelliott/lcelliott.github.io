@@ -263,7 +263,7 @@ const studio60=(()=>{
   const alerts=all||widgetGroup==='Alerts'||faves?alertTiles29.filter(([i])=>!faves||stars.has('a'+i)): []
   if(!saved)matches.sort((a,b)=>a.rank-b.rank)
   const init=matches.length
-  for(const [i,name] of alerts)matches.push({key:'a'+i,rule:i,name:name+' alert',terms:(name+' alert trigger rule '+examples[i].title).toLowerCase()})
+  for(const [i,name] of alerts)matches.push({key:'a'+i,rule:i,name:name+' alert',terms:(name+' alert trigger rule '+examples[i].title+(i===7?' viewer entrance viewer join welcome badge gifter level tiers 10 20 30 40 50':'' )).toLowerCase()})
   $('presetLink').innerHTML=icon('book')+'<span>My presets · '+widgetPresets.length+'</span>'
   $('presetLink').setAttribute('aria-label','My presets, '+widgetPresets.length+' saved')
   const cells=matches.map((it,index)=>{
@@ -290,7 +290,7 @@ const studio60=(()=>{
    return `<article class="widgetTile unit60" data-type="${id}" data-id="${key}">
      <button class="pickWidget" aria-label="${isRule?'Create a rule for':'Edit'} ${title}" onclick="${action}">
      <span class="thumb" aria-hidden="true" data-thumb="${index}"></span>${caption}
-     <span class="tileText"><b>${title}</b><small>${sub}</small></span></button>${link}
+     <span class="tileText"><b>${title}</b><small>${rule===7?'Join · 5 tiers':sub}</small></span></button>${link}${rule===7?entry145.cardSteps():''}
      ${saved?`<div class="row"><button onclick="copyWidget(${j})">Duplicate</button><button onclick="removeWidget(${j})">Remove</button></div>`:`<button title="${stars.has(key)?'Unstar':'Star'}" class="fav60" aria-label="Favourite ${title}" aria-pressed="${stars.has(key)}" onclick="studio60.star(this,'${key}')">${icon('star')}</button>`}
    </article>`
   })
