@@ -3,7 +3,7 @@
 'use strict'
 const dialogue140=(()=>{
  const bridge=gixBridge140,{uid,roles}=bridge,key='goatix-role-chats-v1'
- const up=()=>$('dialogue140'),box=()=>$('gBox'),image=r=>'gix-'+guides140.art[r]+'.webp',word=()=>studioName24('GIX')
+ const up=()=>$('dialogue140'),box=()=>$('gBox'),image=r=>'gix-'+guides140.art[r]+'.webp'+(r==='designer'?'?v=150':''),word=()=>studioName24('GIX')
  const allowedActions=[1,2,3,4,6,7,8,9,10,11,12,13,14,15,16,17,18,'manage','profile','design','overlay','deck']
  const memory=new Map(),drafts=new Map(),uploads=new Map(),takes=new Map(),active=new Map(),pending=new Map()
  const current=()=>active.get(role),mine=m=>m&&m.creatorId===gix140.id()&&m.role===role
@@ -582,4 +582,176 @@ const dialogue140=(()=>{
   return ()=>{remember();endMedia();window.visualViewport?.removeEventListener('resize',resize);window.visualViewport?.removeEventListener('scroll',resize)}
  }
  return {page,start,tools,prepare,open,back,restore,switchRole,search,side,create,choose,drop,remember,send,startPrompt,edit,again,markRead,retry:again,respond,copy,copyQ:(id,b)=>copy(id,b,true),down:id=>rate(id,-1),up:id=>rate(id,1),correct,saveNote,speak,dictate,fit,clearContext,contextOff,cancel,attach,detach,retryFile,cancelFile,useFile,removeFile,perform,variant,showPreview,refreshProfile,notify,clearAll,retain,retains:()=>saveHistory,exportLocal}
+})()
+
+/* The standing, editing, coaching and artist passes are offline renders of the
+   same articulated rig. No webcam, remote analysis or per-frame WebGL here. */
+;(()=>{
+ const root=document.documentElement
+ if(root.hasAttribute('data-source71')||!('IntersectionObserver'in window))return
+ const calm=matchMedia('(prefers-reduced-motion:reduce)')
+ const active=new Map(),sheets=new Map()
+ let rAF=0,next=0,watch=0,serial=0,sleep=0
+ const quiet=()=>calm.matches||root.classList.contains('calmStudio')
+ const suspended=()=>quiet()||document.hidden||!!document.querySelector('#boot[open]:not(.leaving)')
+ const io=new IntersectionObserver(batch=>{
+   for(const {target,isIntersecting} of batch){
+     const p=active.get(target)
+     if(!p)continue
+     p.visible=isIntersecting
+     if(isIntersecting)prime(p)
+     else p.canvas?.getAnimations?.().forEach(a=>a.pause())
+   }
+   schedule()
+ })
+ const intro='.landing60 .pilot14,.top .gFace,#companion[open] .gFace,#coach32 h2>img:first-child,#post34 header>img:first-child,.ceHead>img:first-child,#me140[open] .askMe140>img,.roleFigure140>img,.turnChat140:last-child .answer140>img'
+ function load(role){
+   const key=role==='standard'?'gix-pilot':'gix-salute-v3'
+   if(sheets.has(key))return sheets.get(key)
+   const promise=new Promise(ok=>{
+     const img=new Image()
+     img.decoding='async'
+     img.onload=()=>ok((key==='gix-pilot'?img.naturalWidth===2736&&img.naturalHeight===1368:img.naturalWidth===2160&&img.naturalHeight===3240)?img:null)
+     img.onerror=()=>ok(null)
+     img.src=key+'.webp?v=150'
+   })
+   sheets.set(key,promise)
+   return promise
+ }
+ function draw(p,i){
+   if(i===p.f)return
+   const id=i+p.offset,w=p.size
+   p.ctx.clearRect(0,0,w,w)
+   p.ctx.drawImage(p.sheet,id%6*w,Math.floor(id/6)*w,w,w,0,0,w,w)
+   p.f=i
+ }
+ function wake(p){
+   if(!p.canvas||suspended())return
+   p.canvas.getAnimations?.().forEach(a=>a.playState==='paused'&&a.play())
+ }
+ async function prime(p){
+   if(suspended()||!p.visible||!p.node.isConnected)return
+   if(p.canvas)return wake(p)
+   if(p.busy)return
+   p.busy=true
+   p.sheet=await load(p.role)
+   p.busy=false
+   if(!p.sheet||suspended()||!p.node.isConnected||!p.visible||p!==active.get(p.node))return
+   const el=p.node,c=document.createElement('canvas')
+   c.className='pose150'
+   c.setAttribute('aria-hidden','true')
+   c.width=c.height=p.size
+   const ctx=c.getContext('2d')
+   if(!ctx)return
+   p.ctx=ctx
+   draw(p,0)
+   p.canvas=c
+   // Swap only after the rendered frame is painted. Images retain their
+   // intrinsic dimensions and alt text, including when no atlas can load.
+   if(el.tagName==='IMG'){
+     const frame=document.createElement('span')
+     frame.className='figure150'
+     el.replaceWith(frame)
+     frame.append(el,c)
+     p.frame=frame
+   }else{el.append(c);el.classList.add('cast150')}
+   p.start=performance.now()
+   if(c.animate)p.breathe=c.animate([
+     {transform:'translateY(0) rotate(0deg)'},
+     {transform:'translateY(-1.45%) rotate(-.6deg)',offset:.37},
+     {transform:'translateY(-.3%) rotate(.35deg)',offset:.8},
+     {transform:'translateY(0) rotate(0deg)'}
+   ],{duration:4100+(p.seed%6)*235,iterations:Infinity,easing:'ease-in-out'})
+   schedule()
+ }
+ function remove(p){
+   io.unobserve(p.node)
+   active.delete(p.node)
+   p.breathe?.cancel()
+   if(p.frame&&p.node.parentElement===p.frame)p.frame.replaceWith(p.node)
+   p.canvas?.remove()
+   p.node.classList.remove('cast150')
+ }
+ function collect(){
+   watch=0
+   for(const p of active.values()){
+     if(!p.node.isConnected||quiet()||p.node.closest('.turnChat140:not(:last-child)')||p.node.closest('dialog:not([open])'))remove(p)
+     else if(suspended())p.breathe?.pause()
+     else prime(p)
+   }
+   if(quiet())return
+   for(const el of document.querySelectorAll(intro)){
+     if(active.has(el)||el.closest('dialog:not([open])'))continue
+     const role=el.tagName==='IMG'?/^gix-(standard|coach|edit|artist)\.webp$/.exec(el.getAttribute('src').split('?')[0])?.[1]:'standard'
+     if(!role)continue
+     const p={node:el,role,size:role==='standard'?456:360,offset:({edit:0,coach:18,artist:36})[role]||0,seed:serial++,f:-1,position:0,last:0,start:0,lookUntil:0}
+     active.set(el,p)
+     io.observe(el)
+   }
+   schedule()
+ }
+ function queue(){if(!watch)watch=requestAnimationFrame(collect)}
+ function schedule(){
+   clearTimeout(sleep)
+   if(!rAF&&!suspended()&&[...active.values()].some(a=>a.visible&&a.canvas))rAF=requestAnimationFrame(tick)
+ }
+ function tick(now){
+   rAF=0
+   if(document.hidden||quiet())return
+   let visible=0,rest=1000
+   if(now<next){schedule();return}
+   next=now+32
+   for(const p of active.values()){
+     if(!p.visible||!p.canvas||!p.node.isConnected)continue
+     visible++
+     const t=(now-p.start)/1000
+     const reply=p.node.closest('#dialogue140')
+     const listening=reply&&['focus','message.processing','responding'].includes(reply.dataset.mood)
+     const interval=5.8+p.seed%5*.34,phase=(t+(p.node.matches('.gFace')?2.1:0))%interval
+     const turn=phase<1.85?Math.sin(phase/1.85*Math.PI)**2:0
+     const look=p.lookUntil>now ? 1 : listening ? .6+.3*turn : turn
+     const dt=Math.min(62,now-(p.last||now))
+     p.last=now
+     p.position+=(look-p.position)*(1-Math.exp(-dt/(look>p.position?145:213)))
+     if(phase<1.85||Math.abs(look-p.position)>.015||p.lookUntil>now)rest=0
+     else rest=Math.min(rest,1000*(interval-phase))
+     draw(p,Math.round(p.position*17))
+   }
+   if(visible&&!suspended()){
+     if(rest<42)rAF=requestAnimationFrame(tick)
+     else sleep=setTimeout(schedule,rest)
+   }
+ }
+ function greet(e){
+   if(suspended())return
+   for(const p of active.values()){
+     if(!p.visible)continue
+     const el=p.frame||p.node
+     const host=el.closest('.helpButton,.roleFigure140,.homeBtns60,.askMe140,#coach32 h2,.ceHead,#post34 header')||el
+     let targeted=host.contains(e.target)
+     if(!targeted&&p.node.matches('.pilot14')&&e.target.closest('.deck60')){
+       const r=el.getBoundingClientRect()
+       targeted=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom
+     }
+     if(targeted){p.lookUntil=performance.now()+(e.type==='pointerdown'?890:640);schedule()}
+   }
+ }
+ // Listen to route and chat replacements, not per-frame SVG/overlay attributes.
+ function begin(){
+   document.addEventListener('visibilitychange',()=>{if(document.hidden){for(const p of active.values())p.breathe?.pause()}else queue()})
+   calm.addEventListener('change',queue)
+   window.addEventListener('gxpage',queue)
+   window.addEventListener('pageshow',queue)
+   for(const e of ['pointerover','pointerdown','focusin'])document.addEventListener(e,greet,{passive:true})
+   const changes=new MutationObserver(entries=>{
+     for(const e of entries){
+       if(e.type==='attributes'||e.target===document.body||e.target.id==='app'||e.target.closest?.('#dialogue140,#me140,#coach32,.ceLead,#post34')){queue();break}
+     }
+   })
+   changes.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['open','data-mood']})
+   changes.observe(root,{attributeFilter:['class']})
+   queue()
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',begin,{once:true})
+ else begin()
 })()

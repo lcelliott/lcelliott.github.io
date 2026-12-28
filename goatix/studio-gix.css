@@ -236,3 +236,19 @@ body:has(#me140[open]) {overflow:hidden}
  @keyframes dot142{0%,60%,100%{opacity:.68;transform:none}30%{opacity:1;transform:translateY(-3px)}}
 }
 @media(pointer:coarse){#dialogue140 .trail140 summary,#app #dialogue140 .markRead140{min-height:44px}}
+
+/* Retain the intrinsic box while switching from the approved still to the
+   first decoded connected-body render. The original remains the alt source. */
+.figure150{position:relative;display:block;flex:none;align-self:center;aspect-ratio:1}
+.figure150>img{display:block!important;width:100%!important;height:100%!important;opacity:0!important;animation:none!important}
+.figure150>.pose150,.cast150>.pose150{display:block;object-fit:contain;padding:0;width:100%;height:100%;max-height:none;max-width:none}
+.figure150>.pose150{position:absolute;inset:0}
+#app .landing60.hub14 .deck60 .pilot14.cast150,html body .layout .gFace.cast150,html body #companion .gFace.cast150{background:none!important;mix-blend-mode:normal!important}
+#coach32 h2>.figure150{width:60px}
+#post34 header>.figure150{width:clamp(92px,10vw,143px)}
+.ceHead>.figure150{width:70px}
+.askMe140>.figure150{width:78px}
+#dialogue140 .roleFigure140>.figure150{width:100%}
+#dialogue140 .answer140>.figure150{width:100%;align-self:start;margin-top:-5px}
+@media(max-width:720px){#coach32 h2>.figure150{width:44px}}
+@media(prefers-reduced-motion:reduce){.cast150 canvas,.figure150 canvas{animation:none!important}}
