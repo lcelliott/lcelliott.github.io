@@ -6,7 +6,7 @@ function inkMotion(root){
   if(seen.has(svg)||!svg.isConnected||!svg.animate||reduce.matches||svg.closest('.adjusting,.thumb,.skinPicker'))return
   seen.add(svg)
   const {mx:mode,mk:kind,mp,ms,mv,mt,mo}=svg.dataset
-  if(mode==='Off')return
+  if(mode==='Off'||svg.dataset.look140==='2-5')return // Glass enters as one notification, never letter by letter.
   const k=+mp||2,big=mode==='Expressive',f=ms==='Fast'?.72:ms==='Slow'?1.34:1
   const all=s=>Array.from(svg.querySelectorAll(s))
   const play=(el,keys,time,delay=0,easing='cubic-bezier(.17,.8,.28,1)')=>{
@@ -165,7 +165,7 @@ const mx=(()=>{
  inkMotion(document)
  function offline(s){
  if(!s.includes('data-mx='))return s
- const src='('+inkMotion.toString()+')(document)',hash="'sha256-KVUoNlQP++PVlVF4efIIQTAduS2pPunPWe9z1nXtXUo='"
+ const src='('+inkMotion.toString()+')(document)',hash="'sha256-h8IiUtYeQls+Fygm0XMvj+0RPfBbXEQtRqV8Jgmot8Q='"
  return s.replace(/script-src 'none'|default-src 'none';(?![^"]*script-src)/,m=>(m.startsWith('default')?m:'')+'script-src '+hash+';').replace('</style>',()=>style+'</style>').replace(/(<\/body>[^]*)?$/,m=>'<script>'+src+'</script>'+m)
  }
  function ambient(c,t,d,h,a){
