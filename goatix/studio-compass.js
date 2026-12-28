@@ -4,7 +4,7 @@ const compass140=(()=>{
  const groups=[
   ['Studio','Stream tools',1,[0,1,2,3,4]],
   ['Chat','Audience',10,[14,13,11,17,18]],
-  ['GIX','Your tools',7,[5,6,7,15]],
+  ['GIX','Your tools',7,[5,19,6,7,15]],
   ['Learn','Practice',15,[12,16]],
   ['Account','Workspace',9,[8,9,10]]
  ]
@@ -16,29 +16,75 @@ const compass140=(()=>{
  ['Style packs','See your branding on an overlay.',2]]
  const symbolFor=[1,10,7,15,9]
  const profile=()=>['Gaming','Talk','Backup'][lab54.profile()]
+ // A one-click route stays a route. Category buttons only change the panel,
+ // so finding a tool cannot navigate away from a draft by accident.
+ const rail=[
+  ['Home',0,0],['Live',1],['Overlays',2],['Actions',3],['Speech',4],['Sounds',13],
+  ['Chat',null,1],['GIX',null,2],['Learn',null,3],['Account',null,4]
+ ]
+ const direct={
+  0:['My workspace',[0,8,12,11,14]],
+  1:['Live tools',[1,3,4,13,12]],
+  2:['Overlay Studio',[2,8,3]],
+  3:['Events',[3,13,4,14,2]],
+  4:['Speech',[4,13,3,14]],
+  13:['Sound',[13,4,11,3]]
+ }
  function nav(i,chosen){
   const root=$('nav'),active=Math.max(0,groups.findIndex(g=>g[3].includes(i)))
   const n=Number.isInteger(chosen)?chosen:active
-  const [txt,title,,ids]=groups[n],[hint,label,j]=prompts[n]
-  root.innerHTML=`<div class="spine140" role="group" aria-label="Studio sections">${groups.map(([key,h,id,idx],a)=>`<button type="button" aria-expanded="${a===n}" aria-controls="panel140" data-spine="${a}" ${a===active?'data-active=""':''} onclick="compass140.choose(${a})" title="${idx.map(k=>esc(routes53[k].label)).join(' · ')}">${symbol(id)}<span>${studioName24(key)}</span></button>`).join('')}</div>
+  const context=chosen===undefined&&direct[i]
+  const [,groupName,,groupIds]=groups[n],[hint,label,j]=prompts[n]
+  const [title,ids]=context||[groupName,groupIds]
+  const button=([name,idx,g])=>{
+   const dest=idx!==null,here=dest?i===idx:active===g&&!direct[i]
+   const btn=dest?'data-direct="'+idx+'"'+(g===0?' data-spine="0"':''):'data-spine="'+g+'" aria-expanded="'+(!context&&n===g)+'" aria-controls="panel140"'
+   const extra=dest&&!ids.includes(idx)?' data-route="'+routes53[idx].slug+'"':''
+   const desc=dest?routes53[idx].label:name+' tools'
+   const glyph=dest?shell60.routeIcon(routes53[idx]):symbol(groups[g][2])
+   return `<button type="button" ${btn}${extra} ${here?'data-active=""':''} onclick="${dest?'compass140.goDirect('+idx+')':'compass140.choose('+g+')'}" title="${esc(desc)}" aria-label="${esc(desc)}">${glyph}<span>${studioName24(name)}</span></button>`
+  }
+  const quick=(text,idx)=>`<div class="links153"><small>${text}</small>${idx.map(k=>link53(k)).join('')}</div>`
+  const useful=n===2?quick('Workspace',[8,16]):n===3||n===4?'':quick('Clip tools',[19,6])
+  const overlay=context&&i===2?`<div class="links153"><small>Library</small>
+    <button type="button" onclick="shell60.openDesk('browse')">${studio60.icon('grid')} Browse overlays</button>
+    <button type="button" onclick="shell60.openDesk('style')">${studio60.icon('cards')} Style packs</button>
+    <button type="button" onclick="shell60.openDesk('edit')">${studio60.icon('layers')} Scene editor</button>
+   </div>`:''
+  root.innerHTML=`<div class="spine140" role="group" aria-label="Studio sections">${rail.map(button).join('')}</div>
   <div id="panel140" role="group" aria-label="${title}"><b>${title}</b>${ids.map(k=>link53(k)).join('')}
-  ${n===3?'<!--Open advanced controls directly--><button onclick="shell60.profileEditor()">'+symbol(9)+'Profiles &amp; cues</button><button onclick="shell60.tool(1,\'lxKind\')">'+symbol(1)+'Event simulator</button>':''}
+  ${n===3?'<button onclick="shell60.profileEditor()">'+symbol(9)+'Profiles &amp; cues</button><button onclick="shell60.tool(1,\'lxKind\')">'+symbol(1)+'Event simulator</button>':''}
+  ${overlay}${useful}
   <div class="foot140"><button onclick="${j<0?'gix140.profile()':j===2?'compass140.styles()':'select53('+j+')'}"><strong>${hint} ↗︎</strong><span>${label}</span></button></div>
   </div>`
  }
+ function goDirect(idx){
+  if(routes53[idx]===target53())nav(idx)
+  select53(idx)
+ }
  function choose(n){
-   nav(routes53.indexOf(target53()),n)
-   const btn=$('nav').querySelector('[data-spine="'+n+'"]')
-   btn?.focus({preventScroll:true})
+  nav(routes53.indexOf(target53()),n)
+  const btn=$('nav').querySelector('[data-spine="'+n+'"]')
+  btn?.focus({preventScroll:true})
  }
  document.addEventListener('keydown',e=>{
-   if(!e.target.closest?.('#nav'))return
-   const spine=e.target.closest('[data-spine]'),curr=Number($('nav').querySelector('[aria-expanded=true]')?.dataset.spine)
-   if(spine&&['ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();choose((curr+(e.key==='ArrowUp'?4:1))%5)}
-   if(spine&&e.key==='ArrowRight'){e.preventDefault();$('panel140').querySelector('button')?.focus()}
-   if(!spine&&e.key==='ArrowLeft'){e.preventDefault();$('nav').querySelector('[aria-expanded=true]')?.focus()}
-   if(e.key==='Escape'){e.preventDefault();nav(routes53.indexOf(target53()));$('nav').querySelector('[aria-expanded=true]')?.focus()}
+   if(!e.target.closest?.('#nav')||e.ctrlKey||e.altKey||e.metaKey)return
+   const btn=e.target.closest('.spine140 button'),all=[...$('nav').querySelectorAll('.spine140 button')]
+   if(btn&&['ArrowDown','ArrowUp','Home','End'].includes(e.key)){
+    e.preventDefault()
+    const pos=e.key==='Home'?0:e.key==='End'?all.length-1:(all.indexOf(btn)+(e.key==='ArrowUp'?-1:1)+all.length)%all.length
+    all[pos]?.focus()
+   }
+   if(btn&&e.key==='ArrowRight'){
+    e.preventDefault()
+    if(btn.dataset.spine!==undefined)choose(Number(btn.dataset.spine))
+    $('panel140').querySelector('button')?.focus()
+   }
+   if(!btn&&e.key==='ArrowLeft'){e.preventDefault();$('nav').querySelector('.spine140 [aria-expanded=true],.spine140 [data-active]')?.focus()}
+   if(e.key==='Escape'){e.preventDefault();nav(routes53.indexOf(target53()));$('nav').querySelector('.spine140 [data-active]')?.focus()}
  })
+
+
  const lessons=[
   ['Build your first scene',2,'Overlays',[
    'Search the library for a follower goal. Open it and use the style arrows to compare finishes.',
@@ -243,5 +289,5 @@ const compass140=(()=>{
   select53(2)
   typeLoad.then(()=>{if(target53()===routes53[2]&&$('widgetHub'))step30('style')})
  }
- return {styles,choose,nav,refresh,academy,learn,shortcuts,complete,drawPage,enter,drop,pick,clearDraw,pointsPage,adjust,configure,resetPoints,deleteBalance,loyalty,board,botExample}
+ return {styles,choose,nav,goDirect,refresh,academy,learn,shortcuts,complete,drawPage,enter,drop,pick,clearDraw,pointsPage,adjust,configure,resetPoints,deleteBalance,loyalty,board,botExample}
 })()

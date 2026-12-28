@@ -3,7 +3,7 @@
 const shell60=(()=>{
  const i=studio60.icon,goTo=(slug)=>routes53.findIndex(t=>t.slug===slug)
  const glyphs={live:'air',overlays:'layers',sounds:'sfx',tts:'mic',bot:'message',songs:'notes'}
- const routeIcon=t=>glyphs[t.slug]?i(glyphs[t.slug]):symbol(t.icon)
+ const routeIcon=t=>t.slug==='capture'?'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4m6 0h4a1 1 0 0 1 1 1v4M4 15v4a1 1 0 0 0 1 1h4m6 0h4a1 1 0 0 0 1-1v-4"/><circle cx="12" cy="12" r="4"/></svg>':glyphs[t.slug]?i(glyphs[t.slug]):symbol(t.icon)
  const link=(k,label='',meta='',className='')=>`<button type="button" class="jump60 ${className}" onclick="select53(${k})">${routeIcon(routes53[k])}<span>${studioName24(label||routes53[k].label)}${meta?'<small>'+esc(meta)+'</small>':''}</span>${i('launch')}</button>`
  const profiles=['Gaming','Talk','Backup'],name=()=>profiles[lab54.profile()]||profiles[0]
  const metric=(v,one,many=one+'s')=>v+' '+(v===1?one:many)
@@ -52,7 +52,7 @@ const shell60=(()=>{
    </div>
    <div class="lower60">
     <div><h2>Stream tools</h2>${link(4,'','Voice and access')+link(13,'',metric(lab.sounds,'effect')+' · '+name())+link(14,'',metric(lab.bot,'reply','replies')+' · '+name())+link(11,'','Review requests')}</div>
-    <div><h2><img class="gxWord24" alt="GIX" src="gix24.svg"></h2>${link(5,'','Get help with setup')+link(6,'','Trim and review a clip')+link(7,'','Review a past stream')+link(15,'','Make a banner or emote')}</div>
+    <div><h2><img class="gxWord24" alt="GIX" src="gix24.svg"></h2>${link(5,'','Get help with setup')+link(19,'','Clip the last 30, 60 or 120s')+link(6,'','Trim and arrange tracks')+link(7,'','Review a past stream')+link(15,'','Make a banner or emote')}</div>
     <div><h2>Workspace</h2>${link(8,'',b?'Change colours and logo':'Set your colours and logo')+link(16,'','Learn the tools')+link(9,'','Review an import')+link(10,'','Profile, data and display')}</div>
    </div>
    <details class="overviewFold"><summary>Quick controls, saved clips &amp; reports</summary>${overview()}</details>
@@ -587,7 +587,8 @@ const shell60=(()=>{
    if(/preset|copy (?:an? )?link|scene editor|browser.source|source url|\bobs\b/i.test(q))return result('In Overlay Studio choose a design or open Scene editor. Copy link opens a transparent test source in this browser profile. Turn on follow while editing for temporary updates. For OBS use the HTML export as a Local file. Live transport is unavailable.','overlays')
    if(/layer|undo|redo|move forward/i.test(q))return result('Open Scene editor. Select the layer and drag it on the portrait canvas or use the position fields. Change its order with the arrows. Undo and redo stay in this session.','overlays')
    if(/build an overlay|browse overlays|style packs|overlay types|stream pack/i.test(q))return result('Choose a style in Style packs, then browse the library by category or search. Open a type to test it, add it to the scene and position it. Save a preset to reuse that design.','overlays')
-   if(/edit a highlight|trim|remove silence/i.test(q))return result('Choose a clip in GIX Edit. Analyse audio estimates loud and quiet parts. Inspect the waveform or trim by hand, then review the cut plan. Video rendering and automatic captions are offline.','editing')
+   if(/clip last|clip button|clipping|capture|replay buffer|record (game|screen)/i.test(q))return result('In GIX Capture, choose a local recording, move to the end of the moment and select Clip last. You can set up a capture plan here. Native recording is unavailable in this build.','capture')
+   if(/edit a highlight|trim|remove silence|timeline|split a clip/i.test(q))return result('Open GIX Edit to trim, split and arrange captions, titles, images and sound. Clip notes still includes audio analysis. Save a draft to keep your edits in this browser profile.','editing')
    if(/compare stream stats|post.stream|review my stream|stream coach/i.test(q))return result('Log two streams in Coach GIX. Compare comments and shares per 100 views, then choose one change to try. Try sample reports for a fictional comparison.','coach')
    if(/use my brand|change my colou?r|my identity/i.test(q))return result('Set your palette and logo in Brand Identity. Check your alert and goal together, then save. In Overlay Studio choose Apply my identity for only the layers you want linked.','brand')
    if(/backup|restore settings/i.test(q))return result('Use Settings to export workspace JSON. Download the profile and chat separately from Brand Identity. Rules, linked media and local source snapshots are separate.','settings')

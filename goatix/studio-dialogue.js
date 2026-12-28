@@ -604,7 +604,7 @@ const dialogue140=(()=>{
    }
    schedule()
  })
- const intro='.landing60 .pilot14,.top .gFace,#companion[open] .gFace,#coach32 h2>img:first-child,#post34 header>img:first-child,.ceHead>img:first-child,#me140[open] .askMe140>img,.roleFigure140>img,.turnChat140:last-child .answer140>img'
+ const intro='.etRole>img:first-child,.gcRole>img:first-child,.landing60 .pilot14,.top .gFace,#companion[open] .gFace,#coach32 h2>img:first-child,#post34 header>img:first-child,.ceHead>img:first-child,#me140[open] .askMe140>img,.roleFigure140>img,.turnChat140:last-child .answer140>img'
  function load(role){
    const key=role==='standard'?'gix-pilot':'gix-salute-v3'
    if(sheets.has(key))return sheets.get(key)
